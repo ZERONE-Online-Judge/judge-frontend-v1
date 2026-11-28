@@ -21,7 +21,7 @@ export function contestTimerState(
   const forcedEnd = ['ended', 'finalized', 'archived'].includes(
     contest.status ?? '',
   );
-  const phase = draft
+  const phase: 'draft' | 'unknown' | 'before' | 'running' | 'ended' = draft
     ? 'draft'
     : !valid || !Number.isFinite(now) || now <= 0
       ? 'unknown'

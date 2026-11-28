@@ -12,7 +12,6 @@ import Modal from '@/shared/ui/Modal';
 import './HeaderShell.css';
 
 export type HeaderNavItem = {
-  activeClassName?: string;
   key: string;
   label: string;
   badge?: string;
@@ -24,13 +23,15 @@ export type HeaderNavItem = {
 type HeaderShellProps = {
   actions: ReactNode;
   ariaLabel: string;
-  navItems: HeaderNavItem[];
+  navItems?: HeaderNavItem[];
+  contestHome?: { to: string; title?: string; status?: ReactNode };
 };
 
 export default function HeaderShell({
   actions,
   ariaLabel,
-  navItems,
+  navItems = [],
+  contestHome,
 }: HeaderShellProps) {
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
@@ -63,8 +64,9 @@ export default function HeaderShell({
     locationKey: string;
     closing: boolean;
   } | null>(null);
-  const menuOpen = menu?.locationKey === location.key;
-  const closing = menuOpen && menu.closing;
+  const inContest = Boolean(contestHome);
+  const menuOpen = !inContest && menu?.locationKey === location.key;
+  const closing = menuOpen && menu?.closing;
   const menuId = useId();
 
   useEffect(() => {
@@ -121,12 +123,7 @@ export default function HeaderShell({
         ) : (
           <NavLink
             onClick={() => setMenu(null)}
-            className={({ isActive }) =>
-              [
-                isActive ? 'is-active' : '',
-                isActive ? (item.activeClassName ?? '') : '',
-              ].join(' ')
-            }
+            className={({ isActive }) => (isActive ? 'is-active' : undefined)}
             end={item.end}
             to={item.to}
           >
@@ -139,11 +136,17 @@ export default function HeaderShell({
   }
 
   return (
-    <header ref={headerRef} className="site-header">
+    <header
+      ref={headerRef}
+      className={
+        contestHome ? 'site-header site-header--contest' : 'site-header'
+      }
+    >
       <div className="site-header-inner">
         <button
           type="button"
           className="site-menu-toggle"
+          inert={inContest}
           aria-label="메뉴 열기"
           aria-expanded={menuOpen && !closing}
           aria-controls={menuOpen ? menuId : undefined}
@@ -170,9 +173,27 @@ export default function HeaderShell({
         >
           <SiteBrand />
         </Link>
-        <nav aria-label={ariaLabel} className="site-desktop-nav">
-          <ul>{links()}</ul>
-        </nav>
+        <div className="site-header-navigation">
+          <nav
+            aria-label={ariaLabel}
+            className="site-desktop-nav"
+            inert={inContest}
+          >
+            <ul>{links()}</ul>
+          </nav>
+          {contestHome?.title && (
+            <nav aria-label="대회 헤더" className="site-contest-context">
+              <Link
+                className="site-contest-name"
+                to={contestHome.to}
+                title={contestHome.title}
+              >
+                {contestHome.title}
+              </Link>
+              {contestHome.status}
+            </nav>
+          )}
+        </div>
         <div className="site-header-actions">{actions}</div>
       </div>
       {menuOpen && (

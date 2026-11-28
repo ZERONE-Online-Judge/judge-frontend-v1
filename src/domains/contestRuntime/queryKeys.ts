@@ -37,6 +37,8 @@ export function participantSessionQueryIdentity(
 
 export const contestQueryKeys = {
   publicContest: (contestId?: string) => ['public-contest', contestId] as const,
+  participantPreview: (contestId: string, identity: string) =>
+    ['participant-preview', contestId, identity] as const,
   problems: (
     contestId: string,
     generalIdentity?: string,

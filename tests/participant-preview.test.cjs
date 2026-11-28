@@ -458,7 +458,10 @@ test('private scheduled contest starts preview through division selection then u
   assert.equal(savedSession.isPreview, true);
   assert.equal(savedSession.division.division_id, 'b');
   await click(container.querySelector('a[href="/contests/contest/problems"]'));
-  assert.ok(container.textContent.includes('합 구하기'));
+  assert.equal(
+    (await waitForElement('.zoj-problem-title-link')).textContent,
+    '합 구하기',
+  );
   assert.ok(
     calls.some(
       (call) =>

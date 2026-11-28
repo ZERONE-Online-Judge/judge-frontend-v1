@@ -27,6 +27,7 @@ import type {
 } from '@/domains/identityAccess/types';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { getOperatorContestDashboard } from '@/domains/contestAdministration/api';
+import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import { getOperatorProblems } from '@/domains/problemManagement/api';
 import {
   listOperatorContestNotices,
@@ -315,7 +316,7 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
     enabled: Boolean(
       contestId && token && hasContestAccess(generalSession, contestId),
     ),
-    queryKey: ['operator', 'dashboard', contestId ?? null, 'tab-count', token],
+    queryKey: contestQueryKeys.operatorTabDashboard(contestId, token),
     queryFn: () => getOperatorContestDashboard(contestId!, token!),
     refetchInterval: 15_000,
   });

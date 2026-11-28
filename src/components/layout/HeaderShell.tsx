@@ -99,6 +99,7 @@ export default function HeaderShell({
       <li key={item.key}>
         {item.external ? (
           <a
+            className="site-nav-shortcut"
             href={item.to}
             target="_blank"
             rel="noopener noreferrer"

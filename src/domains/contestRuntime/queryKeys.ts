@@ -39,6 +39,8 @@ export const contestQueryKeys = {
   publicContest: (contestId?: string) => ['public-contest', contestId] as const,
   participantPreview: (contestId: string, identity: string) =>
     ['participant-preview', contestId, identity] as const,
+  operatorTabDashboard: (contestId?: string, token?: string) =>
+    ['operator', 'dashboard', contestId ?? null, 'tab-count', token] as const,
   problems: (
     contestId: string,
     generalIdentity?: string,

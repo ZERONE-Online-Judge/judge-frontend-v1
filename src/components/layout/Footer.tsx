@@ -73,15 +73,28 @@ export default function Footer() {
               </span>
             </Link>
             <p>프로그래밍 대회 운영 플랫폼</p>
-            <a
-              className="zoj-footer-contact"
-              href="mailto:zoj.service@gmail.com"
-            >
-              zoj.service@gmail.com{' '}
-              <span aria-hidden="true">
-                <InterfaceIcon name="arrowUpRight" />
-              </span>
-            </a>
+            <div className="zoj-footer-brand-links">
+              <a
+                className="zoj-footer-contact"
+                href="mailto:zoj.service@gmail.com"
+              >
+                zoj.service@gmail.com{' '}
+                <span aria-hidden="true">
+                  <InterfaceIcon name="arrowUpRight" />
+                </span>
+              </a>
+              <a
+                className="zoj-footer-contact"
+                href="https://editor.zoj.kr"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                에디터 바로가기 <span className="sr-only">(새 탭)</span>
+                <span aria-hidden="true">
+                  <InterfaceIcon name="arrowUpRight" />
+                </span>
+              </a>
+            </div>
           </div>
           <div className="zoj-footer-navigation">
             {footerGroups.map((group) => (

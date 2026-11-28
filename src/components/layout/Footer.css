@@ -57,6 +57,12 @@
 .zoj-footer-brand > p > span {
   color: #b8f28b;
 }
+.zoj-footer-brand-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
 .zoj-footer-contact {
   display: inline-flex;
   align-items: center;

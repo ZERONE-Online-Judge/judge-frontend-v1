@@ -55,6 +55,18 @@ function source(relative) {
         default: ({ loginTo }) => h(Link, { to: loginTo }, '로그인'),
       };
     }
+    if (id === '@/domains/contestAdministration/api')
+      return {
+        getOperatorContestDashboard: () =>
+          assert.fail('Header must reuse the dashboard query'),
+        getPublicContest: () =>
+          assert.fail('Header must reuse the public contest query'),
+      };
+    if (id === '@/domains/teamParticipation/api')
+      return {
+        getParticipantPreview: () =>
+          assert.fail('Header must reuse the preview query'),
+      };
     if (!id.startsWith('@/')) return native(id);
     return source(
       ['.ts', '.tsx']
@@ -253,6 +265,70 @@ test('contest header uses the default entry, shows timing, and restores site lin
       '에디터 바로가기(새 탭)',
     );
   } finally {
+    client.clear();
+  }
+});
+
+test('operator header shows the authorized dashboard contest and returns to the operator home', async () => {
+  const Header = source('components/layout/Header.tsx').default;
+  const { useSessionStore } = source('domains/identityAccess/sessionStore.ts');
+  const client = new QueryClient({
+    defaultOptions: { queries: { gcTime: Infinity } },
+  });
+  const operatorHome = '/operator/contests/sample';
+  const key = ['operator', 'dashboard', 'sample', 'tab-count', 'staff-token'];
+  client.setQueryData(key, {
+    contest: {
+      title: '운영 중인 대회',
+      start_at: new Date(Date.now() - 600_000).toISOString(),
+      end_at: new Date(Date.now() + 600_000).toISOString(),
+      status: 'running',
+    },
+  });
+  useSessionStore.setState({
+    generalSession: {
+      accessToken: 'general-token',
+      account: { email: 'operator@example.test' },
+      operatorContests: [],
+      participantContests: [],
+      operatorSession: {
+        accessToken: 'staff-token',
+        staff: { contest_scopes: { sample: ['contest.*'] } },
+      },
+    },
+  });
+  try {
+    await act(() =>
+      root.render(
+        h(
+          QueryClientProvider,
+          { client },
+          h(
+            MemoryRouter,
+            { key: 'operator', initialEntries: [`${operatorHome}/settings`] },
+            h(Observer),
+            h(Header),
+          ),
+        ),
+      ),
+    );
+    const name = document.querySelector('.site-contest-name');
+    assert.equal(name.textContent, '운영 중인 대회');
+    assert.equal(name.getAttribute('href'), operatorHome);
+    assert.ok(
+      document.querySelector('.site-desktop-nav').hasAttribute('inert'),
+    );
+    await act(() => new Promise((resolve) => window.setTimeout(resolve, 10)));
+    assert.match(
+      document.querySelector('.site-contest-timing').textContent,
+      /진행 중종료까지/,
+    );
+    await click(name);
+    assert.equal(currentPath, operatorHome);
+    await act(() => useSessionStore.setState({ generalSession: null }));
+    assert.equal(document.querySelector('.site-contest-name'), null);
+  } finally {
+    await act(() => useSessionStore.setState({ generalSession: null }));
     client.clear();
   }
 });

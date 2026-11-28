@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import { useLocation, useMatch } from 'react-router-dom';
 import ContestHeaderStatus from '@/components/layout/ContestHeaderStatus';
 import HeaderAuthControls from '@/components/layout/HeaderAuthControls';
@@ -6,14 +6,20 @@ import HeaderShell, {
   type HeaderNavItem,
 } from '@/components/layout/HeaderShell';
 import { navigationRoutes } from '@/routes/routeConfig';
-import type { PublicContestDetail } from '@/domains/contestAdministration/types';
+import {
+  getOperatorContestDashboard,
+  getPublicContest,
+} from '@/domains/contestAdministration/api';
+import type { Contest } from '@/domains/contestAdministration/types';
 import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import {
   isParticipantPreviewMode,
   participantPreviewPath,
 } from '@/domains/identityAccess/participantPreview';
+import { hasContestAccess } from '@/domains/identityAccess/permissions';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
+import { getParticipantPreview } from '@/domains/teamParticipation/api';
 import { contestLoginPath } from '@/shared/lib/loginRedirect';
 
 const navItems: HeaderNavItem[] = [
@@ -34,9 +40,11 @@ const navItems: HeaderNavItem[] = [
 
 export default function Header() {
   const contestId = useMatch('/contests/:contestId/*')?.params.contestId;
-  const { search } = useLocation();
+  const operatorContestId = useMatch('/operator/contests/:contestId/*')?.params
+    .contestId;
+  const { pathname, search, hash } = useLocation();
   const generalSession = useSessionStore((state) =>
-    contestId ? state.generalSession : null,
+    contestId || operatorContestId ? state.generalSession : null,
   );
   const participantToken = useSessionStore(({ participantSession }) =>
     contestId &&
@@ -47,23 +55,46 @@ export default function Header() {
   );
   const preview =
     contestId && isParticipantPreviewMode(generalSession, contestId, search);
-  const identity = tokenQueryIdentity(
-    (preview ? undefined : participantToken) ?? generalSession?.accessToken,
-  );
-  const contestQuery = useQuery({
-    queryKey: preview
-      ? contestQueryKeys.participantPreview(contestId, identity)
-      : [...contestQueryKeys.publicContest(contestId), identity],
+  const generalToken = generalSession?.accessToken;
+  const publicToken = (preview ? undefined : participantToken) ?? generalToken;
+  const operatorToken =
+    operatorContestId && hasContestAccess(generalSession, operatorContestId)
+      ? (generalSession?.operatorSession?.accessToken ?? generalToken)
+      : undefined;
+  const identity = tokenQueryIdentity(publicToken);
+  const contestQuery = useQuery<{ contest: Contest }, Error, Contest>({
+    queryKey: operatorContestId
+      ? contestQueryKeys.operatorTabDashboard(operatorContestId, operatorToken)
+      : preview
+        ? contestQueryKeys.participantPreview(contestId, identity)
+        : [...contestQueryKeys.publicContest(contestId), identity],
+    queryFn:
+      operatorContestId && operatorToken
+        ? () => getOperatorContestDashboard(operatorContestId, operatorToken)
+        : contestId
+          ? preview && generalToken
+            ? () => getParticipantPreview(contestId, generalToken)
+            : () => getPublicContest(contestId, publicToken)
+          : skipToken,
     // Read the page's access-scoped data without issuing another request.
     enabled: false,
-    select: (detail: PublicContestDetail) => detail.contest,
+    select: ({ contest }) => contest,
   });
-  const contest = contestQuery.isError ? undefined : contestQuery.data;
-  const contestHome = contestId
+  const contest =
+    contestQuery.isError || (operatorContestId && !operatorToken)
+      ? undefined
+      : contestQuery.data;
+  const operatorHome = operatorContestId
+    ? `/operator/contests/${encodeURIComponent(operatorContestId)}`
+    : undefined;
+  const contestHomePath = contestId
+    ? preview
+      ? participantPreviewPath(contestId)
+      : `/contests/${encodeURIComponent(contestId)}`
+    : operatorHome;
+  const contestHome = contestHomePath
     ? {
-        to: preview
-          ? participantPreviewPath(contestId)
-          : `/contests/${encodeURIComponent(contestId)}`,
+        to: contestHomePath,
         title: contest?.title,
         status: contest ? <ContestHeaderStatus contest={contest} /> : undefined,
       }
@@ -73,7 +104,13 @@ export default function Header() {
     <HeaderShell
       actions={
         <HeaderAuthControls
-          loginTo={contestId ? contestLoginPath(contestId) : '/login'}
+          loginTo={
+            contestId
+              ? contestLoginPath(contestId)
+              : operatorHome
+                ? `/login?moveTo=${encodeURIComponent(pathname + search + hash)}`
+                : '/login'
+          }
         />
       }
       ariaLabel="Main navigation"

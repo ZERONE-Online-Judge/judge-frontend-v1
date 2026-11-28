@@ -30,6 +30,7 @@ window.matchMedia = (query) => ({
 const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');
+const { QueryClient, QueryClientProvider } = require('@tanstack/react-query');
 const {
   Link,
   MemoryRouter,
@@ -172,59 +173,91 @@ test('choosing a mobile destination closes the menu and back does not reopen it'
   assert.equal(document.querySelector('dialog'), null);
 });
 
-test('contest login uses the default entry and the participant return link opens My Info', async () => {
+test('contest header uses the default entry, shows timing, and restores site links on exit', async () => {
   const Header = source('components/layout/Header.tsx').default;
-  const { useSessionStore } = source('domains/identityAccess/sessionStore.ts');
   const contestHome = '/contests/sample';
-  const myInfoPath = `${contestHome}/me`;
-  const desktopContestLink = (path) =>
-    document.querySelector(`.site-desktop-nav a[href="${path}"]`);
+  const key = ['public-contest', 'sample', 'anonymous'];
+  const client = new QueryClient({
+    defaultOptions: { queries: { gcTime: Infinity } },
+  });
+  const now = Date.now();
+  const contest = {
+    title: '2026 ZOAC',
+    status: 'open',
+    start_at: new Date(now + 3_600_000).toISOString(),
+    end_at: new Date(now + 7_200_000).toISOString(),
+  };
+  client.setQueryData(key, { contest });
 
   await act(() =>
     root.render(
       h(
-        MemoryRouter,
-        { key: 'contest', initialEntries: [`${contestHome}/submissions`] },
-        h(Observer),
-        h(Header),
+        QueryClientProvider,
+        { client },
+        h(
+          MemoryRouter,
+          { key: 'contest', initialEntries: [`${contestHome}/submissions`] },
+          h(Observer),
+          h(Header),
+        ),
       ),
     ),
   );
-  assert.equal(desktopContestLink(contestHome).textContent, '대회 개요');
-  const login = document.querySelector(
-    '.site-header-actions a[href^="/login?"]',
-  );
-  assert.ok(login);
-  const redirect = new dom.window.URL(login.href).searchParams;
-  assert.equal(redirect.get('contestId'), 'sample');
-  assert.equal(redirect.get('moveTo'), contestHome);
-
-  await act(() =>
-    useSessionStore.setState({
-      generalSession: {
-        participantContests: [{ contest: { contest_id: 'sample' } }],
-      },
-    }),
-  );
   try {
-    assert.equal(desktopContestLink(myInfoPath).textContent, '내정보');
+    const siteNav = document.querySelector('.site-desktop-nav');
+    const contestNav = document.querySelector('.site-contest-context');
+    const home = contestNav.querySelector('a');
+    assert.equal(home.textContent, '대회 홈');
+    assert.equal(home.getAttribute('href'), contestHome);
     assert.equal(
-      desktopContestLink(myInfoPath).hasAttribute('aria-current'),
-      false,
+      contestNav.querySelector('.site-contest-name').textContent,
+      '2026 ZOAC',
     );
-    await click(menuButton());
-    const returnLink = document.querySelector(
-      `.site-mobile-nav a[href="${myInfoPath}"]`,
+    assert.ok(siteNav.hasAttribute('inert'));
+    assert.ok(menuButton().hasAttribute('inert'));
+    const login = document.querySelector(
+      '.site-header-actions a[href^="/login?"]',
     );
-    assert.equal(returnLink.textContent, '내정보');
-    await click(returnLink);
-    assert.equal(currentPath, myInfoPath);
+    assert.ok(login);
+    const redirect = new dom.window.URL(login.href).searchParams;
+    assert.equal(redirect.get('contestId'), 'sample');
+    assert.equal(redirect.get('moveTo'), contestHome);
+    await act(() => new Promise((resolve) => window.setTimeout(resolve, 10)));
+    assert.match(contestNav.textContent, /시작 전시작까지 /);
+
+    await act(async () => {
+      client.setQueryData(key, {
+        contest: {
+          ...contest,
+          start_at: new Date(now - 3_600_000).toISOString(),
+        },
+      });
+      await new Promise((resolve) => window.setTimeout(resolve, 10));
+    });
+    assert.match(contestNav.textContent, /진행 중종료까지 /);
+    await act(async () => {
+      client.setQueryData(key, { contest: { ...contest, status: 'ended' } });
+      await new Promise((resolve) => window.setTimeout(resolve, 10));
+    });
     assert.equal(
-      desktopContestLink(myInfoPath).getAttribute('aria-current'),
-      'page',
+      contestNav.querySelector('.site-contest-phase').textContent,
+      '종료',
+    );
+    assert.equal(contestNav.querySelector('[role="timer"]'), null);
+
+    await click(home);
+    assert.equal(currentPath, contestHome);
+    await act(() => navigate('/'));
+    assert.equal(document.querySelector('.site-contest-context'), null);
+    assert.strictEqual(document.querySelector('.site-desktop-nav'), siteNav);
+    assert.equal(siteNav.hasAttribute('inert'), false);
+    assert.equal(menuButton().hasAttribute('inert'), false);
+    assert.equal(
+      siteNav.querySelector('a[href="https://editor.zoj.kr"]').textContent,
+      '에디터 바로가기(새 탭)',
     );
   } finally {
-    await act(() => useSessionStore.setState({ generalSession: null }));
+    client.clear();
   }
 });
 

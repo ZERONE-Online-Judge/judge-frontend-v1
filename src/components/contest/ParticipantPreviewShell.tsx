@@ -4,7 +4,6 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import type { PublicContestDetail } from '@/domains/contestAdministration/types';
-import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import type { GeneralSession } from '@/domains/identityAccess/types';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
@@ -39,10 +38,11 @@ export default function ParticipantPreviewShell({
       ? participantSession
       : null;
   const preview = useQuery({
-    queryKey: contestQueryKeys.participantPreview(
+    queryKey: [
+      'participant-preview',
       contestId,
       tokenQueryIdentity(session.accessToken),
-    ),
+    ],
     queryFn: () => getParticipantPreview(contestId, session.accessToken),
     refetchInterval: 15_000,
     refetchOnMount: 'always',

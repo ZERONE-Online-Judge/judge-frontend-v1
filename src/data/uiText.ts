@@ -47,6 +47,14 @@ export const headerText = {
   operator: '운영자',
 } as const;
 
+export const contestHeaderNavText = [
+  { name: '개요', path: '' },
+  { name: '문제집', path: 'problems' },
+  { name: '채점 현황', path: 'submissions' },
+  { name: '스코어 보드', path: 'scoreboard' },
+  { name: '게시판', path: 'board' },
+] as const;
+
 export const contestCompactNavText = [
   { label: '개요', path: 'intro' },
   { label: '내정보', path: 'me' },

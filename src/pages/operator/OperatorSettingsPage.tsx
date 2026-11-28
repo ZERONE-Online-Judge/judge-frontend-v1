@@ -596,6 +596,7 @@ function OperatorSettingsContent({
                       ))}
                     </div>
                     <ContestOverviewEditor
+                      showPreview={false}
                       disabled={
                         operationLocked || updateSettingsMutation.isPending
                       }

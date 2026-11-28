@@ -18,7 +18,7 @@ export default function ContestOverviewBanner({
   footerContent,
 }: {
   contest: Contest;
-  footerContent: ReactNode;
+  footerContent?: ReactNode;
 }) {
   const titleId = useId();
   useClockTick();
@@ -65,19 +65,21 @@ export default function ContestOverviewBanner({
           <p className="contest-public-intro">{description}</p>
         )}
       </div>
-      <div className="contest-public-hero-bottom">
-        {footerContent}
-        {affiliations.length > 0 ? (
-          <dl className="contest-banner-affiliations" aria-label="대회 기관">
-            {affiliations.map(([label, name]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{name}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-      </div>
+      {(footerContent || affiliations.length > 0) && (
+        <div className="contest-public-hero-bottom">
+          {footerContent}
+          {affiliations.length > 0 && (
+            <dl className="contest-banner-affiliations" aria-label="대회 기관">
+              {affiliations.map(([label, name]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{name}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      )}
     </section>
   );
 }

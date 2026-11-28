@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import PageLayout from '@/components/common/PageLayout';
+import ContestOverviewBanner from '@/components/contest/ContestOverviewBanner';
 import OperatorContestStatus from '@/components/operator/OperatorContestStatus';
 import ContestShareButton from '@/components/operator/ContestShareButton';
 import {
@@ -101,11 +102,16 @@ function OperatorHomeContent({
 
       <div className="grid gap-6">
         {contest ? (
-          <OperatorContestStatus
-            contest={contest}
-            canManageSettings={can('contest.settings.manage')}
-            stale={dashboardQuery.isError}
-          />
+          <>
+            <div className="overflow-hidden rounded-[var(--zoj-radius-card)]">
+              <ContestOverviewBanner contest={contest} />
+            </div>
+            <OperatorContestStatus
+              contest={contest}
+              canManageSettings={can('contest.settings.manage')}
+              stale={dashboardQuery.isError}
+            />
+          </>
         ) : dashboardQuery.isPending ? (
           <div className="zoj-card text-sm text-slate-500" role="status">
             대회 진행 상태를 불러오고 있습니다.

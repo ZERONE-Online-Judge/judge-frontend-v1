@@ -218,6 +218,7 @@ const OperatorsPage = source(
   'pages/operator/OperatorOperatorsPage.tsx',
 ).default;
 const SettingsPage = source('pages/operator/OperatorSettingsPage.tsx').default;
+const HomePage = source('pages/operator/OperatorHomePage.tsx').default;
 const ParticipantsPage = source(
   'pages/operator/OperatorParticipantsPage.tsx',
 ).default;
@@ -571,6 +572,18 @@ test('master settings page keeps staff management on its separate tab without fe
   assert.equal(container.textContent.includes('assigned@example.test'), false);
 });
 
+test('operator home shows the contest introduction above its progress panel', async () => {
+  contestOverrides = {
+    overview: '운영 홈에서 볼 대회 소개',
+    overview_format: 'text',
+  };
+  await render(HomePage, '');
+  const banner = container.querySelector('.contest-public-hero');
+  const progress = container.querySelector('[aria-label="대회 진행 현황"]');
+  assert.match(banner.textContent, /운영 홈에서 볼 대회 소개/);
+  assert.equal(banner.parentElement.nextElementSibling, progress);
+});
+
 test('contest settings leave per-problem language editing to the problem tab and still save normal settings', async () => {
   await render(SettingsPage, 'settings');
   assert.doesNotMatch(container.textContent, /문제별 제출 언어|언어 설정 저장/);
@@ -581,12 +594,20 @@ test('contest settings leave per-problem language editing to the problem tab and
     container.querySelector('a[href="/operator/contests/contest/problems"]'),
   );
   await input(inputByLabel('대회명'), '언어 설정과 분리된 대회 설정');
+  const overview = container.querySelector(
+    'textarea[placeholder="대회 소개를 입력하세요."]',
+  );
+  assert.equal(
+    container.querySelector('[aria-label="대회 소개 미리보기"]'),
+    null,
+  );
+  await input(overview, '새 대회 소개');
   await click(button('변경사항 저장'));
   assert.deepEqual(settingsChanges, [
     {
       contestId: 'contest',
       token: 'staff-token',
-      body: { title: '언어 설정과 분리된 대회 설정' },
+      body: { title: '언어 설정과 분리된 대회 설정', overview: '새 대회 소개' },
     },
   ]);
   assert.match(container.textContent, /설정이 저장되었습니다/);

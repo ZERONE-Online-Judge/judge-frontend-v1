@@ -5,14 +5,18 @@ export default function ContestOverviewEditor({
   value,
   onChange,
   disabled,
+  showPreview = true,
 }: {
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
+  showPreview?: boolean;
 }) {
-  const preview = useDeferredValue(value);
+  const preview = useDeferredValue(showPreview ? value : '');
   return (
-    <div className="grid min-w-0 gap-3 xl:grid-cols-2">
+    <div
+      className={showPreview ? 'grid min-w-0 gap-3 xl:grid-cols-2' : 'min-w-0'}
+    >
       <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
         대회 소개 본문
         <textarea
@@ -23,19 +27,23 @@ export default function ContestOverviewEditor({
           onChange={(event) => onChange(event.target.value)}
         />
       </label>
-      <section
-        aria-label="대회 소개 미리보기"
-        className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 text-slate-800"
-      >
-        <h3 className="mb-3 text-sm font-semibold text-slate-700">미리보기</h3>
-        {preview.trim() ? (
-          <ContestIntroduction value={preview} />
-        ) : (
-          <p className="text-sm text-slate-500">
-            본문을 입력하면 여기에 표시됩니다.
-          </p>
-        )}
-      </section>
+      {showPreview && (
+        <section
+          aria-label="대회 소개 미리보기"
+          className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 text-slate-800"
+        >
+          <h3 className="mb-3 text-sm font-semibold text-slate-700">
+            미리보기
+          </h3>
+          {preview.trim() ? (
+            <ContestIntroduction value={preview} />
+          ) : (
+            <p className="text-sm text-slate-500">
+              본문을 입력하면 여기에 표시됩니다.
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

@@ -18,8 +18,16 @@ import {
 } from '@/domains/submissionScoreboard/presentationAlertMinutes';
 import './OperatorSettingsPage.css';
 import useConfirmation from '@/shared/ui/useConfirmation';
+import ContestOverviewEditor from '@/components/operator/ContestOverviewEditor';
 import ContestVisibilitySettings from '@/components/operator/ContestVisibilitySettings';
-import { type FormEvent, type ReactNode, useId, useState } from 'react';
+import {
+  type FormEvent,
+  type ReactNode,
+  useId,
+  useMemo,
+  useState,
+} from 'react';
+import { contestOverviewText } from '@/domains/contestAdministration/overviewText';
 import { useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import PageLayout from '@/components/common/PageLayout';
@@ -63,6 +71,8 @@ type SettingsForm = BoardWritingPolicy & {
   end_at: string;
   freeze_at: string;
   organization_name: string;
+  organizer_name: string;
+  sponsor_name: string;
   overview: string;
   problem_access_after_end: ContestResourceAccess;
   scoreboard_public_during_contest: boolean;
@@ -134,7 +144,9 @@ function settingsFormFromContest(contest: Contest): SettingsForm {
     end_at: dateTimeLocalValue(contest.end_at),
     freeze_at: dateTimeLocalValue(contest.freeze_at),
     organization_name: contest.organization_name,
-    overview: contest.overview,
+    organizer_name: contest.organizer_name ?? '',
+    sponsor_name: contest.sponsor_name ?? '',
+    overview: contestOverviewText(contest.overview, contest.overview_format),
     problem_access_after_end: contestResourceAccess(contest, 'problem'),
     hide_participation_counts_before_start: Boolean(
       contest.hide_participation_counts_before_start,
@@ -235,12 +247,14 @@ function OperatorSettingsContent({
   });
 
   const contest = dashboardQuery.data?.contest;
+  const savedSettingsForm = useMemo(
+    () => (contest ? settingsFormFromContest(contest) : null),
+    [contest],
+  );
   const settingsForm =
     settingsDraft?.contestId === contestId
       ? settingsDraft.form
-      : contest
-        ? settingsFormFromContest(contest)
-        : null;
+      : savedSettingsForm;
   const operationLocked = contest ? isContestOperationLocked(contest) : false;
 
   const scheduleLocked = Boolean(
@@ -351,7 +365,9 @@ function OperatorSettingsContent({
 
     if (!operationLocked) {
       body.organization_name = form.organization_name.trim();
-      body.overview = form.overview.trim();
+      body.organizer_name = form.organizer_name.trim();
+      body.sponsor_name = form.sponsor_name.trim();
+      body.overview = form.overview;
       body.status = form.status;
       body.title = form.title.trim();
     }
@@ -361,8 +377,8 @@ function OperatorSettingsContent({
 
   function changedSettingsPatch(form: SettingsForm): ContestSettingsPatch {
     const next = settingsPatchFromForm(form);
-    const previous = contest
-      ? settingsPatchFromForm(settingsFormFromContest(contest))
+    const previous = savedSettingsForm
+      ? settingsPatchFromForm(savedSettingsForm)
       : {};
     return Object.fromEntries(
       Object.entries(next).filter(([key, value]) => {
@@ -524,7 +540,7 @@ function OperatorSettingsContent({
                         : '‘예정(비공개)’는 운영자만 확인하는 준비 단계입니다. 참가자에게 보이게 하려면 ‘예정(공개)’로 변경하세요.'
                     }
                   >
-                    <div className="grid gap-4 lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
+                    <div className="grid gap-4 lg:grid-cols-[10rem_minmax(0,1fr)]">
                       <label className="grid gap-2 text-sm font-semibold text-slate-700">
                         상태
                         <Select
@@ -556,32 +572,40 @@ function OperatorSettingsContent({
                         }
                         value={settingsForm.title}
                       />
-                      <TextInput
-                        disabled={operationLocked}
-                        label="주최 기관"
-                        onChange={(value) =>
-                          setSettingsForm((prev) =>
-                            prev ? { ...prev, organization_name: value } : prev,
-                          )
-                        }
-                        value={settingsForm.organization_name}
-                      />
                     </div>
-                    <label className="grid gap-2 text-sm font-semibold text-slate-700">
-                      개요
-                      <textarea
-                        className="min-h-20 resize-y rounded-lg border border-slate-200 px-3 py-3 text-sm leading-6 font-medium text-slate-950 transition outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-400"
-                        disabled={operationLocked}
-                        onChange={(event) =>
-                          setSettingsForm((prev) =>
-                            prev
-                              ? { ...prev, overview: event.target.value }
-                              : prev,
-                          )
-                        }
-                        value={settingsForm.overview}
-                      />
-                    </label>
+                    <div className="grid gap-4 sm:grid-cols-3">
+                      {(
+                        [
+                          ['organization_name', '주최 기관'],
+                          ['organizer_name', '주관 기관'],
+                          ['sponsor_name', '후원 기관'],
+                        ] as const
+                      ).map(([field, label]) => (
+                        <TextInput
+                          key={field}
+                          disabled={operationLocked}
+                          label={label}
+                          maxLength={255}
+                          onChange={(value) =>
+                            setSettingsForm((prev) =>
+                              prev ? { ...prev, [field]: value } : prev,
+                            )
+                          }
+                          value={settingsForm[field]}
+                        />
+                      ))}
+                    </div>
+                    <ContestOverviewEditor
+                      disabled={
+                        operationLocked || updateSettingsMutation.isPending
+                      }
+                      onChange={(overview) =>
+                        setSettingsForm((prev) =>
+                          prev ? { ...prev, overview } : prev,
+                        )
+                      }
+                      value={settingsForm.overview}
+                    />
                   </SettingsSection>
                   <SettingsSection
                     title="채점 방식"
@@ -1214,6 +1238,7 @@ function TextInput({
   disabled,
   helperText,
   label,
+  maxLength,
   onChange,
   required,
   type = 'text',
@@ -1222,6 +1247,7 @@ function TextInput({
   disabled?: boolean;
   helperText?: string;
   label: string;
+  maxLength?: number;
   onChange: (value: string) => void;
   required?: boolean;
   type?: 'text' | 'email';
@@ -1235,6 +1261,7 @@ function TextInput({
         aria-describedby={helperText ? helpId : undefined}
         className="h-11 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-950 transition outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-400"
         disabled={disabled}
+        maxLength={maxLength}
         onChange={(event) => onChange(event.target.value)}
         required={required}
         type={type}

@@ -36,6 +36,9 @@ const shapes = {
   code: <path d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18" />,
   braces: <path d="M8 3H6v6l-3 3 3 3v6h2M16 3h2v6l3 3-3 3v6h-2" />,
   list: <path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01" />,
+  people: (
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4-3.87a4 4 0 0 1 0 7.75" />
+  ),
   search: (
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />

@@ -38,6 +38,7 @@ let state,
   currentPath,
   currentLocation,
   contestError,
+  boardNotices,
   boardQuestions;
 const listeners = new Set();
 function setState(patch) {
@@ -129,7 +130,7 @@ async function apiRequest(url, token, init) {
     }
     return boardQuestions;
   }
-  if (url.endsWith('/notices')) return [];
+  if (url.endsWith('/notices')) return boardNotices;
   throw new Error(`Unexpected API request: ${url}`);
 }
 
@@ -275,6 +276,7 @@ beforeEach(() => {
   };
   calls = [];
   contestError = null;
+  boardNotices = [];
   boardQuestions = [];
   currentPath = undefined;
   document.body.innerHTML = '<main></main>';
@@ -329,6 +331,14 @@ async function render(url = '/contests/public-contest', element) {
                 element: h(Overview),
               }),
               h(Route, {
+                path: '/contests/:contestId/intro',
+                element: h(Overview),
+              }),
+              h(Route, {
+                path: '/contests/:contestId/me',
+                element: h(Overview),
+              }),
+              h(Route, {
                 path: '/contests/:contestId/problems',
                 element: h(Problems),
               }),
@@ -370,9 +380,22 @@ function assertNoProtectedPrefetch() {
 }
 function assertPublicOverview() {
   assert.equal(host.querySelector('[role="dialog"]'), null);
-  assert.equal(host.querySelector('h1')?.textContent, contest.title);
+  const heading = host.querySelector('h1');
+  assert.equal(heading?.textContent, '대회 개요');
+  assert.match(heading.parentElement.textContent, new RegExp(contest.title));
+  assert.equal(
+    heading.parentElement.previousElementSibling.getAttribute('href'),
+    '/contests',
+  );
+  assert.ok(
+    host.querySelector('.contest-public-description > .contest-public-hero'),
+  );
   assert.ok(host.textContent.includes(contest.organization_name));
-  assert.ok(host.textContent.includes(contest.overview));
+  assert.ok(
+    host
+      .querySelector('.contest-public-hero')
+      .textContent.includes(contest.overview),
+  );
 }
 
 test('anonymous visitors can open a contest overview from the directory even when every ended resource is private', async () => {
@@ -426,22 +449,50 @@ test('signing in without joining does not turn public contest entry into a parti
 test('public overview includes the real participant totals, duration, host, description and KST schedule', async () => {
   await render();
   assertPublicOverview();
-  const facts = host.querySelector('[aria-label="대회 일정과 참가 규모"]');
+  const facts = host.querySelector('[aria-label="대회 참가 정보"]');
   assert.ok(facts);
   assert.match(facts.textContent, /127명/);
   assert.match(facts.textContent, /43개 참가팀/);
   assert.match(facts.textContent, /4시간/);
-  assert.match(facts.textContent, /한국 시간 \(KST\)/);
-  assert.match(facts.textContent, /10:00.*2024년 1월 1일/);
-  assert.match(facts.textContent, /14:00.*2024년 1월 1일/);
-  assert.ok(host.textContent.includes(division.name));
+  const introduction = host.querySelector('.contest-public-description');
+  assert.ok(introduction.querySelector('.contest-public-hero').contains(facts));
+  assert.ok(introduction.textContent.includes(division.name));
+  const schedule = introduction.querySelector('.contest-public-schedule');
+  assert.ok(schedule);
+  assert.match(schedule.textContent, /한국 시간 \(KST\)/);
+  assert.match(schedule.textContent, /10:00.*2024년 1월 1일/);
+  assert.match(schedule.textContent, /14:00.*2024년 1월 1일/);
+  assert.equal(facts.contains(schedule), false);
+});
+
+test('legacy HTML introductions are converted to text inside the banner', async () => {
+  contest.overview_format = 'html';
+  contest.overview =
+    '<p>대회 &amp; 소개<br>다음 줄</p><script>discard()</script><img alt="포스터" src="/poster.png">';
+  await render();
+  const intro = host.querySelector(
+    '.contest-public-hero .contest-introduction',
+  );
+  assert.equal(intro.textContent, '대회 & 소개\n다음 줄\n포스터');
+  assert.equal(intro.querySelector('img, script, br'), null);
+});
+
+test('new plain text introductions preserve literal punctuation and line breaks', async () => {
+  contest.overview_format = 'text';
+  contest.overview = '**대회**\n<span>소개</span>';
+  await render();
+  const intro = host.querySelector(
+    '.contest-public-hero .contest-introduction',
+  );
+  assert.equal(intro.textContent, contest.overview);
+  assert.equal(intro.querySelector('strong, span'), null);
 });
 
 test('a contest with zero registrations displays zero rather than implying its count is unavailable', async () => {
   detail.participant_count = 0;
   detail.team_count = 0;
   await render();
-  const facts = host.querySelector('[aria-label="대회 일정과 참가 규모"]');
+  const facts = host.querySelector('[aria-label="대회 참가 정보"]');
   assert.match(facts.textContent, /0명/);
   assert.match(facts.textContent, /0개 참가팀/);
   assert.doesNotMatch(facts.textContent, /집계 정보 없음/);
@@ -482,7 +533,8 @@ test('ended participant access permits participant resources but never overrides
     h(Navigation, { contest, contestId: contest.contest_id }),
   );
   assert.deepEqual(navigationPaths(), [
-    '/contests/public-contest',
+    '/contests/public-contest/intro',
+    '/contests/public-contest/me',
     '/contests/public-contest/problems',
     '/contests/public-contest/scoreboard',
     '/contests/public-contest/board',
@@ -530,16 +582,163 @@ test('an explicit ended status opens its public archive even if saved schedule d
 
 test('participant overview uses the shared progress panel and keeps account, team and notices', async () => {
   login(true);
-  await render();
+  await render('/contests/public-contest/me');
   await flush();
   assert.match(host.textContent, /대회가 종료되었습니다/);
   assert.ok(host.querySelector('.contest-participant-summary'));
   assert.match(host.textContent, /참가자 이름/);
   assert.match(host.textContent, /참가팀 이름/);
+  assert.match(host.textContent, /현재 등수/);
+  assert.match(host.textContent, /문제 현황/);
   assert.match(host.textContent, /공지사항/);
-  assert.equal(host.querySelectorAll('.zoj-overview-card').length, 2);
+  assert.equal(host.querySelector('.contest-public-hero'), null);
+  assert.equal(host.querySelector('.contest-staff-credits'), null);
+  const team = host.querySelector('[aria-label="내 팀과 팀원"]');
+  assert.ok(team);
+  assert.equal(team.querySelector('h2').textContent, '참가팀 이름');
+  assert.equal(
+    team.querySelector('[data-me="true"] .contest-team-roster-email')
+      .textContent,
+    participant.member.email,
+  );
+  assert.equal(host.textContent.split(participant.member.email).length, 2);
   assert.equal(host.querySelector('.zoj-overview-schedule'), null);
   assert.equal(host.querySelector('a[href*="/settings"]'), null);
+  assert.equal(host.querySelector('[aria-label="게시판 전체 보기"]'), null);
+  assertNoProtectedPrefetch();
+});
+
+test('registered participants enter the introduction after the contest and can switch to My Info', async () => {
+  login(true);
+  contest.notice_access_after_end = 'participants';
+  contest.board_access_after_end = 'participants';
+  detail.staff_credits = {
+    leadership: [{ name: '대회 총괄', role: 'owner' }],
+    operators: [],
+    authors: [],
+    reviewers: [],
+  };
+  boardNotices = [
+    {
+      contest_notice_id: 'notice',
+      title: '참가자 공지',
+      body: '공지 본문',
+      pinned: true,
+      emergency: false,
+      visibility: 'participants',
+      published_at: '2026-10-23T00:00:00Z',
+    },
+  ];
+  await render('/contests');
+  await click(host.querySelector('li a'));
+  assert.equal(currentPath, '/contests/public-contest/intro');
+  assertPublicOverview();
+  assertNoProtectedPrefetch();
+  const contestTabs = () => host.querySelector('.zoj-contest-tabs');
+  const introTab = contestTabs().querySelector('li:first-child a');
+  const myInfoTab = contestTabs().querySelector('li:nth-child(2) a');
+  assert.equal(introTab.textContent, '개요');
+  assert.equal(introTab.getAttribute('href'), '/contests/public-contest/intro');
+  assert.equal(introTab.getAttribute('aria-current'), 'page');
+  assert.equal(myInfoTab.textContent, '내정보');
+  await click(myInfoTab);
+  assert.equal(currentPath, '/contests/public-contest/me');
+  assert.equal(
+    contestTabs().querySelector('[aria-current="page"]').textContent,
+    '내정보',
+  );
+  const notices = host.querySelector(
+    '[aria-labelledby="participant-contest-notices"]',
+  );
+  assert.match(
+    notices.querySelector('a[href$="?noticeId=notice"]').textContent,
+    /참가자 공지/,
+  );
+  assert.equal(
+    notices
+      .querySelector('[aria-label="공지사항 전체 보기"]')
+      .getAttribute('href'),
+    '/contests/public-contest/board?tab=notices',
+  );
+  assert.equal(host.querySelector('.contest-public-description'), null);
+  assert.equal(
+    calls.some(({ url }) => url.endsWith('/boards')),
+    false,
+  );
+
+  calls = [];
+  await click(contestTabs().querySelector('li:first-child a'));
+  assert.equal(currentPath, '/contests/public-contest/intro');
+  assert.equal(host.querySelector('h1').textContent, '대회 개요');
+  assert.equal(
+    host.querySelector('.zoj-contest-tab[aria-current="page"]').textContent,
+    '개요',
+  );
+  const introduction = host.querySelector('.contest-public-description');
+  assert.match(
+    introduction.querySelector('.contest-public-hero').textContent,
+    new RegExp(contest.overview),
+  );
+  assert.ok(introduction.querySelector('.contest-public-schedule'));
+  assert.match(introduction.textContent, /127명|43개 참가팀/);
+  assert.match(
+    introduction.querySelector('.contest-staff-credits').textContent,
+    /대회 총괄/,
+  );
+  assert.equal(
+    host.querySelector('.contest-participant-summary, .zoj-overview-notices'),
+    null,
+  );
+  assertNoProtectedPrefetch();
+
+  await click(
+    host.querySelector('.zoj-contest-tab[href="/contests/public-contest/me"]'),
+  );
+  assert.equal(currentPath, '/contests/public-contest/me');
+  assert.ok(host.querySelector('.contest-participant-summary'));
+  assert.ok(host.querySelector('.zoj-overview-notices'));
+  assert.equal(host.querySelector('.contest-public-description'), null);
+});
+
+for (const { phase, section, label } of [
+  { phase: 'before', section: 'intro', label: '개요' },
+  { phase: 'running', section: 'me', label: '내정보' },
+]) {
+  test(`registered participants enter ${section} by default when the contest is ${phase}`, async () => {
+    login(true);
+    const now = Date.now();
+    contest.status = 'open';
+    contest.start_at = new Date(
+      now + (phase === 'before' ? 3600000 : -3600000),
+    ).toISOString();
+    contest.end_at = new Date(now + 7200000).toISOString();
+    await render('/contests/public-contest?source=invite#schedule');
+    assert.equal(currentPath, `/contests/public-contest/${section}`);
+    assert.equal(currentLocation.search, '?source=invite');
+    assert.equal(currentLocation.hash, '#schedule');
+    assert.equal(
+      host.querySelector('.zoj-contest-tab[aria-current="page"]').textContent,
+      label,
+    );
+    assert.equal(
+      Boolean(host.querySelector('.contest-participant-summary')),
+      phase === 'running',
+    );
+    if (phase === 'before') {
+      assertPublicOverview();
+      await click(host.querySelector('.zoj-contest-tab[href$="/me"]'));
+      assert.equal(currentPath, '/contests/public-contest/me');
+      assert.ok(host.querySelector('.contest-participant-summary'));
+    }
+  });
+}
+
+test('anonymous visitors following an introduction link reach the public contest overview', async () => {
+  await render('/contests/public-contest/intro');
+  assert.equal(currentPath, '/contests/public-contest');
+  assertPublicOverview();
+  assert.deepEqual(navigationPaths(), ['/contests/public-contest']);
+  assertNoProtectedPrefetch();
 });
 
 for (const status of [401, 403, 404]) {
@@ -743,7 +942,7 @@ test('a participant can follow a short share link directly to the contest', asyn
   login(true);
   await render('/share/shortCode01');
   await flush();
-  assert.equal(currentPath, '/contests/public-contest');
+  assert.equal(currentPath, '/contests/public-contest/intro');
   assert.ok(host.textContent.includes(contest.title));
 });
 
@@ -849,8 +1048,8 @@ test('unconfirmed or invalid schedules never show a misleading countdown', async
     /일정 미정/,
   );
   assert.match(
-    host.querySelector('.contest-public-intro').textContent,
-    /대회 일정을 준비/,
+    host.querySelector('.contest-public-status').textContent,
+    /일정 미정/,
   );
   contest.status = 'open';
   contest.start_at = 'invalid';
@@ -875,14 +1074,13 @@ function liveContest(enabled) {
     scoreboard_access_after_end: 'private',
   });
 }
-test('anonymous live scoreboard is linked from overview and loads without private problem or session requests', async () => {
+test('anonymous live scoreboard stays accessible from contest navigation without private requests', async () => {
   liveContest(true);
   await render();
   assert.ok(navigationPaths().includes('/contests/public-contest/scoreboard'));
-  const link = host.querySelector(
-    '.contest-public-resource[href$="/scoreboard"]',
-  );
+  const link = host.querySelector('.zoj-contest-tab[href$="/scoreboard"]');
   assert.ok(link);
+  assert.doesNotMatch(host.textContent, /누구나 볼 수 있는 대회 자료/);
   assertNoProtectedPrefetch();
   assert.equal(
     calls.some((call) => call.url.endsWith('/scoreboard')),
@@ -960,21 +1158,27 @@ for (const phase of ['before', 'running', 'ended']) {
       Date.now() + (phase === 'ended' ? -1000 : 7200000),
     ).toISOString();
     await render();
-    const facts = host.querySelector('[aria-label="대회 일정과 참가 규모"]');
+    const facts = host.querySelector('[aria-label="대회 참가 정보"]');
     assert.equal(facts.textContent.includes('127명'), phase !== 'before');
     assert.equal(facts.textContent.includes('43개 참가팀'), phase !== 'before');
+    assert.match(
+      host.querySelector(
+        '.contest-public-description .contest-public-divisions',
+      ).textContent,
+      new RegExp(division.name),
+    );
   });
 }
 test('participant overview shows all teammates, team size, leader and the current member', async () => {
   login(true);
   const members = [
+    { team_member_id: 'me', ...participant.member, role: 'member' },
     {
       team_member_id: 'leader',
       name: '팀장 이름',
       email: 'leader@example.test',
       role: 'leader',
     },
-    { team_member_id: 'me', ...participant.member, role: 'member' },
     {
       team_member_id: 'third',
       name: '세 번째 팀원',
@@ -990,7 +1194,7 @@ test('participant overview shows all teammates, team size, leader and the curren
     ...participant,
     team: { ...participant.team, members },
   };
-  await render();
+  await render('/contests/public-contest/me');
   const roster = host.querySelector('[aria-label="내 팀과 팀원"]');
   assert.ok(roster);
   assert.match(roster.textContent, /3명/);
@@ -1004,10 +1208,15 @@ test('participant overview shows all teammates, team size, leader and the curren
     /참가자 이름.*나/,
   );
   assert.match(roster.textContent, /세 번째 팀원/);
+  assert.match(roster.textContent, /participant@example.test/);
+  assert.doesNotMatch(
+    roster.textContent,
+    /leader@example.test|third@example.test/,
+  );
 });
 test('participant overview restores the roster for a session saved before roster support', async () => {
   state.participantSession = { ...participant };
-  await render();
+  await render('/contests/public-contest/me');
   await flush();
   assert.match(
     host.querySelector('[aria-label="내 팀과 팀원"]').textContent,
@@ -1052,7 +1261,8 @@ for (const scope of ['team', 'member']) {
         (item) => item.textContent === '접근 상태 다시 확인',
       ),
     );
-    assert.equal(host.querySelector('h1')?.textContent, contest.title);
+    assert.equal(currentPath, '/contests/public-contest/intro');
+    assertPublicOverview();
     assert.doesNotMatch(host.textContent, /대회 접근이 차단되었습니다/);
     assert.equal(state.generalSession, signedIn);
     assert.equal(state.participantSession, session);
@@ -1084,13 +1294,14 @@ test('a withdrawn participant sees the team withdrawal, scoreboard exclusion and
       (item) => item.textContent === '접근 상태 다시 확인',
     ),
   );
-  assert.equal(host.querySelector('h1')?.textContent, contest.title);
+  assert.equal(currentPath, '/contests/public-contest/intro');
+  assertPublicOverview();
   assert.doesNotMatch(host.textContent, /소속 팀이 기권했습니다/);
 });
 
 test('a blocked feature request immediately replaces an already-open cached contest, ignores other contests and recovers after recheck', async () => {
   login(true);
-  await render();
+  await render('/contests/public-contest/me');
   assert.equal(host.querySelector('h1')?.textContent, contest.title);
   assert.doesNotMatch(host.textContent, /대회 접근이 차단되었습니다/);
   const blocked = new ApiClientError(

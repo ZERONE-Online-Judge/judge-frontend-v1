@@ -1,0 +1,13 @@
+.contest-introduction {
+  font-size: var(--zoj-card-copy);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.contest-introduction a[href] {
+  color: var(--contest-introduction-link, var(--zoj-accent));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

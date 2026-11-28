@@ -105,10 +105,30 @@ export function ContestCountdown({ state }: { state: ContestTimerState }) {
         <span>{starting ? '초 뒤에 시작합니다' : '초 뒤에 종료됩니다'}</span>
       </div>
     );
-  const parts = countdownParts(state.remaining ?? 0);
+  const emphasizeFreeze = state.view === 'freezeCountdown';
+  const ContestTimer = emphasizeFreeze ? CompactCountdown : RollingCountdown;
+  const FreezeTimer = emphasizeFreeze ? RollingCountdown : CompactCountdown;
   return (
     <div className="contest-clock-rolling">
-      <p>{label}</p>
+      <ContestTimer label={label} remaining={state.remaining ?? 0} />
+      {state.freezeRemaining !== null ? (
+        <FreezeTimer label="프리즈까지" remaining={state.freezeRemaining} />
+      ) : null}
+    </div>
+  );
+}
+
+function RollingCountdown({
+  label,
+  remaining,
+}: {
+  label: string;
+  remaining: number;
+}) {
+  const parts = countdownParts(remaining);
+  return (
+    <div>
+      <p className="contest-clock-label">{label}</p>
       <div
         className="contest-clock-timer"
         role="timer"
@@ -136,24 +156,26 @@ export function ContestCountdown({ state }: { state: ContestTimerState }) {
           <small>초</small>
         </span>
       </div>
-      {state.freezeRemaining !== null ? (
-        <div className="contest-clock-freeze">
-          <span>프리즈까지</span>
-          <FreezeCountdown remaining={state.freezeRemaining} />
-        </div>
-      ) : state.freezeActive ? (
-        <p className="contest-clock-freeze">스코어보드 프리즈 적용 중</p>
-      ) : null}
     </div>
   );
 }
-function FreezeCountdown({ remaining }: { remaining: number }) {
+
+function CompactCountdown({
+  label,
+  remaining,
+}: {
+  label: string;
+  remaining: number;
+}) {
   const parts = countdownParts(remaining);
   return (
-    <span role="timer" aria-live="off" aria-label="프리즈까지">
-      {parts.days > 0 ? `${parts.days}일 ` : ''}
-      {parts.hours}:{parts.minutes}:{parts.seconds}
-    </span>
+    <div className="contest-clock-secondary">
+      <span>{label}</span>
+      <span role="timer" aria-live="off" aria-label={label}>
+        {parts.days > 0 ? `${parts.days}일 ` : ''}
+        {parts.hours}:{parts.minutes}:{parts.seconds}
+      </span>
+    </div>
   );
 }
 

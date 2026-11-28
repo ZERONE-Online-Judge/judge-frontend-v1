@@ -13,7 +13,11 @@
   min-width: 0;
   text-align: center;
 }
-.contest-clock-rolling > p,
+.contest-clock-rolling {
+  display: grid;
+  gap: 22px;
+}
+.contest-clock-rolling .contest-clock-label,
 .contest-clock-focus > p,
 .contest-clock-message > p {
   color: var(--zoj-muted);
@@ -71,17 +75,16 @@
   color: var(--zoj-muted);
   opacity: 0.55;
 }
-.contest-clock-freeze {
+.contest-clock-secondary {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  margin-top: 22px !important;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--zoj-muted);
 }
-.contest-clock-freeze [role='timer'] {
+.contest-clock-secondary [role='timer'] {
   font-size: 14px;
   font-weight: 500;
   color: var(--zoj-ink);

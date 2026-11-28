@@ -365,7 +365,7 @@
   animation-name: presentation-countdown-tick;
 }
 .presentation-contest-countdown .contest-clock-focus > p,
-.presentation-contest-countdown .contest-clock-rolling > p {
+.presentation-contest-countdown .contest-clock-label {
   font-size: min(
     calc(clamp(16px, 2.5vw, 38px) * var(--presentation-font-scale)),
     4.5dvh,

@@ -35,7 +35,7 @@ export default function ContestProgressStatus({
       aria-label="대회 진행 현황"
     >
       <header className="contest-progress-status__top">
-        <p>대회 진행 현황</p>
+        <p className="zoj-contest-card-title">대회 진행 현황</p>
         <span>{now ? status.title : '시간 확인 중'}</span>
       </header>
       <ContestScheduleClock contest={contest} now={now} />

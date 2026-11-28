@@ -593,6 +593,24 @@ test('contest settings leave per-problem language editing to the problem tab and
   assert.equal(problemReads, 1);
 });
 
+test('contest settings edit organizer and sponsor without changing the host', async () => {
+  contestOverrides = {
+    organizer_name: '기존 주관 기관',
+    sponsor_name: '기존 후원 기관',
+  };
+  await render(SettingsPage, 'settings');
+  assert.equal(inputByLabel('주최 기관').value, 'ZOJ');
+  assert.equal(inputByLabel('주관 기관').value, '기존 주관 기관');
+  assert.equal(inputByLabel('후원 기관').value, '기존 후원 기관');
+  await input(inputByLabel('주관 기관'), '새 주관 기관');
+  await input(inputByLabel('후원 기관'), '');
+  await click(button('변경사항 저장'));
+  assert.deepEqual(
+    settingsChanges.map(({ body }) => body),
+    [{ organizer_name: '새 주관 기관', sponsor_name: '' }],
+  );
+});
+
 test('legacy contest settings preserve manual release and save the chosen resolver mode', async () => {
   await render(SettingsPage, 'settings');
   const choices = container.querySelectorAll(

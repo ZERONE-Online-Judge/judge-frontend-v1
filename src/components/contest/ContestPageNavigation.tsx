@@ -24,7 +24,9 @@ export default function ContestPageNavigation({
   );
   const phase = contest ? contestAccessPhase(contest) : undefined;
   const tabs = contestCompactNavText.filter((tab) => {
-    if (!tab.path || isPreview || !contest) return true;
+    if (tab.path === 'intro' || tab.path === 'me') return hasSessionAccess;
+    if (!tab.path) return !hasSessionAccess;
+    if (isPreview || !contest) return true;
     if (phase === 'before' || phase === 'schedule_tbd') return hasSessionAccess;
     const canView = (resource: Parameters<typeof contestResourceAccess>[1]) =>
       canViewContestResource(
@@ -54,7 +56,11 @@ export default function ContestPageNavigation({
             ? `/contests/${contestId}/${tab.path}`
             : `/contests/${contestId}`;
           const disabled =
-            isBeforeStart && tab.path !== '' && tab.path !== 'board';
+            isBeforeStart &&
+            tab.path !== '' &&
+            tab.path !== 'intro' &&
+            tab.path !== 'me' &&
+            tab.path !== 'board';
 
           return (
             <li key={tab.path || 'overview'}>

@@ -6,6 +6,8 @@ export type ContestTiming = {
   scoreboard_freeze_mode?: string | null;
 };
 
+const FREEZE_COUNTDOWN_WINDOW_MS = 10 * 60_000;
+
 export function contestTimerState(
   contest: ContestTiming,
   now: number,
@@ -30,20 +32,6 @@ export function contestTimerState(
           : 'running';
   const remaining =
     phase === 'before' ? start - now : phase === 'running' ? end - now : null;
-  const view =
-    phase === 'before'
-      ? remaining! <= 10_000
-        ? 'startCountdown'
-        : 'waiting'
-      : phase === 'running'
-        ? now - start < 2_000
-          ? 'started'
-          : remaining! <= (presentation ? 60_000 : 10_000)
-            ? 'endCountdown'
-            : 'running'
-        : phase === 'ended'
-          ? 'ended'
-          : 'unavailable';
   const freezeMode = contest.scoreboard_freeze_mode ?? 'auto';
   const hasFreeze =
     valid &&
@@ -59,6 +47,26 @@ export function contestTimerState(
     phase === 'running' && freezeMode === 'auto' && hasFreeze && now < freeze
       ? freeze - now
       : null;
+  const freezeImminent =
+    !presentation &&
+    freezeRemaining !== null &&
+    freezeRemaining <= FREEZE_COUNTDOWN_WINDOW_MS;
+  const view =
+    phase === 'before'
+      ? remaining! <= 10_000
+        ? 'startCountdown'
+        : 'waiting'
+      : phase === 'running'
+        ? now - start < 2_000
+          ? 'started'
+          : freezeImminent
+            ? 'freezeCountdown'
+            : remaining! <= (presentation ? 60_000 : 10_000)
+              ? 'endCountdown'
+              : 'running'
+        : phase === 'ended'
+          ? 'ended'
+          : 'unavailable';
   const progress =
     valid && !draft && now > 0
       ? Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100))

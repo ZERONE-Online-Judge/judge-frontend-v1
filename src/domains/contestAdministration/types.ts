@@ -32,11 +32,16 @@ export type ScoreboardReleaseMode =
   | 'immediate'
   | 'resolver';
 
+export type ContestOverviewFormat = 'text' | 'markdown' | 'html';
+
 export type Contest = {
   contest_id: string;
   title: string;
   organization_name: string;
+  organizer_name?: string;
+  sponsor_name?: string;
   overview: string;
+  overview_format?: ContestOverviewFormat;
   status: ContestStatus | string;
   visibility?: ContestVisibility;
   visibility_after_end?: ContestVisibility;
@@ -135,6 +140,8 @@ export type ContestSettingsPatch = Partial<
     | 'scoring_mode'
     | 'title'
     | 'organization_name'
+    | 'organizer_name'
+    | 'sponsor_name'
     | 'overview'
     | 'status'
     | 'visibility'

@@ -1,5 +1,6 @@
 import useAdminView from '@/components/admin/useAdminView';
 import Select from '@/shared/ui/Select';
+import ContestOverviewEditor from '@/components/operator/ContestOverviewEditor';
 import ContestVisibilitySettings from '@/components/operator/ContestVisibilitySettings';
 import { type FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -31,6 +32,8 @@ type ContestFormState = {
   visibility: ContestVisibility;
   visibility_after_end: ContestVisibility;
   organizationName: string;
+  organizerName: string;
+  sponsorName: string;
   operatorEmail: string;
   operatorDisplayName: string;
   overview: string;
@@ -47,6 +50,8 @@ const emptyContestForm: ContestFormState = {
   visibility: 'public',
   visibility_after_end: 'public',
   organizationName: '',
+  organizerName: '',
+  sponsorName: '',
   operatorEmail: '',
   operatorDisplayName: '',
   overview: '',
@@ -130,9 +135,12 @@ function AdminContestsContent({ token }: { token: string }) {
           ? contestForm.operatorDisplayName.trim() || undefined
           : undefined,
         organization_name: contestForm.organizationName.trim(),
-        overview:
-          contestForm.overview.trim() ||
-          `${contestForm.organizationName.trim()}에서 주최하는 대회입니다.`,
+        organizer_name: contestForm.organizerName.trim(),
+        sponsor_name: contestForm.sponsorName.trim(),
+        overview: contestForm.overview.trim()
+          ? contestForm.overview
+          : `${contestForm.organizationName.trim()}에서 주최하는 대회입니다.`,
+        overview_format: 'text',
         status: 'draft',
         visibility: contestForm.visibility,
         visibility_after_end: contestForm.visibility_after_end,
@@ -537,6 +545,30 @@ function AdminContestsContent({ token }: { token: string }) {
                       value={contestForm.organizationName}
                     />
                   </label>
+                  {(
+                    [
+                      ['organizerName', '주관 기관 (선택)'],
+                      ['sponsorName', '후원 기관 (선택)'],
+                    ] as const
+                  ).map(([field, label]) => (
+                    <label
+                      key={field}
+                      className="grid gap-2 text-sm font-semibold text-slate-700"
+                    >
+                      {label}
+                      <input
+                        className="h-11 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-950 transition outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+                        maxLength={255}
+                        onChange={(event) =>
+                          setContestForm((prev) => ({
+                            ...prev,
+                            [field]: event.target.value,
+                          }))
+                        }
+                        value={contestForm[field]}
+                      />
+                    </label>
+                  ))}
                   <label className="grid gap-2 text-sm font-semibold text-slate-700">
                     초기 대회 총괄 이메일 (선택)
                     <input
@@ -571,20 +603,13 @@ function AdminContestsContent({ token }: { token: string }) {
                     </span>
                   </label>
                 </div>
-                <label className="grid gap-2 text-sm font-semibold text-slate-700">
-                  개요
-                  <textarea
-                    className="min-h-28 resize-y rounded-lg border border-slate-200 px-3 py-3 text-sm leading-6 font-medium text-slate-950 transition outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-                    onChange={(event) =>
-                      setContestForm((prev) => ({
-                        ...prev,
-                        overview: event.target.value,
-                      }))
-                    }
-                    placeholder="대회 소개를 입력하세요."
-                    value={contestForm.overview}
-                  />
-                </label>
+                <ContestOverviewEditor
+                  disabled={createContestMutation.isPending}
+                  onChange={(overview) =>
+                    setContestForm((prev) => ({ ...prev, overview }))
+                  }
+                  value={contestForm.overview}
+                />
 
                 {contestFormError || createContestMutation.error ? (
                   <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">

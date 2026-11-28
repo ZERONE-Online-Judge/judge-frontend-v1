@@ -1,74 +1,119 @@
 .contest-team-roster {
-  min-width: 0;
+  margin-top: 1rem;
 }
+
 .contest-team-roster-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 0.75rem;
 }
+
+.contest-team-roster-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--zoj-radius-control);
+  background: var(--zoj-surface-hover);
+  color: var(--zoj-muted);
+}
+
 .contest-team-roster-heading > div {
   min-width: 0;
 }
-.contest-team-roster-heading h2 {
-  margin: 4px 0 0;
-  font-size: 18px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.contest-team-roster-heading > div > span {
-  color: var(--zoj-muted);
-  font-size: 12px;
-}
-.contest-team-roster-count {
-  flex: none;
-  color: var(--zoj-muted);
-  font-size: 13px;
-}
-.contest-team-roster ul {
+
+.contest-team-roster-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  margin: 20px 0 0;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  margin-top: 0.2rem;
+  color: var(--zoj-muted);
+  font-size: var(--zoj-card-hint);
+}
+
+.contest-team-roster-count::before {
+  margin-inline-end: 0.5rem;
+  content: '·';
+}
+
+.contest-team-roster-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
 }
-.contest-team-roster li {
+
+.contest-team-roster-members > li {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--zoj-radius-inset);
+  background: var(--zoj-surface-raised);
+}
+
+.contest-team-roster-members > li[data-me='true'] {
+  border-color: var(--zoj-border-selected);
+  background: color-mix(in srgb, var(--zoj-accent) 4%, var(--zoj-surface));
+}
+
+.contest-team-roster-avatar {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--zoj-surface-hover);
+  color: var(--zoj-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.contest-team-roster-members > li[data-me='true'] .contest-team-roster-avatar {
+  background: color-mix(in srgb, var(--zoj-accent) 12%, var(--zoj-surface));
+  color: var(--zoj-accent-hover);
+}
+
+.contest-team-roster-person {
   min-width: 0;
 }
-.contest-team-roster li strong {
-  font-size: 14px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.contest-team-roster-avatar {
+
+.contest-team-roster-name {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--zoj-background, #f5f5fa);
-  color: var(--zoj-muted);
-  font-size: 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.45rem;
+  font-size: var(--zoj-card-copy);
 }
-.contest-team-roster li[data-me='true'] .contest-team-roster-avatar {
-  background: #f0edff;
-  color: var(--zoj-accent);
+
+.contest-team-roster-name strong {
+  min-width: 0;
+  font-weight: 650;
 }
+
 .contest-team-roster-role,
-.contest-team-roster-me {
-  flex: none;
-  font-size: 11px;
+.contest-team-roster-email {
   color: var(--zoj-muted);
+  font-size: var(--zoj-card-hint);
 }
+
 .contest-team-roster-me {
-  padding: 2px 6px;
+  padding-inline: 0.38rem;
   border-radius: 4px;
-  color: var(--zoj-accent);
-  background: #f0edff;
+  background: color-mix(in srgb, var(--zoj-accent) 11%, var(--zoj-surface));
+  color: var(--zoj-accent-hover);
+  font-size: var(--zoj-card-hint);
+  font-weight: 600;
+}
+
+.contest-team-roster-email {
+  margin-top: 0.12rem;
+  overflow-wrap: anywhere;
 }

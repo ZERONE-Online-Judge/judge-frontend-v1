@@ -2,7 +2,6 @@ import ContestTeamRoster from '@/components/contest/ContestTeamRoster';
 import { getParticipantSessionMe } from '@/domains/teamParticipation/api';
 import ContestParticipantSummary from '@/components/contest/ContestParticipantSummary';
 import ContestPublicOverview from '@/components/contest/ContestPublicOverview';
-import ContestStaffCredits from '@/components/contest/ContestStaffCredits';
 import ContestProgressStatus from '@/components/contest/ContestProgressStatus';
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -10,7 +9,9 @@ import { PageHeading } from '@/components/common/PageLayout';
 import ContestPageFrame from '@/components/contest/ContestPageFrame';
 import ContestPageNavigation from '@/components/contest/ContestPageNavigation';
 import ContestPageShell from '@/components/contest/ContestPageShell';
-import NoticeSection from '@/components/main/NoticeSection';
+import InterfaceIcon from '@/components/common/InterfaceIcon';
+import NoticeItem from '@/components/ui/NoticeItem';
+import { Link, Navigate, useLocation, useMatch } from 'react-router-dom';
 import {
   canViewContestResource,
   contestAccessPhase,
@@ -33,69 +34,6 @@ import type { ContestNotice } from '@/domains/serviceCommunication/types';
 import { formatDateTime } from '@/shared/lib/dateTime';
 import PageNotice from '@/shared/ui/PageNotice';
 
-type OverviewIcon = 'user' | 'team';
-
-type OverviewCardProps = {
-  icon: OverviewIcon;
-  title: string;
-  subtitle: string;
-};
-
-function OverviewIconBadge({ icon }: { icon: OverviewIcon }) {
-  return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eee8ff] text-[#7c5cff]">
-      {icon === 'user' ? (
-        <svg
-          aria-hidden="true"
-          className="size-7"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M12 12.25a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5.75 19.25a6.25 6.25 0 0 1 12.5 0"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2.1"
-          />
-        </svg>
-      ) : null}
-      {icon === 'team' ? (
-        <svg
-          aria-hidden="true"
-          className="size-7"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M14 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M20 20v-2a6 6 0 0 0-3-5.2"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.7"
-          />
-        </svg>
-      ) : null}
-    </span>
-  );
-}
-
-function OverviewCard({ icon, title, subtitle }: OverviewCardProps) {
-  return (
-    <article className="zoj-overview-card zoj-card flex items-start gap-4">
-      <OverviewIconBadge icon={icon} />
-      <div>
-        <h2 className="text-lg font-semibold tracking-tight break-words text-slate-900">
-          {title}
-        </h2>
-        <p className="mt-1 text-sm leading-6 break-all text-slate-500">
-          {subtitle}
-        </p>
-      </div>
-    </article>
-  );
-}
-
 function sortNotices(notices: ContestNotice[]) {
   return [...notices].sort(
     (a, b) =>
@@ -111,70 +49,85 @@ function noticeBadgeLabel(notice: ContestNotice) {
 }
 
 function NoticePreview({
-  contestId,
+  boardPath,
   notices,
   isError,
   isLoading,
   unavailableMessage,
 }: {
-  contestId: string;
+  boardPath: string;
   notices: ContestNotice[];
   isError: boolean;
   isLoading: boolean;
   unavailableMessage?: string;
 }) {
   return (
-    <NoticeSection
-      notices={notices.map((notice) => ({
-        date: formatDateTime(notice.published_at),
-        href: `/contests/${contestId}/board?noticeId=${encodeURIComponent(
-          notice.contest_notice_id,
-        )}`,
-        label: noticeBadgeLabel(notice),
-        title: notice.title,
-        tone: notice.pinned ? 'pinned' : 'default',
-      }))}
-      title="공지사항"
-      titleHref={`/contests/${contestId}/board`}
-      titleSize="small"
+    <section
+      className="zoj-overview-notices zoj-card mt-6"
+      aria-labelledby="participant-contest-notices"
     >
-      {unavailableMessage || isLoading || isError || notices.length === 0 ? (
+      <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 className="zoj-contest-card-title" id="participant-contest-notices">
+          공지사항
+        </h2>
+        {!unavailableMessage ? (
+          <Link
+            className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-700"
+            to={`${boardPath}?tab=notices`}
+            aria-label="공지사항 전체 보기"
+          >
+            전체 보기 <InterfaceIcon name="arrowRight" size={14} />
+          </Link>
+        ) : null}
+      </header>
+      {notices.length > 0 && !unavailableMessage ? (
+        <ul className="divide-y divide-slate-200 border-y border-slate-200">
+          {notices.slice(0, 5).map((notice) => (
+            <NoticeItem
+              key={notice.contest_notice_id}
+              date={formatDateTime(notice.published_at)}
+              href={`${boardPath}?noticeId=${encodeURIComponent(notice.contest_notice_id)}`}
+              label={noticeBadgeLabel(notice)}
+              title={notice.title}
+              tone={
+                notice.emergency
+                  ? 'emergency'
+                  : notice.pinned
+                    ? 'pinned'
+                    : 'default'
+              }
+            />
+          ))}
+        </ul>
+      ) : (
         <div className="border-y border-slate-200">
           {unavailableMessage ? (
             <PageNotice message={unavailableMessage} status="idle" />
-          ) : null}
-          {isLoading ? (
+          ) : isLoading ? (
             <PageNotice
               message="공지사항을 불러오는 중입니다."
               status="loading"
             />
-          ) : null}
-          {isError ? (
+          ) : isError ? (
             <PageNotice
               message="공지사항을 불러오지 못했습니다."
               status="error"
             />
-          ) : null}
-          {!unavailableMessage &&
-          !isLoading &&
-          !isError &&
-          notices.length === 0 ? (
+          ) : (
             <p className="zoj-contest-empty">표시할 공지사항이 없습니다.</p>
-          ) : null}
+          )}
         </div>
-      ) : null}
-    </NoticeSection>
+      )}
+    </section>
   );
 }
 
 function ContestOverviewContent({
   contest,
   divisions,
-  staffCredits,
 }: {
   contest: Contest;
   divisions: Division[];
-  staffCredits: PublicContestDetail['staff_credits'];
 }) {
   const {
     activeParticipantSession,
@@ -209,11 +162,6 @@ function ContestOverviewContent({
   const hasParticipantAccess = Boolean(
     participantContest || activeParticipantSession,
   );
-  const generalQueryIdentity = generalSessionQueryIdentity(generalSession);
-  const participantQueryIdentity = participantSessionQueryIdentity(
-    activeParticipantSession,
-    participantContest,
-  );
   const canViewNotices =
     isPreview ||
     contestAccessPhase(contest) !== 'ended' ||
@@ -222,9 +170,12 @@ function ContestOverviewContent({
     enabled: canViewNotices,
     queryKey: contestQueryKeys.notices(
       contest.contest_id,
-      generalQueryIdentity,
+      generalSessionQueryIdentity(generalSession),
       participantContest?.contest.contest_id,
-      participantQueryIdentity,
+      participantSessionQueryIdentity(
+        activeParticipantSession,
+        participantContest,
+      ),
     ),
     queryFn: async () => {
       const session =
@@ -281,59 +232,73 @@ function ContestOverviewContent({
         <ContestProgressStatus contest={contest} />
       </div>
 
+      <ContestTeamRoster
+        id="participant-team"
+        teamName={teamName}
+        divisionName={divisionName}
+        members={
+          roster.data?.team.members ??
+          participantContest?.team.members ??
+          activeParticipantSession?.team.members
+        }
+        currentEmail={memberEmail}
+        currentName={memberName}
+        currentRole={
+          participantContest?.member.role ??
+          activeParticipantSession?.member.role
+        }
+      />
+
       <ContestParticipantSummary contest={contest} />
 
-      <section className="zoj-overview-cards mt-4 grid gap-4">
-        <OverviewCard icon="user" subtitle={memberEmail} title={memberName} />
-        <ContestTeamRoster
-          teamName={teamName}
-          divisionName={divisionName}
-          members={
-            roster.data?.team.members ??
-            participantContest?.team.members ??
-            activeParticipantSession?.team.members
-          }
-          currentEmail={memberEmail}
-          currentName={memberName}
-        />
-      </section>
-
-      <ContestStaffCredits credits={staffCredits} />
-
-      <div className="zoj-overview-notices zoj-card mt-6">
-        <NoticePreview
-          contestId={contest.contest_id}
-          isError={noticesQuery.isError}
-          isLoading={canViewNotices && noticesQuery.isPending}
-          notices={notices}
-          unavailableMessage={
-            canViewNotices
-              ? undefined
-              : contestResourceAccessMessage(
-                  contest,
-                  'notice',
-                  hasParticipantAccess,
-                )
-          }
-        />
-      </div>
+      <NoticePreview
+        boardPath={`/contests/${contest.contest_id}/board`}
+        notices={notices}
+        isError={noticesQuery.isError}
+        isLoading={noticesQuery.isPending}
+        unavailableMessage={
+          canViewNotices
+            ? undefined
+            : contestResourceAccessMessage(
+                contest,
+                'notice',
+                hasParticipantAccess,
+              )
+        }
+      />
     </ContestPageFrame>
   );
 }
 
 function ContestOverview({ detail }: { detail: PublicContestDetail }) {
-  const { participantContest, activeParticipantSession, isPreview } =
-    useContestParticipantSession(detail.contest.contest_id);
-  if (!isPreview && !participantContest && !activeParticipantSession) {
-    return <ContestPublicOverview detail={detail} />;
-  }
-  return (
-    <ContestOverviewContent
-      contest={detail.contest}
-      divisions={detail.divisions}
-      staffCredits={detail.staff_credits}
-    />
+  const { contest, divisions } = detail;
+  const { search, hash } = useLocation();
+  const isIntroduction = Boolean(useMatch('/contests/:contestId/intro'));
+  const isMyInfo = Boolean(useMatch('/contests/:contestId/me'));
+  const isDefaultEntry = !isIntroduction && !isMyInfo;
+  const { participantContest, activeParticipantSession } =
+    useContestParticipantSession(contest.contest_id);
+  const hasParticipantAccess = Boolean(
+    participantContest || activeParticipantSession,
   );
+  const contestPath = `/contests/${encodeURIComponent(contest.contest_id)}`;
+
+  if (isDefaultEntry && hasParticipantAccess) {
+    const section = contestAccessPhase(contest) === 'running' ? 'me' : 'intro';
+    return (
+      <Navigate
+        replace
+        to={{ pathname: `${contestPath}/${section}`, search, hash }}
+      />
+    );
+  }
+  if (!isDefaultEntry && !hasParticipantAccess) {
+    return <Navigate replace to={{ pathname: contestPath, search, hash }} />;
+  }
+  if (isMyInfo) {
+    return <ContestOverviewContent contest={contest} divisions={divisions} />;
+  }
+  return <ContestPublicOverview detail={detail} />;
 }
 
 export default function ContestOverviewPage() {

@@ -152,6 +152,18 @@ export const appRoutes: readonly AppRoute[] = [
     showInNavigation: false,
   },
   {
+    name: routeText.contestIntroduction,
+    path: '/contests/:contestId/intro',
+    Component: ContestOverviewPage,
+    showInNavigation: false,
+  },
+  {
+    name: routeText.contestMyInfo,
+    path: '/contests/:contestId/me',
+    Component: ContestOverviewPage,
+    showInNavigation: false,
+  },
+  {
     name: routeText.contestProblems,
     path: '/contests/:contestId/problems',
     Component: ContestProblemsPage,

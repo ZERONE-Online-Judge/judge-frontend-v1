@@ -164,31 +164,21 @@ main:has(.zoj-contest-shell) {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
 }
-.zoj-participant .zoj-overview-card > span {
-  width: 2.25rem;
-  height: 2.25rem;
-  background: #f1f5f9;
-  color: #64748b;
-  border-radius: 0.5rem;
+.zoj-participant .zoj-contest-card-title {
+  color: var(--zoj-ink);
+  font-size: var(--zoj-card-title);
+  font-weight: 650;
+  line-height: 1.5;
 }
-.zoj-participant .zoj-overview-card svg {
-  width: 1.25rem;
-  height: 1.25rem;
+.zoj-overview-notices {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
 }
-.zoj-overview-card > div {
-  min-width: 0;
-}
-.zoj-overview-cards {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.zoj-overview-card h2 {
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-.zoj-overview-notices :is(h2, h3) {
+.zoj-overview-notices .zoj-contest-card-title {
   font-size: 1.125rem;
 }
-.zoj-participant .zoj-overview-notices :is(a, li) {
+.zoj-overview-notices :is(a, li) {
   min-width: 0;
 }
 
@@ -389,16 +379,6 @@ main:has(.zoj-contest-shell) {
   }
 }
 @media (max-width: 639px) {
-  .zoj-overview-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-  .zoj-overview-card {
-    padding: 1rem;
-  }
-  .zoj-overview-card h2 {
-    font-size: 1rem;
-  }
   .zoj-participant .zoj-problem-document h1 {
     font-size: 1.25rem;
   }
@@ -550,12 +530,6 @@ main:has(.zoj-contest-shell) {
 }
 .zoj-participant .zoj-problem-submit {
   background: var(--zoj-surface);
-}
-.zoj-overview-card h2,
-.zoj-overview-notices :is(h2, h3) {
-  font-size: var(--zoj-card-title);
-  font-weight: 600;
-  line-height: 1.5;
 }
 
 .zoj-participant .zoj-problem-submit > button {

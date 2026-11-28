@@ -188,6 +188,8 @@ export function createAdminContest(
   token: string,
   body: {
     organization_name: string;
+    organizer_name?: string;
+    sponsor_name?: string;
     status: string;
     visibility?: ContestVisibility;
     visibility_after_end?: ContestVisibility;
@@ -196,6 +198,7 @@ export function createAdminContest(
     operator_display_name?: string;
     title?: string;
     overview?: string;
+    overview_format?: 'text';
   },
 ) {
   return apiRequest<Contest>('/admin/contests', token, {

@@ -273,8 +273,35 @@ test('operator clock crosses countdown, notice, freeze and end with settings per
     container.querySelector('[data-kind=end]').dataset.compact,
     'true',
   );
+  const timerLabels = () =>
+    [
+      ...container.querySelectorAll('.contest-clock-summary [role="timer"]'),
+    ].map((timer) => timer.getAttribute('aria-label'));
+  await tick(freeze - 600_001);
+  assert.deepEqual(timerLabels(), ['대회 종료까지', '프리즈까지']);
+  await tick(freeze - 600_000);
+  assert.deepEqual(timerLabels(), ['대회 종료까지', '프리즈까지']);
+  assert.equal(
+    container.querySelector('.contest-clock-timer').getAttribute('aria-label'),
+    '프리즈까지',
+  );
+  assert.deepEqual(
+    [
+      ...container.querySelectorAll(
+        '.contest-clock-timer .contest-clock-digit-new',
+      ),
+    ].map((digit) => digit.textContent),
+    ['00', '10', '00'],
+  );
+  assert.equal(
+    container.querySelector('.contest-clock-secondary [role="timer"]')
+      .textContent,
+    '01:10:00',
+  );
   await tick(freeze);
   assert.match(container.textContent, /프리즈 적용 중/);
+  assert.deepEqual(timerLabels(), ['대회 종료까지']);
+  assert.equal(container.querySelector('.contest-clock-secondary'), null);
   assert.equal(
     container
       .querySelector('[role="progressbar"]')
@@ -350,7 +377,8 @@ test('participant clock shares the timeline and omits operator controls and disa
   assert.equal(container.querySelectorAll('time').length, 3);
   now = freeze;
   await act(async () => tick());
-  assert.match(container.textContent, /프리즈 적용 중/);
+  assert.doesNotMatch(container.textContent, /프리즈 적용 중|프리즈까지/);
+  assert.equal(container.querySelectorAll('[role="timer"]').length, 1);
   await render({ scoreboard_freeze_mode: 'live' });
   assert.doesNotMatch(container.textContent, /프리즈 적용 중/);
   assert.equal(container.querySelector('[data-kind=freeze]'), null);
@@ -432,6 +460,15 @@ test('shared timer has exact 10-second, 2-second and presentation 60-second boun
     timerState(contest, start - 86400000, true).showPresentationCountdown,
     true,
   );
+});
+test('the last scheduled freeze seconds take priority over the end timer only in the schedule', () => {
+  const current = {
+    ...contest,
+    freeze_at: new Date(end - 5_000).toISOString(),
+  };
+  assert.equal(timerState(current, end - 6_000).view, 'freezeCountdown');
+  assert.equal(timerState(current, end - 5_000).view, 'endCountdown');
+  assert.equal(timerState(current, end - 6_000, true).view, 'endCountdown');
 });
 test('timeline interpolates the current interval, compresses other milestones and tolerates absent freeze', () => {
   const pre = timerState(contest, start + (freeze - start) / 2);

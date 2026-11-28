@@ -30,7 +30,12 @@ window.matchMedia = (query) => ({
 const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');
-const { MemoryRouter, useLocation, useNavigate } = require('react-router-dom');
+const {
+  Link,
+  MemoryRouter,
+  useLocation,
+  useNavigate,
+} = require('react-router-dom');
 const h = React.createElement;
 const cache = new Map();
 function source(relative) {
@@ -43,6 +48,12 @@ function source(relative) {
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
     if (id.endsWith('.png')) return { __esModule: true, default: '/logo.png' };
+    if (id === '@/components/layout/HeaderAuthControls') {
+      return {
+        __esModule: true,
+        default: ({ loginTo }) => h(Link, { to: loginTo }, '로그인'),
+      };
+    }
     if (!id.startsWith('@/')) return native(id);
     return source(
       ['.ts', '.tsx']
@@ -159,6 +170,62 @@ test('choosing a mobile destination closes the menu and back does not reopen it'
   await act(() => navigate(-1));
   assert.equal(currentPath, '/notices');
   assert.equal(document.querySelector('dialog'), null);
+});
+
+test('contest login uses the default entry and the participant return link opens My Info', async () => {
+  const Header = source('components/layout/Header.tsx').default;
+  const { useSessionStore } = source('domains/identityAccess/sessionStore.ts');
+  const contestHome = '/contests/sample';
+  const myInfoPath = `${contestHome}/me`;
+  const desktopContestLink = (path) =>
+    document.querySelector(`.site-desktop-nav a[href="${path}"]`);
+
+  await act(() =>
+    root.render(
+      h(
+        MemoryRouter,
+        { key: 'contest', initialEntries: [`${contestHome}/submissions`] },
+        h(Observer),
+        h(Header),
+      ),
+    ),
+  );
+  assert.equal(desktopContestLink(contestHome).textContent, '대회 개요');
+  const login = document.querySelector(
+    '.site-header-actions a[href^="/login?"]',
+  );
+  assert.ok(login);
+  const redirect = new dom.window.URL(login.href).searchParams;
+  assert.equal(redirect.get('contestId'), 'sample');
+  assert.equal(redirect.get('moveTo'), contestHome);
+
+  await act(() =>
+    useSessionStore.setState({
+      generalSession: {
+        participantContests: [{ contest: { contest_id: 'sample' } }],
+      },
+    }),
+  );
+  try {
+    assert.equal(desktopContestLink(myInfoPath).textContent, '내정보');
+    assert.equal(
+      desktopContestLink(myInfoPath).hasAttribute('aria-current'),
+      false,
+    );
+    await click(menuButton());
+    const returnLink = document.querySelector(
+      `.site-mobile-nav a[href="${myInfoPath}"]`,
+    );
+    assert.equal(returnLink.textContent, '내정보');
+    await click(returnLink);
+    assert.equal(currentPath, myInfoPath);
+    assert.equal(
+      desktopContestLink(myInfoPath).getAttribute('aria-current'),
+      'page',
+    );
+  } finally {
+    await act(() => useSessionStore.setState({ generalSession: null }));
+  }
 });
 
 test('Escape animates dismissal before restoring page scrolling', async () => {

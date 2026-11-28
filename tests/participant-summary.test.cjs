@@ -172,26 +172,69 @@ async function render() {
     if (!container.textContent.includes('불러오는 중입니다')) break;
   }
 }
-function group(title) {
-  return [...container.querySelectorAll('.contest-participant-problems')].find(
-    (el) => el.querySelector('h2').textContent.startsWith(title),
-  );
+function problemLinks(state) {
+  return [
+    ...container.querySelectorAll(
+      state
+        ? `.contest-participant-problem-list a[data-status="${state}"]`
+        : '.contest-participant-problem-list a',
+    ),
+  ];
 }
-test('solved and unsolved overview links both follow natural problem code order', async () => {
+test('one problem list keeps natural code order across all progress states', async () => {
   problems = ['A2', 'A10', 'A1', 'B2', 'B10', 'B1'].map((code, index) => ({
     problem_id: code,
     problem_code: code,
     title: code,
     display_order: index,
-    solve_status: index < 3 ? 'accepted' : 'wrong',
+    solve_status:
+      index % 3 === 0 ? 'accepted' : index % 3 === 1 ? 'wrong' : 'unsolved',
   }));
   await render();
-  const codes = (title) =>
-    [...group(title).querySelectorAll('a')].map((el) => el.textContent);
-  assert.deepEqual(codes('푼 문제'), ['A1', 'A2', 'A10']);
-  assert.deepEqual(codes('아직 못 푼 문제'), ['B1', 'B2', 'B10']);
+  assert.equal(
+    container.querySelectorAll('.contest-participant-problems').length,
+    1,
+  );
+  assert.deepEqual(
+    problemLinks().map((el) => el.textContent),
+    ['A1', 'A2', 'A10', 'B1', 'B2', 'B10'],
+  );
+  assert.deepEqual(
+    problemLinks().map((el) => el.dataset.status),
+    [
+      'unattempted',
+      'solved',
+      'attempted',
+      'unattempted',
+      'solved',
+      'attempted',
+    ],
+  );
+  assert.match(problemLinks()[2].getAttribute('aria-label'), /A10.*미해결/);
 });
 
+test('queued submissions and IOI partial scores show as attempted while full scores show as solved', async () => {
+  contest.scoring_mode = 'ioi';
+  problems = [
+    { ...problems[0], score: 100, solve_status: 'accepted' },
+    { ...problems[1], score: 45, solve_status: 'partial' },
+    { ...problems[2], score: 0, solve_status: 'unsolved', has_attempted: true },
+    {
+      problem_id: 'd',
+      problem_code: 'D',
+      title: 'Delta',
+      score: 0,
+      solve_status: 'unsolved',
+      has_attempted: false,
+    },
+  ];
+  await render();
+  assert.deepEqual(
+    problemLinks().map((el) => el.dataset.status),
+    ['solved', 'attempted', 'attempted', 'unattempted'],
+  );
+  assert.match(problemLinks()[1].textContent, /45점/);
+});
 test('rank uses the server frozen board while private team solve statuses keep updating', async () => {
   await render();
   assert.match(
@@ -199,10 +242,10 @@ test('rank uses the server frozen board while private team solve statuses keep u
     /4位|4위/,
   );
   assert.match(container.textContent, /프리즈 순위 기준/);
-  assert.equal(group('푼 문제').querySelectorAll('a').length, 1);
-  assert.equal(group('아직 못 푼 문제').querySelectorAll('a').length, 2);
+  assert.equal(problemLinks('solved').length, 1);
+  assert.equal(problemLinks('attempted').length, 1);
   assert.equal(
-    group('푼 문제').querySelector('a').getAttribute('href'),
+    problemLinks('solved')[0].getAttribute('href'),
     '/contests/contest/problems/a',
   );
   problems[1].solve_status = 'accepted';
@@ -212,8 +255,8 @@ test('rank uses the server frozen board while private team solve statuses keep u
     container.querySelector('.contest-participant-rank').textContent,
     /4위/,
   );
-  assert.equal(group('푼 문제').querySelectorAll('a').length, 2);
-  assert.equal(group('아직 못 푼 문제').querySelectorAll('a').length, 1);
+  assert.equal(problemLinks('solved').length, 2);
+  assert.equal(problemLinks('unattempted').length, 0);
   assert.ok(
     calls.every(
       (call) =>

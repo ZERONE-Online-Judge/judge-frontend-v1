@@ -72,9 +72,12 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const resolvedContestId = contestId ?? '';
-  const isOverview =
-    location.pathname.replace(/\/$/, '') ===
-    `/contests/${encodeURIComponent(resolvedContestId)}`;
+  const contestPath = `/contests/${encodeURIComponent(resolvedContestId)}`;
+  const path = location.pathname.replace(/\/$/, '');
+  const isContestLandingPage =
+    path === contestPath ||
+    path === `${contestPath}/intro` ||
+    path === `${contestPath}/me`;
   const [checkedParticipantAccessKey, setCheckedParticipantAccessKey] =
     useState('');
   const [reportedBlock, setReportedBlock] = useState<
@@ -139,8 +142,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     : false;
   const isPublicLiveScoreboard = Boolean(
     contest &&
-    location.pathname.replace(/\/$/, '') ===
-      `/contests/${encodeURIComponent(resolvedContestId)}/scoreboard` &&
+    path === `${contestPath}/scoreboard` &&
     contestAccessPhase(contest) === 'running' &&
     canViewContestResource(
       contest,
@@ -149,11 +151,11 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     ),
   );
   const shouldRequireParticipantAccess =
-    !isOverview &&
+    !isContestLandingPage &&
     !isPublicLiveScoreboard &&
     (!contest || contestAccessPhase(contest) !== 'ended');
   const hasContestParticipantAccess =
-    isOverview ||
+    isContestLandingPage ||
     !generalSession ||
     Boolean(activeParticipantSession) ||
     Boolean(participantContest) ||
@@ -162,12 +164,12 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
   const shouldCheckParticipantAccess = Boolean(
     contestId &&
     generalSession &&
-    (isOverview || shouldRequireParticipantAccess),
+    (isContestLandingPage || shouldRequireParticipantAccess),
   );
   const participantAccessCheckKey = [
     contestId ?? 'no-contest',
     generalSession?.account.email ?? 'public',
-    isOverview
+    isContestLandingPage
       ? 'overview'
       : shouldRequireParticipantAccess
         ? 'required'
@@ -184,7 +186,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     if (
       !contestId ||
       !generalSession ||
-      !(isOverview || shouldRequireParticipantAccess)
+      !(isContestLandingPage || shouldRequireParticipantAccess)
     )
       return;
     if (participantContest || activeParticipantSession) return;
@@ -209,7 +211,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     contestId,
     ensureParticipantSession,
     generalSession,
-    isOverview,
+    isContestLandingPage,
     participantAccessCheckKey,
     participantContest,
     shouldRequireParticipantAccess,
@@ -254,7 +256,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
             : []
     : [];
   const needsParticipantLogin =
-    !isOverview &&
+    !isContestLandingPage &&
     contest &&
     (shouldRequireParticipantAccess ||
       (!resourceAccess.includes('public') &&

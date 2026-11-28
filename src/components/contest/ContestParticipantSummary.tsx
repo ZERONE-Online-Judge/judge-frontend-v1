@@ -20,6 +20,7 @@ import { getDivisionProblems } from '@/domains/problemManagement/api';
 import { getDivisionScoreboard } from '@/domains/submissionScoreboard/api';
 import { useClockTick } from '@/shared/hooks/useAutoRefresh';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
+import InterfaceIcon from '@/components/common/InterfaceIcon';
 import './ContestParticipantSummary.css';
 
 export default function ContestParticipantSummary({
@@ -175,23 +176,13 @@ export function ParticipantSummaryCards({
   problems?: Problem[];
   emptyMessage: string;
 }) {
-  const solved = problems?.filter((problem) =>
-    scoringMode === 'ioi'
-      ? problem.score === 100 || problem.solve_status === 'accepted'
-      : problem.solve_status === 'accepted',
-  );
-  const unsolved = problems?.filter((problem) =>
-    scoringMode === 'ioi'
-      ? problem.score !== 100 && problem.solve_status !== 'accepted'
-      : problem.solve_status !== 'accepted',
-  );
   return (
     <section
       className="contest-participant-summary"
       aria-label="내 팀의 대회 현황"
     >
       <div className="zoj-card contest-participant-rank">
-        <p>현재 등수</p>
+        <h2 className="zoj-contest-card-title">현재 등수</h2>
         <strong>
           {rank !== null ? (
             <>
@@ -212,71 +203,108 @@ export function ParticipantSummaryCards({
           {scoringMode === 'ioi' ? ' · 문제별 점수는 내 팀의 최신 성적' : ''}
         </span>
       </div>
-      <ProblemGroup
-        title={scoringMode === 'ioi' ? '만점 문제' : '푼 문제'}
-        showScores={scoringMode === 'ioi'}
-        problems={solved}
-        contestId={contestId}
-        emptyMessage={emptyMessage}
-        solved
-      />
-      <ProblemGroup
-        title={scoringMode === 'ioi' ? '부분점수 · 미해결' : '아직 못 푼 문제'}
-        showScores={scoringMode === 'ioi'}
-        problems={unsolved}
+      <ProblemProgress
+        scoringMode={scoringMode}
+        problems={problems}
         contestId={contestId}
         emptyMessage={emptyMessage}
       />
     </section>
   );
 }
-function ProblemGroup({
-  title,
+const problemProgressStates = {
+  solved: { label: '해결', icon: 'check' },
+  attempted: { label: '미해결', icon: 'minus' },
+  unattempted: { label: '미시도', icon: 'circle' },
+} as const;
+
+function problemProgressState(problem: Problem, showsScores: boolean) {
+  if (
+    problem.solve_status === 'accepted' ||
+    (showsScores && problem.score === (problem.max_score ?? 100))
+  ) {
+    return 'solved';
+  }
+  if (
+    problem.has_attempted ||
+    problem.solve_status === 'wrong' ||
+    problem.solve_status === 'partial' ||
+    (showsScores && (problem.score ?? 0) > 0)
+  ) {
+    return 'attempted';
+  }
+  return 'unattempted';
+}
+
+function ProblemProgress({
   problems,
   contestId,
   emptyMessage,
-  solved = false,
-  showScores = false,
+  scoringMode,
 }: {
-  title: string;
   problems?: Problem[];
   contestId: string;
   emptyMessage: string;
-  solved?: boolean;
-  showScores?: boolean;
+  scoringMode: ContestScoringMode;
 }) {
+  const showsScores = scoringMode === 'ioi';
   return (
-    <div className="zoj-card contest-participant-problems" data-solved={solved}>
-      <h2>
-        {title}
-        <span>{problems ? `${problems.length}개` : '—'}</span>
-      </h2>
-      {problems ? (
-        problems.length ? (
-          <ul>
-            {problems.map((problem) => (
+    <div className="zoj-card contest-participant-problems">
+      <div className="contest-participant-problems-heading">
+        <h2 className="zoj-contest-card-title">문제 현황</h2>
+        {problems?.length ? (
+          <ul
+            className="contest-participant-problem-legend"
+            aria-label="문제 상태 범례"
+          >
+            {Object.entries(problemProgressStates).map(
+              ([id, { label, icon }]) => (
+                <li key={id} data-status={id}>
+                  <InterfaceIcon name={icon} />
+                  {label}
+                </li>
+              ),
+            )}
+          </ul>
+        ) : null}
+      </div>
+      {problems?.length ? (
+        <ul className="contest-participant-problem-list">
+          {problems.map((problem) => {
+            const state = problemProgressState(problem, showsScores);
+            const status = problemProgressStates[state];
+            const score = showsScores
+              ? `${formatScore(problem.score)}점`
+              : null;
+            const description = [
+              `${problem.problem_code}. ${problem.title}`,
+              status.label,
+              score,
+            ]
+              .filter(Boolean)
+              .join(' · ');
+            return (
               <li key={problem.problem_id}>
                 <Link
                   to={`/contests/${contestId}/problems/${problem.problem_id}`}
-                  title={problem.title}
+                  data-status={state}
+                  title={description}
+                  aria-label={description}
                 >
+                  <InterfaceIcon name={status.icon} />
                   {problem.problem_code}
-                  {showScores ? (
-                    <span className="ml-1 text-xs tabular-nums">
-                      {formatScore(problem.score)}점
+                  {score ? (
+                    <span className="contest-participant-problem-score">
+                      {score}
                     </span>
                   ) : null}
                 </Link>
               </li>
-            ))}
-          </ul>
-        ) : (
-          <p>
-            {solved ? '아직 푼 문제가 없습니다.' : '모든 문제를 풀었습니다.'}
-          </p>
-        )
+            );
+          })}
+        </ul>
       ) : (
-        <p>{emptyMessage}</p>
+        <p>{problems ? '표시할 문제가 없습니다.' : emptyMessage}</p>
       )}
     </div>
   );

@@ -6,6 +6,8 @@ export const routeText = {
   adminAuditLogs: '운영 로그',
   contestBoard: '대회 게시판',
   contestDetail: '표준 대회',
+  contestIntroduction: '대회 개요',
+  contestMyInfo: '대회 내정보',
   contestProblem: '대회 문제',
   contestProblemDetail: '대회 문제 보기',
   contestProblems: '대회 문제집',
@@ -54,6 +56,8 @@ export const contestHeaderNavText = [
 ] as const;
 
 export const contestCompactNavText = [
+  { label: '개요', path: 'intro' },
+  { label: '내정보', path: 'me' },
   { label: '개요', path: '' },
   { label: '문제집', path: 'problems' },
   { label: '채점현황', path: 'submissions' },

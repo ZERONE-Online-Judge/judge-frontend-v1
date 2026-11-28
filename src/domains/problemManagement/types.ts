@@ -14,6 +14,7 @@ export type Problem = {
   statement: string;
   editorial?: string;
   solve_status?: 'accepted' | 'partial' | 'wrong' | 'unsolved';
+  has_attempted?: boolean;
   time_limit_ms: number;
   memory_limit_mb: number;
   language_resource_limits?: Partial<

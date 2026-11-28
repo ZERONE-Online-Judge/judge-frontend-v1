@@ -65,7 +65,7 @@ html:has(.site-header) {
 }
 .site-desktop-nav ul {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 4px;
   margin: 0;
   padding: 0;

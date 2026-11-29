@@ -115,4 +115,30 @@ test('A late restore cannot overwrite a manually changed login', async () => {
   assert.equal(clears, 0);
   await close();
 });
+
+test('Enrollment refresh replaces a stale restore without clearing the active account', async () => {
+  const existing = session('member@example.com', 'current');
+  reset(existing);
+  let rejectFirstRestore;
+  const enrolled = {
+    ...existing,
+    account: { ...existing.account, handle: 'test.id' },
+  };
+  handler = () =>
+    calls.length === 1
+      ? new Promise((_, reject) => {
+          rejectFirstRestore = reject;
+        })
+      : Promise.resolve(enrolled);
+  const close = await mount();
+  await act(async () => {
+    window.dispatchEvent(new window.CustomEvent('zoj:handle-enrolled'));
+    rejectFirstRestore({ status: 401 });
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(state.generalSession.account.handle, 'test.id');
+  assert.equal(clears, 0);
+  await close();
+});
+
 after(() => dom.window.close());

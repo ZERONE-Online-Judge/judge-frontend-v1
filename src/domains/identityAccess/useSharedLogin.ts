@@ -7,17 +7,20 @@ import { useSessionStore } from './sessionStore';
 import type { GeneralSessionApi } from './types';
 
 // Restore on arrival/focus. Anonymous visitors do not continuously poll auth.
-export function useSharedLogin() {
+export function useSharedLogin(enabled = true) {
   const client = useQueryClient();
   const setSession = useSessionStore((s) => s.setGeneralSession);
   useEffect(() => {
+    if (!enabled) return;
     let active = true,
-      pending = false;
+      pending = false,
+      enrollmentRefresh = false;
     async function restore() {
       if (!active || pending || document.hidden || isPasskeyCeremonyActive())
         return;
       const before = useSessionStore.getState().generalSession;
       pending = true;
+      enrollmentRefresh = false;
       try {
         const data = await apiRequest<GeneralSessionApi>(
           '/auth/general/sso',
@@ -40,6 +43,7 @@ export function useSharedLogin() {
           current.account.email === session.account.email;
         if (
           !active ||
+          enrollmentRefresh ||
           (current?.accessToken !== before?.accessToken && !alreadyApplied)
         )
           return;
@@ -47,6 +51,7 @@ export function useSharedLogin() {
           await client.cancelQueries();
           if (
             !active ||
+            enrollmentRefresh ||
             useSessionStore.getState().generalSession?.accessToken !==
               current?.accessToken
           )
@@ -58,6 +63,7 @@ export function useSharedLogin() {
       } catch (error) {
         if (
           active &&
+          !enrollmentRefresh &&
           isSessionAuthError(error) &&
           useSessionStore.getState().generalSession?.accessToken ===
             before?.accessToken &&
@@ -66,6 +72,7 @@ export function useSharedLogin() {
           await client.cancelQueries();
           if (
             !active ||
+            enrollmentRefresh ||
             useSessionStore.getState().generalSession?.accessToken !==
               before.accessToken
           )
@@ -75,15 +82,22 @@ export function useSharedLogin() {
         }
       } finally {
         pending = false;
+        if (enrollmentRefresh) void restore();
       }
+    }
+    function handleEnrolled() {
+      enrollmentRefresh = true;
+      void restore();
     }
     void restore();
     window.addEventListener('focus', restore);
+    window.addEventListener('zoj:handle-enrolled', handleEnrolled);
     document.addEventListener('visibilitychange', restore);
     return () => {
       active = false;
       window.removeEventListener('focus', restore);
+      window.removeEventListener('zoj:handle-enrolled', handleEnrolled);
       document.removeEventListener('visibilitychange', restore);
     };
-  }, [client, setSession]);
+  }, [client, enabled, setSession]);
 }

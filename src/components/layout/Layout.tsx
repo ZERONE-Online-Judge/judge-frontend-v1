@@ -1,5 +1,5 @@
 import useUsageTracking from '@/domains/usageAnalytics/useUsageTracking';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { createElement, useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
@@ -7,7 +7,8 @@ import PageSeo from '@/shared/seo/PageSeo';
 import PublicEasterEggs from '@/components/public/easterEggs/PublicEasterEggs';
 import PasswordSetupGuidance from '@/components/auth/PasswordSetupGuidance';
 import { isDedicatedPresentationPath } from '@/domains/presentationAccess/paths';
-import { centralSsoEnabled } from '@/shared/lib/loginRedirect';
+import { useSharedLogin } from '@/domains/identityAccess/useSharedLogin';
+import { centralSsoOrigin } from '@/shared/lib/loginRedirect';
 import '@/styles/ProductExperience.css';
 
 type LayoutProps = {
@@ -26,14 +27,25 @@ export default function Layout({ children }: LayoutProps) {
     previousPath.current = pathname;
   }, [pathname, hash, navigationType]);
   useUsageTracking();
+  const dedicatedPresentation = isDedicatedPresentationPath(pathname);
+  useSharedLogin(!dedicatedPresentation);
+  const ssoOrigin = centralSsoOrigin();
+  const enrollment =
+    ssoOrigin && !dedicatedPresentation
+      ? createElement('zoj-handle-enrollment', {
+          client: 'contest',
+          'sso-origin': ssoOrigin,
+        })
+      : null;
   if (
-    isDedicatedPresentationPath(pathname) ||
+    dedicatedPresentation ||
     /^\/operator\/contests\/[^/]+\/scoreboard\/presentation\/?$/.test(pathname)
   ) {
     return (
       <>
         <PageSeo />
         <main>{children}</main>
+        {enrollment}
       </>
     );
   }
@@ -43,9 +55,10 @@ export default function Layout({ children }: LayoutProps) {
       <div className="zoj-product flex min-h-screen flex-col bg-white text-slate-950">
         <PageSeo />
         <Header />
-        {!centralSsoEnabled() && <PasswordSetupGuidance />}
+        {!ssoOrigin && <PasswordSetupGuidance />}
         <main className="flex-1">{children}</main>
         <Footer />
+        {enrollment}
       </div>
     </PublicEasterEggs>
   );

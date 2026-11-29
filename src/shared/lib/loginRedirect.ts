@@ -45,10 +45,14 @@ export function readLoginRedirectTarget(searchParams: URLSearchParams) {
   );
 }
 
+export function centralSsoOrigin() {
+  return typeof __ZOJ_SSO_ORIGIN__ !== 'undefined'
+    ? __ZOJ_SSO_ORIGIN__ || null
+    : null;
+}
+
 export function centralSsoEnabled() {
-  return (
-    typeof __ZOJ_SSO_ORIGIN__ !== 'undefined' && Boolean(__ZOJ_SSO_ORIGIN__)
-  );
+  return Boolean(centralSsoOrigin());
 }
 
 export function centralSsoUrl(
@@ -56,8 +60,9 @@ export function centralSsoUrl(
   value: string | null,
   client: 'contest' | 'editor' = 'contest',
 ) {
-  if (!centralSsoEnabled()) return null;
-  const target = new URL(`/${page}`, __ZOJ_SSO_ORIGIN__);
+  const origin = centralSsoOrigin();
+  if (!origin) return null;
+  const target = new URL(`/${page}`, origin);
   target.search = new URLSearchParams({
     client,
     next: safeLoginRedirectTarget(value) ?? '/',

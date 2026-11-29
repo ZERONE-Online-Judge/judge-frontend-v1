@@ -16,7 +16,6 @@ import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGen
 import { formatContestMoment } from '@/shared/lib/dateTime';
 import PasskeyDialog from '@/components/auth/PasskeyDialog';
 import AccountPasswordDialog from '@/components/auth/AccountPasswordDialog';
-import { useSharedLogin } from '@/domains/identityAccess/useSharedLogin';
 import {
   centralSsoUrl,
   contestSsoReturnTarget,
@@ -62,7 +61,6 @@ export default function HeaderAuthControls({
 }: HeaderAuthControlsProps) {
   const { pathname, search, hash } = useLocation();
   useRefreshGeneralSession();
-  useSharedLogin();
   const generalSession = useSessionStore((state) => state.generalSession);
 
   if (!generalSession) {

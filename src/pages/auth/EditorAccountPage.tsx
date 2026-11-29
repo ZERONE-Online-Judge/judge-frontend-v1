@@ -11,6 +11,7 @@ import type {
   GeneralSessionApi,
 } from '@/domains/identityAccess/types';
 import { safeEditorPath } from '@/shared/lib/editorAuthRedirect';
+import { centralSsoUrl } from '@/shared/lib/loginRedirect';
 
 export default function EditorAccountPage() {
   const [params] = useSearchParams();
@@ -19,12 +20,17 @@ export default function EditorAccountPage() {
   const [session, setSession] = useState<GeneralSession | null>(null);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
+  const editorTarget = safeEditorPath(params.get('next'));
+  const centralAccount = centralSsoUrl('account', editorTarget, 'editor');
   const returnPath =
-    '/editor/return?' +
-    new URLSearchParams({ next: safeEditorPath(params.get('next')) });
+    '/editor/return?' + new URLSearchParams({ next: editorTarget });
   const section =
     params.get('section') === 'password' ? 'password' : 'passkeys';
   useEffect(() => {
+    if (centralAccount) {
+      window.location.replace(centralAccount);
+      return;
+    }
     let active = true;
     apiRequest<GeneralSessionApi>('/auth/general/sso', undefined, {
       method: 'POST',
@@ -51,7 +57,14 @@ export default function EditorAccountPage() {
     return () => {
       active = false;
     };
-  }, [retry, location.pathname, location.search, navigate]);
+  }, [centralAccount, retry, location.pathname, location.search, navigate]);
+  if (centralAccount) {
+    return (
+      <section className="mx-auto max-w-lg px-6 py-16 text-center">
+        <a href={centralAccount}>ZOJ 통합 계정 관리</a>
+      </section>
+    );
+  }
   return (
     <section className="mx-auto max-w-lg px-6 py-16 text-center">
       <h1 className="text-2xl font-semibold">ZOJ 계정 보안</h1>

@@ -4,7 +4,7 @@ import {
   presentationPath,
   usePresentationSession,
 } from '@/domains/presentationAccess/session';
-import { hasParticipantPreviewAccess } from '@/domains/identityAccess/participantPreview';
+import { postLoginRedirectPath } from '@/domains/identityAccess/postLoginRedirect';
 import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import { useEffect, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
@@ -22,7 +22,6 @@ import {
   requestGeneralOtp,
   verifyGeneralOtp,
 } from '@/domains/identityAccess/api';
-import { isServiceMaster } from '@/domains/identityAccess/permissions';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import type { GeneralSession } from '@/domains/identityAccess/types';
 import {
@@ -31,7 +30,12 @@ import {
   isApiClientError,
   readRetryAfterSeconds,
 } from '@/shared/api/errors';
-import { readLoginRedirectTarget } from '@/shared/lib/loginRedirect';
+import {
+  centralSsoEnabled,
+  centralSsoUrl,
+  contestSsoReturnTarget,
+  readLoginRedirectTarget,
+} from '@/shared/lib/loginRedirect';
 import PageNotice from '@/shared/ui/PageNotice';
 import {
   loginGeneralPassword,
@@ -145,46 +149,36 @@ function sessionConflictDetails(error: unknown) {
   };
 }
 
-function contestIdFromParticipantPath(path: string | null) {
-  const match = path?.match(/^\/contests\/([^/?#]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
-function postLoginRedirectPath(
-  session: GeneralSession,
-  searchParams: URLSearchParams,
-) {
-  const contestId = searchParams.get('contestId');
-  const moveTo = readLoginRedirectTarget(searchParams);
-  const fallback = contestId
-    ? `/contests/${encodeURIComponent(contestId)}`
-    : '/';
-  const target = moveTo ?? fallback;
-  const targetContestId = contestIdFromParticipantPath(target) ?? contestId;
-  const previewRequested =
-    new URL(target, window.location.origin).searchParams.get('preview') === '1';
-  const isParticipantContest = session.participantContests.some(
-    (item) => item.contest.contest_id === targetContestId,
-  );
-  const isOperatorContest = session.operatorContests.some(
-    (item) => item.contest.contest_id === targetContestId,
-  );
-
-  if (
-    targetContestId &&
-    !(
-      previewRequested && hasParticipantPreviewAccess(session, targetContestId)
-    ) &&
-    !isParticipantContest &&
-    (isOperatorContest || isServiceMaster(session))
-  ) {
-    return `/operator/contests/${encodeURIComponent(targetContestId)}`;
-  }
-
-  return target;
-}
-
 export default function LoginPage() {
+  const [params] = useSearchParams();
+  if (!centralSsoEnabled() || params.get('reason') === 'presentation')
+    return <LegacyLoginPage />;
+  const redirect = centralSsoUrl(
+    'login',
+    contestSsoReturnTarget(
+      readLoginRedirectTarget(params),
+      params.get('contestId'),
+    ),
+  )!;
+  return <ContestSsoRedirect url={redirect} />;
+}
+
+function ContestSsoRedirect({ url }: { url: string }) {
+  useEffect(() => {
+    window.location.replace(url);
+  }, [url]);
+
+  return (
+    <section className="mx-auto w-full max-w-lg px-6 py-16 text-center">
+      <p role="status">ZOJ 통합 로그인으로 이동하고 있습니다.</p>
+      <a className="mt-2 inline-block text-indigo-700 underline" href={url}>
+        ZOJ 통합 로그인
+      </a>
+    </section>
+  );
+}
+
+function LegacyLoginPage() {
   const [loginMethod, setLoginMethod] = useState<
     'email' | 'otp' | 'password' | 'passkey' | 'verify'
   >('email');

@@ -46,6 +46,9 @@ const PresentationLoginPage = lazy(
 const EditorReturnPage = lazy(() => import('@/pages/auth/EditorReturnPage'));
 const EditorAccountPage = lazy(() => import('@/pages/auth/EditorAccountPage'));
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
+const ContestSsoReturnPage = lazy(
+  () => import('@/pages/auth/ContestSsoReturnPage'),
+);
 const MainPage = lazy(() => import('@/pages/main/MainPage'));
 const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 const NoticesPage = lazy(() => import('@/pages/public/NoticesPage'));
@@ -230,6 +233,12 @@ export const appRoutes: readonly AppRoute[] = [
     name: routeText.login,
     path: '/login',
     Component: LoginPage,
+    showInNavigation: false,
+  },
+  {
+    name: routeText.login,
+    path: '/sso/return',
+    Component: ContestSsoReturnPage,
     showInNavigation: false,
   },
   {

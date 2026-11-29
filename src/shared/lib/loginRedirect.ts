@@ -1,3 +1,5 @@
+declare const __ZOJ_SSO_ORIGIN__: string | undefined;
+
 export function safeLoginRedirectTarget(value: string | null) {
   if (!value) return null;
   if (!value.startsWith('/') || value.startsWith('//')) return null;
@@ -41,4 +43,39 @@ export function readLoginRedirectTarget(searchParams: URLSearchParams) {
     safeLoginRedirectTarget(searchParams.get('moveTo')) ??
     safeLoginRedirectTarget(searchParams.get('next'))
   );
+}
+
+export function centralSsoEnabled() {
+  return (
+    typeof __ZOJ_SSO_ORIGIN__ !== 'undefined' && Boolean(__ZOJ_SSO_ORIGIN__)
+  );
+}
+
+export function centralSsoUrl(
+  page: 'login' | 'account',
+  value: string | null,
+  client: 'contest' | 'editor' = 'contest',
+) {
+  if (!centralSsoEnabled()) return null;
+  const target = new URL(`/${page}`, __ZOJ_SSO_ORIGIN__);
+  target.search = new URLSearchParams({
+    client,
+    next: safeLoginRedirectTarget(value) ?? '/',
+  }).toString();
+  return target.href;
+}
+
+export const contestSsoReturnPath = '/sso/return';
+
+export function contestSsoReturnTarget(
+  value: string | null,
+  contestId: string | null = null,
+) {
+  const params = new URLSearchParams();
+  const next = safeLoginRedirectTarget(value);
+  if (next) params.set('moveTo', next);
+  if (contestId) params.set('contestId', contestId);
+  return params.size
+    ? `${contestSsoReturnPath}?${params}`
+    : contestSsoReturnPath;
 }

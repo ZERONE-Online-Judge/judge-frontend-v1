@@ -16,6 +16,7 @@ import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { contestStatusLabel } from '@/domains/contestAdministration/logic';
 import { formatApiError } from '@/shared/api/errors';
 import { formatDateTime } from '@/shared/lib/dateTime';
+import { centralSsoEnabled } from '@/shared/lib/loginRedirect';
 import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import Select from '@/shared/ui/Select';
 import { SessionDescriptionList } from '@/shared/ui/SessionEnvironment';
@@ -44,11 +45,13 @@ function PasswordBadge({ registered }: { registered: boolean }) {
 }
 function UserDirectory({ token }: { token: string }) {
   const [params, setParams] = useSearchParams();
+  const commonLogin = centralSsoEnabled();
   const q = params.get('q') ?? '';
   const requestedPassword = params.get('password') ?? 'all';
-  const password = ['all', 'set', 'unset'].includes(requestedPassword)
-    ? requestedPassword
-    : 'all';
+  const password =
+    !commonLogin && ['all', 'set', 'unset'].includes(requestedPassword)
+      ? requestedPassword
+      : 'all';
   const rawPage = Number(params.get('page') ?? 1);
   const page =
     Number.isSafeInteger(rawPage) && rawPage > 0
@@ -56,11 +59,11 @@ function UserDirectory({ token }: { token: string }) {
       : 1;
   const email = params.get('user');
   const requestedSort = params.get('sort') ?? 'email';
-  const sort: AdminUserSort = adminUserSortKeys.includes(
-    requestedSort as AdminUserSort,
-  )
-    ? (requestedSort as AdminUserSort)
-    : 'email';
+  const sort: AdminUserSort =
+    (!commonLogin || !requestedSort.endsWith('_at')) &&
+    adminUserSortKeys.includes(requestedSort as AdminUserSort)
+      ? (requestedSort as AdminUserSort)
+      : 'email';
   const order = params.get('order') === 'desc' ? 'desc' : 'asc';
   const query = useQuery({
     queryKey: [
@@ -120,8 +123,12 @@ function UserDirectory({ token }: { token: string }) {
       }
     >
       <AdminPanel
-        title="등록 사용자"
-        description="일반 계정, 대회 참가자와 운영자를 이메일 기준으로 모았습니다."
+        title={commonLogin ? '대회 사용자' : '등록 사용자'}
+        description={
+          commonLogin
+            ? '대회 참가자와 운영자를 이메일 기준으로 모았습니다.'
+            : '일반 계정, 대회 참가자와 운영자를 이메일 기준으로 모았습니다.'
+        }
       >
         <form className="admin-users-toolbar" onSubmit={submit}>
           <label className="admin-users-search">
@@ -134,23 +141,25 @@ function UserDirectory({ token }: { token: string }) {
               defaultValue={q}
             />
           </label>
-          <label>
-            비밀번호
-            <Select
-              value={password}
-              onChange={(event) =>
-                update({
-                  password:
-                    event.target.value === 'all' ? null : event.target.value,
-                  page: null,
-                })
-              }
-            >
-              <option value="all">전체</option>
-              <option value="set">등록됨</option>
-              <option value="unset">미등록</option>
-            </Select>
-          </label>
+          {!commonLogin && (
+            <label>
+              비밀번호
+              <Select
+                value={password}
+                onChange={(event) =>
+                  update({
+                    password:
+                      event.target.value === 'all' ? null : event.target.value,
+                    page: null,
+                  })
+                }
+              >
+                <option value="all">전체</option>
+                <option value="set">등록됨</option>
+                <option value="unset">미등록</option>
+              </Select>
+            </label>
+          )}
           <button type="submit" className="admin-action admin-action--primary">
             검색
           </button>
@@ -171,8 +180,12 @@ function UserDirectory({ token }: { token: string }) {
               <option value="email">이메일</option>
               <option value="name">이름</option>
               <option value="contest_count">참가 대회 수</option>
-              <option value="created_at">계정 생성일</option>
-              <option value="password_updated_at">비밀번호 설정일</option>
+              {!commonLogin && (
+                <>
+                  <option value="created_at">계정 생성일</option>
+                  <option value="password_updated_at">비밀번호 설정일</option>
+                </>
+              )}
             </Select>
           </label>
           <label>
@@ -230,7 +243,7 @@ function UserDirectory({ token }: { token: string }) {
                       <th scope="col">등록된 이름</th>
                       <th scope="col">구분</th>
                       <th scope="col">참가 대회</th>
-                      <th scope="col">비밀번호</th>
+                      {!commonLogin && <th scope="col">비밀번호</th>}
                       <th scope="col">상세</th>
                     </tr>
                   </thead>
@@ -264,15 +277,17 @@ function UserDirectory({ token }: { token: string }) {
                           </div>
                         </td>
                         <td>{user.participant_contest_count}개</td>
-                        <td>
-                          <PasswordBadge registered={user.has_password} />
-                          {sort === 'password_updated_at' &&
-                          user.password_updated_at ? (
-                            <small className="admin-user-sort-date">
-                              {formatDateTime(user.password_updated_at)}
-                            </small>
-                          ) : null}
-                        </td>
+                        {!commonLogin && (
+                          <td>
+                            <PasswordBadge registered={user.has_password} />
+                            {sort === 'password_updated_at' &&
+                            user.password_updated_at ? (
+                              <small className="admin-user-sort-date">
+                                {formatDateTime(user.password_updated_at)}
+                              </small>
+                            ) : null}
+                          </td>
+                        )}
                         <td>
                           <button
                             type="button"
@@ -350,6 +365,7 @@ function UserDetail({
   email: string;
   onClose: () => void;
 }) {
+  const commonLogin = centralSsoEnabled();
   const query = useQuery({
     queryKey: ['admin', 'user', tokenQueryIdentity(token), email],
     queryFn: () => getAdminUserDetail(token, email),
@@ -392,32 +408,38 @@ function UserDetail({
                     .join(' · ')}
                 </dd>
               </div>
-              <div>
-                <dt>일반 계정 생성일</dt>
-                <dd>
-                  {user.account_created_at
-                    ? formatDateTime(user.account_created_at)
-                    : '일반 계정 생성 전'}
-                </dd>
-              </div>
-              <div>
-                <dt>비밀번호</dt>
-                <dd>
-                  <PasswordBadge registered={user.has_password} />
-                </dd>
-              </div>
-              <div>
-                <dt>비밀번호 최근 설정</dt>
-                <dd>
-                  {user.password_updated_at
-                    ? formatDateTime(user.password_updated_at)
-                    : '설정 이력 없음'}
-                </dd>
-              </div>
+              {!commonLogin && (
+                <>
+                  <div>
+                    <dt>일반 계정 생성일</dt>
+                    <dd>
+                      {user.account_created_at
+                        ? formatDateTime(user.account_created_at)
+                        : '일반 계정 생성 전'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>비밀번호</dt>
+                    <dd>
+                      <PasswordBadge registered={user.has_password} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>비밀번호 최근 설정</dt>
+                    <dd>
+                      {user.password_updated_at
+                        ? formatDateTime(user.password_updated_at)
+                        : '설정 이력 없음'}
+                    </dd>
+                  </div>
+                </>
+              )}
             </dl>
           </section>
           <section>
-            <h3 className="admin-user-section-title">활성 로그인 세션</h3>
+            <h3 className="admin-user-section-title">
+              {commonLogin ? '활성 대회 세션' : '활성 로그인 세션'}
+            </h3>
             {user.sessions?.length ? (
               <p className="mb-2 text-xs text-slate-500">
                 최근 사용한 세션을 최대 20개 표시합니다.

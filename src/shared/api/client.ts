@@ -413,7 +413,7 @@ async function refreshGeneralAccessToken(
     generalRefreshInFlight = (async () => {
       const { response, payload } = await apiFetchRaw(
         '/auth/general/refresh',
-        undefined,
+        general.refreshToken ? undefined : token,
         {
           method: 'POST',
           ...(general.refreshToken

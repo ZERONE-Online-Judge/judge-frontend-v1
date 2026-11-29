@@ -44,6 +44,10 @@ npm install
 npm run dev
 ```
 
+ZOJ SSO를 연결하려면 `VITE_ZOJ_SSO_ORIGIN`에 통합 로그인 사이트의
+오리진을 지정합니다. 대회 API의 SSO 설정과 함께 적용합니다. 로컬에서는
+`ZOJ_DEV_API_TARGET`으로 개발 API의 주소를 지정할 수 있습니다.
+
 ## 빌드
 
 ```bash

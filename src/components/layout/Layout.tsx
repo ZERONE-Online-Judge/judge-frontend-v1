@@ -7,6 +7,7 @@ import PageSeo from '@/shared/seo/PageSeo';
 import PublicEasterEggs from '@/components/public/easterEggs/PublicEasterEggs';
 import PasswordSetupGuidance from '@/components/auth/PasswordSetupGuidance';
 import { isDedicatedPresentationPath } from '@/domains/presentationAccess/paths';
+import { centralSsoEnabled } from '@/shared/lib/loginRedirect';
 import '@/styles/ProductExperience.css';
 
 type LayoutProps = {
@@ -42,7 +43,7 @@ export default function Layout({ children }: LayoutProps) {
       <div className="zoj-product flex min-h-screen flex-col bg-white text-slate-950">
         <PageSeo />
         <Header />
-        <PasswordSetupGuidance />
+        {!centralSsoEnabled() && <PasswordSetupGuidance />}
         <main className="flex-1">{children}</main>
         <Footer />
       </div>

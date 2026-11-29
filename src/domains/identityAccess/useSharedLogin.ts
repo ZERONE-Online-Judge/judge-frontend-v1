@@ -21,7 +21,7 @@ export function useSharedLogin() {
       try {
         const data = await apiRequest<GeneralSessionApi>(
           '/auth/general/sso',
-          undefined,
+          before?.refreshToken ? undefined : before?.accessToken,
           {
             method: 'POST',
             body: JSON.stringify(

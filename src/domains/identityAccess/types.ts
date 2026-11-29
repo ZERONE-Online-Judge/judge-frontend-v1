@@ -30,13 +30,16 @@ export type GeneralOperatorContest = {
   scopes: string[];
 };
 
+type GeneralAccount = {
+  email: string;
+  display_name: string;
+  handle?: string | null;
+};
+
 export type GeneralSession = {
   accessToken: string;
   refreshToken?: string;
-  account: {
-    email: string;
-    display_name: string;
-  };
+  account: GeneralAccount;
   participantContests: GeneralParticipantContest[];
   operatorContests: GeneralOperatorContest[];
   operatorSession?: StaffSession | null;
@@ -45,10 +48,7 @@ export type GeneralSession = {
 export type GeneralSessionApi = {
   access_token?: string;
   refresh_token?: string;
-  account: {
-    email: string;
-    display_name: string;
-  };
+  account: GeneralAccount;
   participant_contests: GeneralParticipantContest[];
   operator_contests: GeneralOperatorContest[];
   operator_session?: StaffSessionApi | null;

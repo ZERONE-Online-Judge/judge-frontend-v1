@@ -202,12 +202,9 @@ export default function SupportGuidePage() {
                   <Link to="/contests" className="experience-button is-dark">
                     대회 둘러보기 <ExperienceArrow />
                   </Link>
-                  <a
-                    href={`${PORTAL_ORIGIN}/judge-status/`}
-                    className="experience-text-link"
-                  >
+                  <Link to="/judge-status" className="experience-text-link">
                     채점 서버 상태 확인 <ExperienceArrow />
-                  </a>
+                  </Link>
                 </div>
                 <section className="support-operator">
                   <div>
@@ -268,12 +265,9 @@ export default function SupportGuidePage() {
                     하나씩 풀어볼까요?
                   </h3>
                   <p>대회 문제에 관한 질문은 해당 대회 게시판에 남겨 주세요.</p>
-                  <a
-                    className="experience-text-link"
-                    href={`${PORTAL_ORIGIN}/judge-status/`}
-                  >
+                  <Link to="/judge-status" className="experience-text-link">
                     현재 채점 상태 <ExperienceArrow />
-                  </a>
+                  </Link>
                 </aside>
                 <div className="support-faq">
                   {activeSection.groups.map((group, i) => (

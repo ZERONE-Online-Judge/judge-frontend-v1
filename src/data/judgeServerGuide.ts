@@ -112,7 +112,7 @@ export const judgeServerGuide: GuideCategory = {
       },
       note: `위 구성은 서비스 운영자가 제공한 ${infrastructure.as_of} 운영 기준입니다. 실제 가동 대수는 채점 현황에서 확인합니다. 아래 7대·14슬롯의 동시 부하 실측은 축소 전 기록이며 6대 구성의 처리량 측정값으로 바꾸어 읽지 않습니다.`,
       references: [
-        { label: '현재 채점 현황', url: 'https://zoj.kr/judge-status' },
+        { label: '현재 채점 현황', url: '/judge-status' },
         {
           label: '채점기 구현 · 언어별 실행 준비',
           url: agentSource + '#L180',
@@ -352,7 +352,7 @@ export const judgeServerGuide: GuideCategory = {
         },
         {
           label: '참가자용 연산별 시간 예산 계산기',
-          url: 'https://zoj.kr/judge-status#judge-performance',
+          url: '/judge-status#judge-performance',
         },
       ],
     },

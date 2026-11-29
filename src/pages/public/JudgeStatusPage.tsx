@@ -1,6 +1,6 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import PublicHero from '@/components/common/PublicHero';
-import { type CSSProperties } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
@@ -13,6 +13,13 @@ import JudgeParticipantExperience from '@/components/public/JudgeParticipantExpe
 import './PublicExperience.css';
 
 export default function JudgeStatusPage() {
+  useEffect(() => {
+    const sectionId = window.location.hash.slice(1);
+    if (sectionId.startsWith('judge-')) {
+      document.getElementById(sectionId)?.scrollIntoView({ block: 'start' });
+    }
+  }, []);
+
   const isDocumentVisible = useDocumentVisibility();
   const query = useQuery({
     queryKey: ['public-judge-status'],

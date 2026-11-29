@@ -328,6 +328,8 @@ test('portal aliases preserve selector, query and fragment without redirecting C
   );
   assert.equal(legacyPortalUrl('/editor'), 'https://zoj.kr/services/editor/');
   for (const localPath of [
+    '/judge-status',
+    '/judge-status/',
     '/support',
     '/support/guide',
     '/support/rules',

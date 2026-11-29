@@ -7,12 +7,13 @@ const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const { MemoryRouter } = require('react-router-dom');
+const sourceRoot = path.resolve(__dirname, '../src');
 let query,
   visible = true,
   options;
 const cache = new Map();
 function source(relative) {
-  const filename = path.resolve(__dirname, '../src', relative);
+  const filename = path.resolve(sourceRoot, relative);
   if (cache.has(filename)) return cache.get(filename).exports;
   const loaded = new Module(filename, module);
   loaded.filename = filename;
@@ -32,12 +33,16 @@ function source(relative) {
       return { getPublicJudgeStatus: () => {} };
     if (id === '@/shared/hooks/useDocumentVisibility')
       return { __esModule: true, default: () => visible };
-    if (!id.startsWith('@/')) return native(id);
-    return source(
-      ['.ts', '.tsx']
-        .map((ext) => id.slice(2) + ext)
-        .find((file) => fs.existsSync(path.resolve(__dirname, '../src', file))),
-    );
+    const base = id.startsWith('@/')
+      ? path.resolve(sourceRoot, id.slice(2))
+      : id.startsWith('.')
+        ? path.resolve(path.dirname(filename), id)
+        : undefined;
+    const moduleFile =
+      base && ['.ts', '.tsx'].map((ext) => base + ext).find(fs.existsSync);
+    return moduleFile
+      ? source(path.relative(sourceRoot, moduleFile))
+      : native(id);
   };
   cache.set(filename, loaded);
   loaded._compile(

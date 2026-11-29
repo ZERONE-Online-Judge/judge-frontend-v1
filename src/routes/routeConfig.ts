@@ -35,6 +35,7 @@ const ContestSubmissionsPage = lazy(
 );
 const ContestSharePage = lazy(() => import('@/pages/public/ContestSharePage'));
 const ContestsPage = lazy(() => import('@/pages/public/ContestsPage'));
+const JudgeStatusPage = lazy(() => import('@/pages/public/JudgeStatusPage'));
 const SupportGuidePage = lazy(() => import('@/pages/public/SupportGuidePage'));
 const PortalRedirectPage = lazy(
   () => import('@/pages/public/PortalRedirectPage'),
@@ -191,6 +192,11 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/contests/:contestId/board',
     Component: ContestBoardPage,
     showInNavigation: false,
+  },
+  {
+    name: routeText.judgeStatus,
+    path: '/judge-status',
+    Component: JudgeStatusPage,
   },
   ...[
     { name: '대회 참가 방법', path: '/support', showInNavigation: false },

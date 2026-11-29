@@ -3,7 +3,6 @@ export const PORTAL_ORIGIN = 'https://zoj.kr';
 const portalPaths: Record<string, string> = {
   '/about': '/about/',
   '/editor': '/services/editor/',
-  '/judge-status': '/judge-status/',
   '/support/privacy': '/support/privacy/',
   '/notices': '/notices/',
 };

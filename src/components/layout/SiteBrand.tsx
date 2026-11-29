@@ -29,9 +29,7 @@ export default function SiteBrand({ onNavigate }: { onNavigate?: () => void }) {
       >
         Contest
       </Link>
-      <span className="zoj-header__description">
-        프로그래밍 대회 운영 플랫폼
-      </span>
+      <span className="zoj-header__description">프로그래밍 대회</span>
     </div>
   );
 }

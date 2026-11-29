@@ -1,5 +1,6 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import PublicHero from '@/components/common/PublicHero';
+import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import {
@@ -13,6 +14,7 @@ import {
   ExperienceReveal,
 } from '@/components/common/PublicExperience';
 import './PublicExperience.css';
+import './SupportGuidePage.css';
 import { createPublicContactInquiry } from '@/domains/serviceCommunication/api';
 import {
   operatorGuideSteps,
@@ -37,14 +39,13 @@ export default function SupportGuidePage() {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const requestedTab =
-    location.pathname.split('/')[2] || searchParams.get('tab');
-  const initialTab = supportSections.some(
+  const pathTab = location.pathname.split('/')[2];
+  const requestedTab = pathTab || searchParams.get('tab');
+  const activeTab = supportSections.some(
     (section) => section.id === requestedTab,
   )
     ? (requestedTab as SupportTabId)
     : 'guide';
-  const activeTab = initialTab;
   const [contactForm, setContactForm] = useState(emptyContactForm);
   const [contactMessage, setContactMessage] = useState('');
   const activeSection =
@@ -87,55 +88,19 @@ export default function SupportGuidePage() {
     if (contactMutation.isError) contactMutation.reset();
   }
 
+  if (!pathTab && requestedTab === 'privacy') return <PortalRedirectPage />;
+
   return (
     <div className="public-experience support-experience">
-      <PublicHero className="support-hero">
-        <div className="experience-hero-grid">
-          <div className="experience-hero-copy">
-            <p className="experience-eyebrow">ZOJ</p>
-            <h1>지원 안내</h1>
-            <p className="experience-lead">
-              이용 방법, 참가 규정, 자주 묻는 질문과 문의 양식을 제공합니다.
-            </p>
-            <a className="experience-text-link" href="#support-content">
-              필요한 안내 찾아보기 <ExperienceArrow />
-            </a>
-          </div>
-          <div className="support-art" aria-hidden="true">
-            <div className="support-art-orbit" />
-            <div className="support-art-card back">
-              <span>ZOJ GUIDE</span>
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="support-art-card front">
-              <span className="support-art-mark">?</span>
-              <strong>이용안내</strong>
-              <p>로그인·대회 참가·코드 제출</p>
-              <div>
-                <span>로그인</span>
-                <span>대회 참여</span>
-                <span>코드 제출</span>
-              </div>
-            </div>
-            <div className="support-art-ticket">
-              <span>
-                <InterfaceIcon name="check" />
-              </span>
-              <div>
-                준비됐나요?<small>LET’S GET STARTED</small>
-              </div>
-              <span>
-                <InterfaceIcon name="arrowUpRight" />
-              </span>
-            </div>
-            <i className="support-spark">
-              <InterfaceIcon name="asterisk" />
-            </i>
-          </div>
+      <header className="contest-support-header">
+        <div className="experience-container">
+          <h1>대회 지원</h1>
+          <p>
+            참가 방법과 규칙을 확인하고 대회 이용에 관한 질문을 남길 수
+            있습니다.
+          </p>
         </div>
-      </PublicHero>
+      </header>
 
       <div className="support-navigation">
         <div className="experience-container">
@@ -240,9 +205,12 @@ export default function SupportGuidePage() {
                   <Link to="/contests" className="experience-button is-dark">
                     대회 둘러보기 <ExperienceArrow />
                   </Link>
-                  <Link to="/judge-status" className="experience-text-link">
+                  <a
+                    href={`${PORTAL_ORIGIN}/judge-status/`}
+                    className="experience-text-link"
+                  >
                     채점 서버 상태 확인 <ExperienceArrow />
-                  </Link>
+                  </a>
                 </div>
                 <section className="support-operator">
                   <div>
@@ -303,9 +271,12 @@ export default function SupportGuidePage() {
                     하나씩 풀어볼까요?
                   </h3>
                   <p>대회 문제에 관한 질문은 해당 대회 게시판에 남겨 주세요.</p>
-                  <Link className="experience-text-link" to="/judge-status">
+                  <a
+                    className="experience-text-link"
+                    href={`${PORTAL_ORIGIN}/judge-status/`}
+                  >
                     현재 채점 상태 <ExperienceArrow />
-                  </Link>
+                  </a>
                 </aside>
                 <div className="support-faq">
                   {activeSection.groups.map((group, i) => (
@@ -353,49 +324,6 @@ export default function SupportGuidePage() {
                   </p>
                 </div>
               </>
-            ) : activeTab === 'privacy' ? (
-              <div className="support-privacy">
-                <aside>
-                  <span className="support-large-mark" aria-hidden="true">
-                    <InterfaceIcon name="diamond" />
-                  </span>
-                  <h3>개인정보 처리 기준</h3>
-                  <nav aria-label="개인정보처리방침 목차">
-                    {activeSection.groups.map((group, i) => (
-                      <a key={group.title} href={`#privacy-${i + 1}`}>
-                        0{i + 1} <span>{group.title}</span>
-                      </a>
-                    ))}
-                  </nav>
-                  <a
-                    className="experience-text-link"
-                    href="mailto:zoj.service@gmail.com"
-                  >
-                    개인정보 문의 <InterfaceIcon name="arrowUpRight" />
-                  </a>
-                </aside>
-                <div>
-                  {activeSection.groups.map((group, i) => (
-                    <section id={`privacy-${i + 1}`} key={group.title}>
-                      <span className="experience-eyebrow">0{i + 1}</span>
-                      <h3>{group.title}</h3>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item}>
-                            {item.includes('zoj.service@gmail.com') ? (
-                              <a href="mailto:zoj.service@gmail.com">
-                                서비스 문의: zoj.service@gmail.com
-                              </a>
-                            ) : (
-                              item
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </div>
             ) : (
               <div className="support-contact-layout">
                 <aside>
@@ -431,7 +359,7 @@ export default function SupportGuidePage() {
                   }}
                 >
                   <fieldset disabled={contactMutation.isPending}>
-                    <legend className="sr-only">서비스 문의 내용</legend>
+                    <legend className="sr-only">대회 문의 내용</legend>
                     <div className="support-form-heading">
                       <h3>문의 남기기</h3>
                       <span>모든 항목을 입력해 주세요</span>
@@ -473,7 +401,9 @@ export default function SupportGuidePage() {
                     </label>
                     <p className="support-form-note">
                       문의 접수와 답변을 위해 이름과 이메일을 사용합니다.{' '}
-                      <Link to="/support/privacy">개인정보처리방침</Link>
+                      <a href={`${PORTAL_ORIGIN}/support/privacy/`}>
+                        개인정보처리방침
+                      </a>
                     </p>
                     <button
                       className="experience-button is-dark"
@@ -514,9 +444,8 @@ export default function SupportGuidePage() {
         <section className="experience-soft-section">
           <div className="experience-container support-bottom">
             <div>
-              <p className="experience-eyebrow">LET’S FIGURE IT OUT</p>
               <h2>찾는 답이 없었나요?</h2>
-              <p>서비스 이용 중 궁금한 점을 남겨 주세요.</p>
+              <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
             </div>
             <Link
               className="experience-button is-dark"

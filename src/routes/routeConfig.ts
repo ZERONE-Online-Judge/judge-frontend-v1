@@ -35,6 +35,7 @@ const ContestSubmissionsPage = lazy(
 );
 const ContestSharePage = lazy(() => import('@/pages/public/ContestSharePage'));
 const ContestsPage = lazy(() => import('@/pages/public/ContestsPage'));
+const SupportGuidePage = lazy(() => import('@/pages/public/SupportGuidePage'));
 const PortalRedirectPage = lazy(
   () => import('@/pages/public/PortalRedirectPage'),
 );
@@ -191,6 +192,13 @@ export const appRoutes: readonly AppRoute[] = [
     Component: ContestBoardPage,
     showInNavigation: false,
   },
+  ...[
+    { name: '대회 참가 방법', path: '/support', showInNavigation: false },
+    { name: '대회 참가 방법', path: '/support/guide', showInNavigation: false },
+    { name: '대회 규칙', path: '/support/rules' },
+    { name: '대회 도움말', path: '/support/help' },
+    { name: '대회 문의', path: '/support/contact' },
+  ].map((route) => ({ ...route, Component: SupportGuidePage })),
   ...legacyPortalRoutes.map((path) => ({
     name: 'ZOJ 메인',
     path,

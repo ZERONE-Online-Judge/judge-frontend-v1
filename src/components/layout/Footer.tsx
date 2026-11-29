@@ -8,9 +8,9 @@ export default function Footer() {
     const script = document.createElement('script');
     script.id = moduleId;
     script.type = 'module';
-    script.src = '/assets/zoj-shared/v3/zoj-site-footer.js';
+    script.src = '/assets/zoj-shared/v4/zoj-site-footer.js';
     document.head.append(script);
   }, []);
 
-  return createElement('zoj-site-footer');
+  return createElement('zoj-site-footer', { product: 'contest' });
 }

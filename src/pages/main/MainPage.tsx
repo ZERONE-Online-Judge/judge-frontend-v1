@@ -11,9 +11,9 @@ import type { Contest } from '@/domains/contestAdministration/types';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import HomeHero from '@/pages/main/HomeHero';
-import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
 import { useQuery } from '@tanstack/react-query';
+import { createElement, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '@/pages/public/PublicExperience.css';
 import './MainPage.css';
@@ -170,6 +170,19 @@ function ContestPhasePreview({ phase }: { phase: HomeContestPhase }) {
 }
 
 export default function MainPage() {
+  useEffect(() => {
+    const moduleId = 'zoj-public-notices-module';
+    if (
+      document.getElementById(moduleId) ||
+      window.customElements.get('zoj-public-notices')
+    )
+      return;
+    const script = document.createElement('script');
+    script.id = moduleId;
+    script.type = 'module';
+    script.src = '/assets/zoj-shared/v4/zoj-public-notices.js';
+    document.head.append(script);
+  }, []);
   const visible = useDocumentVisibility();
   const directoryToken = useSessionStore(
     (state) =>
@@ -229,14 +242,12 @@ export default function MainPage() {
           </div>
         ) : null}
         <div className="contest-home-utility">
-          <a
-            className="experience-text-link"
-            href={`${PORTAL_ORIGIN}/support/guide/`}
-          >
+          <Link className="experience-text-link" to="/support">
             대회 참가 방법 <ExperienceArrow />
-          </a>
+          </Link>
         </div>
       </section>
+      {createElement('zoj-public-notices')}
     </div>
   );
 }

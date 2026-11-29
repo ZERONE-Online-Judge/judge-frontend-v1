@@ -8,7 +8,12 @@ import { postLoginRedirectPath } from '@/domains/identityAccess/postLoginRedirec
 import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import { useEffect, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router-dom';
 import { z } from 'zod';
 import './LoginPage.css';
 import { loginGuideQuestions } from '@/data/loginGuideContent';
@@ -31,7 +36,6 @@ import {
   contestSsoReturnTarget,
   readLoginRedirectTarget,
 } from '@/shared/lib/loginRedirect';
-import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import PageNotice from '@/shared/ui/PageNotice';
 import {
   loginGeneralPassword,
@@ -1055,8 +1059,8 @@ function LegacyLoginPage() {
               </details>
             ))}
             <div className="login-support-links">
-              <a href={`${PORTAL_ORIGIN}/support/help/`}>도움말 보기</a>
-              <a href={`${PORTAL_ORIGIN}/support/contact/`}>서비스 문의</a>
+              <Link to="/support/help">대회 도움말</Link>
+              <Link to="/support/contact">대회 문의</Link>
             </div>
           </div>
         </details>

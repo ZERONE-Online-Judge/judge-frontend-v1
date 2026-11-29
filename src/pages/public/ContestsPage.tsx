@@ -26,7 +26,6 @@ import { isServiceMaster } from '@/domains/identityAccess/permissions';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGeneralSession';
-import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 
 type ContestFilter = 'all' | 'mine';
 
@@ -426,12 +425,9 @@ export default function ContestsPage() {
                 있습니다.
               </p>
             </div>
-            <a
-              className="experience-button is-dark"
-              href={`${PORTAL_ORIGIN}/support/guide/`}
-            >
+            <Link className="experience-button is-dark" to="/support">
               참가 방법 알아보기 <ExperienceArrow />
-            </a>
+            </Link>
           </ExperienceReveal>
         </div>
       </section>

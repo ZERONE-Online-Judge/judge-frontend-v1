@@ -317,11 +317,16 @@ test('portal aliases preserve selector, query and fragment without redirecting C
     'https://zoj.kr/notices/n1/?noticeId=n1&from=bookmark#detail',
   );
   assert.equal(
-    legacyPortalUrl('/support/', '?tab=rules', '#content'),
-    'https://zoj.kr/support/rules/?tab=rules#content',
+    legacyPortalUrl('/support/', '?tab=privacy', '#content'),
+    'https://zoj.kr/support/privacy/?tab=privacy#content',
   );
   assert.equal(legacyPortalUrl('/editor'), 'https://zoj.kr/services/editor/');
   for (const localPath of [
+    '/support',
+    '/support/guide',
+    '/support/rules',
+    '/support/help',
+    '/support/contact',
     '/editor/return',
     '/editor/account',
     '/operator/contests/example/notices',

@@ -109,11 +109,11 @@ async function render(url) {
 
 for (const [url, tab] of [
   ['/support', 'guide'],
+  ['/support/guide/', 'guide'],
   ['/support/rules', 'rules'],
   ['/support/help', 'help'],
-  ['/support/privacy', 'privacy'],
   ['/support/contact', 'contact'],
-  ['/support?tab=privacy', 'privacy'],
+  ['/support?tab=help', 'help'],
   ['/support?tab=invalid', 'guide'],
   ['/support/rules?tab=privacy', 'rules'],
 ]) {
@@ -135,13 +135,7 @@ test('support tabs expose real crawlable URLs and navigate without query-only vi
   const tabs = [...host.querySelectorAll('[role="tab"]')];
   assert.deepEqual(
     tabs.map((element) => element.getAttribute('href')),
-    [
-      '/support',
-      '/support/rules',
-      '/support/help',
-      '/support/contact',
-      '/support/privacy',
-    ],
+    ['/support', '/support/rules', '/support/help', '/support/contact'],
   );
   await act(async () => tabs[2].click());
   assert.equal(host.querySelector('#location').textContent, '/support/help');

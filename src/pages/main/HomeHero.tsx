@@ -1,108 +1,137 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
+import { usePublicEasterEggs } from '@/components/public/easterEggs/context';
 import { Link } from 'react-router-dom';
 import '@/pages/public/PublicExperience.css';
 import './HomeHero.css';
-import { usePublicEasterEggs } from '@/components/public/easterEggs/context';
+
+const scoreRows = [
+  { team: '제로원', solved: 3, cells: ['accepted', 'accepted', 'accepted'] },
+  {
+    team: '경계값 탐험대',
+    solved: 2,
+    cells: ['accepted', 'accepted', 'pending'],
+  },
+  { team: '런타임', solved: 1, cells: ['accepted', 'attempted', 'empty'] },
+];
 
 export default function HomeHero() {
   const { openTyping, tapSpotlight, openSnake, snakeActive } =
     usePublicEasterEggs();
   return (
-    <section className="home-launch" aria-labelledby="home-launch-title">
-      <div className="home-launch-aurora" aria-hidden="true" />
-      <div className="experience-container">
-        <div className="home-launch-heading">
-          <p>ZOJ CONTEST</p>
+    <section
+      className="experience-container home-launch"
+      aria-labelledby="home-launch-title"
+    >
+      <div className="contest-hero">
+        <div className="contest-hero-copy">
           <h1 id="home-launch-title">프로그래밍 대회</h1>
-          <p className="home-launch-description">
-            대회 참가 · 코드 제출 · 자동 채점 · 스코어보드
-          </p>
+          <p>대회에 참가하고 코드 제출부터 실시간 순위까지 확인하세요.</p>
+          <div className="contest-hero-actions">
+            <Link to="/contests">
+              대회 목록 <InterfaceIcon name="arrowRight" size={17} />
+            </Link>
+            <Link to="/contests?view=mine">내 대회</Link>
+          </div>
         </div>
-        <div className="home-universe">
-          <div className="home-universe-halo" aria-hidden="true" />
-          <div className="home-orbit home-orbit-one" aria-hidden="true">
-            <i />
-          </div>
-          <div className="home-orbit home-orbit-two" aria-hidden="true">
-            <i />
-          </div>
-          <div className="home-monogram">
-            Z<span>O</span>J
-            <button
-              type="button"
-              className={`home-monogram-dot home-egg-trigger ${snakeActive ? 'is-playing' : ''}`}
-              aria-label="ZOJ 네모 점"
-              onClick={(event) => {
-                event.currentTarget.focus({ preventScroll: true });
-                openSnake(
-                  (
-                    event.currentTarget.firstElementChild ?? event.currentTarget
-                  ).getBoundingClientRect(),
-                );
-              }}
+        <div className="contest-hero-art">
+          <div className="contest-hero-board">
+            <div className="contest-hero-board-heading">
+              <button
+                type="button"
+                className={`contest-hero-board-mark ${snakeActive ? 'is-playing' : ''}`}
+                aria-label="ZOJ 네모 점"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  openSnake(
+                    (
+                      event.currentTarget.firstElementChild ??
+                      event.currentTarget
+                    ).getBoundingClientRect(),
+                  );
+                }}
+              >
+                <span aria-hidden="true" />
+              </button>
+              <span aria-hidden="true">스코어보드</span>
+              <span className="contest-hero-example" aria-hidden="true">
+                예시
+              </span>
+              <button
+                type="button"
+                className="contest-hero-code"
+                aria-label="예제 코드"
+                onClick={(event) =>
+                  openTyping(event.currentTarget.getBoundingClientRect())
+                }
+              >
+                <InterfaceIcon name="code" size={17} />
+              </button>
+            </div>
+            <div
+              role="img"
+              aria-label="팀별 순위와 문제 풀이 현황을 표시한 스코어보드 예시"
             >
-              <span className="home-dot-core" aria-hidden="true" />
-            </button>
-          </div>
-          <button
-            type="button"
-            className="home-satellite is-code home-egg-trigger"
-            onClick={(event) =>
-              openTyping(event.currentTarget.getBoundingClientRect())
-            }
-            aria-label="예제 코드"
-          >
-            <span>
-              <InterfaceIcon name="code" />
-            </span>
-            <span className="home-satellite-copy">
-              <small>C++17</small>
-              <strong>int main() {'{ return 0; }'}</strong>
-            </span>
-          </button>
-          <div className="home-satellite is-result">
-            <span>
-              <InterfaceIcon name="check" />
-            </span>
-            <div>
-              <small>판정 예시</small>
-              <strong>Accepted</strong>
+              <div
+                className="contest-hero-score-row contest-hero-score-labels"
+                aria-hidden="true"
+              >
+                <span>순위</span>
+                <span>팀명</span>
+                {['A', 'B', 'C'].map((code) => (
+                  <span className="contest-hero-problem" key={code}>
+                    {code}
+                  </span>
+                ))}
+                <span>해결</span>
+              </div>
+              {scoreRows.map(({ team, solved, cells }, index) => (
+                <div
+                  className="contest-hero-score-row"
+                  aria-hidden="true"
+                  key={team}
+                >
+                  <strong>{index + 1}</strong>
+                  <span>{team}</span>
+                  {cells.map((status, cell) => (
+                    <span className="contest-hero-problem" key={cell}>
+                      <span
+                        className="contest-hero-verdict"
+                        data-verdict={status}
+                      >
+                        {status === 'accepted' ? (
+                          <InterfaceIcon name="check" size={13} />
+                        ) : status === 'pending' ? (
+                          '?'
+                        ) : (
+                          '–'
+                        )}
+                      </span>
+                    </span>
+                  ))}
+                  <strong>{solved}</strong>
+                </div>
+              ))}
             </div>
           </div>
-          <span className="home-star is-first" aria-hidden="true">
-            <InterfaceIcon name="asterisk" />
-          </span>
+          <div className="contest-hero-result" aria-hidden="true">
+            <span className="contest-hero-result-icon">
+              <InterfaceIcon name="check" size={21} />
+            </span>
+            <span>
+              <small>문제 B</small>
+              <strong>맞았습니다</strong>
+            </span>
+          </div>
           <button
             type="button"
-            className="home-star is-second home-egg-trigger"
+            className="contest-hero-star"
             aria-label="별"
             onClick={(event) =>
               tapSpotlight({ x: event.clientX, y: event.clientY })
             }
           >
-            <InterfaceIcon name="sparkle" />
+            <InterfaceIcon name="sparkle" size={19} />
           </button>
-          <span className="home-universe-coordinate" aria-hidden="true">
-            ZERONE
-            <br />
-            ONLINE JUDGE
-          </span>
-        </div>
-        <div className="home-launch-bottom">
-          <div className="home-launch-actions">
-            <Link to="/contests" className="home-about-link">
-              대회 목록
-              <span aria-hidden="true">
-                <InterfaceIcon name="arrowUpRight" />
-              </span>
-            </Link>
-            <Link to="/contests?view=mine" className="home-about-link">
-              내 대회
-              <span aria-hidden="true">
-                <InterfaceIcon name="arrowUpRight" />
-              </span>
-            </Link>
-          </div>
         </div>
       </div>
     </section>

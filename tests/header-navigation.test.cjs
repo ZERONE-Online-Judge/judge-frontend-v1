@@ -275,7 +275,7 @@ test('contest header uses the default entry, shows timing, and restores site lin
     assert.equal(product.textContent, 'Contest');
     assert.equal(
       document.querySelector('.zoj-header__description').textContent,
-      '프로그래밍 대회 운영 플랫폼',
+      '프로그래밍 대회',
     );
     assert.ok(
       document.querySelector(

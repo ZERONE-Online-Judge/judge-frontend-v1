@@ -1,0 +1,19 @@
+.contest-support-header {
+  padding-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 48px);
+  background: linear-gradient(105deg, #f9f3fb, #f0edfc 72%, #ecf1ff);
+}
+
+.contest-support-header h1 {
+  color: #242039;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+.public-experience .contest-support-header p {
+  margin-top: 13px;
+  color: #55536c;
+  font-size: 16px;
+  line-height: 1.6;
+}

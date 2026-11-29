@@ -139,6 +139,7 @@ test('contest home uses the live spotlight and previews each phase separately', 
   await render(HomePage);
   const launch = host.querySelector('.home-launch');
   assert.equal(launch.querySelector('h1').textContent, '프로그래밍 대회');
+  assert.ok(launch.querySelector('[aria-label*="스코어보드 예시"]'));
   assert.ok(launch.querySelector('[aria-label="ZOJ 네모 점"]'));
   assert.ok(launch.querySelector('a[href="/contests"]'));
   assert.ok(launch.querySelector('a[href="/contests?view=mine"]'));
@@ -157,7 +158,8 @@ test('contest home uses the live spotlight and previews each phase separately', 
     upcoming.querySelector('.contest-home-phase-link').getAttribute('href'),
     '/contests?phase=upcoming',
   );
-  assert.ok(host.querySelector('a[href="https://zoj.kr/support/guide/"]'));
+  assert.ok(host.querySelector('a[href="/support"]'));
+  assert.equal(host.querySelectorAll('zoj-public-notices').length, 1);
 });
 test('directory opens the requested phase from a home preview link', async () => {
   await render(Page, ['/contests?phase=ended']);
@@ -255,7 +257,7 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
-  const sharedPath = '/assets/zoj-shared/v3';
+  const sharedPath = '/assets/zoj-shared/v4';
   const footerModule = `${sharedPath}/zoj-site-footer.js`;
   const destinationsSource = fs.readFileSync(
     path.resolve(
@@ -270,7 +272,7 @@ test('footer preserves team contacts, links to supported help tab, and honors re
     'utf8',
   );
   window.eval(
-    destinationsSource.replace('export const', 'const') +
+    destinationsSource.replace(/^export /gm, '') +
       footerSource
         .replace(/^import .*\n/, '')
         .replaceAll(
@@ -279,10 +281,18 @@ test('footer preserves team contacts, links to supported help tab, and honors re
         ),
   );
   await render(Footer);
-  const footer = host.querySelector('zoj-site-footer').shadowRoot;
+  const footerElement = host.querySelector('zoj-site-footer');
+  assert.equal(footerElement.getAttribute('product'), 'contest');
+  const footer = footerElement.shadowRoot;
   assert.equal(footer.querySelector('details').open, false);
   assert.equal(footer.querySelectorAll('details a[href^="mailto:"]').length, 4);
-  assert.ok(footer.querySelector('a[href="https://zoj.kr/support/help/"]'));
+  for (const section of ['rules', 'help', 'contact']) {
+    assert.ok(
+      footer.querySelector(
+        `a[href="https://contest.zoj.kr/support/${section}"]`,
+      ),
+    );
+  }
   assert.ok(footer.querySelector('a[href="https://zoj.kr/notices/"]'));
   assert.match(footer.querySelector('button').textContent, /맨 위로/);
   footer.querySelector('button').click();

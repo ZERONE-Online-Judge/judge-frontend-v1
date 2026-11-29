@@ -172,7 +172,7 @@ test('one code click expands typing, while old games and hidden keyboard shortcu
     '프로그래밍 대회',
   );
   assert.ok(label('ZOJ 네모 점'));
-  assert.equal(document.querySelector('.home-star.is-first').tagName, 'SPAN');
+  assert.ok(document.querySelector('.contest-hero-board [role="img"]'));
   for (const key of [
     'ArrowUp',
     'ArrowUp',
@@ -211,7 +211,7 @@ test('typing counts correct characters, blocks paste, freezes on completion and 
   let now = 1000;
   const timers = new Map();
   let serial = 0;
-  t.mock.method(performance, 'now', () => now);
+  t.mock.method(globalThis.performance, 'now', () => now);
   t.mock.method(window, 'setInterval', (fn) => {
     timers.set(++serial, fn);
     return serial;
@@ -584,7 +584,7 @@ function snakeTimers(t) {
 test('one dot click starts a single segment, grows naturally, pauses and restores the dot on close', async (t) => {
   const timers = snakeTimers(t);
   await click(label('ZOJ 네모 점'));
-  assert.ok(document.querySelector('.home-monogram-dot.is-playing'));
+  assert.ok(document.querySelector('.contest-hero-board-mark.is-playing'));
   assert.equal(label('지렁이 길이').textContent, '1');
   assert.equal(document.querySelectorAll('.snake-segment').length, 1);
   assert.equal(timers.timeouts.size, 1);
@@ -608,7 +608,10 @@ test('one dot click starts a single segment, grows naturally, pauses and restore
   assert.equal(timers.timeouts.size, 1);
   await click(label('지렁이 닫기'));
   assert.equal(document.querySelector('dialog'), null);
-  assert.equal(document.querySelector('.home-monogram-dot.is-playing'), null);
+  assert.equal(
+    document.querySelector('.contest-hero-board-mark.is-playing'),
+    null,
+  );
   assert.equal(document.activeElement, label('ZOJ 네모 점'));
   assert.equal(document.body.style.overflow, '');
   assert.equal(timers.timeouts.size, 0);

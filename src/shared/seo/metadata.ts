@@ -37,15 +37,15 @@ const PUBLIC_PAGES: Record<string, [string, string]> = {
     'ZOJ 채점 서버의 연결 상태를 확인하세요. 서버 연결 정보가 주기적으로 갱신되며, 코드 제출부터 결과 확인까지의 채점 과정도 안내합니다.',
   ],
   '/support': [
-    '지원 안내 | ZOJ',
-    'ZOJ 이용안내, 대회 참가 규정, 로그인과 코드 제출에 관한 도움말을 확인하세요. 개인정보 처리 안내와 서비스 문의도 지원 안내에서 찾을 수 있습니다.',
+    '대회 참가 안내 | ZOJ Contest',
+    'ZOJ 대회 참가 방법, 참가 규칙, 문제 접근과 코드 제출에 관한 도움말을 확인하세요.',
   ],
   '/support/rules': [
-    '대회 참가 규정 | ZOJ',
+    '대회 참가 규칙 | ZOJ Contest',
     'ZOJ 대회 참가 유형과 접근 범위, 채점 결과와 스코어보드, 프리즈 및 종료 후 자료 공개에 관한 서비스 기준을 확인하세요.',
   ],
   '/support/help': [
-    '자주 묻는 질문 | ZOJ',
+    '대회 도움말 | ZOJ Contest',
     '로그인, 대회 접근, 코드 제출과 채점 결과, 스코어보드 프리즈 및 세션 만료에 관한 자주 묻는 질문과 답변을 확인하세요.',
   ],
   '/support/privacy': [
@@ -53,8 +53,8 @@ const PUBLIC_PAGES: Record<string, [string, string]> = {
     'Zerone Online Judge의 개인정보 처리 기준을 안내합니다. 수집 항목, 이용 목적, 보관과 파기 기준 및 개인정보 관련 문의 방법을 확인하세요.',
   ],
   '/support/contact': [
-    '서비스 문의 | ZOJ',
-    'ZOJ 이용 중 궁금한 점과 불편한 점을 남겨 주세요. 서비스 문의 양식으로 접수하면 입력한 이메일 주소로 답변을 받을 수 있습니다.',
+    '대회 문의 | ZOJ Contest',
+    '대회 개설, 참가, 제출과 채점에 관한 문의를 접수합니다. 답변은 입력한 이메일로 보내드립니다.',
   ],
 };
 
@@ -79,6 +79,7 @@ export function resolveSeoPath(pathname: string, search = ''): string {
       return `/support/${tab}`;
     }
   }
+  if (path === '/support/guide') return '/support';
   return path;
 }
 

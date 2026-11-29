@@ -140,7 +140,7 @@ test('server metadata is reused and duplicate head tags are replaced in place', 
     0,
     'fresh server data should not be fetched again',
   );
-  assert.equal(document.title, '제목 /contests | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 제목 /contests');
   assert.equal(document.querySelector('meta[name="description"]'), description);
   assert.equal(document.querySelectorAll('meta[name="description"]').length, 1);
   assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1);
@@ -162,15 +162,19 @@ test('server metadata is reused and duplicate head tags are replaced in place', 
 test('navigation updates public metadata immediately and removes the previous structured data', async () => {
   bootstrap(metadata('/'));
   await mount();
+  assert.equal(document.title, 'ZOJ Contest');
   await act(async () => navigate('/contests?token=do-not-publish#private'));
-  assert.equal(document.title, '대회 목록 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 대회 목록');
   assert.equal(canonical(), 'https://contest.zoj.kr/contests');
   assert.equal(meta('robots'), 'index,follow');
   assert.equal(document.getElementById('zoj-structured-data'), null);
   assert.equal(document.getElementById('zoj-seo-data'), null);
   assert.equal(requests[0].url, '/public/seo?path=%2Fcontests');
-  await settle(requests[0], metadata('/contests'));
-  assert.equal(document.title, '제목 /contests | ZOJ');
+  await settle(
+    requests[0],
+    metadata('/contests', { title: 'ZOJ Contest | 대회 목록' }),
+  );
+  assert.equal(document.title, 'ZOJ Contest | 대회 목록');
   assert.equal(canonical(), 'https://contest.zoj.kr/contests');
   assert.equal(
     document.querySelectorAll('meta[property="og:title"]').length,
@@ -211,7 +215,7 @@ test('private and unknown routes become noindex immediately and never retain pub
     navigate('/operator/contests/private/settings?token=secret'),
   );
   assert.equal(meta('robots'), 'noindex,nofollow');
-  assert.equal(document.title, '대회 설정 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 대회 설정');
   assert.equal(
     meta('description'),
     '로그인과 접근 권한이 필요한 ZOJ 페이지입니다.',
@@ -225,21 +229,21 @@ test('private and unknown routes become noindex immediately and never retain pub
   );
   await act(async () => navigate('/a-page-that-does-not-exist'));
   assert.equal(meta('robots'), 'noindex,nofollow');
-  assert.equal(document.title, '페이지를 찾을 수 없습니다 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 페이지를 찾을 수 없습니다');
   assert.equal(
     meta('description'),
     '요청한 페이지가 없거나 공개되지 않았습니다.',
   );
   await act(async () => navigate('/admin/contests'));
-  assert.equal(document.title, '대회 관리 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 대회 관리');
   assert.equal(meta('robots'), 'noindex,nofollow');
   await act(async () => navigate('/admin/mail'));
-  assert.equal(document.title, '메일 발송량 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 메일 발송량');
   assert.equal(meta('robots'), 'noindex,nofollow');
   await act(async () =>
     navigate('/operator/contests/private/guide?section=settings'),
   );
-  assert.equal(document.title, '운영 가이드 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 운영 가이드');
   assert.equal(meta('robots'), 'noindex,nofollow');
   assert.equal(canonical(), undefined);
   assert.equal(requests.length, 0);
@@ -250,7 +254,7 @@ test('a late public response cannot overwrite metadata after navigating to a pri
   await act(async () => navigate('/login?moveTo=secret'));
   await settle(requests[0], metadata('/contests/one'));
   assert.equal(meta('robots'), 'noindex,nofollow');
-  assert.equal(document.title, '로그인 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 로그인');
   assert.equal(canonical(), undefined);
   assert.equal(document.getElementById('zoj-structured-data'), null);
 });
@@ -258,6 +262,8 @@ test('a late public response cannot overwrite metadata after navigating to a pri
 test('contest workspace URLs remain noindex regardless of whether an account can access them', async () => {
   await mount('/contests/example/problems');
   for (const [section, title] of [
+    ['intro', '대회 개요'],
+    ['me', '내 정보'],
     ['problems', '문제집'],
     ['problems/problem-a', '문제 보기'],
     ['problems/problem-a/statement', '문제 보기'],
@@ -267,7 +273,7 @@ test('contest workspace URLs remain noindex regardless of whether an account can
   ]) {
     await act(async () => navigate(`/contests/example/${section}`));
     assert.equal(meta('robots'), 'noindex,nofollow');
-    assert.equal(document.title, `${title} | ZOJ`);
+    assert.equal(document.title, `ZOJ Contest | ${title}`);
     assert.equal(document.getElementById('zoj-structured-data'), null);
   }
   assert.equal(requests.length, 0);
@@ -338,9 +344,12 @@ test('portal aliases preserve selector, query and fragment without redirecting C
 });
 
 test('presentation keeps its contest-specific tab title while remaining private', async () => {
-  document.title = '테스트 대회 · 프레젠테이션 스코어보드 | ZOJ';
+  document.title = 'ZOJ Contest | 테스트 대회 · 프레젠테이션 스코어보드';
   await mount('/operator/contests/a/scoreboard/presentation');
-  assert.equal(document.title, '테스트 대회 · 프레젠테이션 스코어보드 | ZOJ');
+  assert.equal(
+    document.title,
+    'ZOJ Contest | 테스트 대회 · 프레젠테이션 스코어보드',
+  );
   assert.equal(meta('robots'), 'noindex,nofollow');
   assert.equal(requests.length, 0);
 });
@@ -364,7 +373,7 @@ test('foreign or sensitive canonical values never become share URLs', async () =
 
 test('SSO callback has a private title and keeps return parameters out of metadata', async () => {
   await mount('/sso/return?moveTo=%2Fcontests%2Fprivate-contest');
-  assert.equal(document.title, '통합 로그인 확인 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 통합 로그인 확인');
   assert.equal(meta('robots'), 'noindex,nofollow');
   assert.equal(canonical(), undefined);
   assert.equal(requests.length, 0);
@@ -374,7 +383,7 @@ test('SSO callback has a private title and keeps return parameters out of metada
 test('short sharing URLs show a generic non-indexed title without a contest metadata request', async () => {
   await mount('/share/shortCode01');
   assert.equal(requests.length, 0);
-  assert.equal(document.title, '대회 공유 링크 | ZOJ');
+  assert.equal(document.title, 'ZOJ Contest | 대회 공유 링크');
   assert.match(
     document.head.querySelector('meta[name="robots"]').content,
     /noindex/,

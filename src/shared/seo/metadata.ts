@@ -1,7 +1,7 @@
 import { legacyPortalUrl } from '@/shared/lib/portalLinks';
 
 export const SITE_ORIGIN = 'https://contest.zoj.kr';
-export const SITE_TITLE = '프로그래밍 대회 | ZOJ Contest';
+export const SITE_TITLE = 'ZOJ Contest';
 export const SITE_DESCRIPTION =
   'ZOJ Contest에서 진행 중인 프로그래밍 대회와 다가오는 일정, 종료된 대회 결과를 확인하세요.';
 
@@ -15,48 +15,52 @@ export type PageMetadata = {
 };
 
 const PUBLIC_PAGES: Record<string, [string, string]> = {
-  '/': [SITE_TITLE, SITE_DESCRIPTION],
+  '/': ['', SITE_DESCRIPTION],
   '/about': [
-    'ZOJ 소개 | ZOJ',
+    'ZOJ 소개',
     'ZOJ의 문제·테스트 검증, 참가자 관리, 자동 채점, 스코어보드와 결과 공개 기능을 소개합니다.',
   ],
   '/editor': [
-    'Editor 소개 | ZOJ',
+    'Editor 소개',
     'ZOJ Editor는 지문·테스트·풀이와 검수 기록을 관리하는 문제 제작 도구입니다. ZOJ 채점기 검증, 대회 문제 등록과 패키지 내보내기를 지원합니다.',
   ],
   '/contests': [
-    '대회 목록 | ZOJ',
+    '대회 목록',
     'ZOJ에서 열리는 프로그래밍 대회를 찾아보세요. 대회 소개와 주최, 진행 일정, 참가 현황 및 종료된 대회의 공개 자료를 확인할 수 있습니다.',
   ],
   '/notices': [
-    '공지사항 | ZOJ',
+    '공지사항',
     'ZOJ의 서비스 업데이트, 점검과 긴급 공지사항을 확인합니다.',
   ],
   '/judge-status': [
-    '채점 안내 | ZOJ',
+    '채점 안내',
     'ZOJ 채점 서버의 연결 상태를 확인하세요. 서버 연결 정보가 주기적으로 갱신되며, 코드 제출부터 결과 확인까지의 채점 과정도 안내합니다.',
   ],
   '/support': [
-    '대회 참가 안내 | ZOJ Contest',
+    '대회 참가 안내',
     'ZOJ 대회 참가 방법, 참가 규칙, 문제 접근과 코드 제출에 관한 도움말을 확인하세요.',
   ],
   '/support/rules': [
-    '대회 참가 규칙 | ZOJ Contest',
+    '대회 규칙',
     'ZOJ 대회 참가 유형과 접근 범위, 채점 결과와 스코어보드, 프리즈 및 종료 후 자료 공개에 관한 서비스 기준을 확인하세요.',
   ],
   '/support/help': [
-    '대회 도움말 | ZOJ Contest',
+    '대회 도움말',
     '로그인, 대회 접근, 코드 제출과 채점 결과, 스코어보드 프리즈 및 세션 만료에 관한 자주 묻는 질문과 답변을 확인하세요.',
   ],
   '/support/privacy': [
-    '개인정보처리방침 | ZOJ',
+    '개인정보처리방침',
     'Zerone Online Judge의 개인정보 처리 기준을 안내합니다. 수집 항목, 이용 목적, 보관과 파기 기준 및 개인정보 관련 문의 방법을 확인하세요.',
   ],
   '/support/contact': [
-    '대회 문의 | ZOJ Contest',
+    '대회 문의',
     '대회 개설, 참가, 제출과 채점에 관한 문의를 접수합니다. 답변은 입력한 이메일로 보내드립니다.',
   ],
 };
+
+export function contestPageTitle(section: string): string {
+  return section ? `${SITE_TITLE} | ${section}` : SITE_TITLE;
+}
 
 // Search parameters may contain account information or return URLs. Metadata
 // requests and canonical URLs are always based on the pathname alone.
@@ -94,13 +98,12 @@ export function fallbackMetadata(path: string): PageMetadata {
   const privateTitle = privatePageTitle(path);
   return {
     path,
-    title:
+    title: contestPageTitle(
       page?.[0] ??
-      (publicPath
-        ? '대회 개요 | ZOJ'
-        : privateTitle
-          ? `${privateTitle} | ZOJ`
-          : '페이지를 찾을 수 없습니다 | ZOJ'),
+        (publicPath
+          ? '대회 개요'
+          : (privateTitle ?? '페이지를 찾을 수 없습니다')),
+    ),
     description:
       page?.[1] ??
       (publicPath
@@ -119,6 +122,7 @@ export function fallbackMetadata(path: string): PageMetadata {
 const PRIVATE_PAGES: Record<string, string> = {
   '/login': '로그인',
   '/sso/return': '통합 로그인 확인',
+  '/presentation/login': '프레젠테이션 연결',
   '/editor/return': '에디터로 돌아가기',
   '/editor/account': '에디터 계정 보안',
   '/admin': '관리자 콘솔',
@@ -146,6 +150,8 @@ const OPERATOR_PAGES: Record<string, string> = {
   guide: '운영 가이드',
 };
 const CONTEST_PAGES: Record<string, string> = {
+  intro: '대회 개요',
+  me: '내 정보',
   submissions: '채점현황',
   scoreboard: '스코어보드',
   board: '대회 게시판',
@@ -230,13 +236,19 @@ export function applyPageMetadata(
   metadata: PageMetadata,
   { preserveTitle = false } = {},
 ) {
-  if (!preserveTitle) document.title = metadata.title;
+  const title =
+    metadata.path === '/'
+      ? SITE_TITLE
+      : metadata.title.startsWith(`${SITE_TITLE} | `)
+        ? metadata.title
+        : contestPageTitle(metadata.title.replace(/ \| ZOJ(?: Contest)?$/, ''));
+  if (!preserveTitle) document.title = title;
   updateMeta('name', 'description', metadata.description);
   updateMeta('name', 'robots', metadata.robots);
-  updateMeta('property', 'og:title', metadata.title);
+  updateMeta('property', 'og:title', title);
   updateMeta('property', 'og:description', metadata.description);
   updateMeta('property', 'og:type', 'website');
-  updateMeta('property', 'og:site_name', 'ZOJ');
+  updateMeta('property', 'og:site_name', SITE_TITLE);
   updateMeta('property', 'og:locale', 'ko_KR');
   const canonical = canonicalUrl(metadata.canonical);
   updateMeta('property', 'og:url', canonical);
@@ -245,7 +257,7 @@ export function applyPageMetadata(
   updateMeta('property', 'og:image:height', '630');
   updateMeta('property', 'og:image:alt', 'ZOJ · Zerone Online Judge');
   updateMeta('name', 'twitter:card', 'summary_large_image');
-  updateMeta('name', 'twitter:title', metadata.title);
+  updateMeta('name', 'twitter:title', title);
   updateMeta('name', 'twitter:description', metadata.description);
   updateMeta('name', 'twitter:image', `${SITE_ORIGIN}/og-logo.png`);
   updateMeta('name', 'twitter:image:alt', 'ZOJ · Zerone Online Judge');

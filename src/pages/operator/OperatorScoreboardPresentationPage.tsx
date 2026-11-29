@@ -35,6 +35,7 @@ import usePresentationAutoScroll from '@/components/presentation/usePresentation
 import PresentationSoundPrompt from '@/components/presentation/PresentationSoundPrompt';
 import PresentationAwardsStage from '@/components/presentation/PresentationAwardsStage';
 import { usePresentationAwards } from '@/domains/submissionScoreboard/usePresentationAwards';
+import { contestPageTitle } from '@/shared/seo/metadata';
 import './PresentationStagePage.css';
 
 function useNow(intervalMs = 250) {
@@ -365,9 +366,11 @@ export function OperatorScoreboardPresentationContent({
   });
 
   useEffect(() => {
-    if (contest?.title) {
-      document.title = `${contest.title} · 프레젠테이션 스코어보드 | ZOJ`;
-    }
+    document.title = contestPageTitle(
+      contest?.title
+        ? `${contest.title} · 프레젠테이션 스코어보드`
+        : '프레젠테이션 스코어보드',
+    );
   }, [contest?.title]);
 
   if (!contest && presentationQuery.isLoading) {

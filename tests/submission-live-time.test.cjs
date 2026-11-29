@@ -66,9 +66,6 @@ function source(relative) {
   if (relative === 'pages/operator/OperatorSubmissionsPage.tsx') {
     code += '\nmodule.exports.Table = OperatorSubmissionsTable;';
   }
-  if (relative === 'pages/admin/AdminJudgePage.tsx') {
-    code += '\nmodule.exports.Rows = SubmissionRows;';
-  }
   loaded._compile(code, filename);
   return loaded.exports;
 }
@@ -83,7 +80,6 @@ const ParticipantTable = source(
 const OperatorTable = source(
   'pages/operator/OperatorSubmissionsPage.tsx',
 ).Table;
-const AdminRows = source('pages/admin/AdminJudgePage.tsx').Rows;
 const epoch = Date.parse('2026-11-13T06:00:00Z');
 const isoAtAge = (age) => new Date(epoch - age).toISOString();
 const submission = (id, age) => ({
@@ -124,7 +120,7 @@ test('the highlight fades steadily from full strength to white during the first 
   }
 });
 
-for (const view of ['participant', 'operator', 'admin']) {
+for (const view of ['participant', 'operator']) {
   test(`${view} submissions tick without a refetch and lose their highlight after one minute`, async () => {
     const host = document.createElement('div');
     document.body.append(host);
@@ -160,24 +156,14 @@ for (const view of ['participant', 'operator', 'admin']) {
     const renderTable = () =>
       view === 'participant'
         ? h(ParticipantTable, { contestId: 'contest-one', submissions: rows })
-        : view === 'operator'
-          ? h(OperatorTable, {
-              submissions: rows,
-              problemById: new Map(),
-              retryPending: false,
-              onSelectOwner: noAction,
-              onSelectProblem: noAction,
-              onSelectSubmission: noAction,
-            })
-          : h(
-              'table',
-              null,
-              h(AdminRows, {
-                entries: rows.map((item) => ({ submission: item })),
-                selectedSubmissionId: '',
-                onSelect: noAction,
-              }),
-            );
+        : h(OperatorTable, {
+            submissions: rows,
+            problemById: new Map(),
+            retryPending: false,
+            onSelectOwner: noAction,
+            onSelectProblem: noAction,
+            onSelectSubmission: noAction,
+          });
     try {
       await act(() => root.render(h(MemoryRouter, null, renderTable())));
       await act(() => {

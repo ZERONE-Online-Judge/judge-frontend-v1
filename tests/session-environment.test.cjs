@@ -129,7 +129,6 @@ const AccessLogs = source('components/audit/AccessLogTable.tsx').default;
 const OperationalLogs = source(
   'components/audit/OperationalAuditLogTable.tsx',
 ).default;
-const AdminUsers = source('pages/admin/AdminUsersPage.tsx').default;
 async function mount(element, entry = '/') {
   host = document.createElement('div');
   document.body.append(host);
@@ -382,18 +381,4 @@ test('operational audit rows and details show the recorded browser and OS', asyn
   assert.ok(dialog.textContent.includes('접속 환경: Chrome · Windows'));
   assert.ok(dialog.textContent.includes('IP: 192.0.2.10'));
   assert.ok(dialog.textContent.includes('원본 User-Agent: Stored Chrome UA'));
-});
-
-test('administrator user detail lists actual active sessions across account scopes', async () => {
-  await mount(h(AdminUsers), '/admin/users?user=stored%40example.com');
-  const dialog = host.querySelector('[role="dialog"]');
-  assert.ok(dialog);
-  assert.ok(dialog.textContent.includes('활성 로그인 세션'));
-  assert.ok(dialog.textContent.includes('Chrome · Windows'));
-  assert.ok(dialog.textContent.includes('Safari · iOS · 모바일'));
-  assert.ok(dialog.textContent.includes('만료'));
-  assert.equal(
-    dialog.querySelectorAll('ul[aria-label="활성 로그인 세션"] li').length,
-    2,
-  );
 });

@@ -62,6 +62,7 @@ function source(relative) {
 const PageSeo = source('shared/seo/PageSeo.tsx').default;
 const { resolveSeoPath } = source('shared/seo/metadata.ts');
 const { legacyPortalUrl } = source('shared/lib/portalLinks.ts');
+const { legacyAdminUrl } = source('shared/lib/adminLinks.ts');
 let root, client, navigate;
 function Observer() {
   navigate = useNavigate();
@@ -342,6 +343,34 @@ test('portal aliases preserve selector, query and fragment without redirecting C
     '/sso/return',
   ]) {
     assert.equal(legacyPortalUrl(localPath), null);
+  }
+});
+
+test('retired service admin routes preserve their destination, filters and anchors', () => {
+  for (const [path, query, hash, destination] of [
+    ['/admin/', '', '', '/'],
+    ['/admin/judge', '', '', '/judge'],
+    [
+      '/admin/judge/',
+      '?view=submissions&page=2',
+      '#latest',
+      '/admin/judge/submissions?page=2#latest',
+    ],
+    ['/admin/judge', '?view=editor-jobs', '', '/editor/jobs'],
+    [
+      '/admin/audit-logs',
+      '?view=access&page=3',
+      '',
+      '/admin/access-logs?page=3',
+    ],
+    ['/admin/audit-logs', '?view=email', '', '/admin/mail-logs'],
+    ['/admin/notices/new', '', '', '/admin/notices/new'],
+    ['/admin/users', '?page=2', '#detail', '/admin/users?page=2#detail'],
+  ]) {
+    assert.equal(
+      legacyAdminUrl(path, query, hash),
+      'https://admin.zoj.kr' + destination,
+    );
   }
 });
 

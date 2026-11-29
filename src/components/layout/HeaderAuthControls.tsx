@@ -14,6 +14,7 @@ import type { GeneralSession } from '@/domains/identityAccess/types';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGeneralSession';
 import { formatContestMoment } from '@/shared/lib/dateTime';
+import { ADMIN_ORIGIN } from '@/shared/lib/adminLinks';
 import PasskeyDialog from '@/components/auth/PasskeyDialog';
 import AccountPasswordDialog from '@/components/auth/AccountPasswordDialog';
 import {
@@ -78,16 +79,16 @@ export default function HeaderAuthControls({
   return (
     <>
       {isServiceMaster(generalSession) ? (
-        <Link
+        <a
           aria-label={headerText.admin}
           className="header-action zoj-header__action"
-          to="/admin"
+          href={ADMIN_ORIGIN}
         >
           <HeaderIcon name="admin" />
           <span className="header-action-label zoj-header__action-label">
             {headerText.admin}
           </span>
-        </Link>
+        </a>
       ) : null}
       <HeaderNotifications />
       {ssoAccountUrl ? (

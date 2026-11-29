@@ -54,7 +54,7 @@ function RouteAccessGuard({
   access,
   children,
 }: {
-  access?: 'public' | 'admin' | 'operator';
+  access?: 'public' | 'operator';
   children: ReactNode;
 }) {
   const location = useLocation();
@@ -82,7 +82,7 @@ function RouteAccessGuard({
     Boolean(generalSession && isServiceMaster(generalSession));
 
   if (!generalSession) {
-    if (access === 'operator' && participantSession) {
+    if (participantSession) {
       return (
         <Navigate
           replace
@@ -105,27 +105,12 @@ function RouteAccessGuard({
     return (
       <Navigate
         replace
-        to={
-          access === 'operator'
-            ? participantRedirectPath(
-                location.pathname,
-                generalSession,
-                participantSession,
-              )
-            : '/'
-        }
+        to={participantRedirectPath(
+          location.pathname,
+          generalSession,
+          participantSession,
+        )}
       />
-    );
-  }
-
-  if (access === 'admin' && !isServiceMaster(generalSession)) {
-    return (
-      <section className="mx-auto w-full max-w-4xl px-6 py-14">
-        <PageNotice
-          message="서비스 관리자 권한이 필요한 페이지입니다."
-          status="error"
-        />
-      </section>
     );
   }
 

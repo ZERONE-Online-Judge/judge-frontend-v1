@@ -102,6 +102,8 @@ const mocks = {
         contest: {
           contest_id: 'contest',
           title: '권한 대회',
+          overview: '',
+          overview_format: 'text',
           start_at: '2026-09-22T00:00:00Z',
           end_at: '2026-09-22T10:00:00Z',
           freeze_at: '2026-09-22T09:00:00Z',
@@ -282,8 +284,9 @@ const mocks = {
 for (const mock of Object.values(mocks))
   if ('default' in mock) mock.__esModule = true;
 const cache = new Map();
+const sourceRoot = path.resolve(__dirname, '../src');
 function source(relative) {
-  const filename = path.resolve(__dirname, '../src', relative);
+  const filename = path.resolve(sourceRoot, relative);
   if (cache.has(filename)) return cache.get(filename).exports;
   const loaded = new Module(filename, module);
   loaded.filename = filename;
@@ -292,12 +295,16 @@ function source(relative) {
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
-    if (!id.startsWith('@/')) return native(id);
-    return source(
-      ['.ts', '.tsx']
-        .map((ext) => id.slice(2) + ext)
-        .find((file) => fs.existsSync(path.resolve(__dirname, '../src', file))),
-    );
+    const base = id.startsWith('@/')
+      ? path.resolve(sourceRoot, id.slice(2))
+      : id.startsWith('.')
+        ? path.resolve(path.dirname(filename), id)
+        : undefined;
+    const moduleFile =
+      base && ['.ts', '.tsx'].map((ext) => base + ext).find(fs.existsSync);
+    return moduleFile
+      ? source(path.relative(sourceRoot, moduleFile))
+      : native(id);
   };
   cache.set(filename, loaded);
   loaded._compile(
@@ -316,7 +323,6 @@ const SubmissionsPage = source(
   'pages/operator/OperatorSubmissionsPage.tsx',
 ).default;
 const AuditPage = source('pages/operator/OperatorAuditLogsPage.tsx').default;
-const AdminAuditPage = source('pages/admin/AdminAuditLogsPage.tsx').default;
 const HomePage = source('pages/operator/OperatorHomePage.tsx').default;
 const NoticesPage = source('pages/operator/OperatorNoticesPage.tsx').default;
 const BoardPage = source('pages/operator/OperatorBoardPage.tsx').default;
@@ -416,7 +422,9 @@ async function input(element, value) {
 
 test('submission viewers use safe filter labels and inspect source/results without fetching full teams or problems', async () => {
   await render(SubmissionsPage, '/submissions');
-  const selects = [...container.querySelectorAll('select')];
+  const selects = [
+    ...container.querySelectorAll('#operator-submission-filters select'),
+  ];
   assert.equal(selects.length, 3);
   assert.match(selects[1].textContent, /A\. 필터 문제/);
   assert.match(selects[2].textContent, /필터 팀/);
@@ -734,7 +742,7 @@ test('all submissions clears persisted filters and identifies review and preview
     },
   ];
   await render(SubmissionsPage, '/submissions');
-  await click(button('전체 제출 보기'));
+  await click(button('초기화'));
   assert.deepEqual(requests('submissions').at(-1).filters, {
     cursor: undefined,
     divisionId: undefined,
@@ -749,7 +757,7 @@ test('all submissions clears persisted filters and identifies review and preview
       '',
     );
   }
-  assert.equal(container.querySelector('select').value, '');
+  assert.equal(container.querySelector('select[aria-label="유형"]').value, '');
   assert.ok(button('미리보기 담당 / 참가자 미리보기'));
   assert.ok(button('검수 담당 / 검수자'));
   assert.match(
@@ -798,26 +806,6 @@ test('audit viewers can browse only their contest mail with filters, pagination 
   assert.equal(requests('participants').length, 0);
 });
 
-test('service masters query all mail instead of the contest-specific endpoint', async () => {
-  session = withScopes([]);
-  session.operatorSession.staff.is_service_master = true;
-  await render(AdminAuditPage, '/audit-logs');
-  await click(button('이메일 발송'));
-  assert.equal(requests('mail').at(-1).contestId, undefined);
-  assert.ok(
-    container.querySelector('input[placeholder="받는 이메일, 제목, 대회명"]'),
-  );
-  await input(
-    container.querySelector('input[placeholder="받는 이메일, 제목, 대회명"]'),
-    'missing',
-  );
-  await click(button('검색 적용'));
-  assert.match(
-    container.textContent,
-    /조건에 맞는 이메일 발송 기록이 없습니다/,
-  );
-  assert.equal(button('다음').disabled, true);
-});
 
 test('submission kind filters reset pagination and persist the selected kind', async () => {
   submissionItems = [
@@ -853,7 +841,7 @@ test('submission kind filters reset pagination and persist the selected kind', a
     const expectedRows = kind === 'participant' ? 20 : 1;
     assert.equal(container.querySelectorAll('tbody tr').length, expectedRows);
   }
-  await click(button('전체 제출 보기'));
+  await click(button('초기화'));
   assert.equal(
     requests('submissions').at(-1).filters.submissionKind,
     undefined,

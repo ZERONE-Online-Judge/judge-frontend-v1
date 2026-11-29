@@ -2,21 +2,9 @@ import { lazy, type ElementType } from 'react';
 import { routeText } from '@/data/uiText';
 import { legacyPortalRoutes } from '@/shared/lib/portalLinks';
 
-const AdminContestsPage = lazy(() => import('@/pages/admin/AdminContestsPage'));
-const AdminNoticesPage = lazy(() => import('@/pages/admin/AdminNoticesPage'));
-const AdminHomePage = lazy(() => import('@/pages/admin/AdminHomePage'));
-const AdminUsersPage = lazy(() => import('@/pages/admin/AdminUsersPage'));
-const AdminAuditLogsPage = lazy(
-  () => import('@/pages/admin/AdminAuditLogsPage'),
+const AdminRedirectPage = lazy(
+  () => import('@/pages/public/AdminRedirectPage'),
 );
-const AdminInquiriesPage = lazy(
-  () => import('@/pages/admin/AdminInquiriesPage'),
-);
-const AdminAnalyticsPage = lazy(
-  () => import('@/pages/admin/AdminAnalyticsPage'),
-);
-const AdminJudgePage = lazy(() => import('@/pages/admin/AdminJudgePage'));
-const AdminMailPage = lazy(() => import('@/pages/admin/AdminMailPage'));
 const ContestBoardPage = lazy(() => import('@/pages/contest/ContestBoardPage'));
 const ContestOverviewPage = lazy(
   () => import('@/pages/contest/ContestOverviewPage'),
@@ -95,7 +83,7 @@ const OperatorSubmissionsPage = lazy(
 );
 
 export type AppRoute = {
-  access?: 'public' | 'admin' | 'operator';
+  access?: 'public' | 'operator';
   name: string;
   path: string;
   Component: ElementType;
@@ -108,13 +96,6 @@ export const appRoutes: readonly AppRoute[] = [
     name: '대회 공유 링크',
     path: '/share/:code',
     Component: ContestSharePage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: '사용자 관리',
-    path: '/admin/users',
-    Component: AdminUsersPage,
     showInNavigation: false,
   },
   {
@@ -224,10 +205,9 @@ export const appRoutes: readonly AppRoute[] = [
     showInNavigation: false,
   },
   {
-    access: 'admin',
     name: routeText.admin,
-    path: '/admin',
-    Component: AdminHomePage,
+    path: '/admin/*',
+    Component: AdminRedirectPage,
     showInNavigation: false,
   },
   {
@@ -340,55 +320,6 @@ export const appRoutes: readonly AppRoute[] = [
     name: routeText.operatorAuditLogs,
     path: '/operator/contests/:contestId/audit-logs',
     Component: OperatorAuditLogsPage,
-    showInNavigation: false,
-  },
-  ...['/admin/notices', '/admin/notices/new'].map((path) => ({
-    access: 'admin' as const,
-    name: '서비스 공지',
-    path,
-    Component: AdminNoticesPage,
-    showInNavigation: false,
-  })),
-  {
-    access: 'admin',
-    name: routeText.adminContests,
-    path: '/admin/contests',
-    Component: AdminContestsPage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: routeText.adminJudge,
-    path: '/admin/judge',
-    Component: AdminJudgePage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: '운영 통계',
-    path: '/admin/analytics',
-    Component: AdminAnalyticsPage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: routeText.adminAuditLogs,
-    path: '/admin/audit-logs',
-    Component: AdminAuditLogsPage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: '메일 발송량',
-    path: '/admin/mail',
-    Component: AdminMailPage,
-    showInNavigation: false,
-  },
-  {
-    access: 'admin',
-    name: '문의',
-    path: '/admin/inquiries',
-    Component: AdminInquiriesPage,
     showInNavigation: false,
   },
   {

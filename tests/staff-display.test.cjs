@@ -199,6 +199,7 @@ const mocks = {
     generalSessionQueryIdentity: () => 'general',
     participantSessionQueryIdentity: () => 'participant',
     contestQueryKeys: {
+      operatorTabDashboard: (...args) => ['operator-tab-dashboard', ...args],
       notices: (...args) => ['notices', ...args],
       questions: (...args) => ['questions', ...args],
     },
@@ -243,8 +244,9 @@ const mocks = {
 for (const mock of Object.values(mocks))
   if ('default' in mock) mock.__esModule = true;
 const cache = new Map();
+const sourceRoot = path.resolve(__dirname, '../src');
 function source(relative) {
-  const filename = path.resolve(__dirname, '../src', relative);
+  const filename = path.resolve(sourceRoot, relative);
   if (cache.has(filename)) return cache.get(filename).exports;
   const loaded = new Module(filename, module);
   loaded.filename = filename;
@@ -253,12 +255,16 @@ function source(relative) {
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
-    if (!id.startsWith('@/')) return native(id);
-    return source(
-      ['.ts', '.tsx']
-        .map((ext) => id.slice(2) + ext)
-        .find((file) => fs.existsSync(path.resolve(__dirname, '../src', file))),
-    );
+    const base = id.startsWith('@/')
+      ? path.resolve(sourceRoot, id.slice(2))
+      : id.startsWith('.')
+        ? path.resolve(path.dirname(filename), id)
+        : undefined;
+    const moduleFile =
+      base && ['.ts', '.tsx'].map((ext) => base + ext).find(fs.existsSync);
+    return moduleFile
+      ? source(path.relative(sourceRoot, moduleFile))
+      : native(id);
   };
   cache.set(filename, loaded);
   loaded._compile(
@@ -314,7 +320,6 @@ test('participant source loads on expansion and is reused', async () => {
   await click(container.querySelector('button[title="제출 코드 보기"]'));
   assert.equal(requests, 1);
 });
-const AdminJudge = source('pages/admin/AdminJudgePage.tsx').default;
 test('source never shows the previous account code during a new fetch', async () => {
   client.setDefaultOptions({
     queries: { retry: false, placeholderData: (previous) => previous },
@@ -487,19 +492,4 @@ test('participant submission table displays titles only for operator tests inclu
   assert.ok(!container.textContent.includes('참가자 / 마스터'));
   assert.ok(!container.textContent.includes('모의 계정 / 마스터'));
   assert.equal(submissions[0].submitted_by_name, '손동열');
-});
-test('admin judge submission details use the same operator title and preserve mock and participant labels', async () => {
-  await render(h(AdminJudge), '/admin/judge?view=submissions');
-  for (let index = 0; index < submissionCases.length; index++) {
-    const openButtons = [...container.querySelectorAll('button')].filter(
-      (item) => item.textContent.trim() === '보기',
-    );
-    await click(openButtons[index]);
-    const dialog = container.querySelector('[role="dialog"]');
-    assert.ok(
-      dialog.textContent.includes(submissionCases[index][1]),
-      submissionCases[index][1],
-    );
-    await click(button('닫기'));
-  }
 });

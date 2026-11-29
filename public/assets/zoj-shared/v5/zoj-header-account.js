@@ -190,7 +190,7 @@ class ZojHeaderAccount extends HTMLElement {
     status.hidden = true;
     try {
       let pending;
-      const local = !this.dispatchEvent(new CustomEvent('zoj-account-logout', {
+      const local = !this.dispatchEvent(new window.CustomEvent('zoj-account-logout', {
         bubbles: true,
         cancelable: true,
         detail: { waitUntil(promise) { pending = Promise.resolve(promise); } },
@@ -202,7 +202,7 @@ class ZojHeaderAccount extends HTMLElement {
         if (!url) throw new Error('로그아웃할 수 없습니다. 잠시 후 다시 시도해 주세요.');
         const response = await fetch(url, { method: 'POST', credentials: 'include' });
         if (!response.ok) throw new Error('로그아웃하지 못했습니다. 다시 시도해 주세요.');
-        this.dispatchEvent(new Event('zoj-account-logged-out', { bubbles: true }));
+        this.dispatchEvent(new window.Event('zoj-account-logged-out', { bubbles: true }));
       }
       this.#closeMenu();
       (trigger.hidden ? link : trigger).focus({ preventScroll: true });

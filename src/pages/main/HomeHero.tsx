@@ -18,11 +18,9 @@ export default function HomeHero() {
   const { openTyping, tapSpotlight, openSnake, snakeActive } =
     usePublicEasterEggs();
   return (
-    <section
-      className="experience-container home-launch"
-      aria-labelledby="home-launch-title"
-    >
-      <div className="contest-hero">
+    <section className="home-launch" aria-labelledby="home-launch-title">
+      <div className="home-launch-aurora" aria-hidden="true" />
+      <div className="experience-container contest-hero">
         <div className="contest-hero-copy">
           <h1 id="home-launch-title">프로그래밍 대회</h1>
           <p>대회에 참가하고 코드 제출부터 실시간 순위까지 확인하세요.</p>
@@ -30,7 +28,9 @@ export default function HomeHero() {
             <Link to="/contests">
               대회 목록 <InterfaceIcon name="arrowRight" size={17} />
             </Link>
-            <Link to="/contests?view=mine">내 대회</Link>
+            <Link to="/contests?view=mine">
+              내 대회 <InterfaceIcon name="arrowRight" size={17} />
+            </Link>
           </div>
         </div>
         <div className="contest-hero-art">

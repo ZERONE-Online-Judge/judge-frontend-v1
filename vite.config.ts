@@ -3,6 +3,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, URL } from 'node:url';
 
 const repository = fileURLToPath(new URL('.', import.meta.url));
@@ -74,9 +75,13 @@ export default defineConfig(({ command, mode }) => {
     throw new Error('VITE_ZOJ_SSO_ORIGIN must be an HTTP(S) origin');
   }
   const commit = command === 'build' ? revision() : null;
+  const configuredVersion =
+    commit && ssoUrl
+      ? `${commit}-sso-${createHash('sha256').update(ssoUrl.origin).digest('hex').slice(0, 12)}`
+      : commit;
   const version =
     command === 'build'
-      ? (process.env.ZOJ_FRONTEND_VERSION?.trim() ?? commit)
+      ? (process.env.ZOJ_FRONTEND_VERSION?.trim() ?? configuredVersion)
       : '';
   if (
     command === 'build' &&

@@ -48,6 +48,14 @@ ZOJ SSO를 연결하려면 `VITE_ZOJ_SSO_ORIGIN`에 통합 로그인 사이트�
 오리진을 지정합니다. 대회 API의 SSO 설정과 함께 적용합니다. 로컬에서는
 `ZOJ_DEV_API_TARGET`으로 개발 API의 주소를 지정할 수 있습니다.
 
+운영 전환은 먼저 SSO에 `contest` 오리진을 등록하고 Contest API의
+`POST /api/auth/general/sso` 연결을 확인합니다. 그 뒤 GitHub Actions의
+`production` 환경 변수 `VITE_ZOJ_SSO_ORIGIN`을 `https://sso.zoj.kr`로
+설정합니다. `Frontend CI/CD`를 `main`에서 실행할 때 `deploy`를 선택하면
+같은 소스에서도 설정을 반영해 새 정적 빌드를 배포합니다. 변수 값이 비어
+있으면 기존 로그인 화면을 사용합니다. 프레젠테이션 전용 로그인은
+`/presentation/login`과 `/login?reason=presentation`을 이용합니다.
+
 ## 빌드
 
 ```bash
@@ -69,10 +77,12 @@ npm run preview
 
 빌드 시 `VITE_FRONTEND_VERSION`과 `zoj-frontend-version` HTML meta에 Git
 HEAD SHA를 넣고, `/version.json`에 같은 `version`과 `schemaVersion: 1`,
-`revision`, `builtAt`, `entry`를 기록합니다. 같은 커밋에서 설정만 바꿔
-재배포하거나 Git 정보 없이 빌드할 때는 `ZOJ_FRONTEND_VERSION`을 별도의
-버전 ID로 지정합니다. 허용 형식은 영문·숫자로 시작하는 최대 128자의
-영문·숫자·점·밑줄·하이픈입니다. 개발 서버에서는 버전 감지를 끕니다.
+`revision`, `builtAt`, `entry`를 기록합니다. SSO가 설정된 빌드는 같은
+커밋에서 로그인 방식이 바뀐 것도 감지하도록 오리진에서 계산한 접미사를
+버전에 붙입니다. 다른 설정만 바꾸거나 Git 정보 없이 빌드할 때는
+`ZOJ_FRONTEND_VERSION`을 별도의 버전 ID로 지정합니다. 허용 형식은 영문·
+숫자로 시작하는 최대 128자의 영문·숫자·점·밑줄·하이픈입니다. 개발
+서버에서는 버전 감지를 끕니다.
 클라이언트는 `/version.json`에 매번 다른 쿼리와 `cache: 'no-store'`를
 사용해 조회합니다. 이 파일은 기존 정적 파일 경로에서 제공되므로 API나
 nginx 배포 없이 프론트 배포만으로 버전 확인이 가능합니다.

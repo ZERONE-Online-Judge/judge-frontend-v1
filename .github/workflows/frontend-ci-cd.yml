@@ -28,6 +28,11 @@ on:
       - "deploy/deploy-static.sh"
       - ".github/workflows/frontend-ci-cd.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the main branch to production
+        type: boolean
+        default: false
 
 concurrency:
   group: frontend-${{ github.ref }}
@@ -58,10 +63,15 @@ jobs:
     name: Deploy Frontend
     needs: build
     runs-on: [self-hosted, zoj-prod, frontend]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy))
     environment: production
     steps:
       - name: Deploy on server
+        env:
+          VITE_ZOJ_SSO_ORIGIN: ${{ vars.VITE_ZOJ_SSO_ORIGIN }}
         run: |
           cd ~/zerone-online-judge/frontend
           exec 9>../service-backup-deploy.lock

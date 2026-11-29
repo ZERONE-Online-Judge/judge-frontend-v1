@@ -1,4 +1,5 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
+import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHeading';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
 import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import { useState } from 'react';
@@ -14,7 +15,6 @@ import {
   ExperienceReveal,
 } from '@/components/common/PublicExperience';
 import './PublicExperience.css';
-import './SupportGuidePage.css';
 import { createPublicContactInquiry } from '@/domains/serviceCommunication/api';
 import {
   operatorGuideSteps,
@@ -92,15 +92,12 @@ export default function SupportGuidePage() {
 
   return (
     <div className="public-experience support-experience">
-      <header className="contest-support-header">
-        <div className="experience-container">
-          <h1>대회 지원</h1>
-          <p>
-            참가 방법과 규칙을 확인하고 대회 이용에 관한 질문을 남길 수
-            있습니다.
-          </p>
-        </div>
-      </header>
+      <div className="experience-container contest-public-page-content">
+        <ContestPublicPageHeading
+          title="대회 지원"
+          description="참가 방법과 규칙을 확인하고 대회 이용에 관한 질문을 남길 수 있습니다."
+        />
+      </div>
 
       <div className="support-navigation">
         <div className="experience-container">

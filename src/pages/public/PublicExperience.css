@@ -699,10 +699,6 @@
   font-size: 35px;
   font-style: normal;
 }
-.support-navigation {
-  background: #fff;
-  padding-block: 22px 0;
-}
 .support-navigation [role='tablist'] {
   display: inline-flex;
   flex-wrap: wrap;

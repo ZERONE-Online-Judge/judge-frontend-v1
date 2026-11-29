@@ -100,18 +100,20 @@
 .zoj-product .contest-directory {
   background: #fff;
 }
-.zoj-product .contest-directory .directory-content {
+.zoj-product .contest-public-page-content {
   padding-top: 40px;
+}
+.zoj-product .contest-directory .directory-content {
   padding-bottom: 64px;
 }
-.zoj-product .directory-intro {
+.zoj-product .contest-public-page-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 32px;
 }
-.zoj-product .directory-intro h1 {
+.zoj-product .contest-public-page-heading h1 {
   margin: 10px 0 12px;
   color: #1d2433;
   font-size: clamp(28px, 3vw, 36px);
@@ -119,7 +121,7 @@
   line-height: 1.2;
   letter-spacing: -0.045em;
 }
-.zoj-product .directory-intro > div > p:last-child {
+.zoj-product .contest-public-page-heading > div > p:last-child {
   margin: 0;
   color: var(--product-quiet);
   font-size: 14px;
@@ -191,15 +193,17 @@
   box-shadow: none;
 }
 @media (max-width: 767px) {
-  .zoj-product .contest-directory .directory-content {
+  .zoj-product .contest-public-page-content {
     padding-top: 30px;
+  }
+  .zoj-product .contest-directory .directory-content {
     padding-bottom: 40px;
   }
-  .zoj-product .directory-intro {
+  .zoj-product .contest-public-page-heading {
     align-items: start;
     margin-bottom: 24px;
   }
-  .zoj-product .directory-intro > div > p:last-child {
+  .zoj-product .contest-public-page-heading > div > p:last-child {
     font-size: 13px;
     max-width: 240px;
   }

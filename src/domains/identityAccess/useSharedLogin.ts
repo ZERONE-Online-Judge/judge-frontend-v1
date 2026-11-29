@@ -6,7 +6,7 @@ import { mapGeneralSession } from './sessionStorage';
 import { useSessionStore } from './sessionStore';
 import type { GeneralSessionApi } from './types';
 
-// Restore on arrival/focus. Anonymous visitors do not continuously poll auth.
+// Restore on arrival, focus, and changes in the account setup modal.
 export function useSharedLogin(enabled = true) {
   const client = useQueryClient();
   const setSession = useSessionStore((s) => s.setGeneralSession);
@@ -85,18 +85,32 @@ export function useSharedLogin(enabled = true) {
         if (enrollmentRefresh) void restore();
       }
     }
-    function handleEnrolled() {
+    function refreshAfterEnrollmentChange() {
       enrollmentRefresh = true;
       void restore();
     }
     void restore();
     window.addEventListener('focus', restore);
-    window.addEventListener('zoj:handle-enrolled', handleEnrolled);
+    window.addEventListener(
+      'zoj:handle-enrolled',
+      refreshAfterEnrollmentChange,
+    );
+    window.addEventListener(
+      'zoj:handle-session-ended',
+      refreshAfterEnrollmentChange,
+    );
     document.addEventListener('visibilitychange', restore);
     return () => {
       active = false;
       window.removeEventListener('focus', restore);
-      window.removeEventListener('zoj:handle-enrolled', handleEnrolled);
+      window.removeEventListener(
+        'zoj:handle-enrolled',
+        refreshAfterEnrollmentChange,
+      );
+      window.removeEventListener(
+        'zoj:handle-session-ended',
+        refreshAfterEnrollmentChange,
+      );
       document.removeEventListener('visibilitychange', restore);
     };
   }, [client, enabled, setSession]);

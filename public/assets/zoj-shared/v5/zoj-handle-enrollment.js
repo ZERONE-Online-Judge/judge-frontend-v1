@@ -94,13 +94,15 @@ class ZojHandleEnrollment extends HTMLElement {
     const dialog = document.createElement('dialog');
     dialog.className = 'zoj-handle-enrollment';
     dialog.setAttribute('aria-label', 'ZOJ 아이디 등록');
+    dialog.setAttribute('closedby', 'none');
     dialog.addEventListener('cancel', (event) => event.preventDefault());
     const frame = document.createElement('iframe');
     frame.title = 'ZOJ 아이디 등록 양식';
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation');
     const url = new URL('/register-id', origin);
     url.searchParams.set('client', client);
-    url.searchParams.set('next', location.pathname + location.search + location.hash);
+    const { pathname, search, hash } = window.location;
+    url.searchParams.set('next', pathname + search + hash);
     url.searchParams.set('embed', '1');
     frame.src = url.href;
     dialog.append(frame);

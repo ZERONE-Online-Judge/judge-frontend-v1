@@ -141,4 +141,21 @@ test('Enrollment refresh replaces a stale restore without clearing the active ac
   await close();
 });
 
+test('An ended enrollment session clears the service account', async () => {
+  const existing = session('member@example.com', 'current');
+  reset(existing);
+  handler = async () => existing;
+  const close = await mount();
+  handler = async () => {
+    throw { status: 401 };
+  };
+  await act(async () => {
+    window.dispatchEvent(new window.Event('zoj:handle-session-ended'));
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(state.generalSession, null);
+  assert.equal(clears, 1);
+  await close();
+});
+
 after(() => dom.window.close());

@@ -23,6 +23,7 @@ import { getParticipantPreview } from '@/domains/teamParticipation/api';
 import { contestLoginPath } from '@/shared/lib/loginRedirect';
 
 const navItems: HeaderNavItem[] = [
+  { key: 'contest-home', label: 'ZOJ Contest', to: '/', end: true },
   ...navigationRoutes.map(({ name, path, navigationBadge }) => ({
     end: path === '/contests',
     key: path,
@@ -30,12 +31,6 @@ const navItems: HeaderNavItem[] = [
     badge: navigationBadge,
     to: path,
   })),
-  {
-    key: 'editor-shortcut',
-    label: '에디터 바로가기',
-    to: 'https://editor.zoj.kr',
-    external: true,
-  },
 ];
 
 export default function Header() {
@@ -113,7 +108,7 @@ export default function Header() {
           }
         />
       }
-      ariaLabel="Main navigation"
+      ariaLabel="대회 탐색"
       contestHome={contestHome}
       navItems={navItems}
     />

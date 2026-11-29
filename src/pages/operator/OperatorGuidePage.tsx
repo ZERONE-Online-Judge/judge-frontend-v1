@@ -16,6 +16,7 @@ import {
 } from '@/data/operatorGuideContent';
 import { hasContestPermission } from '@/domains/identityAccess/permissions';
 import type { StaffSession } from '@/domains/identityAccess/types';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import './OperatorGuidePage.css';
 
 const articleCount = operatorGuideCategories.reduce(
@@ -406,9 +407,9 @@ function GuideContent({
               공유하세요.
             </p>
           </div>
-          <Link to="/support/contact">
+          <a href={`${PORTAL_ORIGIN}/support/contact/`}>
             고객지원 <GuideIcon kind="arrow" />
-          </Link>
+          </a>
         </footer>
       </div>
     </PageLayout>

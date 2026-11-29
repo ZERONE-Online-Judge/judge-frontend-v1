@@ -1,7 +1,7 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ExperienceArrow,
   ExperienceReveal,
@@ -15,20 +15,25 @@ import {
   getPublicContests,
 } from '@/domains/contestAdministration/api';
 import { contestAccessPhase } from '@/domains/contestAdministration/logic';
-import { toContestCardData } from '@/domains/contestAdministration/presentation';
+import {
+  contestDirectoryPhase,
+  sortContestsForDirectory,
+  toContestCardData,
+  type ContestDirectoryPhase,
+} from '@/domains/contestAdministration/presentation';
 import type { Contest } from '@/domains/contestAdministration/types';
 import { isServiceMaster } from '@/domains/identityAccess/permissions';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGeneralSession';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 
 type ContestFilter = 'all' | 'mine';
-type ContestSectionKey = 'running' | 'upcoming' | 'ended';
 
 type ContestSection = {
   contests: Contest[];
   description: string;
-  key: ContestSectionKey;
+  key: ContestDirectoryPhase;
   title: string;
 };
 
@@ -50,42 +55,19 @@ const contestSections: Omit<ContestSection, 'contests'>[] = [
   },
 ];
 
-function sectionKeyForContest(contest: Contest): ContestSectionKey {
-  const phase = contestAccessPhase(contest);
-  if (phase === 'running') return 'running';
-  if (phase === 'ended') return 'ended';
-  return 'upcoming';
-}
-
-function contestSortDate(contest: Contest) {
-  const sectionKey = sectionKeyForContest(contest);
-  const value = sectionKey === 'ended' ? contest.end_at : contest.start_at;
-  const timestamp = new Date(value).getTime();
-  return Number.isFinite(timestamp) ? timestamp : 0;
-}
-
-function sortContestsByRecentDate(contests: Contest[]) {
-  return [...contests].sort((a, b) => {
-    if (
-      sectionKeyForContest(a) === 'upcoming' &&
-      sectionKeyForContest(b) === 'upcoming'
-    ) {
-      const aTbd = contestAccessPhase(a) === 'schedule_tbd';
-      const bTbd = contestAccessPhase(b) === 'schedule_tbd';
-      return (
-        Number(aTbd) - Number(bTbd) || contestSortDate(a) - contestSortDate(b)
-      );
-    }
-    return contestSortDate(b) - contestSortDate(a);
-  });
-}
-
 export default function ContestsPage() {
-  const [filter, setFilter] = useState<ContestFilter>('all');
+  const [params, setParams] = useSearchParams();
+  const filter: ContestFilter = params.get('view') === 'mine' ? 'mine' : 'all';
+  const requestedPhase = params.get('phase');
+  const phaseFilter =
+    contestSections.find(({ key }) => key === requestedPhase)?.key ?? 'all';
   const [search, setSearch] = useState('');
-  const [phaseFilter, setPhaseFilter] = useState<ContestSectionKey | 'all'>(
-    'all',
-  );
+  function setFilterParam(key: 'view' | 'phase', value: string) {
+    const next = new URLSearchParams(params);
+    if (value === 'all') next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
   const isDocumentVisible = useDocumentVisibility();
   useRefreshGeneralSession();
   const generalSession = useSessionStore((state) => state.generalSession);
@@ -121,7 +103,7 @@ export default function ContestsPage() {
   for (const contest of operatorContests) {
     contestById.set(contest.contest_id, contest);
   }
-  const contests = sortContestsByRecentDate([...contestById.values()]);
+  const contests = [...contestById.values()];
   const participantContestIds = new Set(
     generalSession?.participantContests.map(
       (item) => item.contest.contest_id,
@@ -155,7 +137,7 @@ export default function ContestsPage() {
     contestSections.map((section) => [
       section.key,
       searchedContests.filter(
-        (contest) => sectionKeyForContest(contest) === section.key,
+        (contest) => contestDirectoryPhase(contest) === section.key,
       ).length,
     ]),
   );
@@ -163,9 +145,9 @@ export default function ContestsPage() {
     .filter((section) => phaseFilter === 'all' || phaseFilter === section.key)
     .map((section) => ({
       ...section,
-      contests: sortContestsByRecentDate(
+      contests: sortContestsForDirectory(
         searchedContests.filter(
-          (contest) => sectionKeyForContest(contest) === section.key,
+          (contest) => contestDirectoryPhase(contest) === section.key,
         ),
       ),
     }));
@@ -181,7 +163,7 @@ export default function ContestsPage() {
   const showSignIn = filter === 'mine' && !generalSession;
   function clearFilters() {
     setSearch('');
-    setPhaseFilter('all');
+    setFilterParam('phase', 'all');
   }
 
   return (
@@ -210,7 +192,7 @@ export default function ContestsPage() {
             ].map(([value, label]) => (
               <button
                 aria-pressed={filter === value}
-                onClick={() => setFilter(value as ContestFilter)}
+                onClick={() => setFilterParam('view', value)}
                 type="button"
                 key={value}
               >
@@ -265,7 +247,7 @@ export default function ContestsPage() {
           ].map(([value, label]) => (
             <button
               aria-pressed={phaseFilter === value}
-              onClick={() => setPhaseFilter(value as ContestSectionKey | 'all')}
+              onClick={() => setFilterParam('phase', value)}
               key={value}
               type="button"
             >
@@ -320,7 +302,9 @@ export default function ContestsPage() {
             </p>
             <Link
               className="experience-button is-dark"
-              to="/login?moveTo=%2Fcontests"
+              to={`/login?${new URLSearchParams({
+                moveTo: `/contests?${params}`,
+              })}`}
             >
               로그인하기 <ExperienceArrow />
             </Link>
@@ -420,7 +404,7 @@ export default function ContestsPage() {
                 ) : filter === 'mine' ? (
                   <button
                     className="experience-text-link"
-                    onClick={() => setFilter('all')}
+                    onClick={() => setFilterParam('view', 'all')}
                     type="button"
                   >
                     전체 대회 둘러보기 <ExperienceArrow />
@@ -442,9 +426,12 @@ export default function ContestsPage() {
                 있습니다.
               </p>
             </div>
-            <Link className="experience-button is-dark" to="/support">
+            <a
+              className="experience-button is-dark"
+              href={`${PORTAL_ORIGIN}/support/guide/`}
+            >
               참가 방법 알아보기 <ExperienceArrow />
-            </Link>
+            </a>
           </ExperienceReveal>
         </div>
       </section>

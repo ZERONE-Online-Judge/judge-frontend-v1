@@ -101,7 +101,7 @@ export default defineConfig(({ command, mode }) => {
     },
     server: {
       proxy: {
-        '/api': 'https://zoj.kr',
+        '/api': 'https://contest.zoj.kr',
       },
     },
     plugins: [react(), tailwindcss(), frontendVersion(version ?? '', commit)],

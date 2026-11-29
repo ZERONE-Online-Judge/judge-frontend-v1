@@ -319,20 +319,6 @@ html:has(.site-header) {
   flex-shrink: 0;
   font-size: 9px;
 }
-.site-desktop-nav .site-nav-shortcut,
-.site-menu-drawer .site-mobile-nav .site-nav-shortcut {
-  color: #737488;
-}
-.site-header .site-desktop-nav .site-nav-shortcut,
-.site-menu-drawer .site-mobile-nav .site-nav-shortcut {
-  font-size: 12px;
-}
-.site-desktop-nav .site-nav-shortcut {
-  margin-inline-start: 8px;
-}
-.site-menu-drawer .site-mobile-nav .site-nav-shortcut {
-  margin-block-start: 8px;
-}
 @keyframes site-menu-slide-in {
   from {
     transform: translateX(-100%);

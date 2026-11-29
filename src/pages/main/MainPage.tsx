@@ -1,48 +1,172 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { useSessionStore } from '@/domains/identityAccess/sessionStore';
-import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import HomeHero from './HomeHero';
-import {
-  ExperienceArrow,
-  ExperienceReveal,
-} from '@/components/common/PublicExperience';
-import ContestListItem from '@/components/ui/ContestListItem';
+import { ExperienceArrow } from '@/components/common/PublicExperience';
 import { getPublicContests } from '@/domains/contestAdministration/api';
 import { contestAccessPhase } from '@/domains/contestAdministration/logic';
-import { toContestCardData } from '@/domains/contestAdministration/presentation';
-import { getPublicServiceNotices } from '@/domains/serviceCommunication/api';
+import {
+  contestDirectoryPhase,
+  sortContestsForDirectory,
+  type ContestDirectoryPhase,
+} from '@/domains/contestAdministration/presentation';
+import type { Contest } from '@/domains/contestAdministration/types';
+import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
+import { useSessionStore } from '@/domains/identityAccess/sessionStore';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
-import '@/pages/public/ContestsPage.css';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import '@/pages/public/PublicExperience.css';
 import './MainPage.css';
 
-const shortcuts = [
+const phases = [
   {
-    number: '01',
-    title: '서비스 소개',
-    description: 'ZOJ의 기능과 운영 이력입니다.',
-    to: '/about',
-    label: 'ZOJ 소개',
-    symbol: 'asterisk',
+    key: 'running',
+    title: '진행 중',
+    spotlight: '진행 중인 대회',
+    empty: '진행 중인 대회가 없습니다.',
   },
   {
-    number: '02',
-    title: '참가 안내',
-    description: '로그인, 문제 제출, 결과 확인 방법입니다.',
-    to: '/support',
-    label: '참가 방법',
-    symbol: 'arrowUpRight',
+    key: 'upcoming',
+    title: '다가오는 대회',
+    spotlight: '다음 대회',
+    empty: '공개된 예정 대회가 없습니다.',
   },
   {
-    number: '03',
-    title: '채점 안내',
-    description: '채점 서버 상태와 판정 기준을 확인합니다.',
-    to: '/judge-status',
-    label: '채점 안내',
-    symbol: 'code',
+    key: 'ended',
+    title: '종료된 대회',
+    spotlight: '최근 종료 대회',
+    empty: '공개된 종료 대회가 없습니다.',
   },
-] as const;
+] as const satisfies readonly {
+  key: ContestDirectoryPhase;
+  title: string;
+  spotlight: string;
+  empty: string;
+}[];
+
+type HomeContestPhase = (typeof phases)[number] & { contests: Contest[] };
+
+const timeFormatter = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+function contestPath(contest: Contest) {
+  return `/contests/${encodeURIComponent(contest.contest_id)}`;
+}
+
+function ContestSchedule({
+  contest,
+  phase,
+}: {
+  contest: Contest;
+  phase: ContestDirectoryPhase;
+}) {
+  const value = phase === 'upcoming' ? contest.start_at : contest.end_at;
+  if (
+    contestAccessPhase(contest) === 'schedule_tbd' ||
+    !Number.isFinite(Date.parse(value))
+  ) {
+    return <span>일정 미정</span>;
+  }
+  return (
+    <span>
+      <time dateTime={value}>{timeFormatter.format(new Date(value))}</time>{' '}
+      {phase === 'upcoming' ? '시작' : '종료'}
+    </span>
+  );
+}
+
+function ContestSpotlight({
+  section,
+  pending,
+  failed,
+}: {
+  section?: HomeContestPhase;
+  pending: boolean;
+  failed: boolean;
+}) {
+  const contest = section?.contests[0];
+  return (
+    <div className="contest-home-spotlight">
+      <div className="contest-home-spotlight-label">
+        <span className={`contest-home-dot is-${section?.key ?? 'empty'}`} />
+        <span>{section?.spotlight ?? '대회 일정'}</span>
+      </div>
+      {section && contest ? (
+        <>
+          <h2>{contest.title}</h2>
+          {contest.organization_name ? (
+            <p>{contest.organization_name}</p>
+          ) : null}
+          <div className="contest-home-spotlight-meta">
+            <div>
+              <InterfaceIcon name="clock" />
+              <ContestSchedule contest={contest} phase={section.key} />
+            </div>
+            <Link
+              to={contestPath(contest)}
+              className="contest-home-spotlight-link"
+            >
+              대회 보기 <ExperienceArrow />
+            </Link>
+          </div>
+        </>
+      ) : (
+        <p className="contest-home-spotlight-empty" role="status">
+          {pending
+            ? '대회 일정을 불러오는 중입니다.'
+            : failed
+              ? '대회 일정을 불러오지 못했습니다.'
+              : '공개된 대회가 없습니다.'}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ContestPhasePreview({ phase }: { phase: HomeContestPhase }) {
+  return (
+    <section className="contest-home-phase" aria-label={phase.title}>
+      <div className="contest-home-phase-heading">
+        <span
+          className={`contest-home-dot is-${phase.key}`}
+          aria-hidden="true"
+        />
+        <h3>{phase.title}</h3>
+        <span>{phase.contests.length}</span>
+      </div>
+      {phase.contests.length ? (
+        <ul>
+          {phase.contests.slice(0, 2).map((contest) => (
+            <li key={contest.contest_id}>
+              <Link to={contestPath(contest)}>
+                <div>
+                  <strong>{contest.title}</strong>
+                  <ContestSchedule contest={contest} phase={phase.key} />
+                </div>
+                <ExperienceArrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="contest-home-phase-empty">{phase.empty}</p>
+      )}
+      <Link
+        className="contest-home-phase-link"
+        to={`/contests?phase=${phase.key}`}
+        aria-label={`${phase.title} 전체 보기`}
+      >
+        전체 보기 <ExperienceArrow />
+      </Link>
+    </section>
+  );
+}
 
 export default function MainPage() {
   const visible = useDocumentVisibility();
@@ -51,84 +175,64 @@ export default function MainPage() {
       state.generalSession?.accessToken ??
       state.participantSession?.accessToken,
   );
-  const noticesQuery = useQuery({
-    queryKey: ['public-service-notices'],
-    queryFn: getPublicServiceNotices,
-    refetchInterval: visible ? 15_000 : false,
-    refetchIntervalInBackground: false,
-  });
   const contestsQuery = useQuery({
     queryKey: ['public-contests', tokenQueryIdentity(directoryToken)],
     queryFn: () => getPublicContests(directoryToken),
     refetchInterval: visible ? 15_000 : false,
     refetchIntervalInBackground: false,
   });
-  const notices = [...(noticesQuery.data ?? [])]
-    .sort(
-      (a, b) =>
-        Number(b.emergency) - Number(a.emergency) ||
-        new Date(b.published_at).getTime() - new Date(a.published_at).getTime(),
-    )
-    .slice(0, 5);
-  const phaseOrder = { running: 0, before: 1, schedule_tbd: 2, ended: 3 };
-  const contests = [...(contestsQuery.data ?? [])]
-    .sort((a, b) => {
-      const aPhase = contestAccessPhase(a),
-        bPhase = contestAccessPhase(b);
-      return (
-        phaseOrder[aPhase] - phaseOrder[bPhase] ||
-        (aPhase === 'before'
-          ? new Date(a.start_at).getTime() - new Date(b.start_at).getTime()
-          : new Date(b.start_at).getTime() - new Date(a.start_at).getTime())
-      );
-    })
-    .slice(0, 4);
+  const contests = contestsQuery.data ?? [];
+  const sections = phases.map((phase) => ({
+    ...phase,
+    contests: sortContestsForDirectory(
+      contests.filter(
+        (contest) => contestDirectoryPhase(contest) === phase.key,
+      ),
+    ),
+  }));
   return (
-    <div className="public-experience contest-directory home-experience">
-      <HomeHero />
+    <div className="public-experience home-experience">
       <section
-        className="experience-container home-explore"
-        id="home-explore"
-        aria-label="ZOJ 둘러보기"
+        className="contest-home-hero"
+        aria-labelledby="contest-home-title"
       >
-        <ExperienceReveal className="home-shortcuts">
-          {shortcuts.map((item) => (
-            <Link key={item.to} to={item.to}>
-              <div>
-                <span>
-                  {item.number} / {item.label}
-                </span>
-                <i aria-hidden="true">
-                  <InterfaceIcon name={item.symbol} />
-                </i>
-              </div>
-              <h2>{item.title}</h2>
-              <p>{item.description}</p>
-              <span className="home-shortcut-arrow">
-                <ExperienceArrow />
-              </span>
-            </Link>
-          ))}
-        </ExperienceReveal>
-      </section>
-      <section className="experience-container experience-section home-contests">
-        <div className="experience-section-heading">
-          <div>
-            <p className="experience-eyebrow">CONTESTS</p>
-            <h2>대회 목록</h2>
+        <div className="experience-container contest-home-hero-grid">
+          <div className="contest-home-hero-copy">
+            <p className="experience-eyebrow">ZOJ CONTEST</p>
+            <h1 id="contest-home-title">프로그래밍 대회</h1>
+            <p className="contest-home-lead">
+              진행 중인 대회에 참가하고, 다가오는 일정과 지난 대회 결과를
+              확인하세요.
+            </p>
+            <div className="contest-home-actions">
+              <Link className="experience-button is-dark" to="/contests">
+                대회 목록 <ExperienceArrow />
+              </Link>
+              <Link className="experience-text-link" to="/contests?view=mine">
+                내 대회 <InterfaceIcon name="arrowUpRight" />
+              </Link>
+            </div>
           </div>
+          <ContestSpotlight
+            section={sections.find(({ contests }) => contests.length > 0)}
+            pending={contestsQuery.isPending}
+            failed={contestsQuery.isError}
+          />
+        </div>
+      </section>
+      <section
+        className="experience-container contest-home-directory"
+        aria-labelledby="contest-home-directory-title"
+      >
+        <div className="contest-home-heading">
+          <h2 id="contest-home-directory-title">대회 일정과 결과</h2>
           <Link className="experience-text-link" to="/contests">
             전체 대회 보기 <ExperienceArrow />
           </Link>
         </div>
-        {contestsQuery.isPending ? (
-          <p className="home-feed-message" role="status">
-            대회 일정을 불러오는 중입니다.
-          </p>
-        ) : null}
         {contestsQuery.isError ? (
           <div className="home-feed-message is-error" role="alert">
-            <p>대회 정보를 불러오지 못했습니다.</p>
+            <p>대회 정보를 갱신하지 못했습니다.</p>
             <button
               type="button"
               disabled={contestsQuery.isFetching}
@@ -138,106 +242,20 @@ export default function MainPage() {
             </button>
           </div>
         ) : null}
-        {contests.length ? (
-          <ul className="home-contest-list">
-            {contests.map((contest) => {
-              const phase = contestAccessPhase(contest);
-              return (
-                <ContestListItem
-                  key={contest.contest_id}
-                  {...toContestCardData(contest)}
-                  directoryMeta={{
-                    phase:
-                      phase === 'running'
-                        ? 'running'
-                        : phase === 'ended'
-                          ? 'ended'
-                          : 'upcoming',
-                    startAt: contest.start_at,
-                    endAt: contest.end_at,
-                    scheduleTbd: phase === 'schedule_tbd',
-                  }}
-                />
-              );
-            })}
-          </ul>
-        ) : !contestsQuery.isPending && !contestsQuery.isError ? (
-          <div className="home-feed-message">
-            <span aria-hidden="true">
-              <InterfaceIcon name="asterisk" />
-            </span>
-            <h3>공개된 대회가 없습니다.</h3>
-            <p>공개된 대회는 이 목록에 표시됩니다.</p>
+        {contestsQuery.data ? (
+          <div className="contest-home-phase-grid">
+            {sections.map((phase) => (
+              <ContestPhasePreview key={phase.key} phase={phase} />
+            ))}
           </div>
         ) : null}
-      </section>
-      <section
-        className="experience-soft-section"
-        aria-labelledby="home-notice-heading"
-      >
-        <div className="experience-container experience-section home-news">
-          <div className="home-news-heading">
-            <div>
-              <h2 id="home-notice-heading">공지사항</h2>
-              <p>서비스 업데이트와 점검 안내</p>
-            </div>
-            <Link to="/notices" className="experience-text-link">
-              전체 보기 <ExperienceArrow />
-            </Link>
-          </div>
-          <div>
-            {noticesQuery.isPending ? (
-              <p className="home-feed-message" role="status">
-                공지사항을 불러오는 중입니다.
-              </p>
-            ) : null}
-            {noticesQuery.isError ? (
-              <div className="home-feed-message is-error" role="alert">
-                <p>공지사항을 불러오지 못했습니다.</p>
-                <button
-                  type="button"
-                  disabled={noticesQuery.isFetching}
-                  onClick={() => void noticesQuery.refetch()}
-                >
-                  다시 확인하기 <InterfaceIcon name="refresh" />
-                </button>
-              </div>
-            ) : null}
-            {notices.length ? (
-              <ul className="home-notice-list">
-                {notices.map((notice) => (
-                  <li key={notice.service_notice_id}>
-                    <Link
-                      to={`/notices/${encodeURIComponent(notice.service_notice_id)}`}
-                    >
-                      <span
-                        className={`home-notice-badge ${notice.emergency ? 'is-emergency' : ''}`}
-                      >
-                        {notice.emergency ? '긴급' : '공지'}
-                      </span>
-                      <h3>{notice.title}</h3>
-                      <time dateTime={notice.published_at}>
-                        {new Intl.DateTimeFormat('ko-KR', {
-                          year: 'numeric',
-                          month: '2-digit',
-                          day: '2-digit',
-                        }).format(new Date(notice.published_at))}
-                      </time>
-                      <ExperienceArrow />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : !noticesQuery.isPending && !noticesQuery.isError ? (
-              <div className="home-feed-message">
-                <h3>등록된 공지사항이 없습니다.</h3>
-                <p>이용 방법은 지원 안내에서 확인할 수 있습니다.</p>
-                <Link to="/support" className="experience-text-link">
-                  지원 안내 <ExperienceArrow />
-                </Link>
-              </div>
-            ) : null}
-          </div>
+        <div className="contest-home-utility">
+          <a
+            className="experience-text-link"
+            href={`${PORTAL_ORIGIN}/support/guide/`}
+          >
+            대회 참가 방법 <ExperienceArrow />
+          </a>
         </div>
       </section>
     </div>

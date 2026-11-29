@@ -261,8 +261,12 @@ test('contest header uses the default entry, shows timing, and restores site lin
     assert.equal(siteNav.hasAttribute('inert'), false);
     assert.equal(menuButton().hasAttribute('inert'), false);
     assert.equal(
-      siteNav.querySelector('a[href="https://editor.zoj.kr"]').textContent,
-      '에디터 바로가기(새 탭)',
+      siteNav.querySelector('a[href="/"]').textContent,
+      'ZOJ Contest',
+    );
+    assert.equal(
+      document.querySelector('a[aria-label="ZOJ 메인"]').href,
+      'https://zoj.kr/',
     );
   } finally {
     client.clear();

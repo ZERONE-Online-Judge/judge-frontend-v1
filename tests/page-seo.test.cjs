@@ -9,7 +9,7 @@ const { JSDOM } = require('jsdom');
 const dom = new JSDOM(
   '<!doctype html><html><head></head><body></body></html>',
   {
-    url: 'https://zoj.kr/',
+    url: 'https://contest.zoj.kr/',
   },
 );
 global.window = dom.window;
@@ -61,6 +61,7 @@ function source(relative) {
 }
 const PageSeo = source('shared/seo/PageSeo.tsx').default;
 const { resolveSeoPath } = source('shared/seo/metadata.ts');
+const { legacyPortalUrl } = source('shared/lib/portalLinks.ts');
 let root, client, navigate;
 function Observer() {
   navigate = useNavigate();
@@ -71,7 +72,7 @@ function metadata(pathname, overrides = {}) {
     path: pathname,
     title: `제목 ${pathname} | ZOJ`,
     description: `설명 ${pathname}`,
-    canonical: `https://zoj.kr${pathname}`,
+    canonical: `https://contest.zoj.kr${pathname}`,
     robots: 'index, follow',
     structured_data: [
       { '@context': 'https://schema.org', '@type': 'WebPage', name: pathname },
@@ -126,24 +127,24 @@ async function settle(request, value) {
 
 test('server metadata is reused and duplicate head tags are replaced in place', async () => {
   document.head.innerHTML =
-    '<title>ZOJ</title><meta name="description" content="old"><meta name="description" content="duplicate"><link rel="canonical" href="https://zoj.kr/old"><link rel="canonical" href="https://zoj.kr/duplicate"><script id="zoj-structured-data" type="application/ld+json">[]</script>';
+    '<title>ZOJ</title><meta name="description" content="old"><meta name="description" content="duplicate"><link rel="canonical" href="https://contest.zoj.kr/old"><link rel="canonical" href="https://contest.zoj.kr/duplicate"><script id="zoj-structured-data" type="application/ld+json">[]</script>';
   const description = document.querySelector('meta[name="description"]');
   const verification = document.createElement('meta');
   verification.name = 'naver-site-verification';
   verification.content = 'f0eb853061d8ee0b88b9b2eb28cbaab6e0d4f473';
   document.head.append(verification);
-  bootstrap(metadata('/about'));
-  await mount('/about');
+  bootstrap(metadata('/contests'));
+  await mount('/contests');
   assert.equal(
     requests.length,
     0,
     'fresh server data should not be fetched again',
   );
-  assert.equal(document.title, '제목 /about | ZOJ');
+  assert.equal(document.title, '제목 /contests | ZOJ');
   assert.equal(document.querySelector('meta[name="description"]'), description);
   assert.equal(document.querySelectorAll('meta[name="description"]').length, 1);
   assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1);
-  assert.equal(canonical(), 'https://zoj.kr/about');
+  assert.equal(canonical(), 'https://contest.zoj.kr/contests');
   assert.equal(meta('twitter:card'), 'summary_large_image');
   assert.equal(meta('naver-site-verification'), verification.content);
   assert.match(
@@ -154,23 +155,23 @@ test('server metadata is reused and duplicate head tags are replaced in place', 
   assert.equal(
     JSON.parse(document.getElementById('zoj-structured-data').textContent)[0]
       .name,
-    '/about',
+    '/contests',
   );
 });
 
 test('navigation updates public metadata immediately and removes the previous structured data', async () => {
   bootstrap(metadata('/'));
   await mount();
-  await act(async () => navigate('/about?token=do-not-publish#private'));
-  assert.equal(document.title, 'ZOJ 소개 | ZOJ');
-  assert.equal(canonical(), 'https://zoj.kr/about');
+  await act(async () => navigate('/contests?token=do-not-publish#private'));
+  assert.equal(document.title, '대회 목록 | ZOJ');
+  assert.equal(canonical(), 'https://contest.zoj.kr/contests');
   assert.equal(meta('robots'), 'index,follow');
   assert.equal(document.getElementById('zoj-structured-data'), null);
   assert.equal(document.getElementById('zoj-seo-data'), null);
-  assert.equal(requests[0].url, '/public/seo?path=%2Fabout');
-  await settle(requests[0], metadata('/about'));
-  assert.equal(document.title, '제목 /about | ZOJ');
-  assert.equal(canonical(), 'https://zoj.kr/about');
+  assert.equal(requests[0].url, '/public/seo?path=%2Fcontests');
+  await settle(requests[0], metadata('/contests'));
+  assert.equal(document.title, '제목 /contests | ZOJ');
+  assert.equal(canonical(), 'https://contest.zoj.kr/contests');
   assert.equal(
     document.querySelectorAll('meta[property="og:title"]').length,
     1,
@@ -179,8 +180,8 @@ test('navigation updates public metadata immediately and removes the previous st
 });
 
 test('dynamic public pages clear stale tags while waiting for their own visibility decision', async () => {
-  bootstrap(metadata('/about'));
-  await mount('/about');
+  bootstrap(metadata('/contests'));
+  await mount('/contests');
   await act(async () => navigate('/contests/contest-a?access_token=secret'));
   assert.equal(canonical(), undefined);
   assert.equal(
@@ -199,13 +200,13 @@ test('dynamic public pages clear stale tags while waiting for their own visibili
     }),
   );
   assert.equal(meta('robots'), 'noindex, nofollow');
-  assert.equal(canonical(), 'https://zoj.kr/contests/contest-a');
+  assert.equal(canonical(), 'https://contest.zoj.kr/contests/contest-a');
   assert.doesNotMatch(document.head.innerHTML, /secret|access_token/);
 });
 
 test('private and unknown routes become noindex immediately and never retain public details', async () => {
-  bootstrap(metadata('/notices/one'));
-  await mount('/notices/one');
+  bootstrap(metadata('/contests/one'));
+  await mount('/contests/one');
   await act(async () =>
     navigate('/operator/contests/private/settings?token=secret'),
   );
@@ -218,7 +219,10 @@ test('private and unknown routes become noindex immediately and never retain pub
   assert.equal(requests.length, 0);
   assert.equal(canonical(), undefined);
   assert.equal(document.getElementById('zoj-structured-data'), null);
-  assert.doesNotMatch(document.head.innerHTML, /private|secret|제목 \/notices/);
+  assert.doesNotMatch(
+    document.head.innerHTML,
+    /private|secret|제목 \/contests/,
+  );
   await act(async () => navigate('/a-page-that-does-not-exist'));
   assert.equal(meta('robots'), 'noindex,nofollow');
   assert.equal(document.title, '페이지를 찾을 수 없습니다 | ZOJ');
@@ -242,9 +246,9 @@ test('private and unknown routes become noindex immediately and never retain pub
 });
 
 test('a late public response cannot overwrite metadata after navigating to a private page', async () => {
-  await mount('/notices/one');
+  await mount('/contests/one');
   await act(async () => navigate('/login?moveTo=secret'));
-  await settle(requests[0], metadata('/notices/one'));
+  await settle(requests[0], metadata('/contests/one'));
   assert.equal(meta('robots'), 'noindex,nofollow');
   assert.equal(document.title, '로그인 | ZOJ');
   assert.equal(canonical(), undefined);
@@ -302,8 +306,30 @@ test('legacy public query links resolve to clean permalinks without unrelated se
   bootstrap(metadata('/notices/n1'));
   await mount('/notices?noticeId=n1&token=secret');
   assert.equal(requests.length, 0);
-  assert.equal(canonical(), 'https://zoj.kr/notices/n1');
+  assert.equal(canonical(), undefined);
+  assert.equal(meta('robots'), 'noindex,nofollow');
   assert.doesNotMatch(document.head.innerHTML, /secret|noticeId=/);
+});
+
+test('portal aliases preserve selector, query and fragment without redirecting Contest routes', () => {
+  assert.equal(
+    legacyPortalUrl('/notices', '?noticeId=n1&from=bookmark', '#detail'),
+    'https://zoj.kr/notices/n1/?noticeId=n1&from=bookmark#detail',
+  );
+  assert.equal(
+    legacyPortalUrl('/support/', '?tab=rules', '#content'),
+    'https://zoj.kr/support/rules/?tab=rules#content',
+  );
+  assert.equal(legacyPortalUrl('/editor'), 'https://zoj.kr/services/editor/');
+  for (const localPath of [
+    '/editor/return',
+    '/editor/account',
+    '/operator/contests/example/notices',
+    '/presentation/login',
+    '/sso/return',
+  ]) {
+    assert.equal(legacyPortalUrl(localPath), null);
+  }
 });
 
 test('presentation keeps its contest-specific tab title while remaining private', async () => {
@@ -316,16 +342,16 @@ test('presentation keeps its contest-specific tab title while remaining private'
 
 test('foreign or sensitive canonical values never become share URLs', async () => {
   bootstrap(
-    metadata('/about', {
-      canonical: 'https://zoj.kr/about?token=secret#private',
+    metadata('/contests', {
+      canonical: 'https://contest.zoj.kr/contests?token=secret#private',
     }),
   );
-  await mount('/about');
-  assert.equal(canonical(), 'https://zoj.kr/about');
-  await act(async () => navigate('/notices/one'));
+  await mount('/contests');
+  assert.equal(canonical(), 'https://contest.zoj.kr/contests');
+  await act(async () => navigate('/contests/one'));
   await settle(
     requests[0],
-    metadata('/notices/one', { canonical: 'https://unrelated.test/one' }),
+    metadata('/contests/one', { canonical: 'https://unrelated.test/one' }),
   );
   assert.equal(canonical(), undefined);
   assert.equal(document.querySelector('meta[property="og:url"]'), null);
@@ -344,5 +370,8 @@ test('short sharing URLs show a generic non-indexed title without a contest meta
   await mount('/share/shortCode01');
   assert.equal(requests.length, 0);
   assert.equal(document.title, '대회 공유 링크 | ZOJ');
-  assert.match(document.head.querySelector('meta[name="robots"]').content, /noindex/);
+  assert.match(
+    document.head.querySelector('meta[name="robots"]').content,
+    /noindex/,
+  );
 });

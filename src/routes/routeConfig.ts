@@ -1,5 +1,6 @@
 import { lazy, type ElementType } from 'react';
 import { routeText } from '@/data/uiText';
+import { legacyPortalRoutes } from '@/shared/lib/portalLinks';
 
 const AdminContestsPage = lazy(() => import('@/pages/admin/AdminContestsPage'));
 const AdminNoticesPage = lazy(() => import('@/pages/admin/AdminNoticesPage'));
@@ -34,9 +35,9 @@ const ContestSubmissionsPage = lazy(
 );
 const ContestSharePage = lazy(() => import('@/pages/public/ContestSharePage'));
 const ContestsPage = lazy(() => import('@/pages/public/ContestsPage'));
-const AboutPage = lazy(() => import('@/pages/public/AboutPage'));
-const EditorAboutPage = lazy(() => import('@/pages/public/EditorAboutPage'));
-const JudgeStatusPage = lazy(() => import('@/pages/public/JudgeStatusPage'));
+const PortalRedirectPage = lazy(
+  () => import('@/pages/public/PortalRedirectPage'),
+);
 const PresentationPage = lazy(
   () => import('@/pages/presentation/PresentationPage'),
 );
@@ -51,7 +52,6 @@ const ContestSsoReturnPage = lazy(
 );
 const MainPage = lazy(() => import('@/pages/main/MainPage'));
 const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
-const NoticesPage = lazy(() => import('@/pages/public/NoticesPage'));
 const OperatorBoardPage = lazy(
   () => import('@/pages/operator/OperatorBoardPage'),
 );
@@ -91,7 +91,6 @@ const OperatorOperatorsPage = lazy(
 const OperatorSubmissionsPage = lazy(
   () => import('@/pages/operator/OperatorSubmissionsPage'),
 );
-const SupportGuidePage = lazy(() => import('@/pages/public/SupportGuidePage'));
 
 export type AppRoute = {
   access?: 'public' | 'admin' | 'operator';
@@ -122,11 +121,6 @@ export const appRoutes: readonly AppRoute[] = [
     Component: MainPage,
   },
   {
-    name: 'ZOJ 소개',
-    path: '/about',
-    Component: AboutPage,
-  },
-  {
     name: '에디터로 돌아가기',
     path: '/editor/return',
     Component: EditorReturnPage,
@@ -137,11 +131,6 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/editor/account',
     Component: EditorAccountPage,
     showInNavigation: false,
-  },
-  {
-    name: 'Editor 소개',
-    path: '/editor',
-    Component: EditorAboutPage,
   },
   {
     name: routeText.contests,
@@ -202,31 +191,10 @@ export const appRoutes: readonly AppRoute[] = [
     Component: ContestBoardPage,
     showInNavigation: false,
   },
-  {
-    name: routeText.notices,
-    path: '/notices',
-    Component: NoticesPage,
-  },
-  {
-    name: routeText.notices,
-    path: '/notices/:noticeId',
-    Component: NoticesPage,
-    showInNavigation: false,
-  },
-  {
-    name: routeText.judgeStatus,
-    path: '/judge-status',
-    Component: JudgeStatusPage,
-  },
-  {
-    name: routeText.support,
-    path: '/support',
-    Component: SupportGuidePage,
-  },
-  ...['rules', 'help', 'privacy', 'contact'].map((section) => ({
-    name: routeText.support,
-    path: `/support/${section}`,
-    Component: SupportGuidePage,
+  ...legacyPortalRoutes.map((path) => ({
+    name: 'ZOJ 메인',
+    path,
+    Component: PortalRedirectPage,
     showInNavigation: false,
   })),
   {

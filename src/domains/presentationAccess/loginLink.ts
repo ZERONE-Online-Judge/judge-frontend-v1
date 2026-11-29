@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from '@/shared/seo/metadata';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import { presentationPath } from '@/domains/presentationAccess/session';
 
 export type PresentationLoginLink = {
@@ -45,7 +45,7 @@ export function presentationLoginUrl(
   const fragment = new URLSearchParams({ account: email.trim().toLowerCase() });
   if (!parsePresentationLoginLink(query.toString(), fragment.toString()))
     throw new TypeError('Invalid presentation login link');
-  return `${SITE_ORIGIN}/presentation/login?${query}#${fragment}`;
+  return `${PORTAL_ORIGIN}/presentation/login?${query}#${fragment}`;
 }
 
 export function targetPresentationPath(link: PresentationLoginLink) {

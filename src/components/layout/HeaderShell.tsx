@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import SiteBrand from '@/components/layout/SiteBrand';
+import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import Modal from '@/shared/ui/Modal';
 import './HeaderShell.css';
 
@@ -17,7 +18,6 @@ export type HeaderNavItem = {
   badge?: string;
   to: string;
   end?: boolean;
-  external?: boolean;
 };
 
 type HeaderShellProps = {
@@ -97,41 +97,15 @@ export default function HeaderShell({
   function links() {
     return navItems.map((item) => (
       <li key={item.key}>
-        {item.external ? (
-          <a
-            className="site-nav-shortcut"
-            href={item.to}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenu(null)}
-          >
-            <span>{item.label}</span>
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M7 17 17 7M7 7h10v10" />
-            </svg>
-            <span className="sr-only">(새 탭)</span>
-          </a>
-        ) : (
-          <NavLink
-            onClick={() => setMenu(null)}
-            className={({ isActive }) => (isActive ? 'is-active' : undefined)}
-            end={item.end}
-            to={item.to}
-          >
-            <span>{item.label}</span>
-            {item.badge && <span className="site-nav-badge">{item.badge}</span>}
-          </NavLink>
-        )}
+        <NavLink
+          onClick={() => setMenu(null)}
+          className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+          end={item.end}
+          to={item.to}
+        >
+          <span>{item.label}</span>
+          {item.badge && <span className="site-nav-badge">{item.badge}</span>}
+        </NavLink>
       </li>
     ));
   }
@@ -167,13 +141,13 @@ export default function HeaderShell({
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <Link
-          aria-label="Zerone Online Judge 홈"
+        <a
+          aria-label="ZOJ 메인"
           className="site-header-brand"
-          to="/"
+          href={`${PORTAL_ORIGIN}/`}
         >
           <SiteBrand />
-        </Link>
+        </a>
         <div className="site-header-navigation">
           <nav
             aria-label={ariaLabel}

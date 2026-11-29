@@ -12,7 +12,11 @@ export default function useUsageTracking() {
   const { pathname, search } = useLocation();
   const path = usagePath(pathname, search);
   useEffect(() => {
-    if (isDedicatedPresentationPath(pathname)) return;
+    if (
+      isDedicatedPresentationPath(pathname) ||
+      typeof window.crypto?.randomUUID !== 'function'
+    )
+      return;
     return startUsageTracking({
       path,
       endpoint: `${API_BASE_URL}/public/usage`,

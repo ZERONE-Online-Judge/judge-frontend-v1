@@ -7,6 +7,39 @@ import {
 import { formatContestMoment, timeLeft } from '@/shared/lib/dateTime';
 
 export type ContestCardVisibility = 'public' | 'private' | 'operators';
+export type ContestDirectoryPhase = 'running' | 'upcoming' | 'ended';
+
+export function contestDirectoryPhase(contest: Contest): ContestDirectoryPhase {
+  const phase = contestAccessPhase(contest);
+  if (phase === 'running' || phase === 'ended') return phase;
+  return 'upcoming';
+}
+
+function directorySortDate(contest: Contest) {
+  const value =
+    contestDirectoryPhase(contest) === 'ended'
+      ? contest.end_at
+      : contest.start_at;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : 0;
+}
+
+export function sortContestsForDirectory(contests: Contest[]) {
+  return [...contests].sort((a, b) => {
+    if (
+      contestDirectoryPhase(a) === 'upcoming' &&
+      contestDirectoryPhase(b) === 'upcoming'
+    ) {
+      const aTbd = contestAccessPhase(a) === 'schedule_tbd';
+      const bTbd = contestAccessPhase(b) === 'schedule_tbd';
+      return (
+        Number(aTbd) - Number(bTbd) ||
+        directorySortDate(a) - directorySortDate(b)
+      );
+    }
+    return directorySortDate(b) - directorySortDate(a);
+  });
+}
 
 export function contestCardVisibility(contest: Contest): ContestCardVisibility {
   const phase = contestAccessPhase(contest);

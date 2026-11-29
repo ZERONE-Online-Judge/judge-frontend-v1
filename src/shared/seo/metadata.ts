@@ -1,7 +1,9 @@
-export const SITE_ORIGIN = 'https://zoj.kr';
-export const SITE_TITLE = '홈 | ZOJ';
+import { legacyPortalUrl } from '@/shared/lib/portalLinks';
+
+export const SITE_ORIGIN = 'https://contest.zoj.kr';
+export const SITE_TITLE = '프로그래밍 대회 | ZOJ Contest';
 export const SITE_DESCRIPTION =
-  'ZOJ는 프로그래밍 대회의 문제, 참가자, 코드 제출, 자동 채점과 스코어보드를 관리하는 플랫폼입니다.';
+  'ZOJ Contest에서 진행 중인 프로그래밍 대회와 다가오는 일정, 종료된 대회 결과를 확인하세요.';
 
 export type PageMetadata = {
   path: string;
@@ -13,10 +15,7 @@ export type PageMetadata = {
 };
 
 const PUBLIC_PAGES: Record<string, [string, string]> = {
-  '/': [
-    '홈 | ZOJ',
-    'ZOJ는 프로그래밍 대회의 문제, 참가자, 코드 제출, 자동 채점과 스코어보드를 관리하는 플랫폼입니다.',
-  ],
+  '/': [SITE_TITLE, SITE_DESCRIPTION],
   '/about': [
     'ZOJ 소개 | ZOJ',
     'ZOJ의 문제·테스트 검증, 참가자 관리, 자동 채점, 스코어보드와 결과 공개 기능을 소개합니다.',
@@ -84,11 +83,8 @@ export function resolveSeoPath(pathname: string, search = ''): string {
 }
 
 export function isPublicSeoPath(path: string): boolean {
-  return (
-    path in PUBLIC_PAGES ||
-    /^\/notices\/[^/]+$/.test(path) ||
-    /^\/contests\/[^/]+$/.test(path)
-  );
+  if (legacyPortalUrl(path)) return false;
+  return path in PUBLIC_PAGES || /^\/contests\/[^/]+$/.test(path);
 }
 
 export function fallbackMetadata(path: string): PageMetadata {
@@ -100,9 +96,7 @@ export function fallbackMetadata(path: string): PageMetadata {
     title:
       page?.[0] ??
       (publicPath
-        ? path.startsWith('/notices/')
-          ? '공지사항 | ZOJ'
-          : '대회 개요 | ZOJ'
+        ? '대회 개요 | ZOJ'
         : privateTitle
           ? `${privateTitle} | ZOJ`
           : '페이지를 찾을 수 없습니다 | ZOJ'),
@@ -113,10 +107,10 @@ export function fallbackMetadata(path: string): PageMetadata {
         : privateTitle
           ? '로그인과 접근 권한이 필요한 ZOJ 페이지입니다.'
           : '요청한 페이지가 없거나 공개되지 않았습니다.'),
-    canonical: page ? `${SITE_ORIGIN}${path}` : null,
+    canonical: page && publicPath ? `${SITE_ORIGIN}${path}` : null,
     // A public detail page needs the server's visibility decision. Do not put
     // a temporary noindex on it while its public metadata is being requested.
-    robots: page ? 'index,follow' : publicPath ? null : 'noindex,nofollow',
+    robots: !publicPath ? 'noindex,nofollow' : page ? 'index,follow' : null,
     structured_data: [],
   };
 }

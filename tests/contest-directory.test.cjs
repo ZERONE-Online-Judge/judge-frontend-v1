@@ -7,6 +7,7 @@ const ts = require('typescript');
 const { JSDOM } = require('jsdom');
 const dom = new JSDOM('<html><body></body></html>', {
   url: 'https://judge.test/',
+  runScripts: 'outside-only',
 });
 global.window = dom.window;
 global.document = dom.window.document;
@@ -39,6 +40,8 @@ function source(relative) {
       };
     if (id === '@/domains/contestAdministration/api')
       return { getPublicContests: async (token) => token };
+    if (id === '@/domains/serviceCommunication/api')
+      return { getPublicServiceNotices: async () => [] };
     if (id === '@/domains/identityAccess/sessionStore')
       return {
         useSessionStore: (selector) => selector({ generalSession: session }),
@@ -74,6 +77,7 @@ function source(relative) {
   return loaded.exports;
 }
 const Page = source('pages/public/ContestsPage.tsx').default;
+const HomePage = source('pages/main/MainPage.tsx').default;
 const Footer = source('components/layout/Footer.tsx').default;
 function contest(id, start, end, status = 'open') {
   return {
@@ -108,8 +112,10 @@ beforeEach(() => {
 });
 afterEach(async () => act(async () => root.unmount()));
 after(() => dom.window.close());
-async function render(Component = Page) {
-  await act(async () => root.render(h(MemoryRouter, null, h(Component))));
+async function render(Component = Page, initialEntries = ['/']) {
+  await act(async () =>
+    root.render(h(MemoryRouter, { initialEntries }, h(Component))),
+  );
 }
 async function clickButton(name) {
   const button = [...host.querySelectorAll('button')].find((el) =>
@@ -129,6 +135,29 @@ test('contests group by current phase and upcoming events show nearest first', a
   await clickButton('시작 예정');
   assert.deepEqual(titles(), ['soon', 'later']);
 });
+test('contest home uses the live spotlight and previews each phase separately', async () => {
+  await render(HomePage);
+  assert.equal(
+    host.querySelector('.contest-home-spotlight h2').textContent,
+    'running',
+  );
+  const upcoming = host.querySelector('[aria-label="다가오는 대회"]');
+  assert.deepEqual(
+    [...upcoming.querySelectorAll('li strong')].map(
+      (title) => title.textContent,
+    ),
+    ['soon', 'later'],
+  );
+  assert.equal(
+    upcoming.querySelector('.contest-home-phase-link').getAttribute('href'),
+    '/contests?phase=upcoming',
+  );
+  assert.ok(host.querySelector('a[href="https://zoj.kr/support/guide/"]'));
+});
+test('directory opens the requested phase from a home preview link', async () => {
+  await render(Page, ['/contests?phase=ended']);
+  assert.deepEqual(titles(), ['past']);
+});
 test('anonymous mine filter explains sign in and does not show public contests as personal', async () => {
   await render();
   await clickButton('내 대회');
@@ -136,7 +165,7 @@ test('anonymous mine filter explains sign in and does not show public contests a
   assert.match(host.querySelector('.directory-empty').textContent, /로그인/);
   assert.equal(
     host.querySelector('.directory-empty a').getAttribute('href'),
-    '/login?moveTo=%2Fcontests',
+    '/login?moveTo=%2Fcontests%3Fview%3Dmine',
   );
 });
 test('mine includes preview assignments as operators and opens management', async () => {
@@ -221,13 +250,26 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
+  const footerModule = '/assets/zoj-shared/v2/zoj-site-footer.js';
+  const footerSource = fs.readFileSync(
+    path.resolve(__dirname, '../public' + footerModule),
+    'utf8',
+  );
+  window.eval(
+    footerSource.replaceAll(
+      'import.meta.url',
+      JSON.stringify(window.location.origin + footerModule),
+    ),
+  );
   await render(Footer);
-  assert.equal(host.querySelector('details').open, false);
-  assert.equal(host.querySelectorAll('details a[href^="mailto:"]').length, 4);
-  assert.ok(host.querySelector('a[href="/support/help"]'));
-  assert.ok(host.querySelector('a[href="/notices"]'));
-  await clickButton('맨 위로');
-  assert.deepEqual(scrolled, { top: 0, behavior: 'auto' });
+  const footer = host.querySelector('zoj-site-footer').shadowRoot;
+  assert.equal(footer.querySelector('details').open, false);
+  assert.equal(footer.querySelectorAll('details a[href^="mailto:"]').length, 4);
+  assert.ok(footer.querySelector('a[href="https://zoj.kr/support/help/"]'));
+  assert.ok(footer.querySelector('a[href="https://zoj.kr/notices/"]'));
+  assert.match(footer.querySelector('button').textContent, /맨 위로/);
+  footer.querySelector('button').click();
+  assert.deepEqual({ ...scrolled }, { top: 0, behavior: 'auto' });
 });
 
 test('directory requests and caches are scoped to the authenticated account and reset on logout', async () => {

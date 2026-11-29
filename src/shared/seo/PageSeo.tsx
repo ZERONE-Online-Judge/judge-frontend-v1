@@ -43,7 +43,8 @@ export default function PageSeo() {
       },
     );
     const bootstrap = document.getElementById('zoj-seo-data');
-    if (bootstrap && !readBootstrapMetadata(path)) bootstrap.remove();
+    if (bootstrap && (!publicPath || !readBootstrapMetadata(path)))
+      bootstrap.remove();
   }, [path, publicPath, query.data, query.isError]);
 
   return null;

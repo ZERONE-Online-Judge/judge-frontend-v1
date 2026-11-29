@@ -110,7 +110,7 @@ test('the template keeps the backend empty-root and metadata contract', () => {
   );
   assert.equal(
     page.document.querySelector('meta[property="og:title"]').content,
-    '홈 | ZOJ',
+    '프로그래밍 대회 | ZOJ Contest',
   );
   assert.ok(
     page.document.querySelector('meta[name="naver-site-verification"]'),

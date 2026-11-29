@@ -135,7 +135,6 @@ function ContestOverviewContent({
     ensureParticipantSession,
     generalSession,
     participantContest,
-    participantSession,
     token,
   } = useContestParticipantSession(contest.contest_id);
   const roster = useQuery({
@@ -198,22 +197,21 @@ function ContestOverviewContent({
   );
   const teamName =
     participantContest?.team.team_name ??
-    (participantSession?.contestId === contest.contest_id
-      ? participantSession.team.team_name
-      : '팀 정보 없음');
+    activeParticipantSession?.team.team_name ??
+    '팀 정보 없음';
   const memberName =
     participantContest?.member.name ??
-    participantSession?.member.name ??
-    generalSession?.account.display_name ??
+    activeParticipantSession?.member.name ??
+    generalSession?.account.handle ??
     '로그인 필요';
   const memberEmail =
     participantContest?.member.email ??
-    participantSession?.member.email ??
+    activeParticipantSession?.member.email ??
     generalSession?.account.email ??
     '참가자 이메일';
   const divisionName =
     participantContest?.division.name ??
-    participantSession?.division.name ??
+    activeParticipantSession?.division.name ??
     divisions[0]?.name ??
     'division';
 

@@ -295,8 +295,8 @@ export default function ContestsPage() {
             </span>
             <h3>내 대회 조회</h3>
             <p>
-              등록된 이메일로 로그인하면 참가 중인 대회와 운영하는 대회를 확인할
-              수 있습니다.
+              ZOJ 계정으로 로그인하면 참가 중인 대회와 운영하는 대회를 확인할 수
+              있습니다.
             </p>
             <Link
               className="experience-button is-dark"

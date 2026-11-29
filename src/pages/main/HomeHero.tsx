@@ -12,10 +12,10 @@ export default function HomeHero() {
       <div className="home-launch-aurora" aria-hidden="true" />
       <div className="experience-container">
         <div className="home-launch-heading">
-          <p>ZERONE ONLINE JUDGE</p>
-          <h1 id="home-launch-title">당신의 다음 프로그래밍 플랫폼</h1>
+          <p>ZOJ CONTEST</p>
+          <h1 id="home-launch-title">프로그래밍 대회</h1>
           <p className="home-launch-description">
-            문제 출제 · 코드 제출 · 자동 채점 · 스코어보드
+            대회 참가 · 코드 제출 · 자동 채점 · 스코어보드
           </p>
         </div>
         <div className="home-universe">
@@ -90,8 +90,14 @@ export default function HomeHero() {
         </div>
         <div className="home-launch-bottom">
           <div className="home-launch-actions">
-            <Link to="/about" className="home-about-link">
-              ZOJ 알아보기{' '}
+            <Link to="/contests" className="home-about-link">
+              대회 목록
+              <span aria-hidden="true">
+                <InterfaceIcon name="arrowUpRight" />
+              </span>
+            </Link>
+            <Link to="/contests?view=mine" className="home-about-link">
+              내 대회
               <span aria-hidden="true">
                 <InterfaceIcon name="arrowUpRight" />
               </span>

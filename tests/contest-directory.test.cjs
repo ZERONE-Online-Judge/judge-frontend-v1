@@ -137,6 +137,11 @@ test('contests group by current phase and upcoming events show nearest first', a
 });
 test('contest home uses the live spotlight and previews each phase separately', async () => {
   await render(HomePage);
+  const launch = host.querySelector('.home-launch');
+  assert.equal(launch.querySelector('h1').textContent, '프로그래밍 대회');
+  assert.ok(launch.querySelector('[aria-label="ZOJ 네모 점"]'));
+  assert.ok(launch.querySelector('a[href="/contests"]'));
+  assert.ok(launch.querySelector('a[href="/contests?view=mine"]'));
   assert.equal(
     host.querySelector('.contest-home-spotlight h2').textContent,
     'running',

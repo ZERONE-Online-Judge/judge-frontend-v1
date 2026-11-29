@@ -10,6 +10,7 @@ import {
 import type { Contest } from '@/domains/contestAdministration/types';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
+import HomeHero from '@/pages/main/HomeHero';
 import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
 import { useQuery } from '@tanstack/react-query';
@@ -192,34 +193,7 @@ export default function MainPage() {
   }));
   return (
     <div className="public-experience home-experience">
-      <section
-        className="contest-home-hero"
-        aria-labelledby="contest-home-title"
-      >
-        <div className="experience-container contest-home-hero-grid">
-          <div className="contest-home-hero-copy">
-            <p className="experience-eyebrow">ZOJ CONTEST</p>
-            <h1 id="contest-home-title">프로그래밍 대회</h1>
-            <p className="contest-home-lead">
-              진행 중인 대회에 참가하고, 다가오는 일정과 지난 대회 결과를
-              확인하세요.
-            </p>
-            <div className="contest-home-actions">
-              <Link className="experience-button is-dark" to="/contests">
-                대회 목록 <ExperienceArrow />
-              </Link>
-              <Link className="experience-text-link" to="/contests?view=mine">
-                내 대회 <InterfaceIcon name="arrowUpRight" />
-              </Link>
-            </div>
-          </div>
-          <ContestSpotlight
-            section={sections.find(({ contests }) => contests.length > 0)}
-            pending={contestsQuery.isPending}
-            failed={contestsQuery.isError}
-          />
-        </div>
-      </section>
+      <HomeHero />
       <section
         className="experience-container contest-home-directory"
         aria-labelledby="contest-home-directory-title"
@@ -242,6 +216,11 @@ export default function MainPage() {
             </button>
           </div>
         ) : null}
+        <ContestSpotlight
+          section={sections.find(({ contests }) => contests.length > 0)}
+          pending={contestsQuery.isPending}
+          failed={contestsQuery.isError}
+        />
         {contestsQuery.data ? (
           <div className="contest-home-phase-grid">
             {sections.map((phase) => (

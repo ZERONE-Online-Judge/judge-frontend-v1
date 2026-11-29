@@ -167,7 +167,10 @@ function receiptAnswer() {
 }
 
 test('one code click expands typing, while old games and hidden keyboard shortcuts are gone', async () => {
-  assert.match(document.body.textContent, /당신의 다음 프로그래밍 플랫폼/);
+  assert.equal(
+    document.querySelector('.home-launch h1').textContent,
+    '프로그래밍 대회',
+  );
   assert.ok(label('ZOJ 네모 점'));
   assert.equal(document.querySelector('.home-star.is-first').tagName, 'SPAN');
   for (const key of [

@@ -9,80 +9,23 @@
   }
 }
 
-.contest-home-hero {
-  background:
-    radial-gradient(ellipse at 22% 100%, #dff3d6 0%, transparent 53%),
-    radial-gradient(ellipse at 78% 1%, #e7ddfc 0%, transparent 52%), #f7f6fb;
-  border-bottom: 1px solid #dedce9;
-}
-
-.contest-home-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  align-items: center;
-  gap: clamp(28px, 5.4vw, 80px);
-  padding-block: clamp(48px, 6.5vw, 90px);
-}
-
-.contest-home-hero-copy,
-.contest-home-spotlight {
-  animation: contest-home-arrive 0.48s ease-out both;
-}
-
-.contest-home-hero-copy h1 {
-  color: var(--zoj-brand-ink, #171a2d);
-  font-size: clamp(38px, 5.1vw, 72px);
-  line-height: 1.13;
-}
-
-.contest-home-hero-copy .experience-eyebrow {
-  margin-bottom: 16px;
-  color: #665286;
-  font-size: 12px;
-}
-
-.contest-home-hero-copy .contest-home-lead {
-  max-width: 35ch;
-  margin-top: 22px;
-  color: var(--zoj-brand-muted, #56627a);
-  font-size: clamp(15px, 1.5vw, 18px);
-  line-height: 1.75;
-}
-
-.contest-home-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  margin-top: 28px;
-}
-
-.contest-home-actions > a:last-child {
-  color: #3a315a;
-}
-
-.contest-home-actions > a:last-child svg {
-  width: 16px;
-  height: 16px;
-}
-
 .contest-home-spotlight {
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 222px;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(22px, 3.4vw, 36px);
+  margin-bottom: 18px;
+  padding: var(--zoj-card-padding);
   isolation: isolate;
-  border: 1px solid #3d3758;
-  border-radius: calc(var(--zoj-brand-radius, 0.875rem) * 1.25);
-  color: #fff;
+  border: 1px solid var(--zoj-border);
+  border-radius: var(--zoj-radius-card);
+  color: var(--zoj-ink);
   background:
-    radial-gradient(circle at 106% 4%, #503e78 0%, transparent 52%), #202138;
-  box-shadow: 0 20px 48px -26px #3026477d;
-  animation-delay: 0.08s;
+    radial-gradient(ellipse at 100% 0%, #eee8f9, transparent 60%),
+    var(--zoj-surface);
+  animation: contest-home-arrive 0.48s ease-out both;
 }
 
 .contest-home-spotlight::after {
@@ -91,11 +34,11 @@
   inset: -84px -66px auto auto;
   width: 242px;
   aspect-ratio: 1;
-  border: 1px solid #b0a0ed25;
+  border: 1px solid #8676a635;
   border-radius: 50%;
   box-shadow:
-    0 0 0 24px #b0a0ed13,
-    0 0 0 48px #b0a0ed0b;
+    0 0 0 24px #8676a619,
+    0 0 0 48px #8676a60d;
   content: '';
   pointer-events: none;
 }
@@ -108,8 +51,8 @@
 }
 
 .contest-home-spotlight-label {
-  margin-bottom: 16px;
-  color: #ded6f5;
+  margin-bottom: 12px;
+  color: #71657f;
   font-size: 13px;
   font-weight: 650;
 }
@@ -131,30 +74,16 @@
   background: #8b6ed0;
 }
 
-.contest-home-spotlight .contest-home-dot.is-running {
-  background: #b8f28b;
-  box-shadow: 0 0 0 4px #b8f28b24;
-}
-
-.contest-home-spotlight .contest-home-dot.is-upcoming {
-  background: #c6aaf9;
-}
-
 .contest-home-spotlight h2 {
-  font-size: clamp(22px, 2.55vw, 38px);
+  font-size: clamp(20px, 2.25vw, 30px);
   line-height: 1.27;
+  overflow-wrap: anywhere;
 }
 
 .contest-home-spotlight > p {
   margin-top: 8px;
-  color: #c8c3da;
+  color: var(--zoj-muted);
   font-size: 14px;
-}
-
-.contest-home-spotlight > .contest-home-spotlight-empty {
-  color: #f1edf9;
-  font-size: 18px;
-  line-height: 1.6;
 }
 
 .contest-home-spotlight-meta {
@@ -163,9 +92,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  margin-top: 21px;
+  margin-top: 16px;
   padding-top: 11px;
-  border-top: 1px solid #ffffff20;
+  border-top: 1px solid var(--zoj-border);
 }
 
 .contest-home-spotlight-meta > div,
@@ -177,19 +106,19 @@
 }
 
 .contest-home-spotlight-meta > div {
-  color: #e0dbea;
+  color: var(--zoj-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .contest-home-spotlight-meta > div svg {
   width: 16px;
   height: 16px;
-  color: #b8a1ed;
+  color: #796299;
 }
 
 .contest-home-spotlight-link {
   min-height: 36px;
-  color: #fff;
+  color: #554178;
   font-weight: 650;
 }
 
@@ -334,18 +263,12 @@
 }
 
 @media (max-width: 780px) {
-  .contest-home-hero-grid,
   .contest-home-phase-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contest-home-spotlight {
-    min-height: 178px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contest-home-hero-copy,
   .contest-home-spotlight {
     animation: none;
   }

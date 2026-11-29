@@ -9,12 +9,10 @@ import { headerText } from '@/data/uiText';
 import { contestAccessPhase } from '@/domains/contestAdministration/logic';
 import type { Contest } from '@/domains/contestAdministration/types';
 import { logoutGeneral } from '@/domains/identityAccess/api';
-import { isServiceMaster } from '@/domains/identityAccess/permissions';
 import type { GeneralSession } from '@/domains/identityAccess/types';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGeneralSession';
 import { formatContestMoment } from '@/shared/lib/dateTime';
-import { ADMIN_ORIGIN } from '@/shared/lib/adminLinks';
 import PasskeyDialog from '@/components/auth/PasskeyDialog';
 import AccountPasswordDialog from '@/components/auth/AccountPasswordDialog';
 import {
@@ -78,18 +76,11 @@ export default function HeaderAuthControls({
 
   return (
     <>
-      {isServiceMaster(generalSession) ? (
-        <a
-          aria-label={headerText.admin}
-          className="header-action zoj-header__action"
-          href={ADMIN_ORIGIN}
-        >
-          <HeaderIcon name="admin" />
-          <span className="header-action-label zoj-header__action-label">
-            {headerText.admin}
-          </span>
-        </a>
-      ) : null}
+      {ssoAccountUrl && createElement('zoj-admin-shortcut', {
+        hidden: true,
+        'account-email': generalSession.account.email,
+        'session-url': new URL('/api/header-session', ssoAccountUrl).href,
+      })}
       <HeaderNotifications />
       {ssoAccountUrl ? (
         <SharedAccountControl

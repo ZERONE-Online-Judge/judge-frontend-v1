@@ -1,36 +1,12 @@
 .header-action {
   position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 44px;
-  height: 44px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #666779;
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-decoration: none;
   transition:
     background 0.15s,
     color 0.15s;
 }
-.header-action:hover {
-  color: #3d355b;
-  background: #f5f5f9;
-}
-.header-action[aria-expanded='true'] {
+header.zoj-header .header-action[aria-expanded='true'] {
   color: #5949d3;
   background: #f2f0ff;
-}
-.header-action-label {
-  display: none;
 }
 .header-action-count {
   position: absolute;
@@ -359,16 +335,6 @@
   font-size: 12px;
 }
 
-@media (min-width: 1100px) {
-  .header-action-label {
-    display: inline;
-  }
-}
-@media (max-width: 480px) {
-  .header-action {
-    padding: 0 10px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .header-action,
   .header-contest-card {

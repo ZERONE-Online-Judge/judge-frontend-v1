@@ -255,16 +255,28 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
-  const footerModule = '/assets/zoj-shared/v2/zoj-site-footer.js';
+  const sharedPath = '/assets/zoj-shared/v3';
+  const footerModule = `${sharedPath}/zoj-site-footer.js`;
+  const destinationsSource = fs.readFileSync(
+    path.resolve(
+      __dirname,
+      '../public' + sharedPath,
+      'zoj-service-destinations.js',
+    ),
+    'utf8',
+  );
   const footerSource = fs.readFileSync(
     path.resolve(__dirname, '../public' + footerModule),
     'utf8',
   );
   window.eval(
-    footerSource.replaceAll(
-      'import.meta.url',
-      JSON.stringify(window.location.origin + footerModule),
-    ),
+    destinationsSource.replace('export const', 'const') +
+      footerSource
+        .replace(/^import .*\n/, '')
+        .replaceAll(
+          'import.meta.url',
+          JSON.stringify(window.location.origin + footerModule),
+        ),
   );
   await render(Footer);
   const footer = host.querySelector('zoj-site-footer').shadowRoot;

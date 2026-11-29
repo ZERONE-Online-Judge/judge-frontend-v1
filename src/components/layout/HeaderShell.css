@@ -1,46 +1,12 @@
 /* Native anchors, focus and scrollIntoView must clear the sticky navigation. */
 html:has(.site-header) {
-  --zoj-sticky-header-height: var(--zoj-site-header-height, 72px);
   scroll-padding-top: calc(var(--zoj-sticky-header-height) + 12px);
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid #eaebf1;
-  background: #fffffff5;
-  font-family: inherit;
+  --zoj-header-font: var(--font-sans);
 }
-.site-header-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  width: calc(100% - 64px);
-  min-height: 72px;
-  margin-inline: auto;
-  padding-block: 12px;
-}
-.site-header-brand {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  text-decoration: none;
-}
-.site-brand-icon {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.site-brand-name {
-  color: #25243e;
-  font-size: 20px;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
+
 .site-header-navigation {
   position: relative;
   min-width: 0;
@@ -63,44 +29,13 @@ html:has(.site-header) {
   transform: translateX(-24px);
   transition-delay: 0s, 0s, 240ms;
 }
-.site-desktop-nav ul {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 .site-desktop-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: #666779;
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-decoration: none;
   transition:
     background 0.15s,
     color 0.15s;
 }
-.site-desktop-nav a:hover {
-  color: #3d355b;
-  background: #f5f5f9;
-}
-.site-desktop-nav a.is-active {
-  color: #5949d3;
-  background: #f2f0ff;
-}
 .site-header--contest {
   --site-contest-divider-space: 16px;
-}
-.site-header--contest .site-header-inner {
-  gap: var(--site-contest-divider-space);
 }
 .site-contest-context {
   display: flex;
@@ -178,21 +113,6 @@ html:has(.site-header) {
   line-height: 1;
   letter-spacing: 0.02em;
 }
-.site-header-actions {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 4px;
-  margin-left: auto;
-}
-.site-header .header-action svg {
-  width: 18px;
-  height: 18px;
-}
-.site-menu-toggle {
-  display: none;
-}
-.site-header :is(a, button):focus-visible,
 .site-mobile-nav a:focus-visible {
   outline: 2px solid var(--zoj-focus);
   outline-offset: 3px;
@@ -274,6 +194,9 @@ html:has(.site-header) {
     max(12px, env(safe-area-inset-left));
   border-bottom: 1px solid #edf0f4;
 }
+.site-menu-drawer.zoj-header .zoj-header__brand {
+  min-width: 0;
+}
 .site-menu-drawer__close {
   display: grid;
   flex: none;
@@ -351,66 +274,30 @@ html:has(.site-header) {
     opacity: 0;
   }
 }
-@media (min-width: 901px) and (max-width: 1100px) {
-  .site-header-inner {
-    width: calc(100% - 40px);
-    gap: 18px;
-  }
-  .site-desktop-nav ul {
-    gap: 2px;
-  }
-  .site-desktop-nav a {
-    padding-inline: 8px;
-  }
-}
-@media (max-width: 1099px) {
-  .site-header .header-action {
-    width: 44px;
-    padding: 0;
-  }
-}
-@media (max-width: 900px) {
+@media (max-width: 1039px) {
   /* Keep mobile browser chrome and the site header from covering page tools.
      The header retains its normal-flow space and scrolls with the document. */
-  html:has(.site-header) {
+  html:has(.site-header.zoj-header) {
     --zoj-sticky-header-height: 0px;
   }
-  .site-header {
+  header.zoj-header.site-header {
     position: relative;
     top: auto;
   }
-  .site-header-inner {
-    width: calc(100% - 40px);
-    gap: 10px;
-  }
   .site-header--contest {
-    --site-contest-divider-space: clamp(14px, 3vw, 20px);
+    --site-contest-divider-space: 12px;
   }
-  .site-header--contest .site-header-inner {
+  header.zoj-header.site-header--contest .site-header-inner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
   .site-header--contest .site-header-actions {
     margin-inline-start: 0;
   }
-  .site-desktop-nav {
-    display: none;
-  }
   .site-header:not(.site-header--contest) .site-header-navigation {
     display: none;
   }
   .site-menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    color: #666779;
-    background: transparent;
     opacity: 1;
     transform: translateX(0);
     transition:
@@ -422,29 +309,19 @@ html:has(.site-header) {
   }
   .site-header--contest .site-menu-toggle {
     position: absolute;
-    inset-block-start: 14px;
+    inset-block-start: 10px;
     inset-inline-start: 0;
     visibility: hidden;
     opacity: 0;
     transform: translateX(-16px);
     transition-delay: 0s, 0s, 240ms, 0s, 0s;
   }
-  .site-menu-toggle:hover {
-    color: #3d355b;
-    background: #f5f5f9;
-  }
-  .site-menu-toggle[aria-expanded='true'] {
+  header.zoj-header .site-menu-toggle[aria-expanded='true'] {
     color: #5949d3;
     background: #f2f0ff;
   }
 }
 @media (max-width: 620px) {
-  .site-header--contest .site-header-inner {
-    width: auto;
-    min-height: 64px;
-    margin-inline: clamp(12px, 3.5vw, 20px);
-    padding-block: 8px;
-  }
   .site-contest-context {
     flex-direction: column;
     align-items: flex-start;
@@ -469,25 +346,37 @@ html:has(.site-header) {
   }
 }
 @media (max-width: 480px) {
-  .site-header-inner {
-    width: calc(100% - 32px);
+  header.zoj-header .site-header-actions {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  header.zoj-header.site-header--contest .site-header-inner {
+    grid-template-columns: max-content minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .site-header--contest .site-header-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .site-header--contest .site-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 64px;
+  }
+  .site-contest-context {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
-  }
-  .site-brand-icon {
-    width: 30px;
-    height: 30px;
-  }
-  .site-brand-name {
-    font-size: 18px;
-  }
-  .site-header--contest .site-brand-name {
-    display: none;
+    min-height: 36px;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid #e3e5ed;
   }
   .site-contest-timing {
     font-size: 11px;
-  }
-  .site-header-actions {
-    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

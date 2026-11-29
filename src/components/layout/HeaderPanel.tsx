@@ -12,7 +12,7 @@ export type HeaderIconName =
   | 'submission'
   | 'contest';
 const paths: Record<HeaderIconName, string> = {
-  user: 'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 20v-2a7 7 0 0 1 14 0v2',
+  user: 'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4.5 21v-2a7.5 7.5 0 0 1 15 0v2',
   bell: 'M18 8a6 6 0 0 0-12 0v5l-2 4h16l-2-4V8ZM10 21h4',
   close: 'm6 6 12 12M18 6 6 18',
   logout: 'M10 4H5v16h5M14 8l4 4-4 4M9 12h10',

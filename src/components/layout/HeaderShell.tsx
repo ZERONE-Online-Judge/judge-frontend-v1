@@ -1,4 +1,5 @@
 import {
+  createElement,
   useEffect,
   useId,
   useLayoutEffect,
@@ -8,7 +9,6 @@ import {
 } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import SiteBrand from '@/components/layout/SiteBrand';
-import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
 import Modal from '@/shared/ui/Modal';
 import './HeaderShell.css';
 
@@ -70,8 +70,22 @@ export default function HeaderShell({
   const menuId = useId();
 
   useEffect(() => {
+    const moduleId = 'zoj-service-links-module';
+    if (
+      document.getElementById(moduleId) ||
+      window.customElements.get('zoj-service-links')
+    )
+      return;
+    const script = document.createElement('script');
+    script.id = moduleId;
+    script.type = 'module';
+    script.src = '/assets/zoj-shared/v3/zoj-service-links.js';
+    document.head.append(script);
+  }, []);
+
+  useEffect(() => {
     if (typeof window.matchMedia !== 'function') return;
-    const media = window.matchMedia('(min-width: 901px)');
+    const media = window.matchMedia('(min-width: 1040px)');
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setMenu(null);
     };
@@ -99,7 +113,9 @@ export default function HeaderShell({
       <li key={item.key}>
         <NavLink
           onClick={() => setMenu(null)}
-          className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+          className={({ isActive }) =>
+            isActive ? 'zoj-header__item is-active' : 'zoj-header__item'
+          }
           end={item.end}
           to={item.to}
         >
@@ -114,13 +130,15 @@ export default function HeaderShell({
     <header
       ref={headerRef}
       className={
-        contestHome ? 'site-header site-header--contest' : 'site-header'
+        inContest
+          ? 'site-header site-header--contest zoj-header'
+          : 'site-header zoj-header'
       }
     >
-      <div className="site-header-inner">
+      <div className="site-header-inner zoj-header__inner">
         <button
           type="button"
-          className="site-menu-toggle"
+          className="site-menu-toggle zoj-header__toggle"
           inert={inContest}
           aria-label="메뉴 열기"
           aria-expanded={menuOpen && !closing}
@@ -141,17 +159,11 @@ export default function HeaderShell({
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <a
-          aria-label="ZOJ 메인"
-          className="site-header-brand"
-          href={`${PORTAL_ORIGIN}/`}
-        >
-          <SiteBrand />
-        </a>
+        <SiteBrand />
         <div className="site-header-navigation">
           <nav
             aria-label={ariaLabel}
-            className="site-desktop-nav"
+            className="site-desktop-nav zoj-header__nav"
             inert={inContest}
           >
             <ul>{links()}</ul>
@@ -169,12 +181,15 @@ export default function HeaderShell({
             </nav>
           )}
         </div>
-        <div className="site-header-actions">{actions}</div>
+        <div className="site-header-actions zoj-header__actions">
+          {createElement('zoj-service-links', { product: 'contest' })}
+          {actions}
+        </div>
       </div>
       {menuOpen && (
         <Modal aria-label="메뉴" onClose={closeMenu} drawer>
           <section
-            className="zoj-modal-shell site-menu-drawer"
+            className="zoj-modal-shell site-menu-drawer zoj-header"
             data-state={closing ? 'closing' : 'open'}
             onAnimationEnd={(event) => {
               if (
@@ -205,14 +220,7 @@ export default function HeaderShell({
                   <path d="m6 6 12 12M18 6 6 18" />
                 </svg>
               </button>
-              <Link
-                to="/"
-                aria-label="Zerone Online Judge 홈"
-                className="site-header-brand"
-                onClick={() => setMenu(null)}
-              >
-                <SiteBrand />
-              </Link>
+              <SiteBrand onNavigate={() => setMenu(null)} />
             </header>
             <nav id={menuId} aria-label={ariaLabel} className="site-mobile-nav">
               <ul>{links()}</ul>

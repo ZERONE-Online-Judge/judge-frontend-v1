@@ -119,11 +119,13 @@ export default function HeaderAuthControls({
     return (
       <Link
         aria-label={headerText.login}
-        className="header-action"
+        className="header-action zoj-header__action"
         to={loginTo}
       >
         <HeaderIcon name="user" />
-        <span className="header-action-label">{headerText.login}</span>
+        <span className="header-action-label zoj-header__action-label">
+          {headerText.login}
+        </span>
       </Link>
     );
   }
@@ -133,11 +135,13 @@ export default function HeaderAuthControls({
       {isServiceMaster(generalSession) ? (
         <Link
           aria-label={headerText.admin}
-          className="header-action"
+          className="header-action zoj-header__action"
           to="/admin"
         >
           <HeaderIcon name="admin" />
-          <span className="header-action-label">{headerText.admin}</span>
+          <span className="header-action-label zoj-header__action-label">
+            {headerText.admin}
+          </span>
         </Link>
       ) : null}
       <HeaderNotifications />
@@ -145,12 +149,14 @@ export default function HeaderAuthControls({
         aria-label="내 정보"
         aria-expanded={isAccountPanelOpen}
         aria-haspopup="dialog"
-        className="header-action"
+        className="header-action zoj-header__action"
         onClick={() => setIsAccountPanelOpen(true)}
         type="button"
       >
         <HeaderIcon name="user" />
-        <span className="header-action-label">내 정보</span>
+        <span className="header-action-label zoj-header__action-label">
+          내 정보
+        </span>
       </button>
       {isAccountPanelOpen ? (
         <HeaderPanel

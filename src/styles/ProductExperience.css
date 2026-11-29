@@ -6,23 +6,6 @@
   --product-hairline: #e4e7ec;
   --product-quiet: #667085;
 }
-.zoj-product .site-header {
-  background: #ffffffed;
-  border-bottom-color: var(--product-hairline);
-  backdrop-filter: blur(16px);
-}
-.zoj-product .site-header-inner {
-  min-height: 68px;
-  padding-block: 10px;
-}
-.zoj-product .site-desktop-nav a {
-  min-height: 38px;
-  font-size: 13px;
-}
-.zoj-product .site-desktop-nav a.is-active {
-  background: #f0effb;
-  color: #4f46c9;
-}
 .zoj-product .zoj-page-heading h1 {
   font-weight: 650;
   letter-spacing: -0.035em;
@@ -208,9 +191,6 @@
   box-shadow: none;
 }
 @media (max-width: 767px) {
-  .zoj-product .site-header-inner {
-    min-height: 60px;
-  }
   .zoj-product .contest-directory .directory-content {
     padding-top: 30px;
     padding-bottom: 40px;

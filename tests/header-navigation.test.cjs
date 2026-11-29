@@ -218,6 +218,7 @@ test('contest header uses the default entry, shows timing, and restores site lin
   try {
     const siteNav = document.querySelector('.site-desktop-nav');
     const contestNav = document.querySelector('.site-contest-context');
+    assert.ok(document.querySelector('header.zoj-header.site-header--contest'));
     const home = contestNav.querySelector('a.site-contest-name');
     assert.equal(home.textContent, '2026 ZOAC');
     assert.equal(home.getAttribute('href'), contestHome);
@@ -261,12 +262,25 @@ test('contest header uses the default entry, shows timing, and restores site lin
     assert.equal(siteNav.hasAttribute('inert'), false);
     assert.equal(menuButton().hasAttribute('inert'), false);
     assert.equal(
-      siteNav.querySelector('a[href="/"]').textContent,
-      'ZOJ Contest',
+      siteNav.querySelector('a[href="/contests"]').textContent,
+      '대회 목록',
     );
+    assert.equal(siteNav.querySelector('a[href="/"]'), null);
     assert.equal(
       document.querySelector('a[aria-label="ZOJ 메인"]').href,
       'https://zoj.kr/',
+    );
+    const product = document.querySelector('a[aria-label="ZOJ Contest 홈"]');
+    assert.equal(product.getAttribute('href'), '/');
+    assert.equal(product.textContent, 'Contest');
+    assert.equal(
+      document.querySelector('.zoj-header__description').textContent,
+      '프로그래밍 대회 운영 플랫폼',
+    );
+    assert.ok(
+      document.querySelector(
+        '.zoj-header__actions zoj-service-links[product="contest"]',
+      ),
     );
   } finally {
     client.clear();

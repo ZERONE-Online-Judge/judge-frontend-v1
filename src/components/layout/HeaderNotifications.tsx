@@ -228,12 +228,14 @@ export default function HeaderNotifications() {
         aria-label="알림"
         aria-expanded={isPanelOpen}
         aria-haspopup="dialog"
-        className="header-action"
+        className="header-action zoj-header__action"
         onClick={openPanel}
         type="button"
       >
         <HeaderIcon name="bell" />
-        <span className="header-action-label">알림</span>
+        <span className="header-action-label zoj-header__action-label">
+          알림
+        </span>
         {unreadCount ? (
           <span className="header-action-count">
             {unreadCount > 99 ? '99+' : unreadCount}

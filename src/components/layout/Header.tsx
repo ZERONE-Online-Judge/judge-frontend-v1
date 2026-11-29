@@ -22,16 +22,15 @@ import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { getParticipantPreview } from '@/domains/teamParticipation/api';
 import { contestLoginPath } from '@/shared/lib/loginRedirect';
 
-const navItems: HeaderNavItem[] = [
-  { key: 'contest-home', label: 'ZOJ Contest', to: '/', end: true },
-  ...navigationRoutes.map(({ name, path, navigationBadge }) => ({
+const navItems: HeaderNavItem[] = navigationRoutes.map(
+  ({ name, path, navigationBadge }) => ({
     end: path === '/contests',
     key: path,
     label: name,
     badge: navigationBadge,
     to: path,
-  })),
-];
+  }),
+);
 
 export default function Header() {
   const contestId = useMatch('/contests/:contestId/*')?.params.contestId;

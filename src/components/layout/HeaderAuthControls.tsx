@@ -93,15 +93,63 @@ export default function HeaderAuthControls({
       ) : null}
       <HeaderNotifications />
       {ssoAccountUrl ? (
-        createElement('zoj-header-account', {
-          state: 'signed-in',
-          href: ssoAccountUrl,
-        })
+        <SharedAccountControl
+          generalSession={generalSession}
+          accountUrl={ssoAccountUrl}
+        />
       ) : (
         <LegacyAccountControl generalSession={generalSession} />
       )}
     </>
   );
+}
+
+type SharedLogoutEvent = CustomEvent<{
+  waitUntil: (request: Promise<void>) => void;
+}>;
+
+function SharedAccountControl({
+  generalSession,
+  accountUrl,
+}: {
+  generalSession: GeneralSession;
+  accountUrl: string;
+}) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function signOut() {
+    const session = useSessionStore.getState().generalSession;
+    if (!session) return;
+
+    await logoutGeneral(session.accessToken, session.refreshToken);
+    await queryClient.cancelQueries();
+    const current = useSessionStore.getState();
+    if (
+      current.generalSession &&
+      current.generalSession.account.email !== session.account.email
+    )
+      return;
+
+    queryClient.clear();
+    current.clearSessions();
+    navigate('/', { replace: true });
+  }
+
+  function onLogout(event: SharedLogoutEvent) {
+    if (typeof event.detail?.waitUntil !== 'function') return;
+    event.preventDefault();
+    event.detail.waitUntil(signOut());
+  }
+
+  return createElement('zoj-header-account', {
+    state: 'signed-in',
+    href: accountUrl,
+    'profile-url': new URL('/api/header-session', accountUrl).href,
+    handle: generalSession.account.handle || undefined,
+    email: generalSession.account.email,
+    'onzoj-account-logout': onLogout,
+  });
 }
 
 function LegacyAccountControl({

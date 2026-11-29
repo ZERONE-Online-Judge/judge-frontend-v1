@@ -175,13 +175,19 @@ test('folded menu preserves destinations, selected page and account controls', a
   assert.equal(document.activeElement, menuButton());
 });
 
-test('choosing a mobile destination closes the menu and back does not reopen it', async () => {
+test('choosing a mobile link closes the menu and back does not reopen it', async () => {
   await click(menuButton());
   await click(document.querySelector('.site-mobile-nav a[href="/contests"]'));
   assert.equal(currentPath, '/contests');
   assert.equal(document.querySelector('dialog'), null);
   await act(() => navigate(-1));
   assert.equal(currentPath, '/notices');
+  assert.equal(document.querySelector('dialog'), null);
+  await click(menuButton());
+  await click(
+    document.querySelector('.site-menu-drawer .zoj-header__home img'),
+  );
+  assert.equal(currentPath, '/');
   assert.equal(document.querySelector('dialog'), null);
 });
 
@@ -256,7 +262,15 @@ test('contest header uses the default entry, shows timing, and restores site lin
 
     await click(home);
     assert.equal(currentPath, contestHome);
-    await act(() => navigate('/'));
+    const brand = document.querySelector('.zoj-header__brand');
+    const logo = brand.querySelector('a[aria-label="ZOJ Contest 홈"]');
+    assert.equal(brand.querySelectorAll('a').length, 1);
+    assert.equal(logo.getAttribute('href'), '/');
+    assert.equal(
+      logo.querySelector('.zoj-header__wordmark').textContent,
+      'ZOJ Contest',
+    );
+    await click(logo.querySelector('.zoj-header__mark'));
     assert.equal(document.querySelector('.site-contest-context'), null);
     assert.strictEqual(document.querySelector('.site-desktop-nav'), siteNav);
     assert.equal(siteNav.hasAttribute('inert'), false);
@@ -266,13 +280,6 @@ test('contest header uses the default entry, shows timing, and restores site lin
       '대회 목록',
     );
     assert.equal(siteNav.querySelector('a[href="/"]'), null);
-    assert.equal(
-      document.querySelector('a[aria-label="ZOJ 메인"]').href,
-      'https://zoj.kr/',
-    );
-    const product = document.querySelector('a[aria-label="ZOJ Contest 홈"]');
-    assert.equal(product.getAttribute('href'), '/');
-    assert.equal(product.textContent, 'Contest');
     assert.equal(
       document.querySelector('.zoj-header__description').textContent,
       '프로그래밍 대회',

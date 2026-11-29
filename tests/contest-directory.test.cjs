@@ -257,7 +257,7 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
-  const sharedPath = '/assets/zoj-shared/v4';
+  const sharedPath = '/assets/zoj-shared/v5';
   const footerModule = `${sharedPath}/zoj-site-footer.js`;
   const destinationsSource = fs.readFileSync(
     path.resolve(

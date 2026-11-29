@@ -331,6 +331,14 @@ test('foreign or sensitive canonical values never become share URLs', async () =
   assert.equal(document.querySelector('meta[property="og:url"]'), null);
 });
 
+test('SSO callback has a private title and keeps return parameters out of metadata', async () => {
+  await mount('/sso/return?moveTo=%2Fcontests%2Fprivate-contest');
+  assert.equal(document.title, '통합 로그인 확인 | ZOJ');
+  assert.equal(meta('robots'), 'noindex,nofollow');
+  assert.equal(canonical(), undefined);
+  assert.equal(requests.length, 0);
+  assert.doesNotMatch(document.head.innerHTML, /private-contest/);
+});
 
 test('short sharing URLs show a generic non-indexed title without a contest metadata request', async () => {
   await mount('/share/shortCode01');

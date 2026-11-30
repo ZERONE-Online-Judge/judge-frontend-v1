@@ -614,6 +614,95 @@ test('contest settings leave per-problem language editing to the problem tab and
   assert.equal(problemReads, 1);
 });
 
+test('contest settings save an explicit language selection and reset to platform defaults', async () => {
+  await render(SettingsPage, 'settings');
+  const policy = (value) =>
+    container.querySelector(
+      `input[name="contest_language_policy"][value="${value}"]`,
+    );
+  const languages = () => [
+    ...container.querySelectorAll('input[name="allowed_languages"]'),
+  ];
+
+  assert.equal(policy('default').checked, true);
+  assert.equal(languages().length, 0);
+  await click(policy('custom'));
+  assert.equal(languages().filter((item) => item.checked).length, 6);
+  for (const item of languages().filter(
+    (language) => !['cpp17', 'python311'].includes(language.value),
+  )) {
+    await click(item);
+  }
+  await click(button('변경사항 저장'));
+  assert.deepEqual(
+    settingsChanges.map(({ body }) => body),
+    [{ allowed_languages: ['cpp17', 'python311'] }],
+  );
+
+  await click(policy('default'));
+  await click(button('변경사항 저장'));
+  assert.deepEqual(
+    settingsChanges.map(({ body }) => body),
+    [
+      { allowed_languages: ['cpp17', 'python311'] },
+      { allowed_languages: null },
+    ],
+  );
+});
+
+test('contest language selection restores the persisted set and blocks an empty override', async () => {
+  contestOverrides = { allowed_languages: ['python313', 'cpp17'] };
+  await render(SettingsPage, 'settings');
+  const language = (value) =>
+    container.querySelector(
+      `input[name="allowed_languages"][value="${value}"]`,
+    );
+  assert.equal(language('cpp17').checked, true);
+  assert.equal(language('python311').checked, true);
+  assert.equal(language('python313'), null);
+
+  await click(language('cpp17'));
+  await click(language('cpp17'));
+  assert.equal(button('변경사항 저장').disabled, true);
+  await click(language('cpp17'));
+  await click(language('python311'));
+  assert.equal(button('변경사항 저장').disabled, true);
+  assert.match(
+    container.textContent,
+    /허용할 제출 언어를 하나 이상 선택해 주세요/,
+  );
+
+  await click(button('되돌리기'));
+  await click(button('되돌리기', document.querySelector('dialog')));
+  assert.equal(language('cpp17').checked, true);
+  assert.equal(language('python311').checked, true);
+  assert.equal(button('변경사항 저장').disabled, true);
+  assert.deepEqual(settingsChanges, []);
+});
+
+test('an unrelated settings draft preserves a server-side language change', async () => {
+  contestOverrides = { allowed_languages: ['cpp17'] };
+  await render(SettingsPage, 'settings');
+  await input(inputByLabel('대회명'), '수정한 대회명');
+  contestOverrides.allowed_languages = ['c99'];
+  await act(async () => {
+    await client.invalidateQueries({
+      queryKey: ['operator', 'dashboard', 'contest'],
+    });
+  });
+  await flush();
+  assert.equal(
+    container.querySelector('input[name="allowed_languages"][value="c99"]')
+      .checked,
+    true,
+  );
+  await click(button('변경사항 저장'));
+  assert.deepEqual(
+    settingsChanges.map(({ body }) => body),
+    [{ title: '수정한 대회명' }],
+  );
+});
+
 test('contest settings edit organizer and sponsor without changing the host', async () => {
   contestOverrides = {
     organizer_name: '기존 주관 기관',

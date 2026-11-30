@@ -1,3 +1,5 @@
+import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
+
 export type ContestStatus =
   | 'draft'
   | 'schedule_tbd'
@@ -52,6 +54,7 @@ export type Contest = {
   format?: ContestFormatType | null;
   format_type?: ContestFormatType | null;
   problem_access_after_end?: ContestResourceAccess;
+  allowed_languages?: JudgeLanguage[] | null;
   scoring_mode?: ContestScoringMode;
   scoring_mode_locked?: boolean;
   scoring_type?: ContestFormatType | null;
@@ -150,6 +153,7 @@ export type ContestSettingsPatch = Partial<
     | 'end_at'
     | 'freeze_at'
     | 'problem_access_after_end'
+    | 'allowed_languages'
     | 'scoreboard_public_during_contest'
     | 'hide_participation_counts_before_start'
     | 'show_staff_credits_before_end'

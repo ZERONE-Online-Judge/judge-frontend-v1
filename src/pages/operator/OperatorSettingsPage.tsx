@@ -56,8 +56,15 @@ import type {
   ContestResourceAccess,
   ScoreboardReleaseMode,
 } from '@/domains/contestAdministration/types';
+import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import { SCOREBOARD_RELEASE_OPTIONS } from '@/domains/submissionScoreboard/releaseModes';
 import { notifyScoreboardUpdate } from '@/domains/submissionScoreboard/presentationSync';
+import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import {
+  contestJudgeLanguages,
+  judgeLanguages,
+} from '@/domains/submissionScoreboard/languagePreference';
+import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { hasContestPermission } from '@/domains/identityAccess/permissions';
 import type { StaffSession } from '@/domains/identityAccess/types';
@@ -237,6 +244,7 @@ function OperatorSettingsContent({
   const [settingsDraft, setSettingsDraft] = useState<SettingsDraft | null>(
     null,
   );
+  const [languageDraft, setLanguageDraft] = useState<JudgeLanguage[] | null>();
   const [formError, setFormError] = useState('');
   const [savedMessage, setSavedMessage] = useState('');
   const { confirm, dialog } = useConfirmation();
@@ -247,6 +255,12 @@ function OperatorSettingsContent({
   });
 
   const contest = dashboardQuery.data?.contest;
+  const savedLanguages =
+    contest?.allowed_languages == null
+      ? null
+      : contestJudgeLanguages(contest.allowed_languages);
+  const allowedLanguages =
+    languageDraft === undefined ? savedLanguages : languageDraft;
   const savedSettingsForm = useMemo(
     () => (contest ? settingsFormFromContest(contest) : null),
     [contest],
@@ -305,6 +319,10 @@ function OperatorSettingsContent({
         .filter(Boolean)
     : [];
   const alertMinutesError = alertMinutesErrors[0] || '';
+  const languageError =
+    allowedLanguages?.length === 0
+      ? '허용할 제출 언어를 하나 이상 선택해 주세요.'
+      : '';
 
   function setSettingsForm(
     updater: (prev: SettingsForm | null) => SettingsForm | null,
@@ -380,7 +398,7 @@ function OperatorSettingsContent({
     const previous = savedSettingsForm
       ? settingsPatchFromForm(savedSettingsForm)
       : {};
-    return Object.fromEntries(
+    const patch = Object.fromEntries(
       Object.entries(next).filter(([key, value]) => {
         const saved = previous[key as keyof ContestSettingsPatch];
         return Array.isArray(value)
@@ -388,6 +406,13 @@ function OperatorSettingsContent({
           : value !== saved;
       }),
     ) as ContestSettingsPatch;
+    if (
+      languageDraft !== undefined &&
+      JSON.stringify(languageDraft) !== JSON.stringify(savedLanguages)
+    ) {
+      patch.allowed_languages = languageDraft;
+    }
+    return patch;
   }
   const changedCount = settingsForm
     ? Object.keys(changedSettingsPatch(settingsForm)).length +
@@ -396,27 +421,29 @@ function OperatorSettingsContent({
     : 0;
 
   const updateSettingsMutation = useMutation({
-    mutationFn: (body?: ContestSettingsPatch) =>
-      updateContestSettings(
-        contestId,
-        token,
-        body ?? changedSettingsPatch(settingsForm!),
-      ),
-    onSuccess: (updated) => {
+    mutationFn: (body: ContestSettingsPatch) =>
+      updateContestSettings(contestId, token, body),
+    onSuccess: (updated, body) => {
       queryClient.setQueryData(
         ['operator', 'dashboard', contestId, queryIdentity],
         (previous: typeof dashboardQuery.data) =>
           previous ? { ...previous, contest: updated } : previous,
       );
       setSettingsDraft(null);
+      setLanguageDraft(undefined);
       setFormError('');
       setSavedMessage('설정이 저장되었습니다.');
       void queryClient.invalidateQueries({
         queryKey: ['operator', 'dashboard', contestId],
       });
       void queryClient.invalidateQueries({
-        queryKey: ['public-contest', contestId],
+        queryKey: contestQueryKeys.publicContest(contestId),
       });
+      if ('allowed_languages' in body) {
+        void queryClient.invalidateQueries({
+          queryKey: ['participant-preview', contestId],
+        });
+      }
       notifyScoreboardUpdate(contestId);
     },
   });
@@ -431,6 +458,10 @@ function OperatorSettingsContent({
       setFormError(alertMinutesError);
       return;
     }
+    if (languageError) {
+      setFormError(languageError);
+      return;
+    }
     if (!settingsForm?.title.trim() || !settingsForm.organization_name.trim()) {
       setFormError(
         '대회명과 주최 기관을 입력해야 합니다. 기본 정보에서 확인해 주세요.',
@@ -440,7 +471,7 @@ function OperatorSettingsContent({
 
     if (!changedCount || updateSettingsMutation.isPending) return;
     setSavedMessage('');
-    updateSettingsMutation.mutate(undefined);
+    updateSettingsMutation.mutate(changedSettingsPatch(settingsForm));
   }
 
   function updateDate(name: 'start_at' | 'end_at' | 'freeze_at', date: Date) {
@@ -525,8 +556,8 @@ function OperatorSettingsContent({
                   {operationLocked ? (
                     <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
                       대회가 진행 중이어서 기본 정보와 상태 변경은 잠겨
-                      있습니다. 일정, 공개 범위와 채점 진행률 설정은 계속 조정할
-                      수 있습니다.
+                      있습니다. 일정, 제출 언어, 공개 범위와 채점 진행률을
+                      조정할 수 있습니다.
                     </p>
                   ) : null}
                   <SettingsSection
@@ -664,6 +695,15 @@ function OperatorSettingsContent({
                       </a>
                     </p>
                   </SettingsSection>
+                  <ContestSubmissionLanguageSettings
+                    value={allowedLanguages}
+                    error={languageError}
+                    onChange={(value) => {
+                      setSavedMessage('');
+                      setFormError('');
+                      setLanguageDraft(value);
+                    }}
+                  />
                   <SettingsSection
                     title="대회 일정"
                     summary={
@@ -1194,10 +1234,11 @@ function OperatorSettingsContent({
                   changedCount={changedCount}
                   pending={updateSettingsMutation.isPending}
                   savedMessage={savedMessage}
-                  saveDisabled={Boolean(alertMinutesError)}
+                  saveDisabled={Boolean(alertMinutesError || languageError)}
                   error={
                     formError ||
                     alertMinutesError ||
+                    languageError ||
                     (updateSettingsMutation.error
                       ? formatApiError(
                           updateSettingsMutation.error,
@@ -1216,6 +1257,7 @@ function OperatorSettingsContent({
                       )
                     ) {
                       setSettingsDraft(null);
+                      setLanguageDraft(undefined);
                       setFormError('');
                       setSavedMessage('');
                       updateSettingsMutation.reset();
@@ -1232,6 +1274,91 @@ function OperatorSettingsContent({
         </div>
       ) : null}
     </PageLayout>
+  );
+}
+
+function ContestSubmissionLanguageSettings({
+  value,
+  error,
+  onChange,
+}: {
+  value: JudgeLanguage[] | null;
+  error: string;
+  onChange: (value: JudgeLanguage[] | null) => void;
+}) {
+  const errorId = useId();
+
+  return (
+    <SettingsSection
+      title="허용 제출 언어"
+      summary={
+        value === null
+          ? '플랫폼 기본값'
+          : value.length
+            ? value.map(judgeLanguageLabel).join(' · ')
+            : '언어 선택 필요'
+      }
+      description="참가자는 대회와 문제에서 모두 허용한 언어로 새 코드를 제출할 수 있습니다."
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
+        <ChoiceCard
+          name="contest_language_policy"
+          value="default"
+          title="플랫폼 기본값"
+          description="플랫폼이 지원하는 언어를 사용합니다."
+          checked={value === null}
+          onChange={() => onChange(null)}
+        />
+        <ChoiceCard
+          name="contest_language_policy"
+          value="custom"
+          title="언어 직접 선택"
+          description="대회에서 허용할 언어를 지정합니다."
+          checked={value !== null}
+          onChange={() => onChange([...judgeLanguages])}
+        />
+      </div>
+      {value !== null && (
+        <fieldset
+          aria-describedby={error ? errorId : undefined}
+          className="rounded-lg border border-slate-200 px-4 pt-1 pb-3"
+        >
+          <legend className="px-1 text-sm font-semibold text-slate-900">
+            대회 허용 언어
+          </legend>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {judgeLanguages.map((language) => (
+              <label
+                key={language}
+                className="flex min-h-9 items-center gap-2 text-sm text-slate-700"
+              >
+                <input
+                  type="checkbox"
+                  name="allowed_languages"
+                  value={language}
+                  className="accent-[#6d5dfc]"
+                  checked={value.includes(language)}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    onChange(
+                      judgeLanguages.filter((item) =>
+                        item === language ? checked : value.includes(item),
+                      ),
+                    );
+                  }}
+                />
+                {judgeLanguageLabel(language)}
+              </label>
+            ))}
+          </div>
+          {error && (
+            <p id={errorId} className="mt-2 text-sm text-rose-700">
+              {error}
+            </p>
+          )}
+        </fieldset>
+      )}
+    </SettingsSection>
   );
 }
 

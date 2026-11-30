@@ -16,6 +16,34 @@ export function isJudgeLanguage(value?: string | null): value is JudgeLanguage {
   return judgeLanguages.includes(value as JudgeLanguage);
 }
 
+function permitsLanguage(
+  allowed: readonly JudgeLanguage[] | null | undefined,
+  language: JudgeLanguage,
+) {
+  return (
+    allowed == null ||
+    allowed.includes(language) ||
+    (language === 'python311' && allowed.includes('python313'))
+  );
+}
+
+export function contestJudgeLanguages(
+  allowed?: readonly JudgeLanguage[] | null,
+) {
+  return judgeLanguages.filter((language) =>
+    permitsLanguage(allowed, language),
+  );
+}
+
+export function effectiveJudgeLanguages(
+  contestAllowed?: readonly JudgeLanguage[] | null,
+  problemAllowed?: readonly JudgeLanguage[] | null,
+) {
+  return contestJudgeLanguages(contestAllowed).filter((language) =>
+    permitsLanguage(problemAllowed, language),
+  );
+}
+
 export function loadLastJudgeLanguage(): JudgeLanguage {
   if (typeof window === 'undefined') return DEFAULT_JUDGE_LANGUAGE;
 

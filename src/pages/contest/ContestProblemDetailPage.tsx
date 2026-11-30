@@ -32,6 +32,7 @@ import {
   participantSessionQueryIdentity,
 } from '@/domains/contestRuntime/queryKeys';
 import { useContestParticipantSession } from '@/domains/contestRuntime/useContestParticipantSession';
+import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import {
   getContestProblemAssets,
   getContestProblem,
@@ -45,13 +46,14 @@ import {
   waitMockSubmissionStatus,
 } from '@/domains/submissionScoreboard/api';
 import {
+  effectiveJudgeLanguages,
   isJudgeLanguage,
   loadLastJudgeLanguage,
   saveLastJudgeLanguage,
 } from '@/domains/submissionScoreboard/languagePreference';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 import type { Submission } from '@/domains/submissionScoreboard/types';
-import { formatUserApiError } from '@/shared/api/errors';
+import { formatUserApiError, isApiClientError } from '@/shared/api/errors';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 import { loadCodeDraft, saveCodeDraft } from '@/shared/lib/codeDraftStorage';
 import { formatMemoryKb } from '@/shared/lib/formatters';
@@ -488,11 +490,13 @@ function ContestProblemDetailContent({
     draftLanguages[activeDraftKey] ??
     persistedDraft?.language ??
     fallbackLanguage;
-  const allowedLanguages = problem?.allowed_languages;
-  const activeLanguage =
-    allowedLanguages?.length && !allowedLanguages.includes(preferredLanguage)
-      ? allowedLanguages[0]
-      : preferredLanguage;
+  const allowedLanguages = effectiveJudgeLanguages(
+    contest.allowed_languages,
+    problem?.allowed_languages,
+  );
+  const activeLanguage = allowedLanguages.includes(preferredLanguage)
+    ? preferredLanguage
+    : (allowedLanguages[0] ?? preferredLanguage);
   const activeSourceCode =
     draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
   const submitFeedback =
@@ -518,7 +522,9 @@ function ContestProblemDetailContent({
             ? 'ready'
             : 'idle';
   const canSubmitActiveDraft =
-    !selectedSubmissionQuery.isError && !selectedSubmissionProblemMismatch;
+    allowedLanguages.length > 0 &&
+    !selectedSubmissionQuery.isError &&
+    !selectedSubmissionProblemMismatch;
   const submitPanelTitle = canMockJudge ? '모의채점' : '코드 제출';
   const submitPanelButtonLabel = canMockJudge ? '모의채점 실행' : '제출하기';
 
@@ -584,6 +590,7 @@ function ContestProblemDetailContent({
   ]);
 
   function handleLanguageChange(nextLanguage: JudgeLanguage) {
+    if (!allowedLanguages.includes(nextLanguage)) return;
     setLastJudgeLanguage(nextLanguage);
     saveLastJudgeLanguage(nextLanguage);
     saveCodeDraft(activeDraftScope, activeDraftKey, { language: nextLanguage });
@@ -608,6 +615,28 @@ function ContestProblemDetailContent({
       ...previous,
       [draftKey]: feedback,
     }));
+  }
+
+  function refreshLanguagePolicy(error: unknown) {
+    if (
+      !isApiClientError(error) ||
+      !['contest_language_not_allowed', 'language_not_allowed'].includes(
+        error.code,
+      )
+    )
+      return;
+    void queryClient.invalidateQueries({
+      queryKey: contestQueryKeys.publicContest(contestId),
+    });
+    if (isPreview && generalSession) {
+      void queryClient.invalidateQueries({
+        queryKey: contestQueryKeys.participantPreview(
+          contestId,
+          tokenQueryIdentity(generalSession.accessToken),
+        ),
+      });
+    }
+    void problemQuery.refetch();
   }
 
   const submitMutation = useMutation({
@@ -661,6 +690,7 @@ function ContestProblemDetailContent({
       );
     },
     onError: (error, { draftKey }: SubmitVariables) => {
+      refreshLanguagePolicy(error);
       setSubmitFeedback(draftKey, {
         message: formatUserApiError(error, '제출을 처리하지 못했습니다.'),
         status: 'error',
@@ -722,6 +752,7 @@ function ContestProblemDetailContent({
       }));
     },
     onError: (error, { draftKey }: SubmitVariables) => {
+      refreshLanguagePolicy(error);
       setSubmitFeedback(draftKey, {
         message: formatUserApiError(error, '모의채점을 처리하지 못했습니다.'),
         status: 'error',
@@ -841,7 +872,7 @@ function ContestProblemDetailContent({
                   problem={problem}
                 />
                 <ProblemSubmitPanel
-                  allowedLanguages={problem.allowed_languages}
+                  allowedLanguages={allowedLanguages}
                   canSubmit={canSubmitActiveDraft}
                   isSubmitting={
                     submitMutation.isPending || mockSubmitMutation.isPending
@@ -887,7 +918,7 @@ function ContestProblemDetailContent({
             {problem && effectiveView === 'submit' && canShowSubmit ? (
               <section className="zoj-problem-workspace is-submit-only">
                 <ProblemSubmitPanel
-                  allowedLanguages={problem.allowed_languages}
+                  allowedLanguages={allowedLanguages}
                   canSubmit={canSubmitActiveDraft}
                   editorHeight="clamp(280px, 55dvh, 640px)"
                   isSubmitting={

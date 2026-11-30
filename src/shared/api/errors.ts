@@ -103,7 +103,9 @@ function apiErrorUserMessage(error: ApiClientError) {
   }
   if (
     error.code === 'testcases_not_ready' ||
-    error.code === 'testcase_results_invalid'
+    error.code === 'testcase_results_invalid' ||
+    error.code === 'contest_language_not_allowed' ||
+    error.code === 'language_not_allowed'
   )
     return error.message;
   if (error.code.startsWith('board_')) return error.message;

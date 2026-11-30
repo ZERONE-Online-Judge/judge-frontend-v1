@@ -3,6 +3,8 @@ import { type ReactNode, useRef, useState } from 'react';
 import CodeEditor from '@/shared/ui/CodeEditor';
 import PageNotice from '@/shared/ui/PageNotice';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
+import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import { judgeLanguages } from '@/domains/submissionScoreboard/languagePreference';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 import {
   inspectSubmissionEntryPoint,
@@ -40,15 +42,6 @@ type ProblemSubmitPanelProps = {
   submittingLabel?: string;
   footer?: ReactNode;
 };
-
-const languageOptions: { label: string; value: JudgeLanguage }[] = [
-  { label: 'C++17', value: 'cpp17' },
-  { label: 'Python 3.11', value: 'python311' },
-  { label: 'Java 8', value: 'java8' },
-  { label: 'C99', value: 'c99' },
-  { label: 'PyPy 3.11 (8.0.1)', value: 'pypy3' },
-  { label: 'Kotlin 1.9.24', value: 'kotlin' },
-];
 
 export default function ProblemSubmitPanel({
   allowedLanguages,
@@ -94,8 +87,11 @@ export default function ProblemSubmitPanel({
   const allowed = allowedLanguages
     ? [...new Set(allowedLanguages)].sort().join(',')
     : '*';
-  const languageAllowed =
-    !allowedLanguages || allowedLanguages.includes(language);
+  const languageOptions = allowedLanguages
+    ? judgeLanguages.filter((option) => allowedLanguages.includes(option))
+    : judgeLanguages;
+  const hasLanguageOptions = languageOptions.length > 0;
+  const languageAllowed = languageOptions.includes(language);
   const submitDisabled =
     isSubmitting || !sourceCode.trim() || !canSubmit || !languageAllowed;
   const confirmationCurrent = Boolean(
@@ -171,27 +167,29 @@ export default function ProblemSubmitPanel({
         <span className="relative block">
           <Select
             className="h-11 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-white px-5 pr-11 text-sm font-bold text-slate-700 transition outline-none focus:border-[#6d5dfc] focus:ring-2 focus:ring-[#6d5dfc]/15 disabled:bg-slate-100"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !hasLanguageOptions}
             onChange={(event) =>
               onLanguageChange(event.target.value as JudgeLanguage)
             }
-            value={language}
+            value={hasLanguageOptions ? language : ''}
           >
-            {languageOptions
-              .filter(
-                (option) =>
-                  !allowedLanguages || allowedLanguages.includes(option.value),
-              )
-              .map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
+            {!hasLanguageOptions && <option value="">허용한 언어 없음</option>}
+            {languageOptions.map((option) => (
+              <option key={option} value={option}>
+                {judgeLanguageLabel(option)}
+              </option>
+            ))}
           </Select>
         </span>
       </label>
 
-      {language === 'java8' || language === 'kotlin' ? (
+      {!hasLanguageOptions && (
+        <p className="mt-3 text-xs leading-5 text-slate-600" role="status">
+          대회와 문제에서 공통으로 허용한 제출 언어가 없습니다.
+        </p>
+      )}
+
+      {hasLanguageOptions && (language === 'java8' || language === 'kotlin') ? (
         <p className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-900">
           {language === 'java8' ? (
             <>

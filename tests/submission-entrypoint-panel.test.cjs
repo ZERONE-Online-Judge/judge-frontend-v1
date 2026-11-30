@@ -383,6 +383,56 @@ test('blank code, pending state, denied permission and disallowed languages cann
   }
 });
 
+test('contest and problem language settings combine without changing legacy defaults', () => {
+  const { effectiveJudgeLanguages, judgeLanguages } = source(
+    'domains/submissionScoreboard/languagePreference.ts',
+  );
+  assert.deepEqual(effectiveJudgeLanguages(), judgeLanguages);
+  assert.deepEqual(effectiveJudgeLanguages(null, ['java8']), ['java8']);
+  assert.deepEqual(effectiveJudgeLanguages(['c99'], undefined), ['c99']);
+  assert.deepEqual(
+    effectiveJudgeLanguages(['cpp17', 'python311'], ['python313', 'java8']),
+    ['python311'],
+  );
+  assert.deepEqual(effectiveJudgeLanguages(['cpp17'], ['java8']), []);
+  assert.deepEqual(effectiveJudgeLanguages([], ['cpp17']), []);
+});
+
+test('submission offers only the intersection and preserves code if it becomes empty', async () => {
+  const { effectiveJudgeLanguages } = source(
+    'domains/submissionScoreboard/languagePreference.ts',
+  );
+  const code = 'print(1)\n';
+  const problemLanguages = ['python311', 'java8'];
+  await render({
+    allowedLanguages: effectiveJudgeLanguages(
+      ['cpp17', 'python311'],
+      problemLanguages,
+    ),
+    language: 'python311',
+    sourceCode: code,
+  });
+  let selector = host.querySelector('select');
+  assert.deepEqual(
+    [...selector.options].map((option) => option.value),
+    ['python311'],
+  );
+  await click('제출하기');
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].sourceCode, code);
+
+  await render({
+    allowedLanguages: effectiveJudgeLanguages(['cpp17'], problemLanguages),
+  });
+  selector = host.querySelector('select');
+  assert.equal(selector.disabled, true);
+  assert.equal(button('제출하기').disabled, true);
+  assert.equal(host.querySelector('textarea').value, code);
+  assert.match(host.textContent, /공통으로 허용한 제출 언어가 없습니다/);
+  await click('제출하기');
+  assert.equal(submissions.length, 1);
+});
+
 test('double confirmation clicks can create only one submission', async () => {
   await render({ sourceCode: warningJava });
   await click('제출하기');

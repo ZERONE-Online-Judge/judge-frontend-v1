@@ -115,6 +115,8 @@ import {
   isSubmissionPending,
 } from '@/domains/submissionScoreboard/status';
 import {
+  contestJudgeLanguages,
+  effectiveJudgeLanguages,
   isJudgeLanguage,
   judgeLanguages,
   loadLastJudgeLanguage,
@@ -341,7 +343,10 @@ function problemFormFromProblem(problem: Problem): ProblemForm {
     editorialTranslations: problem.editorial_translations || {},
     examples: document.examples,
     inputDescription: document.inputDescription,
-    allowedLanguages: problem.allowed_languages ?? [...judgeLanguages],
+    allowedLanguages: effectiveJudgeLanguages(
+      undefined,
+      problem.allowed_languages,
+    ),
     languageResourceLimits,
     memoryLimitMb: String(problem.memory_limit_mb),
     note: document.note,
@@ -760,6 +765,22 @@ function OperatorProblemsContent({
     [problemsQuery.data],
   );
   const divisions = dashboardQuery.data?.divisions ?? [];
+  const contestAllowedLanguages =
+    dashboardQuery.data?.contest.allowed_languages;
+  const contestLanguageOptions = contestJudgeLanguages(contestAllowedLanguages);
+  const allowedLanguages = effectiveJudgeLanguages(
+    contestAllowedLanguages,
+    form.allowedLanguages,
+  );
+  const initialAllowedLanguages = effectiveJudgeLanguages(
+    contestAllowedLanguages,
+    initialForm.allowedLanguages,
+  );
+  const allowedLanguagesChanged =
+    allowedLanguages.length !== initialAllowedLanguages.length ||
+    allowedLanguages.some(
+      (language) => !initialAllowedLanguages.includes(language),
+    );
   const activeDivisionId =
     (filterDivisionId &&
     divisions.some((division) => division.division_id === filterDivisionId)
@@ -788,13 +809,9 @@ function OperatorProblemsContent({
   const changedProblemFieldCount = (
     Object.keys(form) as (keyof ProblemForm)[]
   ).filter((key) => {
-    const current = form[key];
-    const initial = initialForm[key];
-    // Toggling a language off and on does not change the allowed set.
     return key === 'allowedLanguages'
-      ? JSON.stringify([...form.allowedLanguages].sort()) !==
-          JSON.stringify([...initialForm.allowedLanguages].sort())
-      : JSON.stringify(current) !== JSON.stringify(initial);
+      ? allowedLanguagesChanged
+      : JSON.stringify(form[key]) !== JSON.stringify(initialForm[key]);
   }).length;
   const hasUnsavedProblem = Boolean(
     selectedProblem && changedProblemFieldCount,
@@ -996,7 +1013,13 @@ function OperatorProblemsContent({
   });
 
   const saveProblemMutation = useMutation({
-    mutationFn: (problemForm: ProblemForm) => {
+    mutationFn: ({
+      problemForm,
+      allowedLanguages,
+    }: {
+      problemForm: ProblemForm;
+      allowedLanguages?: JudgeLanguage[];
+    }) => {
       const body = {
         display_order: problemForm.displayOrder
           ? Number(problemForm.displayOrder)
@@ -1007,7 +1030,7 @@ function OperatorProblemsContent({
         statement_translations: problemForm.statementTranslations,
         editorial_translations: problemForm.editorialTranslations,
         language_resource_limits: languageResourceLimitsFromForm(problemForm),
-        allowed_languages: problemForm.allowedLanguages,
+        allowed_languages: allowedLanguages,
         memory_limit_mb: Number(problemForm.memoryLimitMb),
         problem_code: normalizeProblemCode(problemForm.problemCode),
         statement: problemStatementFromForm(problemForm),
@@ -1586,12 +1609,22 @@ function OperatorProblemsContent({
     }
     const normalized = normalizeLimitsInForm();
     const validationMessage = validateProblemForm(normalized.form);
-    if (validationMessage) {
-      setFormError(validationMessage);
+    const requiresAllowedLanguages =
+      editorMode === 'create' || allowedLanguagesChanged;
+    if (
+      validationMessage ||
+      (requiresAllowedLanguages && !allowedLanguages.length)
+    ) {
+      setFormError(
+        validationMessage || '제출 가능한 언어를 하나 이상 선택해 주세요.',
+      );
       return;
     }
     setFormError('');
-    saveProblemMutation.mutate(normalized.form);
+    saveProblemMutation.mutate({
+      problemForm: normalized.form,
+      allowedLanguages: allowedLanguagesChanged ? allowedLanguages : undefined,
+    });
   }
 
   async function handleDeleteProblem() {
@@ -2047,47 +2080,82 @@ function OperatorProblemsContent({
                             value={form.memoryLimitMb}
                           />
                         </div>
-                        <fieldset className="rounded-lg border border-slate-200 p-4">
+                        <fieldset
+                          aria-describedby="problem-language-help"
+                          className="rounded-lg border border-slate-200 p-4"
+                          disabled={!dashboardQuery.data}
+                        >
                           <legend className="px-1 text-sm font-semibold text-slate-900">
                             제출 가능한 언어
                           </legend>
-                          <p className="mb-3 text-xs text-slate-500">
-                            이 문제에 제출할 수 있는 언어를 선택하세요. 기존
-                            제출과 재채점에는 영향을 주지 않습니다.
+                          <p
+                            id="problem-language-help"
+                            className="mb-3 text-xs text-slate-500"
+                          >
+                            {dashboardQuery.data ? (
+                              <>
+                                대회에서 허용하지 않은 언어는 선택할 수
+                                없습니다.{' '}
+                                {editorMode === 'create'
+                                  ? '기본값은 대회 언어 설정을 따릅니다.'
+                                  : '기존 제출과 재채점에는 영향을 주지 않습니다.'}
+                              </>
+                            ) : dashboardQuery.isPending ? (
+                              '대회 언어 설정을 확인하고 있습니다.'
+                            ) : (
+                              '대회 언어 설정을 확인하지 못했습니다.'
+                            )}
                           </p>
+                          {dashboardQuery.data && !allowedLanguages.length ? (
+                            <p className="mb-3 text-sm text-amber-800">
+                              현재 이 문제에 제출할 수 있는 언어가 없습니다.
+                              제출을 받으려면 허용 언어를 하나 이상 선택해
+                              주세요.
+                            </p>
+                          ) : null}
                           <div className="flex flex-wrap gap-x-5 gap-y-3">
-                            {judgeLanguages.map((language) => (
-                              <label
-                                key={language}
-                                className="flex items-center gap-2 text-sm text-slate-700"
-                              >
-                                <input
-                                  type="checkbox"
-                                  className="accent-[#6d5dfc]"
-                                  checked={form.allowedLanguages.includes(
-                                    language,
-                                  )}
-                                  disabled={
-                                    form.allowedLanguages.length === 1 &&
-                                    form.allowedLanguages.includes(language)
+                            {judgeLanguages.map((language) => {
+                              const available =
+                                contestLanguageOptions.includes(language);
+                              const checked =
+                                allowedLanguages.includes(language);
+                              return (
+                                <label
+                                  key={language}
+                                  className={`flex items-center gap-2 text-sm ${available ? 'text-slate-700' : 'text-slate-500'}`}
+                                  title={
+                                    available
+                                      ? undefined
+                                      : '대회 설정에서 허용하지 않은 언어입니다.'
                                   }
-                                  onChange={(event) =>
-                                    setForm((previous) => ({
-                                      ...previous,
-                                      allowedLanguages: event.target.checked
-                                        ? [
-                                            ...previous.allowedLanguages,
-                                            language,
-                                          ]
-                                        : previous.allowedLanguages.filter(
-                                            (value) => value !== language,
-                                          ),
-                                    }))
-                                  }
-                                />
-                                {LANGUAGE_LABELS[language]}
-                              </label>
-                            ))}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    className="accent-[#6d5dfc]"
+                                    checked={checked}
+                                    disabled={
+                                      !available ||
+                                      (checked && allowedLanguages.length === 1)
+                                    }
+                                    onChange={(event) => {
+                                      const checked = event.target.checked;
+                                      setForm((previous) => ({
+                                        ...previous,
+                                        allowedLanguages: checked
+                                          ? [
+                                              ...previous.allowedLanguages,
+                                              language,
+                                            ]
+                                          : previous.allowedLanguages.filter(
+                                              (value) => value !== language,
+                                            ),
+                                      }));
+                                    }}
+                                  />
+                                  {LANGUAGE_LABELS[language]}
+                                </label>
+                              );
+                            })}
                           </div>
                         </fieldset>
                         <LanguageResourceLimitsEditor

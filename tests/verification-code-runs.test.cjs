@@ -848,6 +848,61 @@ test('server completion replaces local judging progress and polling failure', as
   assert.equal(analysisRequests, 0);
 });
 
+test('temporary status failure retries the accepted job without showing verdict unavailable', async () => {
+  await act(async () =>
+    api.rerun(asset('persisted', 'persisted.py'), 'accepted'),
+  );
+  await resolve(reads[0].gate, 'print(1)');
+  await resolve(
+    submissions[0].gate,
+    submission('same-job', 'judging', {
+      progress_current: 1,
+      progress_total: 3,
+    }),
+  );
+  const { ApiClientError } = source('shared/api/errors.ts');
+  await act(async () =>
+    waits[0].gate.reject(
+      new ApiClientError(503, 'api_busy', 'temporarily busy'),
+    ),
+  );
+  assert.match(row('persisted.py').textContent, /채점 상태 다시 확인 중/);
+  assert.doesNotMatch(
+    row('persisted.py').textContent,
+    /판정 확인 불가|처리 실패/,
+  );
+  assert.equal(button(row('persisted.py'), '처리 중').disabled, true);
+
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+  assert.equal(waits[1].submissionId, 'same-job');
+  await resolve(waits[1].gate, submission('same-job', 'accepted'));
+  assert.match(row('persisted.py').textContent, /기대 판정 일치/);
+  assert.doesNotMatch(
+    row('persisted.py').textContent,
+    /채점 상태 다시 확인 중/,
+  );
+  assert.equal(submissions.length, 1);
+});
+
+test('saved terminal result resolves a job while the status route is recovering', async () => {
+  await act(async () =>
+    api.rerun(asset('persisted', 'persisted.py'), 'accepted'),
+  );
+  await resolve(reads[0].gate, 'print(1)');
+  await resolve(submissions[0].gate, submission('same-job', 'judging'));
+  await act(async () => waits[0].gate.reject(new TypeError('Failed to fetch')));
+  savedRuns = {
+    ...savedRuns,
+    runs: [savedEntry('same-job', 'accepted')],
+  };
+  await refreshSaved();
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+  assert.equal(api.results[0].stage, 'done');
+  assert.match(row('persisted.py').textContent, /기대 판정 일치/);
+  assert.equal(waits.length, 1);
+  assert.equal(submissions.length, 1);
+});
+
 test('another operator newer request wins over unfinished local run using actual times', async () => {
   await act(async () =>
     api.rerun(asset('persisted', 'persisted.py'), 'accepted'),

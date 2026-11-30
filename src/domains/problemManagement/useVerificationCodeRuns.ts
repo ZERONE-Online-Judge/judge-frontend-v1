@@ -23,7 +23,11 @@ import type {
   JudgeLanguage,
   Submission,
 } from '@/domains/submissionScoreboard/types';
-import { formatUserApiError } from '@/shared/api/errors';
+import {
+  formatUserApiError,
+  isApiClientError,
+  readRetryAfterSeconds,
+} from '@/shared/api/errors';
 
 export type VerificationCodeKind =
   | 'accepted'
@@ -39,6 +43,7 @@ export type VerificationRunResult = {
   expectedStatus: VerificationCodeKind;
   filename: string;
   stage: 'uploading' | 'loading_source' | 'submitting' | 'judging' | 'done';
+  statusDelayed?: boolean;
   submission?: Submission;
   analysis?: VerificationAnalysis | null;
   stale?: boolean;
@@ -102,6 +107,14 @@ function languageFromFilename(filename: string): JudgeLanguage | null {
 
 export function isVerificationRunning(result?: VerificationRunResult) {
   return Boolean(result && !result.error && result.stage !== 'done');
+}
+
+function isTemporaryStatusError(error: unknown) {
+  return (
+    error instanceof TypeError ||
+    (isApiClientError(error) &&
+      (error.status >= 500 || error.status === 408 || error.status === 429))
+  );
 }
 
 export default function useVerificationCodeRuns({
@@ -227,21 +240,53 @@ export default function useVerificationCodeRuns({
       );
       // The server owns the job from this point, including after this screen closes.
       void refreshHistory();
+      let retryDelay = 0;
       while (isActive()) {
+        const savedSubmission = queryClient
+          .getQueryData<SavedVerificationRuns>(historyKey)
+          ?.runs.find(
+            (item) =>
+              item.submission.submission_id === submission.submission_id,
+          )?.submission;
+        if (savedSubmission && !isSubmissionPending(savedSubmission.status)) {
+          submission = savedSubmission;
+        }
+
         const pending = isSubmissionPending(submission.status);
-        updateRun(run.id, { submission, stage: pending ? 'judging' : 'done' });
+        updateRun(run.id, {
+          submission,
+          stage: pending ? 'judging' : 'done',
+          statusDelayed: pending && retryDelay > 0,
+        });
         if (!pending) {
           break;
         }
-        submission = await waitOperatorTestSubmissionStatus(
-          contestId,
-          submission.submission_id,
-          token,
-          { pollIntervalSeconds: 0.1, waitSeconds: 1 },
-        );
+        try {
+          submission = await waitOperatorTestSubmissionStatus(
+            contestId,
+            submission.submission_id,
+            token,
+            { pollIntervalSeconds: 0.1, waitSeconds: 1 },
+          );
+          retryDelay = 0;
+        } catch (error) {
+          if (!isTemporaryStatusError(error)) throw error;
+          if (!isActive()) return;
+          if (!retryDelay) void refreshHistory();
+          retryDelay = retryDelay ? Math.min(retryDelay * 2, 5000) : 250;
+          updateRun(run.id, { statusDelayed: true });
+          const requestedDelay = Math.min(
+            readRetryAfterSeconds(error) * 1000,
+            30_000,
+          );
+          await new Promise((resolve) =>
+            window.setTimeout(resolve, Math.max(retryDelay, requestedDelay)),
+          );
+          continue;
+        }
         // The endpoint can return immediately when progress changes.
         if (isSubmissionPending(submission.status)) {
-          updateRun(run.id, { submission });
+          updateRun(run.id, { submission, statusDelayed: false });
           await new Promise((resolve) => window.setTimeout(resolve, 100));
         }
       }
@@ -249,6 +294,7 @@ export default function useVerificationCodeRuns({
       updateRun(run.id, {
         error: formatUserApiError(error, '검증 코드 처리에 실패했습니다.'),
         stage: 'done',
+        statusDelayed: false,
       });
     } finally {
       activeRunIds.current.delete(run.id);
@@ -369,6 +415,7 @@ export default function useVerificationCodeRuns({
             submission: persistent.submission,
             stage: 'done' as const,
             error: undefined,
+            statusDelayed: false,
           }
         : {}),
       analysis: persistent?.analysis,

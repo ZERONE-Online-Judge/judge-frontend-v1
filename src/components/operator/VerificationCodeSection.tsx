@@ -492,16 +492,17 @@ function VerificationResultSummary({
     !isWorking &&
     (actualStatus === 'system_error' ||
       result.execution?.observed_statuses.includes('system_error'));
-  const progressText = submissionProgressText(result.submission);
+  const statusRetryLabel = result.statusDelayed ? '채점 상태 다시 확인 중' : '';
+  const progressText =
+    statusRetryLabel || submissionProgressText(result.submission);
   const progressPercent = submissionProgressPercent(result.submission);
   const progressScope = `${result.id}:${result.submission?.submission_id ?? 'request'}:${result.execution?.total ?? result.submission?.progress_total ?? ''}`;
   const rechecking =
     actualStatus === 'judging' &&
     result.submission?.progress_phase === 'tle_confirmation';
   const executionProgressLabel = isWorking
-    ? rechecking
-      ? '시간 초과 재확인 중'
-      : '전체 테스트 채점 중'
+    ? statusRetryLabel ||
+      (rechecking ? '시간 초과 재확인 중' : '전체 테스트 채점 중')
     : result.error
       ? '마지막으로 확인한 진행률'
       : result.execution?.full_suite_complete

@@ -7,7 +7,7 @@ import { formatUserApiError } from '@/shared/api/errors';
 import {
   getVerificationCaseDetail,
   verificationStatusCode,
-  verificationExpectationMatches,
+  type VerificationExpectation,
   type VerificationCases,
   type VerificationCasePreview,
 } from '@/domains/problemManagement/verificationExecution';
@@ -20,14 +20,18 @@ export default function VerificationTestResults({
   submissionId,
   token,
   data,
+  expectation,
   expectedStatus,
+  isJudging,
 }: {
   contestId: string;
   problemId: string;
   submissionId: string;
   token: string;
   data: VerificationCases;
+  expectation: VerificationExpectation;
   expectedStatus: string;
+  isJudging: boolean;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const detail = useQuery({
@@ -54,6 +58,7 @@ export default function VerificationTestResults({
   });
   const execution = data.execution;
   if (!execution) return null;
+  const missingCaseLabel = isJudging ? '대기' : '미확인';
   const completed = new Map(data.testcases.map((item) => [item.index, item]));
   // Display immutable execution indices, including non-contiguous imported cases.
   const indices =
@@ -99,17 +104,15 @@ export default function VerificationTestResults({
               <td className="px-3 py-3">
                 <ResultTransition
                   as="span"
-                  stateKey={`${submissionId}:${execution.full_suite_complete}:${execution.observed_statuses.join(',')}`}
+                  stateKey={`${submissionId}:${expectation}:${isJudging}`}
                 >
-                  {execution.full_suite_complete
-                    ? verificationExpectationMatches(
-                        expectedStatus,
-                        undefined,
-                        execution,
-                      )
-                      ? '일치'
-                      : '불일치'
-                    : '미완료'}
+                  {expectation === 'matched'
+                    ? '일치'
+                    : expectation === 'mismatched'
+                      ? '불일치'
+                      : isJudging
+                        ? '미완료'
+                        : '판정 확인 불가'}
                 </ResultTransition>
               </td>
             </tr>
@@ -162,16 +165,18 @@ export default function VerificationTestResults({
               type="button"
               disabled={!item}
               onClick={() => setSelected(index)}
-              aria-label={`테스트 #${index} ${item ? submissionStatusLabel(item.final_status) : '채점 대기'} 상세 보기`}
+              aria-label={`테스트 #${index} ${item ? submissionStatusLabel(item.final_status) : isJudging ? '채점 대기' : '판정 미확인'} 상세 보기`}
               className={`grid min-h-20 content-center justify-items-center gap-1 rounded-lg border px-1.5 py-2 text-xs transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:cursor-default ${tone}`}
             >
               <span className="opacity-70">#{index}</span>
               <ResultTransition
                 as="span"
-                stateKey={`${submissionId}:${index}:${item?.final_status ?? 'waiting'}`}
+                stateKey={`${submissionId}:${index}:${item?.final_status ?? missingCaseLabel}`}
                 className="text-sm font-bold"
               >
-                {item ? verificationStatusCode(item.final_status) : '대기'}
+                {item
+                  ? verificationStatusCode(item.final_status)
+                  : missingCaseLabel}
               </ResultTransition>
               <span>
                 {item?.runtime_ms !== null && item?.runtime_ms !== undefined

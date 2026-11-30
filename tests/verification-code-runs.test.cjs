@@ -337,6 +337,8 @@ test('upload and judging failures remain on their own rows while other files com
     row('upload-fail.cpp').textContent,
     /처리 실패.*검증 코드 처리에 실패했습니다/,
   );
+  assert.match(row('upload-fail.cpp').textContent, /판정 확인 불가/);
+  assert.doesNotMatch(row('upload-fail.cpp').textContent, /기대 판정 불일치/);
   assert.equal(button(row('upload-fail.cpp'), '삭제').disabled, false);
   assert.equal(button(row('upload-fail.cpp'), '채점').disabled, true);
   const saved = asset('judge-fail', 'judge-fail.cpp', 'time_limit_exceeded');
@@ -348,6 +350,8 @@ test('upload and judging failures remain on their own rows while other files com
     row('judge-fail.cpp').textContent,
     /처리 실패.*검증 코드 처리에 실패했습니다/,
   );
+  assert.match(row('judge-fail.cpp').textContent, /판정 확인 불가/);
+  assert.doesNotMatch(row('judge-fail.cpp').textContent, /기대 판정 불일치/);
   assert.equal(button(row('judge-fail.cpp'), '보기').disabled, false);
   assert.equal(button(row('judge-fail.cpp'), '채점').disabled, false);
   await resolve(
@@ -1187,6 +1191,7 @@ test('investigation report recommends test coverage without a repair template an
 async function restoreFullExecution({
   status = 'time_limit_exceeded',
   complete = true,
+  lastCaseStatus = 'accepted',
 } = {}) {
   executionCases = {
     execution: {
@@ -1197,7 +1202,12 @@ async function restoreFullExecution({
       node_name: 'zoj-judge-agent-03',
       agent_version: '0.2.25',
       testcase_version: 7,
-      observed_statuses: ['accepted', 'wrong_answer', 'time_limit_exceeded'],
+      observed_statuses: [
+        'accepted',
+        'wrong_answer',
+        'time_limit_exceeded',
+        ...(lastCaseStatus === 'accepted' ? [] : [lastCaseStatus]),
+      ],
       runtime_ms: 1100,
       memory_kb: 4096,
     },
@@ -1231,7 +1241,7 @@ async function restoreFullExecution({
             },
             {
               index: 10,
-              final_status: 'accepted',
+              final_status: lastCaseStatus,
               runtime_ms: 3,
               memory_kb: 512,
               output_available: true,
@@ -1327,12 +1337,43 @@ test('incomplete verification leaves unrun cases disabled and never claims full 
   });
   assert.match(entry.textContent, /판정 확인 2 \/ 4개 · 50%/);
   assert.match(entry.textContent, /검증 중단/);
-  assert.match(entry.textContent, /기대 판정 불일치/);
+  assert.match(entry.textContent, /판정 확인 불가/);
+  assert.match(entry.textContent, /시스템 에러/);
+  assert.doesNotMatch(entry.textContent, /기대 판정 불일치/);
   assert.equal(
-    entry.querySelector('button[aria-label="테스트 #9 채점 대기 상세 보기"]')
+    entry.querySelector('button[aria-label="테스트 #9 판정 미확인 상세 보기"]')
       .disabled,
     true,
   );
+  assert.match(
+    entry.querySelector('button[aria-label="테스트 #7 틀렸습니다 상세 보기"]')
+      .textContent,
+    /WA/,
+  );
+});
+
+test('a completed test count with a system error has no trustworthy expectation comparison', async () => {
+  const entry = await restoreFullExecution({
+    status: 'wrong_answer',
+    lastCaseStatus: 'system_error',
+  });
+  assert.match(entry.textContent, /판정 확인 불가/);
+  assert.match(entry.textContent, /시스템 에러/);
+  assert.doesNotMatch(entry.textContent, /기대 판정 (일치|불일치)/);
+  assert.equal(
+    entry.querySelector('tbody td:last-child').textContent,
+    '판정 확인 불가',
+  );
+});
+
+test('a definite compile error retains the actual verdict and expectation mismatch', async () => {
+  const entry = await restoreFullExecution({
+    status: 'compile_error',
+    complete: false,
+  });
+  assert.match(entry.textContent, /기대 판정 불일치/);
+  assert.match(entry.textContent, /컴파일 에러/);
+  assert.doesNotMatch(entry.textContent, /판정 확인 불가/);
 });
 
 test('a collapsed running row uses the final shared verdict without reopening its case grid', async () => {

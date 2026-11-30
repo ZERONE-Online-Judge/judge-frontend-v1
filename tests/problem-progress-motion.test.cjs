@@ -237,6 +237,8 @@ test('per-test verification keeps execution count and ordered testcase verdicts'
     submissionId: 'submission-first',
     token: 'synthetic',
     expectedStatus: 'accepted',
+    expectation: 'unavailable',
+    isJudging: true,
     data: {
       execution: {
         total: 2,

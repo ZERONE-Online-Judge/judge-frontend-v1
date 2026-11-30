@@ -13,7 +13,8 @@ import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { formatUserApiError } from '@/shared/api/errors';
 import {
   getVerificationCases,
-  verificationExpectationMatches,
+  verificationExpectation,
+  type VerificationExpectation,
 } from '@/domains/problemManagement/verificationExecution';
 import VerificationAnalysisPanel from '@/components/operator/VerificationAnalysisPanel';
 import { formatDateTime } from '@/shared/lib/dateTime';
@@ -263,13 +264,14 @@ function VerificationCodeRow({
             : (cases.data?.execution ?? result.execution),
       }
     : undefined;
-  const matches =
-    shownResult &&
-    verificationExpectationMatches(
-      expectedStatus,
-      shownResult.submission?.status,
-      shownResult.execution,
-    );
+  const expectation =
+    shownResult?.submission && !shownResult.error && !isBusy
+      ? verificationExpectation(
+          expectedStatus,
+          shownResult.submission.status,
+          shownResult.execution,
+        )
+      : 'unavailable';
   const [pythonRuntime, setPythonRuntime] = useState(
     asset?.source_language === 'pypy3' ||
       result?.submission?.language === 'pypy3'
@@ -320,12 +322,18 @@ function VerificationCodeRow({
                 {!isBusy ? (
                   <span
                     className={
-                      matches
+                      expectation === 'matched'
                         ? 'font-medium text-emerald-700'
-                        : 'font-medium text-amber-800'
+                        : expectation === 'mismatched'
+                          ? 'font-medium text-amber-800'
+                          : 'font-medium text-slate-500'
                     }
                   >
-                    {matches ? '기대 판정 일치' : '기대 판정 불일치'}
+                    {expectation === 'matched'
+                      ? '기대 판정 일치'
+                      : expectation === 'mismatched'
+                        ? '기대 판정 불일치'
+                        : '판정 확인 불가'}
                   </span>
                 ) : null}
               </p>
@@ -397,7 +405,10 @@ function VerificationCodeRow({
       {expanded ? (
         <div className="grid min-w-0 gap-4">
           {shownResult ? (
-            <VerificationResultSummary result={shownResult} />
+            <VerificationResultSummary
+              expectation={expectation}
+              result={shownResult}
+            />
           ) : null}
           {sid && cases.data?.execution ? (
             <VerificationTestResults
@@ -407,7 +418,9 @@ function VerificationCodeRow({
               submissionId={sid}
               token={token}
               data={cases.data}
+              expectation={expectation}
               expectedStatus={expectedStatus}
+              isJudging={isBusy}
             />
           ) : null}
           {result?.persisted &&
@@ -435,7 +448,7 @@ function VerificationCodeRow({
           ) : null}
           {result?.submission &&
           !isSubmissionPending(result.submission.status) &&
-          !matches ? (
+          expectation !== 'matched' ? (
             result.snapshotAvailable === false ? (
               <p className="text-xs leading-5 text-slate-500 sm:ml-12">
                 채점 당시 자료가 저장되지 않은 기록입니다. AI 분석은 다시 채점한
@@ -460,8 +473,10 @@ function VerificationCodeRow({
 }
 
 function VerificationResultSummary({
+  expectation,
   result,
 }: {
+  expectation: VerificationExpectation;
   result: VerificationRunResult;
 }) {
   const actualStatus = result.submission?.status;
@@ -471,27 +486,36 @@ function VerificationResultSummary({
     !isWorking &&
     actualStatus &&
     !isSubmissionPending(actualStatus);
-  const passed =
-    isComplete &&
-    verificationExpectationMatches(
-      result.expectedStatus,
-      actualStatus,
-      result.execution,
-    );
-  const failed = isComplete && !passed;
+  const passed = expectation === 'matched';
+  const failed = expectation === 'mismatched';
+  const systemError =
+    !isWorking &&
+    (actualStatus === 'system_error' ||
+      result.execution?.observed_statuses.includes('system_error'));
   const progressText = submissionProgressText(result.submission);
   const progressPercent = submissionProgressPercent(result.submission);
   const progressScope = `${result.id}:${result.submission?.submission_id ?? 'request'}:${result.execution?.total ?? result.submission?.progress_total ?? ''}`;
   const rechecking =
     actualStatus === 'judging' &&
     result.submission?.progress_phase === 'tle_confirmation';
+  const executionProgressLabel = isWorking
+    ? rechecking
+      ? '시간 초과 재확인 중'
+      : '전체 테스트 채점 중'
+    : result.error
+      ? '마지막으로 확인한 진행률'
+      : result.execution?.full_suite_complete
+        ? '검증 종료'
+        : '검증 중단';
   const currentLabel = result.error
     ? '처리 실패'
-    : rechecking
-      ? '시간 초과 재확인 중'
-      : actualStatus
-        ? submissionStatusLabel(actualStatus)
-        : verificationStageLabel(result.stage);
+    : systemError
+      ? '시스템 에러'
+      : rechecking
+        ? '시간 초과 재확인 중'
+        : actualStatus
+          ? submissionStatusLabel(actualStatus)
+          : verificationStageLabel(result.stage);
   const testcaseOrder =
     result.submission?.failed_testcase_order ??
     parseVerificationDetails(result.submission?.judge_message).testcaseOrder;
@@ -501,7 +525,10 @@ function VerificationResultSummary({
       <ResultTransition
         stateKey={`${progressScope}:${currentLabel}:${passed ? 'passed' : failed ? 'failed' : 'pending'}`}
         className={
-          result.execution
+          result.execution &&
+          !result.error &&
+          !systemError &&
+          actualStatus !== 'compile_error'
             ? 'hidden'
             : 'flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs'
         }
@@ -509,7 +536,7 @@ function VerificationResultSummary({
         <span
           className={[
             'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium',
-            result.error
+            result.error || systemError
               ? 'bg-rose-50 text-rose-700'
               : passed
                 ? 'bg-emerald-50 text-emerald-700'
@@ -538,7 +565,7 @@ function VerificationResultSummary({
             >
               <path d="m3.5 8 3 3 6-6" />
             </svg>
-          ) : failed || result.error ? (
+          ) : failed || result.error || systemError ? (
             <span aria-hidden="true">!</span>
           ) : (
             <span className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
@@ -549,7 +576,7 @@ function VerificationResultSummary({
               ? '기대 판정 불일치'
               : currentLabel}
         </span>
-        {isComplete ? (
+        {isComplete && !systemError ? (
           <span className="font-normal text-slate-500">
             판정{' '}
             <span className="font-medium text-slate-700">{currentLabel}</span>
@@ -582,7 +609,7 @@ function VerificationResultSummary({
               scope={progressScope}
               text={
                 result.execution
-                  ? `${isWorking ? (rechecking ? '시간 초과 재확인 중' : '전체 테스트 채점 중') : result.execution.full_suite_complete ? '검증 종료' : '검증 중단'} · 판정 확인 ${result.execution.completed} / ${result.execution.total}개 · ${Math.round((100 * result.execution.completed) / Math.max(1, result.execution.total))}%`
+                  ? `${executionProgressLabel} · 판정 확인 ${result.execution.completed} / ${result.execution.total}개 · ${Math.round((100 * result.execution.completed) / Math.max(1, result.execution.total))}%`
                   : progressText ||
                     verificationStageHelp(result.stage, actualStatus)
               }

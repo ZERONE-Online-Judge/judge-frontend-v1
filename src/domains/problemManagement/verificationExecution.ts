@@ -1,4 +1,5 @@
 import { apiRequest } from '@/shared/api/client';
+import { isSubmissionPending } from '@/domains/submissionScoreboard/status';
 
 export type VerificationExecution = {
   collect_all_results: true;
@@ -36,19 +37,31 @@ export type VerificationCaseDetail = VerificationCase & {
   expected: VerificationCasePreview;
   actual: VerificationCasePreview | null;
 };
-export function verificationExpectationMatches(
+export type VerificationExpectation = 'matched' | 'mismatched' | 'unavailable';
+
+export function verificationExpectation(
   expected: string,
-  actual: string | undefined,
+  actual: string,
   execution?: VerificationExecution | null,
-) {
-  if (!execution) return actual === expected;
-  return (
-    execution.full_suite_complete &&
-    !execution.observed_statuses.includes('system_error') &&
-    (expected === 'accepted'
+): VerificationExpectation {
+  if (
+    actual === 'system_error' ||
+    isSubmissionPending(actual) ||
+    execution?.observed_statuses.includes('system_error')
+  ) {
+    return 'unavailable';
+  }
+  if (!execution || actual === 'compile_error') {
+    return actual === expected ? 'matched' : 'mismatched';
+  }
+  if (!execution.full_suite_complete || !execution.observed_statuses.length) {
+    return 'unavailable';
+  }
+  const matches =
+    expected === 'accepted'
       ? execution.observed_statuses.every((status) => status === 'accepted')
-      : execution.observed_statuses.includes(expected))
-  );
+      : execution.observed_statuses.includes(expected);
+  return matches ? 'matched' : 'mismatched';
 }
 export function verificationStatusCode(status: string) {
   return (

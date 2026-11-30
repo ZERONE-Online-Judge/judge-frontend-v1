@@ -37,6 +37,21 @@
 .judge-language-table td {
   color: var(--xp-muted);
 }
+.judge-language-table .judge-language-adjustment {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.judge-language-adjustment strong,
+.judge-language-adjustment small {
+  display: block;
+}
+.judge-language-adjustment strong {
+  color: var(--xp-ink);
+  font-weight: 600;
+}
+.judge-language-adjustment small {
+  font-size: 12px;
+}
 .judge-experience .judge-section-footnote a {
   text-decoration: underline;
   text-underline-offset: 3px;

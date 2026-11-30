@@ -11,7 +11,7 @@ const LANGUAGE_ORDER: JudgeLanguage[] = [
   'kotlin',
 ];
 
-const LANGUAGE_TIME_ADJUSTMENTS: Partial<
+export const LANGUAGE_TIME_ADJUSTMENTS: Partial<
   Record<JudgeLanguage, { multiplier: number; bonusMs: number }>
 > = {
   java8: { multiplier: 2, bonusMs: 1000 },

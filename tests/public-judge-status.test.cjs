@@ -74,27 +74,69 @@ const status = {
   active_node_count: 5,
 };
 
-test('the public language table shows current time adjustment formulas and examples', () => {
+test('the public language table shows current time and memory adjustment formulas and examples', () => {
   const { JSDOM } = require('jsdom');
   const dom = new JSDOM(render(status));
   const guide = dom.window.document.querySelector('#judge-languages');
-  assert.equal(
-    guide.querySelectorAll('thead th')[1].textContent,
-    '시간 제한 자동 보정',
+  assert.deepEqual(
+    [...guide.querySelectorAll('thead th')]
+      .slice(1, 3)
+      .map((cell) => cell.textContent),
+    ['시간 제한 자동 보정', '메모리 제한 자동 보정'],
   );
   assert.deepEqual(
     [...guide.querySelectorAll('tbody tr')].map((row) => [
       row.querySelector('th').textContent,
-      row.querySelector('.judge-language-adjustment strong').textContent,
-      row.querySelector('.judge-language-adjustment small').textContent,
+      ...[...row.querySelectorAll('.judge-language-adjustment')].flatMap(
+        (cell) => [
+          cell.querySelector('strong').textContent,
+          cell.querySelector('small').textContent,
+        ],
+      ),
     ]),
     [
-      ['C99', '기본 시간 그대로', '기본 1초 → 1초'],
-      ['C++17', '기본 시간 그대로', '기본 1초 → 1초'],
-      ['Python 3.11', '기본 시간 × 3 + 2초', '기본 1초 → 5초'],
-      ['PyPy 3.11', '기본 시간 × 3 + 2초', '기본 1초 → 5초'],
-      ['Java 8 호환', '기본 시간 × 2 + 1초', '기본 1초 → 3초'],
-      ['Kotlin', '기본 시간 × 2 + 1초', '기본 1초 → 3초'],
+      [
+        'C99',
+        '기본 시간 그대로',
+        '기본 1초 → 1초',
+        '기본 메모리 그대로',
+        '기본 256 MiB → 256 MiB',
+      ],
+      [
+        'C++17',
+        '기본 시간 그대로',
+        '기본 1초 → 1초',
+        '기본 메모리 그대로',
+        '기본 256 MiB → 256 MiB',
+      ],
+      [
+        'Python 3.11',
+        '기본 시간 × 3 + 2초',
+        '기본 1초 → 5초',
+        '기본 메모리 × 2 + 32 MiB',
+        '기본 256 MiB → 544 MiB',
+      ],
+      [
+        'PyPy 3.11',
+        '기본 시간 × 3 + 2초',
+        '기본 1초 → 5초',
+        '기본 메모리 × 2 + 128 MiB',
+        '기본 256 MiB → 640 MiB',
+      ],
+      [
+        'Java 8 호환',
+        '기본 시간 × 2 + 1초',
+        '기본 1초 → 3초',
+        '기본 메모리 × 2 + 16 MiB',
+        '기본 256 MiB → 528 MiB',
+      ],
+      [
+        'Kotlin',
+        '기본 시간 × 2 + 1초',
+        '기본 1초 → 3초',
+        '기본 메모리 × 2 + 16 MiB',
+        '기본 256 MiB → 528 MiB',
+      ],
     ],
   );
   assert.match(

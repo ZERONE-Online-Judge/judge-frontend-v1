@@ -21,7 +21,7 @@ export const LANGUAGE_TIME_ADJUSTMENTS: Partial<
   kotlin: { multiplier: 2, bonusMs: 1000 },
 };
 
-const LANGUAGE_MEMORY_ADJUSTMENTS: Partial<
+export const LANGUAGE_MEMORY_ADJUSTMENTS: Partial<
   Record<JudgeLanguage, { multiplier: number; bonusMb: number }>
 > = {
   java8: { multiplier: 2, bonusMb: 16 },

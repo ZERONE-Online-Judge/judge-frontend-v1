@@ -1,5 +1,8 @@
 import { ExperienceReveal } from '@/components/common/PublicExperience';
-import { LANGUAGE_TIME_ADJUSTMENTS } from '@/domains/problemManagement/resourceLimits';
+import {
+  LANGUAGE_MEMORY_ADJUSTMENTS,
+  LANGUAGE_TIME_ADJUSTMENTS,
+} from '@/domains/problemManagement/resourceLimits';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 
 const languages: {
@@ -47,6 +50,7 @@ const languages: {
 ];
 
 const exampleBaseSeconds = 1;
+const exampleBaseMemoryMib = 256;
 
 export default function JudgeLanguageReference() {
   return (
@@ -60,43 +64,58 @@ export default function JudgeLanguageReference() {
             <p className="experience-eyebrow">SUPPORTED LANGUAGES</p>
             <h2>지원 언어와 버전</h2>
           </div>
-          <p>언어별 실행 환경과 시간 제한이 적용되는 방식을 확인하세요.</p>
+          <p>
+            언어별 실행 환경과 시간·메모리 제한이 적용되는 방식을 확인하세요.
+          </p>
         </div>
         <div
           className="zoj-horizontal-scroll"
           role="region"
-          aria-label="지원 언어와 시간 제한 보정 표"
+          aria-label="지원 언어와 시간·메모리 제한 보정 표"
           tabIndex={0}
         >
           <table className="judge-language-table">
             <caption className="sr-only">
-              지원 언어 6종의 실행 환경과 시간 제한 자동 보정
+              지원 언어 6종의 실행 환경과 시간·메모리 제한 자동 보정
             </caption>
             <thead>
               <tr>
                 <th scope="col">언어</th>
                 <th scope="col">시간 제한 자동 보정</th>
+                <th scope="col">메모리 제한 자동 보정</th>
                 <th scope="col">컴파일러·런타임 버전</th>
                 <th scope="col">컴파일 및 실행 방식</th>
               </tr>
             </thead>
             <tbody>
               {languages.map((language) => {
-                const adjustment = LANGUAGE_TIME_ADJUSTMENTS[language.id];
-                const formula = adjustment
-                  ? `기본 시간 × ${adjustment.multiplier} + ${adjustment.bonusMs / 1000}초`
+                const time = LANGUAGE_TIME_ADJUSTMENTS[language.id];
+                const memory = LANGUAGE_MEMORY_ADJUSTMENTS[language.id];
+                const timeFormula = time
+                  ? `기본 시간 × ${time.multiplier} + ${time.bonusMs / 1000}초`
                   : '기본 시간 그대로';
-                const exampleSeconds = adjustment
-                  ? exampleBaseSeconds * adjustment.multiplier +
-                    adjustment.bonusMs / 1000
+                const memoryFormula = memory
+                  ? `기본 메모리 × ${memory.multiplier} + ${memory.bonusMb} MiB`
+                  : '기본 메모리 그대로';
+                const exampleSeconds = time
+                  ? exampleBaseSeconds * time.multiplier + time.bonusMs / 1000
                   : exampleBaseSeconds;
+                const exampleMemoryMib = memory
+                  ? exampleBaseMemoryMib * memory.multiplier + memory.bonusMb
+                  : exampleBaseMemoryMib;
                 return (
                   <tr key={language.id}>
                     <th scope="row">{language.name}</th>
                     <td className="judge-language-adjustment">
-                      <strong>{formula}</strong>
+                      <strong>{timeFormula}</strong>
                       <small>
                         기본 {exampleBaseSeconds}초 → {exampleSeconds}초
+                      </small>
+                    </td>
+                    <td className="judge-language-adjustment">
+                      <strong>{memoryFormula}</strong>
+                      <small>
+                        기본 {exampleBaseMemoryMib} MiB → {exampleMemoryMib} MiB
                       </small>
                     </td>
                     <td>{language.version}</td>
@@ -108,9 +127,10 @@ export default function JudgeLanguageReference() {
           </table>
         </div>
         <p className="judge-section-footnote">
-          테스트별 제한, 언어별 직접 설정값, 자동 보정 순으로 적용합니다. 자동
-          보정을 끈 언어는 따로 지정한 제한이 없으면 문제 기본 시간을
-          사용합니다.
+          시간과 메모리는 각각 테스트별 제한, 언어별 직접 설정값, 자동 보정
+          순으로 적용합니다. 자동 보정을 끈 언어는 따로 지정한 제한이 없으면
+          문제의 기본 제한을 사용합니다. 문제 화면에 MB로 표시된 메모리 값은
+          채점 시 MiB 단위로 적용됩니다.
         </p>
         <p className="judge-section-footnote">
           문제마다 허용 언어가 다를 수 있어요. 실제 제출 화면에서 선택 가능한

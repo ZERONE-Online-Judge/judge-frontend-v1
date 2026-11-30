@@ -25,20 +25,19 @@ export default function ContestStaffCredits({
   const title = useId();
   if (!credits) return null;
 
+  const leadership = [...credits.leadership]
+    .sort((a, b) => Number(b.role === 'owner') - Number(a.role === 'owner'))
+    .map((member) => ({
+      ...creditMember(member),
+      role: member.role === 'owner' ? '총괄' : '마스터',
+    }));
   const groups: {
     label: string;
     members: Credit[];
   }[] = [
     {
-      label: '총괄/마스터',
-      members: credits.leadership.map((member) => ({
-        ...creditMember(member),
-        role: member.role === 'owner' ? '총괄' : '마스터',
-      })),
-    },
-    {
       label: '운영진',
-      members: credits.operators.map(creditMember),
+      members: [...leadership, ...credits.operators.map(creditMember)],
     },
     {
       label: '출제진',

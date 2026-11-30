@@ -500,11 +500,12 @@ test('an operator of a different contest cannot access the draft overview or see
   );
 });
 
-test('public contest credits show registered usernames without exposing emails', async () => {
+test('contest operators include leaders first with role badges and registered usernames', async () => {
   detail.staff_credits = {
     leadership: [
-      { name: '대회 총괄', username: 'head_zoj', role: 'owner' },
       { name: '대회 마스터', role: 'master' },
+      { name: '대회 총괄', username: 'head_zoj', role: 'owner' },
+      { name: '두 번째 마스터', username: 'master_two', role: 'master' },
     ],
     operators: [
       { name: '대회 운영자', username: 'contest_host' },
@@ -519,11 +520,29 @@ test('public contest credits show registered usernames without exposing emails',
   const credits = host.querySelector('.contest-staff-credits');
   assert.deepEqual(
     [...credits.querySelectorAll('h4')].map((heading) => heading.textContent),
-    ['총괄/마스터', '운영진', '출제진'],
+    ['운영진', '출제진'],
+  );
+  const operators = credits.querySelector('.contest-staff-credits-group');
+  assert.deepEqual(
+    [...operators.querySelectorAll('li strong')].map(
+      (name) => name.textContent,
+    ),
+    [
+      '대회 총괄',
+      '대회 마스터',
+      '두 번째 마스터',
+      '대회 운영자',
+      '기존 운영자',
+      '운영 담당',
+    ],
+  );
+  assert.deepEqual(
+    [...operators.querySelectorAll('li span')].map((role) => role.textContent),
+    ['총괄', '마스터', '마스터'],
   );
   assert.deepEqual(
     [...credits.querySelectorAll('bdi')].map((handle) => handle.textContent),
-    ['@head_zoj', '@contest_host', '@problem_author'],
+    ['@head_zoj', '@master_two', '@contest_host', '@problem_author'],
   );
   assert.match(credits.textContent, /대회 마스터마스터/);
   assert.match(credits.textContent, /기존 운영자/);

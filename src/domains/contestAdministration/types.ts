@@ -99,11 +99,16 @@ export type PublicHomeReadModel = {
   emergency_notice?: string | null;
 };
 
+export type ContestStaffCreditMember = {
+  name: string;
+  username?: string | null;
+};
+
 export type ContestStaffCredits = {
-  leadership: { name: string; role: 'owner' | 'master' }[];
-  operators: string[];
-  authors: string[];
-  reviewers: string[];
+  leadership: (ContestStaffCreditMember & { role: 'owner' | 'master' })[];
+  operators: (ContestStaffCreditMember | string)[];
+  authors: (ContestStaffCreditMember | string)[];
+  reviewers: (ContestStaffCreditMember | string)[];
 };
 
 export type PublicContestDetail = {

@@ -772,7 +772,7 @@ function OperatorSettingsContent({
                   <SettingsSection
                     title="대회 개요 크레딧"
                     summary={`종료 전 ${settingsForm.show_staff_credits_before_end ? '표시' : '숨김'} · 종료 후 ${settingsForm.show_staff_credits_after_end ? '표시' : '숨김'}`}
-                    description="대회 개요를 볼 수 있는 사람에게 운영자 이름을 역할별로 표시합니다."
+                    description="대회 개요에 역할별 이름과 등록된 ZOJ 아이디를 표시합니다."
                   >
                     <div className="zoj-settings-fields">
                       <ChoiceCard

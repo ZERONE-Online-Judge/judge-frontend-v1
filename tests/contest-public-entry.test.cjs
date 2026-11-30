@@ -409,6 +409,37 @@ test('anonymous visitors can open a contest overview from the directory even whe
   assertNoProtectedPrefetch();
 });
 
+test('public contest credits show registered usernames without exposing emails', async () => {
+  detail.staff_credits = {
+    leadership: [
+      { name: '대회 총괄', username: 'head_zoj', role: 'owner' },
+      { name: '대회 마스터', role: 'master' },
+    ],
+    operators: [
+      { name: '대회 운영자', username: 'contest_host' },
+      '기존 운영자',
+      'legacy@example.test',
+      { name: '운영 담당', username: 'private@example.test' },
+    ],
+    authors: [{ name: '문제 출제자', username: 'problem_author' }],
+    reviewers: [{ name: 'reviewer@example.test', username: null }],
+  };
+  await render();
+  const credits = host.querySelector('.contest-staff-credits');
+  assert.deepEqual(
+    [...credits.querySelectorAll('h4')].map((heading) => heading.textContent),
+    ['총괄/마스터', '운영진', '출제진'],
+  );
+  assert.deepEqual(
+    [...credits.querySelectorAll('bdi')].map((handle) => handle.textContent),
+    ['@head_zoj', '@contest_host', '@problem_author'],
+  );
+  assert.match(credits.textContent, /대회 마스터마스터/);
+  assert.match(credits.textContent, /기존 운영자/);
+  assert.match(credits.textContent, /운영 담당/);
+  assert.doesNotMatch(credits.textContent, /example\.test/);
+});
+
 test('only-public problem book is reachable anonymously without fetching participant-only notices or questions', async () => {
   contest.problem_access_after_end = 'public';
   for (const resource of ['submission', 'scoreboard', 'board', 'notice']) {
@@ -613,7 +644,7 @@ test('registered participants enter the introduction after the contest and can s
   contest.notice_access_after_end = 'participants';
   contest.board_access_after_end = 'participants';
   detail.staff_credits = {
-    leadership: [{ name: '대회 총괄', role: 'owner' }],
+    leadership: [{ name: '대회 총괄', username: 'head_zoj', role: 'owner' }],
     operators: [],
     authors: [],
     reviewers: [],
@@ -693,7 +724,7 @@ test('registered participants enter the introduction after the contest and can s
   assert.match(introduction.textContent, /127명|43개 참가팀/);
   assert.match(
     introduction.querySelector('.contest-staff-credits').textContent,
-    /대회 총괄/,
+    /대회 총괄@head_zoj총괄/,
   );
   assert.equal(
     host.querySelector('.contest-participant-summary, .zoj-overview-notices'),

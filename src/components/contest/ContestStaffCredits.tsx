@@ -1,6 +1,21 @@
 import { useId } from 'react';
-import type { ContestStaffCredits as Credits } from '@/domains/contestAdministration/types';
+import type {
+  ContestStaffCreditMember,
+  ContestStaffCredits as Credits,
+} from '@/domains/contestAdministration/types';
 import './ContestStaffCredits.css';
+
+type Credit = { name: string; username: string; role?: string };
+
+function creditMember(member: ContestStaffCreditMember | string): Credit {
+  const name = (typeof member === 'string' ? member : member.name).trim();
+  const username =
+    typeof member === 'string' ? '' : (member.username?.trim() ?? '');
+  return {
+    name: /[^\s@]+@[^\s@]+\.[^\s@]+/.test(name) ? '' : name,
+    username: username.includes('@') ? '' : username,
+  };
+}
 
 export default function ContestStaffCredits({
   credits,
@@ -12,29 +27,34 @@ export default function ContestStaffCredits({
 
   const groups: {
     label: string;
-    members: { name: string; role?: string }[];
+    members: Credit[];
   }[] = [
     {
       label: '총괄/마스터',
-      members: credits.leadership.map(({ name, role }) => ({
-        name,
-        role: role === 'owner' ? '총괄' : '마스터',
+      members: credits.leadership.map((member) => ({
+        ...creditMember(member),
+        role: member.role === 'owner' ? '총괄' : '마스터',
       })),
     },
     {
       label: '운영진',
-      members: credits.operators.map((name) => ({ name })),
+      members: credits.operators.map(creditMember),
     },
     {
       label: '출제진',
-      members: credits.authors.map((name) => ({ name })),
+      members: credits.authors.map(creditMember),
     },
     {
       label: '검수진',
-      members: credits.reviewers.map((name) => ({ name })),
+      members: credits.reviewers.map(creditMember),
     },
   ];
-  const visibleGroups = groups.filter(({ members }) => members.length);
+  const visibleGroups = groups
+    .map(({ label, members }) => ({
+      label,
+      members: members.filter(({ name, username }) => name || username),
+    }))
+    .filter(({ members }) => members.length);
   if (!visibleGroups.length) return null;
 
   return (
@@ -47,10 +67,15 @@ export default function ContestStaffCredits({
           <div key={label} className="contest-staff-credits-group">
             <h4>{label}</h4>
             <ul>
-              {members.map(({ name, role }, index) => (
-                <li key={`${index}:${name}`}>
-                  <strong>{name}</strong>
-                  {role ? <span>{role}</span> : null}
+              {members.map(({ name, username, role }, index) => (
+                <li key={`${index}:${username || name}`}>
+                  {name && <strong>{name}</strong>}
+                  {username && (
+                    <bdi className="contest-staff-credit-username" dir="ltr">
+                      @{username}
+                    </bdi>
+                  )}
+                  {role && <span>{role}</span>}
                 </li>
               ))}
             </ul>

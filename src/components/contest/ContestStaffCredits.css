@@ -65,6 +65,14 @@
   overflow-wrap: anywhere;
 }
 
+.contest-staff-credit-username {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--zoj-muted);
+  font-size: var(--zoj-card-hint);
+  overflow-wrap: anywhere;
+}
+
 .contest-staff-credits-group li > span {
   border-radius: 999px;
   padding: 0.12rem 0.4rem;

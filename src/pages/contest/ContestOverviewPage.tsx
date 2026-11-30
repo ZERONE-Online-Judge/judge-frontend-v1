@@ -218,9 +218,9 @@ function ContestOverviewContent({
   return (
     <ContestPageFrame>
       <PageHeading
-        className="gap-3"
-        description={divisionName}
-        title={contest.title}
+        className="gap-4"
+        eyebrow={contest.title}
+        title="내 정보"
         variant="contest"
       />
 

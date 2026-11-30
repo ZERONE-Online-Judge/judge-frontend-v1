@@ -634,6 +634,7 @@ test('registered participants enter the introduction after the contest and can s
   assert.equal(currentPath, '/contests/public-contest/intro');
   assertPublicOverview();
   assertNoProtectedPrefetch();
+  const introHeading = host.querySelector('.zoj-page-heading');
   const contestTabs = () => host.querySelector('.zoj-contest-tabs');
   const introTab = contestTabs().querySelector('li:first-child a');
   const myInfoTab = contestTabs().querySelector('li:nth-child(2) a');
@@ -643,6 +644,15 @@ test('registered participants enter the introduction after the contest and can s
   assert.equal(myInfoTab.textContent, '내정보');
   await click(myInfoTab);
   assert.equal(currentPath, '/contests/public-contest/me');
+  const myInfoHeading = host.querySelector('.zoj-page-heading');
+  assert.equal(myInfoHeading.className, introHeading.className);
+  assert.equal(
+    myInfoHeading.querySelector('h1').className,
+    introHeading.querySelector('h1').className,
+  );
+  assert.equal(myInfoHeading.querySelector('h1').textContent, '내 정보');
+  assert.equal(myInfoHeading.querySelector('span').textContent, contest.title);
+  assert.equal(myInfoHeading.querySelector('p'), null);
   assert.equal(
     contestTabs().querySelector('[aria-current="page"]').textContent,
     '내정보',
@@ -1302,7 +1312,7 @@ test('a withdrawn participant sees the team withdrawal, scoreboard exclusion and
 test('a blocked feature request immediately replaces an already-open cached contest, ignores other contests and recovers after recheck', async () => {
   login(true);
   await render('/contests/public-contest/me');
-  assert.equal(host.querySelector('h1')?.textContent, contest.title);
+  assert.equal(host.querySelector('h1')?.textContent, '내 정보');
   assert.doesNotMatch(host.textContent, /대회 접근이 차단되었습니다/);
   const blocked = new ApiClientError(
     403,
@@ -1314,7 +1324,7 @@ test('a blocked feature request immediately replaces an already-open cached cont
   await act(async () =>
     reportParticipantAccessBlocked('/contests/another/problems', blocked),
   );
-  assert.equal(host.querySelector('h1')?.textContent, contest.title);
+  assert.equal(host.querySelector('h1')?.textContent, '내 정보');
   assert.doesNotMatch(host.textContent, /대회 접근이 차단되었습니다/);
   await act(async () =>
     reportParticipantAccessBlocked(
@@ -1330,7 +1340,7 @@ test('a blocked feature request immediately replaces an already-open cached cont
       (item) => item.textContent === '접근 상태 다시 확인',
     ),
   );
-  assert.equal(host.querySelector('h1')?.textContent, contest.title);
+  assert.equal(host.querySelector('h1')?.textContent, '내 정보');
   assert.doesNotMatch(host.textContent, /대회 접근이 차단되었습니다/);
   assert.ok(state.generalSession);
   assert.ok(state.participantSession);

@@ -49,6 +49,12 @@ export default function ContestListItem({
   );
   const operatorHref = `/operator/contests/${encodeURIComponent(contestId)}`;
   const itemHref = href ?? (isOperatorContest ? operatorHref : contestHref);
+  const operatorActions =
+    directoryMeta && itemHref.startsWith('/operator/')
+      ? { operatorHref: itemHref, overviewHref: `${contestHref}/intro` }
+      : undefined;
+  const contentClassName =
+    'block px-4 py-5 transition-colors duration-200 sm:px-6 sm:py-6 lg:px-8 lg:py-7';
 
   const content = directoryMeta ? (
     <ContestDirectoryCardContent
@@ -56,7 +62,7 @@ export default function ContestListItem({
       organization={organization}
       meta={directoryMeta}
       participant={Boolean(isParticipantContest)}
-      operator={Boolean(isOperatorContest || href?.startsWith('/operator/'))}
+      operatorActions={operatorActions}
       visibility={visibility}
       countdown={countdownLabel}
       publicLabels={publicResourceLabels}
@@ -149,12 +155,15 @@ export default function ContestListItem({
           ].join(' ')}
         />
       ) : null}
-      <Link
-        className="block px-4 py-5 transition-colors duration-200 sm:px-6 sm:py-6 lg:px-8 lg:py-7"
-        to={itemHref}
-      >
-        {content}
-      </Link>
+      {operatorActions ? (
+        <div className={`directory-card-inner ${contentClassName}`}>
+          {content}
+        </div>
+      ) : (
+        <Link className={contentClassName} to={itemHref}>
+          {content}
+        </Link>
+      )}
     </li>
   );
 }

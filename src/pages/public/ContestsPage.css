@@ -258,8 +258,7 @@
   transform: none;
   background: var(--zoj-surface-raised);
 }
-.contest-directory .directory-card > a,
-.contest-directory .directory-card > button {
+.contest-directory .directory-card > :is(a, .directory-card-inner) {
   display: flex;
   height: 100%;
   padding: 24px;
@@ -269,7 +268,7 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) 310px;
-  grid-template-rows: 28px minmax(136px, 1fr);
+  grid-template-rows: var(--directory-topline-size, 28px) minmax(136px, 1fr);
   align-items: center;
   min-width: 0;
   min-height: 198px;
@@ -287,8 +286,14 @@
   --directory-timeline-line: #e5e8ef;
 }
 .contest-directory .directory-card-content.has-resources {
-  grid-template-rows: 28px 104px minmax(50px, auto);
+  grid-template-rows: var(--directory-topline-size, 28px) 104px minmax(
+      50px,
+      auto
+    );
   row-gap: 8px;
+}
+.contest-directory .directory-card-content.has-operator-actions {
+  --directory-topline-size: minmax(52px, auto);
 }
 .contest-directory .directory-card-topline {
   display: flex;
@@ -541,6 +546,31 @@
   height: 14px;
   transition: transform 0.2s;
 }
+.contest-directory .directory-card-actions {
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+.contest-directory .directory-card-actions .directory-card-action {
+  min-height: 26px;
+  padding: 4px 0;
+  border-radius: 3px;
+}
+.contest-directory .directory-card-action-primary {
+  position: static;
+}
+.contest-directory .directory-card-action-primary::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.contest-directory .directory-card-action-secondary {
+  z-index: 1;
+}
+.contest-directory .directory-card-actions a:focus-visible {
+  outline: 2px solid var(--zoj-accent);
+  outline-offset: 3px;
+}
 .contest-directory .directory-card:hover .directory-card-action {
   color: #5f4ca4;
 }
@@ -693,12 +723,18 @@
 @media (max-width: 760px) {
   .contest-directory .directory-card-content {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 28px minmax(136px, 1fr) 88px;
+    grid-template-rows: var(--directory-topline-size, 28px) minmax(
+        136px,
+        1fr
+      ) 88px;
     min-height: 302px;
     gap: 16px;
   }
   .contest-directory .directory-card-content.has-resources {
-    grid-template-rows: 28px 104px 80px minmax(66px, auto);
+    grid-template-rows: var(--directory-topline-size, 28px) 104px 80px minmax(
+        66px,
+        auto
+      );
     row-gap: 8px;
   }
   .contest-directory .has-resources .directory-card-schedule {
@@ -782,18 +818,26 @@
   .contest-directory .directory-phases button > span {
     font-size: 11px;
   }
-  .contest-directory .directory-card > a,
-  .contest-directory .directory-card > button {
+  .contest-directory .directory-card > :is(a, .directory-card-inner) {
     padding: 18px;
   }
   .contest-directory .directory-card-content {
-    grid-template-rows: 52px minmax(136px, 1fr) 80px;
+    grid-template-rows: var(--directory-topline-size, 52px) minmax(
+        136px,
+        1fr
+      ) 80px;
     min-height: 310px;
     gap: 12px;
   }
   .contest-directory .directory-card-content.has-resources {
-    grid-template-rows: 52px 104px 64px minmax(66px, auto);
+    grid-template-rows: var(--directory-topline-size, 52px) 104px 64px minmax(
+        66px,
+        auto
+      );
     row-gap: 8px;
+  }
+  .contest-directory .directory-card-content.has-operator-actions {
+    --directory-topline-size: minmax(58px, auto);
   }
   .contest-directory .has-resources .directory-card-schedule > li {
     padding-block: 4px;
@@ -814,6 +858,11 @@
   }
   .contest-directory .directory-card-trailing {
     gap: 10px;
+  }
+  .contest-directory .has-operator-actions .directory-card-trailing {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 2px;
   }
   .contest-directory .directory-countdown {
     font-size: 10px;

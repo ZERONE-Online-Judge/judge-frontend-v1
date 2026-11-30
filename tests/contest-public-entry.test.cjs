@@ -24,6 +24,7 @@ const { act } = React;
 const h = React.createElement;
 const { createRoot } = require('react-dom/client');
 const {
+  Link,
   MemoryRouter,
   Routes,
   Route,
@@ -97,6 +98,10 @@ async function apiRequest(url, token, init) {
   if (url === '/public/contests/public-contest') {
     if (contestError) throw contestError;
     return detail;
+  }
+  if (url === '/operator/contests/public-contest/dashboard') {
+    assert.equal(token, 'general-token');
+    return { contest, divisions: [division] };
   }
   if (url.endsWith('/scoreboard'))
     return {
@@ -241,6 +246,12 @@ function Directory() {
       organization: contest.organization_name,
       status: '종료',
       publicResourceLabels: [],
+      directoryMeta: {
+        phase: contestAccessPhase(contest) === 'running' ? 'running' : 'ended',
+        startAt: contest.start_at,
+        endAt: contest.end_at,
+        scheduleTbd: false,
+      },
     }),
   );
 }
@@ -318,7 +329,7 @@ async function render(url = '/contests/public-contest', element) {
         { client },
         h(
           MemoryRouter,
-          { initialEntries: [url] },
+          { initialEntries: [url], key: url },
           h(Observer),
           element ??
             h(
@@ -326,6 +337,10 @@ async function render(url = '/contests/public-contest', element) {
               null,
               h(Route, { path: '/share/:code', element: h(Share) }),
               h(Route, { path: '/contests', element: h(Directory) }),
+              h(Route, {
+                path: '/operator/contests/:contestId',
+                element: h(Link, { to: '/contests' }, '대회 목록'),
+              }),
               h(Route, {
                 path: '/contests/:contestId',
                 element: h(Overview),
@@ -384,7 +399,7 @@ function assertPublicOverview() {
   assert.equal(heading?.textContent, '대회 개요');
   assert.match(heading.parentElement.textContent, new RegExp(contest.title));
   assert.equal(
-    heading.parentElement.previousElementSibling.getAttribute('href'),
+    host.querySelector('.contest-public-back').getAttribute('href'),
     '/contests',
   );
   assert.ok(
@@ -405,8 +420,84 @@ test('anonymous visitors can open a contest overview from the directory even whe
   await click(link);
   assert.equal(currentPath, '/contests/public-contest');
   assertPublicOverview();
+  assert.equal(host.querySelector('.contest-public-operator'), null);
   assert.deepEqual(navigationPaths(), ['/contests/public-contest']);
   assertNoProtectedPrefetch();
+});
+
+test('an operator can open either destination and return to the same contest operations', async () => {
+  const now = Date.now();
+  contest.status = 'open';
+  contest.start_at = new Date(now - 3_600_000).toISOString();
+  contest.end_at = new Date(now + 3_600_000).toISOString();
+  login(true);
+  state.generalSession.operatorContests = [
+    { contest, scopes: ['contest.view'] },
+  ];
+
+  await render('/contests');
+  const actions = [...host.querySelectorAll('.directory-card a')];
+  assert.deepEqual(
+    actions.map((link) => link.textContent.trim()),
+    ['운영 화면', '개요 화면'],
+  );
+  assert.equal(host.querySelector('a a'), null);
+  await click(actions[0]);
+  assert.equal(currentPath, '/operator/contests/public-contest');
+  await click(host.querySelector('a[href="/contests"]'));
+  await click(host.querySelector('.directory-card-action-secondary'));
+  assert.equal(currentPath, '/contests/public-contest/intro');
+  assertPublicOverview();
+  await click(host.querySelector('.contest-public-operator'));
+  assert.equal(currentPath, '/operator/contests/public-contest');
+});
+
+test('the explicit draft overview uses authenticated operator data for its own operator', async () => {
+  contest.status = 'draft';
+  contestError = new ApiClientError(404, 'not_found', 'Unavailable');
+  login();
+  state.generalSession.operatorContests = [
+    { contest, scopes: ['contest.view'] },
+  ];
+  await render('/contests');
+  await click(host.querySelector('.directory-card-action-secondary'));
+  assert.equal(currentPath, '/contests/public-contest/intro');
+  assertPublicOverview();
+  assert.equal(
+    host.querySelector('.zoj-contest-tab[aria-current="page"]').textContent,
+    '개요',
+  );
+  assert.ok(
+    calls.some(
+      ({ url }) => url === '/operator/contests/public-contest/dashboard',
+    ),
+  );
+  assert.equal(
+    host.querySelector('.contest-public-operator').getAttribute('href'),
+    '/operator/contests/public-contest',
+  );
+});
+
+test('an operator of a different contest cannot access the draft overview or see the operations link', async () => {
+  login();
+  state.generalSession.operatorContests = [
+    {
+      contest: { ...contest, contest_id: 'other-contest' },
+      scopes: ['contest.*'],
+    },
+  ];
+  await render();
+  assertPublicOverview();
+  assert.equal(host.querySelector('.contest-public-operator'), null);
+  contestError = new ApiClientError(404, 'not_found', 'Unavailable');
+  client.clear();
+  await render('/contests/public-contest/intro');
+  assert.equal(host.querySelector('.contest-public-operator'), null);
+  assert.equal(host.querySelector('.contest-public-description'), null);
+  assert.equal(
+    calls.some(({ url }) => url.startsWith('/operator/contests/')),
+    false,
+  );
 });
 
 test('public contest credits show registered usernames without exposing emails', async () => {

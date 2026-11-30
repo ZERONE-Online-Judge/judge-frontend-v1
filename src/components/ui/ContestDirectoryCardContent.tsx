@@ -1,6 +1,7 @@
 import { ExperienceArrow } from '@/components/common/PublicExperience';
 import ContestVisibilityTag from '@/components/ui/ContestVisibilityTag';
 import type { ContestCardVisibility } from '@/domains/contestAdministration/presentation';
+import { Link } from 'react-router-dom';
 
 export type ContestDirectoryMeta = {
   phase: 'running' | 'upcoming' | 'ended';
@@ -58,7 +59,7 @@ export default function ContestDirectoryCardContent({
   organization,
   meta,
   participant,
-  operator,
+  operatorActions,
   visibility,
   countdown,
   publicLabels,
@@ -67,7 +68,7 @@ export default function ContestDirectoryCardContent({
   organization: string;
   meta: ContestDirectoryMeta;
   participant: boolean;
-  operator: boolean;
+  operatorActions?: { operatorHref: string; overviewHref: string };
   visibility: ContestCardVisibility;
   countdown?: string;
   publicLabels: string[];
@@ -80,7 +81,7 @@ export default function ContestDirectoryCardContent({
     : { running: '진행 중', upcoming: '시작 예정', ended: '종료' }[meta.phase];
   return (
     <div
-      className={`directory-card-content is-${meta.phase} ${showResources ? 'has-resources' : ''}`}
+      className={`directory-card-content is-${meta.phase} ${showResources ? 'has-resources' : ''} ${operatorActions ? 'has-operator-actions' : ''}`}
     >
       <div className="directory-card-topline">
         <div className="directory-card-labels">
@@ -91,19 +92,38 @@ export default function ContestDirectoryCardContent({
           {participant ? (
             <span className="directory-personal">내 참가</span>
           ) : null}
-          {operator ? <span className="directory-personal">운영</span> : null}
+          {operatorActions ? (
+            <span className="directory-personal">운영</span>
+          ) : null}
           <ContestVisibilityTag visibility={visibility} />
         </div>
         <div className="directory-card-trailing">
           {countdown && !meta.scheduleTbd ? (
             <span className="directory-countdown">{countdown}</span>
           ) : null}
-          <span className="directory-card-action">
-            <span className="directory-card-action-label">
-              {operator ? '운영 화면' : '대회 보기'}
+          {operatorActions ? (
+            <div className="directory-card-actions">
+              <Link
+                className="directory-card-action directory-card-action-primary"
+                aria-label={`${title} 운영 화면`}
+                to={operatorActions.operatorHref}
+              >
+                운영 화면 <ExperienceArrow />
+              </Link>
+              <Link
+                className="directory-card-action directory-card-action-secondary"
+                aria-label={`${title} 개요 화면`}
+                to={operatorActions.overviewHref}
+              >
+                개요 화면 <ExperienceArrow />
+              </Link>
+            </div>
+          ) : (
+            <span className="directory-card-action">
+              <span className="directory-card-action-label">대회 보기</span>
+              <ExperienceArrow />
             </span>
-            <ExperienceArrow />
-          </span>
+          )}
         </div>
       </div>
       <div className="directory-card-heading">

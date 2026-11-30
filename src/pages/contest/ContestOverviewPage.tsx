@@ -29,6 +29,7 @@ import {
   participantSessionQueryIdentity,
 } from '@/domains/contestRuntime/queryKeys';
 import { useContestParticipantSession } from '@/domains/contestRuntime/useContestParticipantSession';
+import { hasContestAccess } from '@/domains/identityAccess/permissions';
 import { getContestNotices } from '@/domains/serviceCommunication/api';
 import type { ContestNotice } from '@/domains/serviceCommunication/types';
 import { formatDateTime } from '@/shared/lib/dateTime';
@@ -274,12 +275,17 @@ function ContestOverview({ detail }: { detail: PublicContestDetail }) {
   const isIntroduction = Boolean(useMatch('/contests/:contestId/intro'));
   const isMyInfo = Boolean(useMatch('/contests/:contestId/me'));
   const isDefaultEntry = !isIntroduction && !isMyInfo;
-  const { participantContest, activeParticipantSession } =
-    useContestParticipantSession(contest.contest_id);
+  const {
+    participantContest,
+    activeParticipantSession,
+    generalSession,
+    isPreview,
+  } = useContestParticipantSession(contest.contest_id);
   const hasParticipantAccess = Boolean(
     participantContest || activeParticipantSession,
   );
   const contestPath = `/contests/${encodeURIComponent(contest.contest_id)}`;
+  const isOperator = hasContestAccess(generalSession, contest.contest_id);
 
   if (isDefaultEntry && hasParticipantAccess) {
     const section = contestAccessPhase(contest) === 'running' ? 'me' : 'intro';
@@ -290,13 +296,22 @@ function ContestOverview({ detail }: { detail: PublicContestDetail }) {
       />
     );
   }
-  if (!isDefaultEntry && !hasParticipantAccess) {
+  if (
+    !isDefaultEntry &&
+    !hasParticipantAccess &&
+    !(isIntroduction && isOperator)
+  ) {
     return <Navigate replace to={{ pathname: contestPath, search, hash }} />;
   }
   if (isMyInfo) {
     return <ContestOverviewContent contest={contest} divisions={divisions} />;
   }
-  return <ContestPublicOverview detail={detail} />;
+  return (
+    <ContestPublicOverview
+      detail={detail}
+      showOperatorLink={isOperator && !isPreview}
+    />
+  );
 }
 
 export default function ContestOverviewPage() {

@@ -1,5 +1,5 @@
 import { useContestParticipantSession } from '@/domains/contestRuntime/useContestParticipantSession';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useMatch } from 'react-router-dom';
 import { contestCompactNavText, sharedUiText } from '@/data/uiText';
 import {
   canViewContestResource,
@@ -7,6 +7,7 @@ import {
   contestResourceAccess,
 } from '@/domains/contestAdministration/logic';
 import type { Contest } from '@/domains/contestAdministration/types';
+import { hasContestAccess } from '@/domains/identityAccess/permissions';
 
 type ContestPageNavigationProps = {
   contest?: Contest;
@@ -17,8 +18,16 @@ export default function ContestPageNavigation({
   contest,
   contestId,
 }: ContestPageNavigationProps) {
-  const { isPreview, participantContest, activeParticipantSession } =
-    useContestParticipantSession(contestId);
+  const {
+    isPreview,
+    participantContest,
+    activeParticipantSession,
+    generalSession,
+  } = useContestParticipantSession(contestId);
+  const introduction = useMatch('/contests/:contestId/intro');
+  const isOperatorIntroduction = Boolean(
+    introduction && hasContestAccess(generalSession, contestId),
+  );
   const hasSessionAccess = Boolean(
     participantContest || activeParticipantSession,
   );
@@ -52,9 +61,9 @@ export default function ContestPageNavigation({
     >
       <ul>
         {tabs.map((tab) => {
-          const to = tab.path
-            ? `/contests/${contestId}/${tab.path}`
-            : `/contests/${contestId}`;
+          const path = tab.path || (isOperatorIntroduction ? 'intro' : '');
+          const base = `/contests/${encodeURIComponent(contestId)}`;
+          const to = path ? `${base}/${path}` : base;
           const disabled =
             isBeforeStart &&
             tab.path !== '' &&

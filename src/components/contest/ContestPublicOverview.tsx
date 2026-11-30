@@ -40,8 +40,10 @@ function isKnownCount(value: number | undefined): value is number {
 
 export default function ContestPublicOverview({
   detail,
+  showOperatorLink,
 }: {
   detail: PublicOverviewDetail;
+  showOperatorLink: boolean;
 }) {
   const {
     contest,
@@ -60,12 +62,22 @@ export default function ContestPublicOverview({
 
   return (
     <ContestPageFrame>
-      <Link className="contest-public-back" to="/contests">
-        <span aria-hidden="true">
-          <InterfaceIcon name="arrowLeft" />
-        </span>{' '}
-        대회 목록
-      </Link>
+      <div className="contest-public-links">
+        <Link className="contest-public-back" to="/contests">
+          <span aria-hidden="true">
+            <InterfaceIcon name="arrowLeft" />
+          </span>{' '}
+          대회 목록
+        </Link>
+        {showOperatorLink ? (
+          <Link
+            className="contest-public-operator"
+            to={`/operator/contests/${encodeURIComponent(contest.contest_id)}`}
+          >
+            운영 화면 <InterfaceIcon name="arrowRight" size={14} />
+          </Link>
+        ) : null}
+      </div>
       <PageHeading
         eyebrow={contest.title}
         className="gap-4"

@@ -18,13 +18,17 @@ import {
 } from 'react-router-dom';
 import ContestAccessDeniedModal from '@/components/contest/ContestAccessDeniedModal';
 import ParticipantAccessBlockedNotice from '@/components/contest/ParticipantAccessBlockedNotice';
-import { getPublicContest } from '@/domains/contestAdministration/api';
+import {
+  getOperatorContestDashboard,
+  getPublicContest,
+} from '@/domains/contestAdministration/api';
 import {
   canViewContestResource,
   contestAccessPhase,
   contestResourceAccess,
 } from '@/domains/contestAdministration/logic';
 import type { PublicContestDetail } from '@/domains/contestAdministration/types';
+import { hasContestAccess } from '@/domains/identityAccess/permissions';
 import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import { useContestParticipantSession } from '@/domains/contestRuntime/useContestParticipantSession';
 import PageNotice from '@/shared/ui/PageNotice';
@@ -102,6 +106,35 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
       attempt < 2,
     refetchInterval: 15_000,
   });
+  const operatorToken =
+    generalSession?.operatorSession?.accessToken ?? generalSession?.accessToken;
+  const loadOperatorIntroduction = Boolean(
+    path === `${contestPath}/intro` &&
+    operatorToken &&
+    hasContestAccess(generalSession, resolvedContestId) &&
+    isApiClientError(contestQuery.error) &&
+    contestQuery.error.status === 404,
+  );
+  // Draft and scheduled contests cannot be opened by the public API. Only an
+  // explicit overview link can use the existing authenticated operator data.
+  const operatorIntroduction = useQuery<PublicContestDetail>({
+    enabled: loadOperatorIntroduction,
+    queryKey: [
+      'operator-introduction',
+      resolvedContestId,
+      tokenQueryIdentity(operatorToken),
+    ],
+    queryFn: async () => {
+      const { contest, divisions } = await getOperatorContestDashboard(
+        resolvedContestId,
+        operatorToken!,
+      );
+      return { contest, divisions };
+    },
+    retry: false,
+  });
+  const operatorIntroductionPending =
+    loadOperatorIntroduction && operatorIntroduction.isPending;
 
   useEffect(() => {
     function report(event: Event) {
@@ -124,7 +157,12 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
       ? reportedBlock.error
       : null;
 
-  const detail = contestQuery.isError ? undefined : contestQuery.data;
+  const detail =
+    loadOperatorIntroduction && !operatorIntroduction.isError
+      ? operatorIntroduction.data
+      : contestQuery.isError
+        ? undefined
+        : contestQuery.data;
   const contest = detail?.contest;
   const hasSessionAccess = Boolean(
     participantContest || activeParticipantSession,
@@ -279,10 +317,10 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
 
   return (
     <section className="zoj-contest-shell mx-auto grid w-full max-w-[112rem] min-w-0 gap-5 px-4 py-6 font-sans sm:gap-6 sm:px-6 sm:py-8 lg:px-8">
-      {contestQuery.isLoading && (
+      {(contestQuery.isLoading || operatorIntroductionPending) && (
         <PageNotice message="대회 정보를 불러오는 중입니다." status="loading" />
       )}
-      {contestQuery.isError && (
+      {contestQuery.isError && !operatorIntroductionPending && !detail && (
         <div className="grid gap-3">
           <PageNotice
             message={

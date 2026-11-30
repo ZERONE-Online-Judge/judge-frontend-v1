@@ -21,11 +21,18 @@
   outline: 3px solid #9c86ff;
   outline-offset: 4px;
 }
+.contest-public-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
 .contest-public-back {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
   color: #616879;
   font-size: 13px;
   font-weight: 500;
@@ -35,6 +42,27 @@
 }
 .contest-public-back > span {
   font-size: 19px;
+}
+.contest-public-operator {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--zoj-border);
+  border-radius: 8px;
+  background: var(--zoj-surface-raised);
+  color: var(--zoj-accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.contest-public-operator:hover {
+  border-color: var(--zoj-accent);
+}
+.contest-public-operator:focus-visible {
+  outline: 2px solid var(--zoj-accent);
+  outline-offset: 3px;
 }
 .contest-public-schedule-heading {
   display: flex;

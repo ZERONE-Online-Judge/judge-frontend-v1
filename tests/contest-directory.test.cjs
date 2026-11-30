@@ -193,6 +193,12 @@ test('mine includes preview assignments as operators and opens management', asyn
     cards[1].querySelector('a').getAttribute('href'),
     '/operator/contests/preview',
   );
+  assert.equal(
+    cards[1]
+      .querySelector('.directory-card-action-secondary')
+      .getAttribute('href'),
+    '/contests/preview/intro',
+  );
   assert.match(cards[1].textContent, /운영/);
   assert.match(cards[1].textContent, /운영자만 공개/);
   assert.match(cards[1].textContent, /일정 준비 중/);
@@ -212,7 +218,7 @@ test('operator assignments lead to management and participants to contestant wor
     [...host.querySelectorAll('.directory-card a')].map((el) =>
       el.getAttribute('href'),
     ),
-    ['/contests/running', '/operator/contests/later'],
+    ['/contests/running', '/operator/contests/later', '/contests/later/intro'],
   );
 });
 test('cards distinguish public, private participant access, and operator-only preparation', async () => {

@@ -1,9 +1,7 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHeading';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
-import { PORTAL_ORIGIN } from '@/shared/lib/portalLinks';
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { createElement, useState } from 'react';
 import {
   Link,
   useLocation,
@@ -15,21 +13,12 @@ import {
   ExperienceReveal,
 } from '@/components/common/PublicExperience';
 import './PublicExperience.css';
-import { createPublicContactInquiry } from '@/domains/serviceCommunication/api';
 import {
   operatorGuideSteps,
   supportSections,
   type SupportTabId,
 } from '@/data/supportGuideContent';
-import { formatApiError } from '@/shared/api/errors';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
-
-const emptyContactForm = {
-  body: '',
-  senderEmail: '',
-  senderName: '',
-  title: '',
-};
 
 function supportPath(tabId: SupportTabId) {
   return tabId === 'guide' ? '/support' : `/support/${tabId}`;
@@ -46,46 +35,22 @@ export default function SupportGuidePage() {
   )
     ? (requestedTab as SupportTabId)
     : 'guide';
-  const [contactForm, setContactForm] = useState(emptyContactForm);
-  const [contactMessage, setContactMessage] = useState('');
+  const [contactState, setContactState] = useState({ dirty: false, pending: false });
   const activeSection =
     supportSections.find((section) => section.id === activeTab) ??
     supportSections[0];
-  const isContactFormValid = Boolean(
-    contactForm.title.trim() &&
-    contactForm.senderName.trim() &&
-    contactForm.senderEmail.trim() &&
-    contactForm.body.trim(),
-  );
-  const contactMutation = useMutation({
-    mutationFn: () =>
-      createPublicContactInquiry({
-        title: contactForm.title.trim(),
-        sender_name: contactForm.senderName.trim(),
-        sender_email: contactForm.senderEmail.trim(),
-        body: contactForm.body.trim(),
-      }),
-    onSuccess: () => {
-      setContactForm(emptyContactForm);
-      setContactMessage(
-        '문의가 접수되었습니다. 입력해주신 이메일 주소로 답변을 보내드릴게요.',
-      );
-    },
-  });
-
-  useFrontendUpdateBlocker(
-    Object.values(contactForm).some((value) => value.length > 0),
-  );
-  useFrontendUpdateBlocker(contactMutation.isPending, 'operation');
+  useFrontendUpdateBlocker(activeTab === 'contact' && contactState.dirty);
+  useFrontendUpdateBlocker(activeTab === 'contact' && contactState.pending, 'operation');
 
   function changeTab(tabId: SupportTabId) {
     navigate(supportPath(tabId));
   }
 
-  function updateContact(key: keyof typeof emptyContactForm, value: string) {
-    setContactForm((previous) => ({ ...previous, [key]: value }));
-    setContactMessage('');
-    if (contactMutation.isError) contactMutation.reset();
+  if (activeTab === 'contact') {
+    return createElement('zoj-contact-form', {
+      'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
+        setContactState(event.detail),
+    });
   }
 
   if (!pathTab && requestedTab === 'privacy') return <PortalRedirectPage />;
@@ -286,7 +251,7 @@ export default function SupportGuidePage() {
                   ))}
                 </div>
               </div>
-            ) : activeTab === 'rules' ? (
+            ) : (
               <>
                 <div className="support-rules">
                   {activeSection.groups.map((group, i) => (
@@ -315,173 +280,29 @@ export default function SupportGuidePage() {
                   </p>
                 </div>
               </>
-            ) : (
-              <div className="support-contact-layout">
-                <aside>
-                  <div className="support-contact-icon" aria-hidden="true">
-                    <InterfaceIcon name="arrowUpRight" />
-                  </div>
-                  <h3>
-                    조금 더 알려주시면,
-                    <br />더 잘 도와드릴 수 있어요.
-                  </h3>
-                  <ul>
-                    <li>어떤 화면에서 문제가 생겼나요?</li>
-                    <li>어떤 동작을 했을 때 발생했나요?</li>
-                    <li>대회명이나 제출번호가 있나요?</li>
-                  </ul>
-                  <p>비밀번호나 인증번호는 적지 않아도 됩니다.</p>
-                  <div className="support-contact-email">
-                    <span>이메일로도 연락할 수 있어요</span>
-                    <a href="mailto:zoj.service@gmail.com">
-                      zoj.service@gmail.com{' '}
-                      <InterfaceIcon name="arrowUpRight" />
-                    </a>
-                  </div>
-                </aside>
-                <form
-                  className="support-contact-form"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    if (!isContactFormValid || contactMutation.isPending)
-                      return;
-                    setContactMessage('');
-                    contactMutation.mutate();
-                  }}
-                >
-                  <fieldset disabled={contactMutation.isPending}>
-                    <legend className="sr-only">대회 문의 내용</legend>
-                    <div className="support-form-heading">
-                      <h3>문의 남기기</h3>
-                      <span>모든 항목을 입력해 주세요</span>
-                    </div>
-                    <ContactInput
-                      label="제목"
-                      placeholder="어떤 도움이 필요하신가요?"
-                      onChange={(v) => updateContact('title', v)}
-                      value={contactForm.title}
-                    />
-                    <div className="support-form-row">
-                      <ContactInput
-                        label="이름"
-                        autoComplete="name"
-                        placeholder="답변받으실 분의 이름"
-                        onChange={(v) => updateContact('senderName', v)}
-                        value={contactForm.senderName}
-                      />
-                      <ContactInput
-                        label="이메일"
-                        autoComplete="email"
-                        placeholder="답변받을 이메일 주소"
-                        type="email"
-                        onChange={(v) => updateContact('senderEmail', v)}
-                        value={contactForm.senderEmail}
-                      />
-                    </div>
-                    <label>
-                      문의 내용
-                      <textarea
-                        aria-label="문의 내용"
-                        placeholder="불편했던 상황이나 궁금한 점을 편하게 적어 주세요."
-                        onChange={(event) =>
-                          updateContact('body', event.target.value)
-                        }
-                        required
-                        value={contactForm.body}
-                      />
-                    </label>
-                    <p className="support-form-note">
-                      문의 접수와 답변을 위해 이름과 이메일을 사용합니다.{' '}
-                      <a href={`${PORTAL_ORIGIN}/support/privacy/`}>
-                        개인정보처리방침
-                      </a>
-                    </p>
-                    <button
-                      className="experience-button is-dark"
-                      disabled={
-                        !isContactFormValid || contactMutation.isPending
-                      }
-                      type="submit"
-                    >
-                      {contactMutation.isPending
-                        ? '문의를 보내고 있어요'
-                        : '문의 보내기'}{' '}
-                      <ExperienceArrow />
-                    </button>
-                  </fieldset>
-                  {contactMessage ? (
-                    <p
-                      className="support-form-feedback is-success"
-                      role="status"
-                    >
-                      {contactMessage}
-                    </p>
-                  ) : null}
-                  {contactMutation.error ? (
-                    <p className="support-form-feedback is-error" role="alert">
-                      {formatApiError(
-                        contactMutation.error,
-                        '문의 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.',
-                      )}
-                    </p>
-                  ) : null}
-                </form>
-              </div>
             )}
           </ExperienceReveal>
         </div>
       </article>
-      {activeTab !== 'contact' ? (
-        <section className="experience-soft-section">
-          <div className="experience-container support-bottom">
-            <div>
-              <h2>찾는 답이 없었나요?</h2>
-              <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
-            </div>
-            <Link
-              className="experience-button is-dark"
-              onClick={() => {
-                document
-                  .getElementById('support-content')
-                  ?.scrollIntoView({ block: 'start' });
-              }}
-              to="/support/contact"
-            >
-              문의 남기기 <ExperienceArrow />
-            </Link>
+      <section className="experience-soft-section">
+        <div className="experience-container support-bottom">
+          <div>
+            <h2>찾는 답이 없었나요?</h2>
+            <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
           </div>
-        </section>
-      ) : null}
+          <Link
+            className="experience-button is-dark"
+            onClick={() => {
+              document
+                .getElementById('support-content')
+                ?.scrollIntoView({ block: 'start' });
+            }}
+            to="/support/contact"
+          >
+            문의 남기기 <ExperienceArrow />
+          </Link>
+        </div>
+      </section>
     </div>
-  );
-}
-
-function ContactInput({
-  label,
-  onChange,
-  type = 'text',
-  value,
-  placeholder,
-  autoComplete,
-}: {
-  label: string;
-  onChange: (value: string) => void;
-  type?: string;
-  value: string;
-  placeholder: string;
-  autoComplete?: string;
-}) {
-  return (
-    <label>
-      {label}
-      <input
-        autoComplete={autoComplete}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        required
-        type={type}
-        value={value}
-      />
-    </label>
   );
 }

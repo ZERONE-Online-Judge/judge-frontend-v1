@@ -267,13 +267,13 @@ function ContestProblemsContent({
                         data-label="시간"
                         className="px-4 py-4 text-slate-600"
                       >
-                        {problemTimeLimitLabel(problem)}
+                        {problemTimeLimitLabel(problem, { baseOnly: true })}
                       </td>
                       <td
                         data-label="메모리"
                         className="px-4 py-4 text-slate-600"
                       >
-                        {problemMemoryLimitLabel(problem)}
+                        {problemMemoryLimitLabel(problem, { baseOnly: true })}
                       </td>
                     </tr>
                   );

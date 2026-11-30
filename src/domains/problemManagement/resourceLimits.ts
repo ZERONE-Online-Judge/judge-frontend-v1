@@ -40,6 +40,7 @@ function formatMemory(memoryMb: number) {
 }
 
 type LimitLabelOptions = {
+  baseOnly?: boolean;
   includeAutomaticAdjustments?: boolean;
   markAutomaticAdjustments?: boolean;
 };
@@ -90,6 +91,7 @@ function limitSummary(
   formatter: (value: number) => string,
   options: LimitLabelOptions = {},
 ) {
+  if (options.baseOnly) return '';
   return LANGUAGE_ORDER.flatMap((language) => {
     const limit =
       kind === 'time_limit_ms'

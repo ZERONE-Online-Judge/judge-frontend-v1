@@ -419,7 +419,11 @@ function ReviewWorkspace({
           aria-label="문제 본문"
           className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white [&>article]:px-4 sm:[&>article]:px-6"
         >
-          <ProblemStatementPanel problem={problem} assets={assets.data} />
+          <ProblemStatementPanel
+            problem={problem}
+            assets={assets.data}
+            baseLimitsOnly
+          />
         </section>
         {canViewEditorial && hasProblemEditorial(problem) ? (
           <details className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">

@@ -31,7 +31,7 @@ const options = {
 };
 const base = { time_limit_ms: 1000, memory_limit_mb: 256 };
 
-test('participant limit labels include effective PyPy and Kotlin limits', () => {
+test('effective limit labels can include PyPy and Kotlin adjustments', () => {
   const time = problemTimeLimitLabel(base, options);
   const memory = problemMemoryLimitLabel(base, options);
   assert.ok(time.includes('pypy3 : 5s 자동 보정'));
@@ -40,6 +40,22 @@ test('participant limit labels include effective PyPy and Kotlin limits', () => 
   assert.ok(memory.includes('kotlin : 528MB 자동 보정'));
   assert.equal(problemTimeLimitLabel(base), '1s');
   assert.equal(problemMemoryLimitLabel(base), '256MB');
+});
+
+test('base-only labels leave language-specific values available to other views', () => {
+  const problem = {
+    time_limit_ms: 2350,
+    memory_limit_mb: 96,
+    language_resource_limits: {
+      pypy3: { time_limit_ms: 750 },
+      kotlin: { memory_limit_mb: 384 },
+    },
+  };
+  const baseOnly = { ...options, baseOnly: true };
+  assert.equal(problemTimeLimitLabel(problem, baseOnly), '2350ms');
+  assert.equal(problemMemoryLimitLabel(problem, baseOnly), '96MB');
+  assert.match(problemTimeLimitLabel(problem), /pypy3 : 750ms/);
+  assert.match(problemMemoryLimitLabel(problem), /kotlin : 384MB/);
 });
 
 test('partial language overrides replace only the specified field', () => {

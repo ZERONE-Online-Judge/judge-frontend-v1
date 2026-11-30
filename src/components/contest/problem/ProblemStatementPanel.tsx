@@ -9,11 +9,13 @@ import { useStatementLanguage } from '@/domains/problemManagement/useStatementLa
 
 type ProblemStatementPanelProps = {
   assets?: ProblemAsset[];
+  baseLimitsOnly?: boolean;
   problem: Problem;
 };
 
 export default function ProblemStatementPanel({
   assets = [],
+  baseLimitsOnly,
   problem,
 }: ProblemStatementPanelProps) {
   const versions = statementVersions(problem);
@@ -35,7 +37,7 @@ export default function ProblemStatementPanel({
           {problem.problem_code}. {variant.title || problem.title}
         </h1>
         <div className="mt-5">
-          <ProblemMetaPills problem={problem} />
+          <ProblemMetaPills baseLimitsOnly={baseLimitsOnly} problem={problem} />
         </div>
         <StatementLanguageSelect
           languages={Object.keys(versions)}

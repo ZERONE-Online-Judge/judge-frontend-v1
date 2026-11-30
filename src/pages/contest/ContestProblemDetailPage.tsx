@@ -869,6 +869,7 @@ function ContestProblemDetailContent({
               <section className="zoj-problem-workspace is-combined">
                 <ProblemStatementPanel
                   assets={problemAssets}
+                  baseLimitsOnly
                   problem={problem}
                 />
                 <ProblemSubmitPanel
@@ -901,6 +902,7 @@ function ContestProblemDetailContent({
               <section className="zoj-problem-workspace">
                 <ProblemStatementPanel
                   assets={problemAssets}
+                  baseLimitsOnly
                   problem={problem}
                 />
               </section>

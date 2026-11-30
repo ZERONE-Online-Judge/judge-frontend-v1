@@ -112,7 +112,6 @@ for (const [url, tab] of [
   ['/support/guide/', 'guide'],
   ['/support/rules', 'rules'],
   ['/support/help', 'help'],
-  ['/support/contact', 'contact'],
   ['/support?tab=help', 'help'],
   ['/support?tab=invalid', 'guide'],
   ['/support/rules?tab=privacy', 'rules'],
@@ -127,6 +126,14 @@ for (const [url, tab] of [
       host.querySelector('[aria-selected="true"]').id,
       `support-tab-${tab}`,
     );
+  });
+}
+
+for (const url of ['/support/contact', '/support?tab=contact']) {
+  test(`${url} opens the common inquiry form`, async () => {
+    await render(url);
+    assert.equal(host.querySelectorAll('zoj-contact-form').length, 1);
+    assert.equal(host.querySelector('.support-contact-form'), null);
   });
 }
 

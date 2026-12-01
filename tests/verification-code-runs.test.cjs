@@ -324,6 +324,29 @@ test('all selected files appear in their category immediately and upload/judge i
   assert.match(firstRow.textContent, /기대 판정 불일치/);
 });
 
+test('runtime-error verification uploads to its own group and matches an RE verdict', async () => {
+  const code = 'int main() { return 1; }';
+  await select('런타임 에러 코드', [file('runtime.cpp', code)]);
+  assert.equal(
+    uploads[0].category,
+    'problems/problem-a/verification-solutions/runtime_error',
+  );
+  const archived = asset('runtime', 'runtime.cpp', 'runtime_error');
+  await resolve(uploads[0].gate, archived);
+  assert.deepEqual(submissions[0].body, {
+    language: 'cpp17',
+    source_code: code,
+    verification_asset_id: archived.asset_id,
+  });
+  await resolve(submissions[0].gate, submission('runtime-run', 'runtime_error'));
+  const result = row('runtime.cpp');
+  assert.equal(
+    result.closest('section').getAttribute('aria-label'),
+    '런타임 에러 코드',
+  );
+  assert.match(result.textContent, /기대 판정 일치/);
+});
+
 test('upload and judging failures remain on their own rows while other files complete', async () => {
   await select('시간초과 코드', [
     file('upload-fail.cpp'),

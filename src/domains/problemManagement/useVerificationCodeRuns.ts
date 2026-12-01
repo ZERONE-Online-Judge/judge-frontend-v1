@@ -32,6 +32,7 @@ import {
 export type VerificationCodeKind =
   | 'accepted'
   | 'wrong_answer'
+  | 'runtime_error'
   | 'time_limit_exceeded'
   | 'memory_limit_exceeded';
 
@@ -66,6 +67,11 @@ export const VERIFICATION_CODE_KINDS: {
     description: '약한 테스트케이스를 잡기 위한 오답 코드입니다.',
     expectedStatus: 'wrong_answer',
     label: '오답 코드',
+  },
+  {
+    description: '실행 중 오류가 발생하는지 확인하는 코드입니다.',
+    expectedStatus: 'runtime_error',
+    label: '런타임 에러 코드',
   },
   {
     description: '시간 제한 검증용 코드입니다.',

@@ -270,6 +270,7 @@ function OperatorSettingsContent({
       ? settingsDraft.form
       : savedSettingsForm;
   const operationLocked = contest ? isContestOperationLocked(contest) : false;
+  const isPrivateContest = settingsForm?.visibility === 'private';
 
   const scheduleLocked = Boolean(
     (contest && isContestEnded(contest)) ||
@@ -837,16 +838,26 @@ function OperatorSettingsContent({
                   <SettingsSection
                     title="진행 중 스코어보드 공개"
                     summary={
-                      settingsForm.scoreboard_public_during_contest
-                        ? '비로그인 공개'
-                        : '참가자만 열람'
+                      isPrivateContest
+                        ? '비공개 대회 · 사용 불가'
+                        : settingsForm.scoreboard_public_during_contest
+                          ? '미참가자도 열람 가능'
+                          : '참가자만 열람'
                     }
                   >
                     <ChoiceCard
-                      checked={settingsForm.scoreboard_public_during_contest}
+                      checked={
+                        !isPrivateContest &&
+                        settingsForm.scoreboard_public_during_contest
+                      }
+                      disabled={isPrivateContest}
                       type="checkbox"
-                      title="진행 중 스코어보드 비로그인 공개"
-                      description="공개 대회가 진행 중일 때 로그인하지 않은 방문자도 스코어보드를 볼 수 있습니다. 프리즈와 미공개 결과 숨김은 그대로 적용됩니다. 종료 후에는 아래 ‘종료 후 자료 공개 범위’ 설정을 따릅니다."
+                      title="미참가자에게 스코어보드 공개"
+                      description={
+                        isPrivateContest
+                          ? '비공개 대회에서는 미참가자에게 스코어보드를 공개할 수 없습니다. 대회 공개 범위를 공개로 바꾸면 이 설정을 사용할 수 있습니다.'
+                          : '이 설정을 켜면 로그인 여부와 관계없이 대회에 참가하지 않은 사람도 진행 중인 공개 대회의 스코어보드를 볼 수 있습니다. 프리즈와 미공개 결과 숨김은 그대로 적용됩니다. 종료 후에는 아래 ‘종료 후 자료 공개 범위’ 설정을 따릅니다.'
+                      }
                       onChange={(checked) =>
                         setSettingsForm((prev) =>
                           prev

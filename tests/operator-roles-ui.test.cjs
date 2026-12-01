@@ -1557,12 +1557,21 @@ for (const [label, field] of [
 test('live public scoreboard defaults off and saves independently from archive visibility', async () => {
   await render(SettingsPage, 'settings');
   const label = [...container.querySelectorAll('label')].find((item) =>
-    item.textContent.includes('진행 중 스코어보드 비로그인 공개'),
+    item.textContent.includes('미참가자에게 스코어보드 공개'),
   );
   assert.ok(label);
+  assert.match(
+    label.textContent,
+    /로그인 여부와 관계없이 대회에 참가하지 않은 사람도/,
+  );
   const input = label.querySelector('input[type="checkbox"]');
   assert.equal(input.checked, false);
+  assert.equal(input.disabled, false);
   await click(input);
+  assert.match(
+    label.closest('details').querySelector('summary').textContent,
+    /미참가자도 열람 가능/,
+  );
   await click(button('변경사항 저장'));
   assert.deepEqual(settingsChanges[0].body, {
     scoreboard_public_during_contest: true,
@@ -1578,7 +1587,7 @@ test('running public access does not overwrite the private archive setting on an
   };
   await render(SettingsPage, 'settings');
   const label = [...container.querySelectorAll('label')].find((item) =>
-    item.textContent.includes('진행 중 스코어보드 비로그인 공개'),
+    item.textContent.includes('미참가자에게 스코어보드 공개'),
   );
   assert.equal(label.querySelector('input').checked, true);
   await click(label.querySelector('input'));
@@ -1586,6 +1595,39 @@ test('running public access does not overwrite the private archive setting on an
   assert.deepEqual(settingsChanges[0].body, {
     scoreboard_public_during_contest: false,
   });
+});
+
+test('private visibility disables live public scoreboard and preserves the saved preference', async () => {
+  contestOverrides = {
+    visibility: 'private',
+    scoreboard_public_during_contest: true,
+  };
+  await render(SettingsPage, 'settings');
+  const label = [...container.querySelectorAll('label')].find((item) =>
+    item.textContent.includes('미참가자에게 스코어보드 공개'),
+  );
+  const input = label.querySelector('input[type="checkbox"]');
+  const summary = label.closest('details').querySelector('summary');
+  assert.equal(input.disabled, true);
+  assert.equal(input.checked, false);
+  assert.match(summary.textContent, /비공개 대회 · 사용 불가/);
+  assert.match(
+    label.textContent,
+    /공개로 바꾸면 이 설정을 사용할 수 있습니다/,
+  );
+
+  await click(
+    container.querySelector('input[name="visibility"][value="public"]'),
+  );
+  assert.equal(input.disabled, false);
+  assert.equal(input.checked, true);
+
+  await click(
+    container.querySelector('input[name="visibility"][value="private"]'),
+  );
+  assert.equal(input.disabled, true);
+  assert.equal(input.checked, false);
+  assert.equal(button('변경사항 저장').disabled, true);
 });
 
 test('prestart participation totals default visible and the hide option saves independently', async () => {

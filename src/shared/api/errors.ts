@@ -45,6 +45,20 @@ export function isParticipantAccessBlockedError(
   );
 }
 
+export function isParticipantProblemViewRestrictedError(error: unknown) {
+  return (
+    isApiClientError(error) &&
+    error.code === 'participant_problem_view_restricted'
+  );
+}
+
+export function isParticipantSubmissionRestrictedError(error: unknown) {
+  return (
+    isApiClientError(error) &&
+    error.code === 'participant_submission_restricted'
+  );
+}
+
 export function toApiError(response: Response, payload: unknown) {
   const body = payload as ApiErrorBody | null;
 
@@ -92,6 +106,11 @@ export function isChangeNoticeCancelled(error: unknown) {
 }
 
 function apiErrorUserMessage(error: ApiClientError) {
+  if (
+    isParticipantProblemViewRestrictedError(error) ||
+    isParticipantSubmissionRestrictedError(error)
+  )
+    return error.message;
   if (isParticipantAccessBlockedError(error)) {
     const reason =
       typeof error.details?.reason === 'string'

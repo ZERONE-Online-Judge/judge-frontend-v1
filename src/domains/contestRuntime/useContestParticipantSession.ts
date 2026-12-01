@@ -1,10 +1,14 @@
 import { isParticipantPreviewMode } from '@/domains/identityAccess/participantPreview';
 import { useLocation } from 'react-router-dom';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useContext, useMemo } from 'react';
 import { getGeneralMe } from '@/domains/identityAccess/api';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { useRefreshGeneralSession } from '@/domains/identityAccess/useRefreshGeneralSession';
 import { createParticipantSessionFromGeneralToken } from '@/domains/teamParticipation/api';
+import {
+  effectiveParticipantProblemRestriction,
+  ParticipantProblemRestrictionContext,
+} from '@/domains/teamParticipation/restrictions';
 
 const participantSessionRequests = new Map<
   string,
@@ -44,6 +48,17 @@ export function useContestParticipantSession(contestId: string) {
     [matchingSession, canPreview, generalSession],
   );
   const isPreview = activeParticipantSession?.isPreview === true;
+  const reportedProblemRestriction = useContext(
+    ParticipantProblemRestrictionContext,
+  );
+  const problemRestriction = isPreview
+    ? 'none'
+    : (reportedProblemRestriction ??
+      activeParticipantSession?.problemRestriction ??
+      effectiveParticipantProblemRestriction(
+        participantContest?.team.problem_restriction,
+        participantContest?.member.problem_restriction,
+      ));
   const divisionId =
     activeParticipantSession?.division.division_id ??
     participantContest?.division.division_id;
@@ -104,6 +119,7 @@ export function useContestParticipantSession(contestId: string) {
     generalSession,
     participantContest,
     participantSession,
+    problemRestriction,
     isRefreshingGeneralSession,
     isPreview,
     token,

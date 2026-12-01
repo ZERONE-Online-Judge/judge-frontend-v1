@@ -71,6 +71,7 @@ function board(divisionId) {
 let displayReads = 0;
 const mocks = {
   '@/shared/api/client': { API_BASE_URL: '/api' },
+  '@/utils/Icons': { SvgIcon: () => null },
   '@/domains/presentationAccess/api': {
     getPresentationAccount: async () => {
       presentationAccountReads++;

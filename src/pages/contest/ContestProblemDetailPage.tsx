@@ -53,11 +53,20 @@ import {
 } from '@/domains/submissionScoreboard/languagePreference';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 import type { Submission } from '@/domains/submissionScoreboard/types';
-import { formatUserApiError, isApiClientError } from '@/shared/api/errors';
+import {
+  formatUserApiError,
+  isApiClientError,
+  isParticipantProblemViewRestrictedError,
+  isParticipantSubmissionRestrictedError,
+} from '@/shared/api/errors';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 import { loadCodeDraft, saveCodeDraft } from '@/shared/lib/codeDraftStorage';
 import { formatMemoryKb } from '@/shared/lib/formatters';
 import PageNotice from '@/shared/ui/PageNotice';
+import {
+  problemSubmissionRestrictedMessage,
+  problemViewRestrictedMessage,
+} from '@/domains/teamParticipation/restrictions';
 import {
   MotionProgress,
   MotionProgressText,
@@ -227,6 +236,7 @@ function ContestProblemDetailContent({
     ensureParticipantSession,
     generalSession,
     participantContest,
+    problemRestriction,
   } = useContestParticipantSession(contestId);
   const problemAccess = contestResourceAccess(contest, 'problem');
   const editorialAccess = contestResourceAccess(contest, 'editorial');
@@ -234,25 +244,31 @@ function ContestProblemDetailContent({
   const hasSessionAccess = Boolean(
     participantContest || activeParticipantSession,
   );
+  const problemViewRestricted = problemRestriction === 'view_and_submit';
+  const submissionRestricted =
+    problemViewRestricted || problemRestriction === 'submit_only';
   const canViewProblem =
-    isPreview ||
-    canViewContestResource(contest, hasSessionAccess, problemAccess);
+    !problemViewRestricted &&
+    (isPreview ||
+      canViewContestResource(contest, hasSessionAccess, problemAccess));
   const shouldUseParticipantScope = hasSessionAccess && accessPhase !== 'ended';
   const shouldUseParticipantAuth =
-    hasSessionAccess &&
-    accessPhase === 'ended' &&
-    (problemAccess === 'participants' ||
-      (view === 'editorial' && editorialAccess === 'participants'));
+    hasSessionAccess && accessPhase === 'ended' && canViewProblem;
   const canViewEditorial =
+    canViewProblem &&
     accessPhase === 'ended' &&
     problemAccess !== 'private' &&
     canViewContestResource(contest, hasSessionAccess, editorialAccess);
   const canMockJudge =
+    !submissionRestricted &&
     accessPhase === 'ended' &&
     Boolean(contest.mock_judging_enabled) &&
     problemAccess !== 'private' &&
     canViewProblem;
-  const canShowSubmit = canMockJudge || accessPhase !== 'ended';
+  const canShowSubmit =
+    canViewProblem &&
+    !submissionRestricted &&
+    (canMockJudge || accessPhase !== 'ended');
   const effectiveView =
     view === 'submit' && !canShowSubmit
       ? 'problem'
@@ -306,7 +322,7 @@ function ContestProblemDetailContent({
     },
   });
 
-  const problem = problemQuery.data;
+  const problem = canViewProblem ? problemQuery.data : undefined;
   const activeProblemId = problem?.problem_id ?? problemId;
   const problemAssetsQuery = useQuery({
     enabled: canViewProblem && Boolean(problemId) && effectiveView !== 'submit',
@@ -388,7 +404,14 @@ function ContestProblemDetailContent({
       );
     },
   });
-  const problems = sortProblemsByCode(problemsQuery.data ?? []);
+  const problemViewDenied =
+    problemViewRestricted ||
+    [problemQuery.error, problemsQuery.error, problemAssetsQuery.error].some(
+      isParticipantProblemViewRestrictedError,
+    );
+  const problems = sortProblemsByCode(
+    problemViewDenied ? [] : (problemsQuery.data ?? []),
+  );
 
   function routeForProblem(nextProblemId: string, divisionId: string) {
     const search = divisionId
@@ -522,6 +545,8 @@ function ContestProblemDetailContent({
             ? 'ready'
             : 'idle';
   const canSubmitActiveDraft =
+    canShowSubmit &&
+    !problemViewDenied &&
     allowedLanguages.length > 0 &&
     !selectedSubmissionQuery.isError &&
     !selectedSubmissionProblemMismatch;
@@ -617,7 +642,16 @@ function ContestProblemDetailContent({
     }));
   }
 
-  function refreshLanguagePolicy(error: unknown) {
+  function refreshProblemPolicy(error: unknown) {
+    if (
+      isParticipantSubmissionRestrictedError(error) ||
+      isParticipantProblemViewRestrictedError(error)
+    ) {
+      void queryClient.invalidateQueries({
+        queryKey: contestQueryKeys.publicContest(contestId),
+      });
+      return;
+    }
     if (
       !isApiClientError(error) ||
       !['contest_language_not_allowed', 'language_not_allowed'].includes(
@@ -690,7 +724,7 @@ function ContestProblemDetailContent({
       );
     },
     onError: (error, { draftKey }: SubmitVariables) => {
-      refreshLanguagePolicy(error);
+      refreshProblemPolicy(error);
       setSubmitFeedback(draftKey, {
         message: formatUserApiError(error, '제출을 처리하지 못했습니다.'),
         status: 'error',
@@ -701,13 +735,14 @@ function ContestProblemDetailContent({
   const mockSubmitMutation = useMutation({
     mutationFn: async ({ draftKey, language, sourceCode }: SubmitVariables) => {
       if (!problem) throw new Error('문제 정보를 불러오는 중입니다.');
-      let token = generalSession?.accessToken;
-      if (problemAccess === 'participants') {
+      let token =
+        activeParticipantSession?.accessToken ?? generalSession?.accessToken;
+      if (shouldUseParticipantAuth || problemAccess === 'participants') {
         const session = await ensureParticipantSession();
-        if (!session) {
+        if (!session && problemAccess === 'participants') {
           throw new Error('모의채점하려면 대회 참가 로그인이 필요합니다.');
         }
-        token = session.accessToken;
+        token = session?.accessToken ?? token;
       }
       const created = await createMockSubmission(
         contestId,
@@ -752,7 +787,7 @@ function ContestProblemDetailContent({
       }));
     },
     onError: (error, { draftKey }: SubmitVariables) => {
-      refreshLanguagePolicy(error);
+      refreshProblemPolicy(error);
       setSubmitFeedback(draftKey, {
         message: formatUserApiError(error, '모의채점을 처리하지 못했습니다.'),
         status: 'error',
@@ -792,8 +827,8 @@ function ContestProblemDetailContent({
 
       <ContestPageNavigation contest={contest} contestId={contestId} />
 
-      <section className="zoj-problem-view-toolbar">
-        {canViewProblem ? (
+      {canViewProblem && !problemViewDenied ? (
+        <section className="zoj-problem-view-toolbar">
           <ProblemMenuButton
             buttonRef={problemListTrigger}
             open={problemListOpen}
@@ -801,41 +836,52 @@ function ContestProblemDetailContent({
             disabled={problems.length === 0 && !showDivisionSelectInSidebar}
             onToggle={() => setProblemListOpen((value) => !value)}
           />
-        ) : null}
-        <ProblemNavigationPills
-          active={effectiveView}
-          allowEditorial={canViewEditorial}
-          allowSubmit={canShowSubmit}
-          contestId={contestId}
-          problemId={problemId}
-          search={location.search}
-        />
-      </section>
+          <ProblemNavigationPills
+            active={effectiveView}
+            allowEditorial={canViewEditorial}
+            allowSubmit={canShowSubmit}
+            contestId={contestId}
+            problemId={problemId}
+            search={location.search}
+          />
+        </section>
+      ) : null}
 
-      {problemQuery.isLoading ||
-      problemsQuery.isLoading ||
-      selectedSubmissionQuery.isLoading ||
-      (effectiveView === 'editorial' && problemAssetsQuery.isLoading) ? (
+      {!problemViewDenied &&
+      (problemQuery.isLoading ||
+        problemsQuery.isLoading ||
+        selectedSubmissionQuery.isLoading ||
+        (effectiveView === 'editorial' && problemAssetsQuery.isLoading)) ? (
         <PageNotice message="문제를 불러오는 중입니다." status="loading" />
       ) : null}
-      {!canViewProblem ? (
+      {problemViewDenied || !canViewProblem ? (
         <PageNotice
-          message={contestResourceAccessMessage(
-            contest,
-            'problem',
-            hasSessionAccess,
-          )}
+          message={
+            problemViewDenied
+              ? problemViewRestrictedMessage
+              : contestResourceAccessMessage(
+                  contest,
+                  'problem',
+                  hasSessionAccess,
+                )
+          }
           status="idle"
         />
       ) : null}
-      {problemQuery.isError ||
-      problemsQuery.isError ||
-      selectedSubmissionQuery.isError ||
-      problemAssetsQuery.isError ? (
+      {problemRestriction === 'submit_only' &&
+      canViewProblem &&
+      !problemViewDenied ? (
+        <PageNotice message={problemSubmissionRestrictedMessage} />
+      ) : null}
+      {!problemViewDenied &&
+      (problemQuery.isError ||
+        problemsQuery.isError ||
+        selectedSubmissionQuery.isError ||
+        problemAssetsQuery.isError) ? (
         <PageNotice message="문제를 불러오지 못했습니다." status="error" />
       ) : null}
 
-      {problem ? (
+      {problem && !problemViewDenied ? (
         <div className="zoj-problem-layout" data-list-open={problemListOpen}>
           <ProblemSidebar
             open={problemListOpen}

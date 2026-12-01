@@ -1,4 +1,5 @@
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
+import type { ParticipantProblemRestriction } from '@/domains/teamParticipation/restrictions';
 
 export type ContestStatus =
   | 'draft'
@@ -120,6 +121,7 @@ export type PublicContestDetail = Partial<ContestParticipationCounts> & {
   contest: Contest;
   divisions: Division[];
   staff_credits?: ContestStaffCredits | null;
+  problem_restriction?: ParticipantProblemRestriction;
 };
 
 export type ContestWorkspace = {

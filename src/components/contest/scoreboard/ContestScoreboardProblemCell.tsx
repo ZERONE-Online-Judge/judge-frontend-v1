@@ -44,8 +44,8 @@ export default function ContestScoreboardProblemCell({
           {formatScore(value)}
         </span>
         {pending && !full ? (
-          <span className="text-[10px] font-bold text-amber-800">
-            ?{pending}
+          <span className="text-[10px] font-bold whitespace-nowrap text-amber-800">
+            {`?${pending}`}
           </span>
         ) : null}
       </span>
@@ -55,11 +55,11 @@ export default function ContestScoreboardProblemCell({
     const description = `미공개 제출 ${score.pending_attempts}건${score.attempts ? ` · 공개된 실패 ${score.attempts}회` : ''}`;
     return (
       <span
-        className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-full bg-amber-100 px-1 text-xs font-black text-amber-900"
+        className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-full bg-amber-100 px-1 text-xs font-black whitespace-nowrap text-amber-900"
         aria-label={description}
         title={description}
       >
-        ?{score.pending_attempts}
+        {`?${score.pending_attempts}`}
       </span>
     );
   }

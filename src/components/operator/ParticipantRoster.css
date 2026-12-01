@@ -1,9 +1,14 @@
 .participant-team-roster {
+  --participant-member-actions-width: 100px;
   min-width: 0;
   padding: 22px 24px 6px;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   background: #fff;
+}
+
+.participant-team-roster[data-multiple-member-actions] {
+  --participant-member-actions-width: 181px;
 }
 
 .participant-roster-heading,
@@ -147,13 +152,15 @@
 }
 
 .participant-team-roster[data-manage-access] .participant-roster-columns {
-  padding-inline-end: 116px;
+  padding-inline-end: calc(var(--participant-member-actions-width) + 16px);
 }
 
 .participant-member-access-actions {
-  flex: 0 0 100px;
+  flex: 0 0 var(--participant-member-actions-width, 100px);
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 8px;
 }
 
 .participant-member-access-actions button {
@@ -169,6 +176,16 @@
 
 .participant-member-access-actions button:hover {
   background: #fff1f2;
+}
+
+.participant-member-access-actions button.is-problem-restriction-action {
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.participant-member-access-actions button.is-problem-restriction-action:hover {
+  background: #f8fafc;
+  color: #4f46e5;
 }
 
 .participant-roster-actions button.is-restore,
@@ -195,6 +212,12 @@
 .participant-access-badge.is-blocked {
   color: #be123c;
   background: #fff1f2;
+}
+
+.participant-access-badge.is-problem-restricted {
+  color: #6d28d9;
+  background: #f5f3ff;
+  white-space: normal;
 }
 
 .participant-access-reason {

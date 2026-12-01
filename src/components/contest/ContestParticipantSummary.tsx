@@ -21,6 +21,8 @@ import { getDivisionScoreboard } from '@/domains/submissionScoreboard/api';
 import { useClockTick } from '@/shared/hooks/useAutoRefresh';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
+import { problemViewRestrictedMessage } from '@/domains/teamParticipation/restrictions';
+import { isParticipantProblemViewRestrictedError } from '@/shared/api/errors';
 import './ContestParticipantSummary.css';
 
 export default function ContestParticipantSummary({
@@ -36,6 +38,7 @@ export default function ContestParticipantSummary({
     ensureParticipantSession,
     divisionId,
     isPreview,
+    problemRestriction,
   } = useContestParticipantSession(contestId);
   const now = useClockTick();
   const visible = useDocumentVisibility();
@@ -52,6 +55,7 @@ export default function ContestParticipantSummary({
       contestResourceAccess(contest, 'scoreboard'),
     );
   const problemsAllowed =
+    problemRestriction !== 'view_and_submit' &&
     started &&
     hasAccess &&
     (isPreview ||
@@ -124,13 +128,17 @@ export default function ContestParticipantSummary({
       : null;
   const list = problemsAllowed && !problems.isError ? problems.data : undefined;
   const ordered = list ? sortProblemsByCode(list) : undefined;
-  const emptyMessage = !started
-    ? '대회 시작 후 표시됩니다.'
-    : !problemsAllowed
-      ? '문제 공개 후 표시됩니다.'
-      : problems.isError
-        ? '풀이 현황을 불러오지 못했습니다.'
-        : '풀이 현황을 불러오는 중입니다.';
+  const emptyMessage =
+    problemRestriction === 'view_and_submit' ||
+    isParticipantProblemViewRestrictedError(problems.error)
+      ? problemViewRestrictedMessage
+      : !started
+        ? '대회 시작 후 표시됩니다.'
+        : !problemsAllowed
+          ? '문제 공개 후 표시됩니다.'
+          : problems.isError
+            ? '풀이 현황을 불러오지 못했습니다.'
+            : '풀이 현황을 불러오는 중입니다.';
   const rankNote = isPreview
     ? '참가자 미리보기에는 등수가 없습니다.'
     : !started

@@ -29,6 +29,11 @@ import {
   problemTimeLimitLabel,
 } from '@/domains/problemManagement/resourceLimits';
 import PageNotice from '@/shared/ui/PageNotice';
+import { isParticipantProblemViewRestrictedError } from '@/shared/api/errors';
+import {
+  problemSubmissionRestrictedMessage,
+  problemViewRestrictedMessage,
+} from '@/domains/teamParticipation/restrictions';
 
 type ProblemStatus = 'success' | 'failed' | 'pending';
 
@@ -78,6 +83,7 @@ function ContestProblemsContent({
     ensureParticipantSession,
     generalSession,
     participantContest,
+    problemRestriction,
   } = useContestParticipantSession(contestId);
   const hasSessionAccess = Boolean(
     participantContest || activeParticipantSession,
@@ -102,10 +108,12 @@ function ContestProblemsContent({
     activeParticipantSession,
     participantContest,
   );
+  const problemsRestricted = problemRestriction === 'view_and_submit';
   const canViewProblems =
-    isPreview ||
-    (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
-      !isBeforeStart);
+    !problemsRestricted &&
+    (isPreview ||
+      (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
+        !isBeforeStart));
 
   useEffect(() => {
     if (
@@ -163,6 +171,9 @@ function ContestProblemsContent({
   });
 
   const problems = sortProblemsByCode(problemsQuery.data ?? []);
+  const problemViewDenied =
+    problemsRestricted ||
+    isParticipantProblemViewRestrictedError(problemsQuery.error);
   const problemDetailSearch =
     !shouldUseParticipantScope && selectedPublicDivisionId
       ? `?divisionId=${encodeURIComponent(selectedPublicDivisionId)}`
@@ -178,7 +189,7 @@ function ContestProblemsContent({
 
       <ContestPageNavigation contest={contest} contestId={contestId} />
 
-      {shouldShowDivisionSelect ? (
+      {shouldShowDivisionSelect && !problemViewDenied ? (
         <DivisionSelect
           divisions={divisions}
           onChange={setPublicDivisionId}
@@ -187,30 +198,39 @@ function ContestProblemsContent({
       ) : null}
 
       <div className="mt-9">
-        {!canViewProblems ? (
+        {problemViewDenied || !canViewProblems ? (
           <PageNotice
-            message={contestResourceAccessMessage(
-              contest,
-              'problem',
-              hasSessionAccess,
-            )}
+            message={
+              problemViewDenied
+                ? problemViewRestrictedMessage
+                : contestResourceAccessMessage(
+                    contest,
+                    'problem',
+                    hasSessionAccess,
+                  )
+            }
             status="idle"
           />
         ) : null}
-        {problemsQuery.isLoading && (
+        {problemRestriction === 'submit_only' &&
+        canViewProblems &&
+        !problemViewDenied ? (
+          <PageNotice message={problemSubmissionRestrictedMessage} />
+        ) : null}
+        {!problemViewDenied && problemsQuery.isLoading && (
           <PageNotice
             message="문제 목록을 불러오는 중입니다."
             status="loading"
           />
         )}
-        {problemsQuery.isError && (
+        {!problemViewDenied && problemsQuery.isError && (
           <PageNotice
             message="문제 목록을 불러오지 못했습니다."
             status="error"
           />
         )}
 
-        {canViewProblems ? (
+        {canViewProblems && !problemViewDenied ? (
           <div className="zoj-problems-surface">
             <table className="zoj-problems-table w-full border-collapse text-left text-sm">
               <caption className="sr-only">

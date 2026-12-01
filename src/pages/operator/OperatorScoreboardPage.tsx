@@ -25,6 +25,7 @@ import {
 import PageLayout from '@/components/common/PageLayout';
 import { sharedUiText } from '@/data/uiText';
 import ScoreboardReleaseControl from '@/components/operator/ScoreboardReleaseControl';
+import ScoreboardTeamDialog from '@/components/operator/ScoreboardTeamDialog';
 import { isContestEnded } from '@/domains/contestAdministration/logic';
 import ContestScoreboardTable from '@/components/contest/scoreboard/ContestScoreboardTable';
 import {
@@ -461,6 +462,11 @@ export default function OperatorScoreboardPage() {
               contestId,
               'contest.scoreboard.manage',
             )}
+            canReadParticipants={hasContestPermission(
+              session,
+              contestId,
+              'contest.participant.view',
+            )}
             canReadProblems={hasContestPermission(
               session,
               contestId,
@@ -609,12 +615,14 @@ function ScoreboardFreezeControl({
 function OperatorScoreboardContent({
   canManage,
   canReadLive,
+  canReadParticipants,
   canReadProblems,
   contestId,
   token,
 }: {
   canManage: boolean;
   canReadLive: boolean;
+  canReadParticipants: boolean;
   canReadProblems: boolean;
   contestId: string;
   token: string;
@@ -633,6 +641,7 @@ function OperatorScoreboardContent({
   );
   const [selectedPenaltyRow, setSelectedPenaltyRow] =
     useState<ScoreboardRow | null>(null);
+  const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [presentationPopupBlocked, setPresentationPopupBlocked] =
     useState(false);
   const [presentationSetupOpen, setPresentationSetupOpen] = useState(false);
@@ -749,9 +758,20 @@ function OperatorScoreboardContent({
   );
 
   const rows = scoreboardQuery.data?.rows ?? [];
-  const penaltyRow = rows.find(
-    (row) => row.team_id === selectedPenaltyRow?.team_id,
-  );
+  const scoringMode =
+    scoreboardQuery.data?.scoring_mode ?? contest?.scoring_mode;
+  const selectedTeamRow = selectedTeamId
+    ? rows.find(
+        (row) => row.team_id === selectedTeamId && row.is_revealed !== false,
+      )
+    : undefined;
+  const penaltyRow =
+    selectedPenaltyRow &&
+    rows.find((row) =>
+      selectedPenaltyRow.team_id
+        ? row.team_id === selectedPenaltyRow.team_id
+        : row === selectedPenaltyRow,
+    );
   const problemStats = scoreboardQuery.data?.problem_stats ?? [];
 
   if (!canViewBoard)
@@ -806,6 +826,7 @@ function OperatorScoreboardContent({
                 className={`min-h-11 rounded-md px-3 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${view === item.value ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                 onClick={() => {
                   setSelectedPenaltyRow(null);
+                  setSelectedTeamId(null);
                   setFreezeChange(null);
                   setView(item.value);
                 }}
@@ -979,6 +1000,7 @@ function OperatorScoreboardContent({
               <Select
                 className="h-10 rounded-lg border border-slate-200 px-3 text-sm font-medium outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                 onChange={(event) => {
+                  setSelectedTeamId(null);
                   setDivisionId(event.target.value);
                   writeStoredValue(divisionStorageKey, event.target.value);
                 }}
@@ -1077,15 +1099,14 @@ function OperatorScoreboardContent({
         ) : null}
         {canViewSelectedBoard && !scoreboardQuery.isError ? (
           <ContestScoreboardTable
-            scoringMode={
-              scoreboardQuery.data?.scoring_mode ?? contest?.scoring_mode
-            }
+            scoringMode={scoringMode}
             release={scoreboardQuery.data?.release}
             onSelectPenaltyBreakdown={
               liveView && contest?.scoring_mode !== 'ioi'
                 ? setSelectedPenaltyRow
                 : undefined
             }
+            onSelectTeam={(row) => setSelectedTeamId(row.team_id ?? null)}
             problems={problems}
             rows={rows}
           />
@@ -1102,6 +1123,25 @@ function OperatorScoreboardContent({
           </p>
         ) : null}
       </OperatorPanel>
+      {canViewSelectedBoard &&
+      !scoreboardQuery.isError &&
+      selectedTeamId &&
+      selectedTeamRow ? (
+        <ScoreboardTeamDialog
+          canReadRoster={liveView && canReadParticipants}
+          contestId={contestId}
+          divisionName={
+            selectedTeamRow.division ??
+            divisions.find((division) => division.division_id === divisionId)
+              ?.name
+          }
+          onClose={() => setSelectedTeamId(null)}
+          row={selectedTeamRow}
+          scoringMode={scoringMode}
+          teamId={selectedTeamId}
+          token={token}
+        />
+      ) : null}
       {liveView && contest?.scoring_mode !== 'ioi' && penaltyRow ? (
         <PenaltyBreakdownModal
           contestStartAt={contest?.start_at}

@@ -29,6 +29,7 @@ const {
 const { QueryClient, QueryClientProvider } = require('@tanstack/react-query');
 let state, calls, serverDivision, rejectOptions, savedSession, currentPath;
 let notices, questions, notificationItems;
+let publicContest, problemRestriction;
 const listeners = new Set();
 const division = (id) => ({
   division_id: id,
@@ -114,7 +115,11 @@ async function apiRequest(url, token, init) {
     };
   }
   if (url === '/public/contests/contest')
-    return { contest, divisions: [division('a'), division('b')] };
+    return {
+      contest: publicContest,
+      divisions: [division('a'), division('b')],
+      problem_restriction: problemRestriction,
+    };
   if (url.includes('/problems') && init?.method === 'POST')
     return {
       submission_id: 'submission',
@@ -294,6 +299,8 @@ beforeEach(() => {
     setGeneralSession: (next) => setState({ generalSession: next }),
   };
   calls = [];
+  publicContest = contest;
+  problemRestriction = undefined;
   serverDivision = null;
   rejectOptions = false;
   savedSession = null;
@@ -444,6 +451,63 @@ test('a preview permission alone does not switch a normal contest page into prev
     calls.some((call) => call.url === '/public/contests/contest'),
     true,
   );
+});
+
+test('live team or member restrictions remove the editor and cached statement without ending the participant session', async () => {
+  const now = Date.now();
+  publicContest = {
+    ...contest,
+    status: 'running',
+    start_at: new Date(now - 60_000).toISOString(),
+    freeze_at: new Date(now + 3_600_000).toISOString(),
+    end_at: new Date(now + 7_200_000).toISOString(),
+  };
+  const participant = {
+    ...previewSession(),
+    accessToken: 'participant-token',
+    isPreview: false,
+  };
+  setState({ participantSession: participant });
+  problemRestriction = 'none';
+  await render('/contests/contest/problems/problem/combined');
+  assert.match(
+    (await waitForElement('article')).textContent,
+    /두 수를 더하세요/,
+  );
+  assert.ok(await waitForElement('textarea[aria-label="제출 코드"]'));
+
+  const updateRestriction = async (next) => {
+    problemRestriction = next;
+    await act(async () => {
+      await client.refetchQueries({ queryKey: ['public-contest', 'contest'] });
+    });
+    await flush();
+  };
+  await updateRestriction('submit_only');
+  assert.match(container.textContent, /코드 제출이 제한되었습니다/);
+  assert.match(
+    container.querySelector('article').textContent,
+    /두 수를 더하세요/,
+  );
+  assert.equal(
+    container.querySelector('textarea[aria-label="제출 코드"]'),
+    null,
+  );
+
+  await updateRestriction('view_and_submit');
+  assert.match(container.textContent, /문제 열람과 제출이 제한되었습니다/);
+  assert.doesNotMatch(container.textContent, /두 수를 더하세요/);
+  assert.ok(button('문제집').disabled);
+  assert.ok(container.querySelector('a[href="/contests/contest/board"]'));
+  assert.equal(state.participantSession, participant);
+
+  await updateRestriction('none');
+  assert.match(
+    (await waitForElement('article')).textContent,
+    /두 수를 더하세요/,
+  );
+  assert.ok(await waitForElement('textarea[aria-label="제출 코드"]'));
+  assert.equal(state.participantSession, participant);
 });
 
 test('private scheduled contest starts preview through division selection then uses actual participant problems API', async () => {

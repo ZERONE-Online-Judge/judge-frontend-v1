@@ -768,7 +768,6 @@
     min-height: 44px;
     padding: 10px 12px;
     gap: 12px;
-    position: relative;
   }
   .operator-rail .operator-menu__link > svg:first-child {
     width: 18px;
@@ -777,15 +776,6 @@
   .operator-rail .operator-menu__label {
     min-width: 0;
     white-space: nowrap;
-  }
-  .operator-rail .operator-menu__link[aria-current='page']::before {
-    content: '';
-    position: absolute;
-    width: 3px;
-    height: 18px;
-    left: -10px;
-    border-radius: 0 3px 3px 0;
-    background: #6354df;
   }
 }
 @media (max-width: 767px), (max-height: 479px) {

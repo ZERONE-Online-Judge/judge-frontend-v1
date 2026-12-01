@@ -8,6 +8,7 @@ import {
 } from '@/domains/contestAdministration/logic';
 import type { Contest } from '@/domains/contestAdministration/types';
 import { hasContestAccess } from '@/domains/identityAccess/permissions';
+import { problemViewRestrictedMessage } from '@/domains/teamParticipation/restrictions';
 
 type ContestPageNavigationProps = {
   contest?: Contest;
@@ -23,6 +24,7 @@ export default function ContestPageNavigation({
     participantContest,
     activeParticipantSession,
     generalSession,
+    problemRestriction,
   } = useContestParticipantSession(contestId);
   const introduction = useMatch('/contests/:contestId/intro');
   const isOperatorIntroduction = Boolean(
@@ -64,12 +66,15 @@ export default function ContestPageNavigation({
           const path = tab.path || (isOperatorIntroduction ? 'intro' : '');
           const base = `/contests/${encodeURIComponent(contestId)}`;
           const to = path ? `${base}/${path}` : base;
+          const problemRestricted =
+            tab.path === 'problems' && problemRestriction === 'view_and_submit';
           const disabled =
-            isBeforeStart &&
-            tab.path !== '' &&
-            tab.path !== 'intro' &&
-            tab.path !== 'me' &&
-            tab.path !== 'board';
+            problemRestricted ||
+            (isBeforeStart &&
+              tab.path !== '' &&
+              tab.path !== 'intro' &&
+              tab.path !== 'me' &&
+              tab.path !== 'board');
 
           return (
             <li key={tab.path || 'overview'}>
@@ -77,7 +82,11 @@ export default function ContestPageNavigation({
                 <button
                   className="zoj-contest-tab"
                   disabled
-                  title="대회 시작 전에는 문제집, 채점현황, 스코어보드를 볼 수 없습니다."
+                  title={
+                    problemRestricted
+                      ? problemViewRestrictedMessage
+                      : '대회 시작 전에는 문제집, 채점현황, 스코어보드를 볼 수 없습니다.'
+                  }
                   type="button"
                 >
                   {tab.label}

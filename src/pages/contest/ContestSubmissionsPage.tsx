@@ -56,6 +56,7 @@ function ContestSubmissionsContent({
     ensureParticipantSession,
     generalSession,
     participantContest,
+    problemRestriction = 'none',
   } = useContestParticipantSession(contestId);
   const fallbackTeamName =
     participantContest?.team.team_name ??
@@ -96,9 +97,10 @@ function ContestSubmissionsContent({
     (canViewContestResource(contest, hasSessionAccess, submissionAccess) &&
       !isBeforeStart);
   const canViewProblems =
-    isPreview ||
-    (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
-      !isBeforeStart);
+    problemRestriction !== 'view_and_submit' &&
+    (isPreview ||
+      (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
+        !isBeforeStart));
   const generalQueryIdentity = generalSessionQueryIdentity(generalSession);
   const participantQueryIdentity = participantSessionQueryIdentity(
     activeParticipantSession,
@@ -153,13 +155,17 @@ function ContestSubmissionsContent({
         return getDivisionProblems(
           contestId,
           effectiveDivisionId,
-          session?.accessToken ?? generalSession?.accessToken,
+          session?.accessToken ??
+            activeParticipantSession?.accessToken ??
+            generalSession?.accessToken,
         );
       }
 
       return getContestProblems(
         contestId,
-        session?.accessToken ?? generalSession?.accessToken,
+        session?.accessToken ??
+          activeParticipantSession?.accessToken ??
+          generalSession?.accessToken,
       );
     },
     placeholderData: keepPreviousData,
@@ -257,7 +263,9 @@ function ContestSubmissionsContent({
     },
   });
   const page = submissionsQuery.data?.page;
-  const problems = sortProblemsByCode(problemsQuery.data ?? []);
+  const problems = sortProblemsByCode(
+    canViewProblems && !problemsQuery.isError ? (problemsQuery.data ?? []) : [],
+  );
   const availableProblems = effectiveDivisionId
     ? problems.filter((problem) => problem.division_id === effectiveDivisionId)
     : problems;
@@ -288,7 +296,7 @@ function ContestSubmissionsContent({
         />
       ) : null}
 
-      {canViewSubmissions ? (
+      {canViewSubmissions && problemRestriction !== 'view_and_submit' ? (
         <ProblemFilterSelect
           onChange={(problemId) => {
             setCursorStack([]);
@@ -329,6 +337,8 @@ function ContestSubmissionsContent({
         {canViewSubmissions ? (
           <ContestSubmissionsTable
             contestId={contestId}
+            allowProblemLinks={problemRestriction !== 'view_and_submit'}
+            allowResubmit={problemRestriction === 'none'}
             fallbackMemberName={fallbackMemberName}
             fallbackTeamName={fallbackTeamName}
             problems={problems}

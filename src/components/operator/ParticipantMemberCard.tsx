@@ -1,5 +1,10 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import type { TeamMember } from '@/domains/teamParticipation/types';
+import {
+  effectiveParticipantProblemRestriction,
+  participantProblemRestrictionLabels,
+  type ParticipantProblemRestriction,
+} from '@/domains/teamParticipation/restrictions';
 import { formatDateTime } from '@/shared/lib/dateTime';
 import SessionEnvironment from '@/shared/ui/SessionEnvironment';
 import SessionActivityTime from '@/shared/ui/SessionActivityTime';
@@ -11,15 +16,19 @@ export default function ParticipantMemberCard({
   pending,
   teamBlocked = false,
   teamWithdrawn = false,
+  teamProblemRestriction = 'none',
   canManageAccess = false,
   onAccess,
+  onProblemRestriction,
 }: {
   member: TeamMember;
   pending: boolean;
   teamBlocked?: boolean;
   teamWithdrawn?: boolean;
+  teamProblemRestriction?: ParticipantProblemRestriction;
   canManageAccess?: boolean;
   onAccess?: () => void;
+  onProblemRestriction?: () => void;
 }) {
   const active = (member.active_sessions ?? 0) > 0;
   const sessions = active
@@ -28,6 +37,19 @@ export default function ParticipantMemberCard({
       )
     : [];
   const lastUsed = member.last_session_seen_at || member.last_login_at;
+  const personalRestriction = member.problem_restriction ?? 'none';
+  const restriction = effectiveParticipantProblemRestriction(
+    teamProblemRestriction,
+    personalRestriction,
+  );
+  const restrictionSource =
+    restriction === personalRestriction &&
+    restriction === teamProblemRestriction
+      ? '개인·팀'
+      : restriction === personalRestriction
+        ? '개인'
+        : '팀';
+  const canChangeAccess = canManageAccess && Boolean(onAccess);
   const sessionKey = sessions.length
     ? sessions
         .map((session) => `${session.scope}/${session.issued_at}`)
@@ -63,6 +85,12 @@ export default function ParticipantMemberCard({
                 ? '개인·팀 차단'
                 : '개인 차단'
               : '팀 차단 적용'}
+          </span>
+        ) : null}
+        {restriction !== 'none' ? (
+          <span className="participant-access-badge is-problem-restricted">
+            {restrictionSource}{' '}
+            {participantProblemRestrictionLabels[restriction]}
           </span>
         ) : null}
       </div>
@@ -133,17 +161,30 @@ export default function ParticipantMemberCard({
           </div>
         )}
       </div>
-      {canManageAccess && member.team_member_id && onAccess ? (
+      {member.team_member_id && (canChangeAccess || onProblemRestriction) ? (
         <div className="participant-member-access-actions">
-          <button
-            type="button"
-            className={member.access_blocked ? 'is-restore' : ''}
-            disabled={pending}
-            onClick={onAccess}
-            aria-label={`${member.name} 개인 ${member.access_blocked ? '차단 해제' : '접근 차단'}`}
-          >
-            {member.access_blocked ? '개인 차단 해제' : '개인 차단'}
-          </button>
+          {onProblemRestriction ? (
+            <button
+              type="button"
+              className="is-problem-restriction-action"
+              disabled={pending}
+              onClick={onProblemRestriction}
+              aria-label={`${member.name} 개인 문제 제한`}
+            >
+              문제 제한
+            </button>
+          ) : null}
+          {canChangeAccess ? (
+            <button
+              type="button"
+              className={member.access_blocked ? 'is-restore' : ''}
+              disabled={pending}
+              onClick={onAccess}
+              aria-label={`${member.name} 개인 ${member.access_blocked ? '차단 해제' : '접근 차단'}`}
+            >
+              {member.access_blocked ? '개인 차단 해제' : '개인 차단'}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </li>

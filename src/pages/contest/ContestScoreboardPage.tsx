@@ -47,6 +47,7 @@ function ContestScoreboardContent({
     ensureParticipantSession,
     generalSession,
     participantContest,
+    problemRestriction,
   } = useContestParticipantSession(contestId);
   const divisionName =
     participantContest?.division.name ??
@@ -80,9 +81,10 @@ function ContestScoreboardContent({
     (canViewContestResource(contest, hasSessionAccess, scoreboardAccess) &&
       !isBeforeStart);
   const canViewProblems =
-    isPreview ||
-    (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
-      !isBeforeStart);
+    problemRestriction !== 'view_and_submit' &&
+    (isPreview ||
+      (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
+        !isBeforeStart));
   const generalQueryIdentity = generalSessionQueryIdentity(generalSession);
   const participantQueryIdentity = participantSessionQueryIdentity(
     activeParticipantSession,
@@ -124,13 +126,17 @@ function ContestScoreboardContent({
         return getDivisionProblems(
           contestId,
           effectiveDivisionId,
-          session?.accessToken ?? generalSession?.accessToken,
+          session?.accessToken ??
+            activeParticipantSession?.accessToken ??
+            generalSession?.accessToken,
         );
       }
 
       return getContestProblems(
         contestId,
-        session?.accessToken ?? generalSession?.accessToken,
+        session?.accessToken ??
+          activeParticipantSession?.accessToken ??
+          generalSession?.accessToken,
       );
     },
   });
@@ -183,7 +189,9 @@ function ContestScoreboardContent({
     refetchIntervalInBackground: false,
   });
   const rows = scoreboardQuery.data?.rows ?? [];
-  const problems = sortProblemsByCode(problemsQuery.data ?? []);
+  const problems = sortProblemsByCode(
+    canViewProblems && !problemsQuery.isError ? (problemsQuery.data ?? []) : [],
+  );
   const resolvedDivisionName =
     scoreboardQuery.data?.division.name ?? divisionName;
   const release = scoreboardQuery.data?.release;

@@ -28,7 +28,9 @@ let session,
   wrongProjection,
   problemStatsOverride,
   availableDivisions,
-  problemStatsByDivision;
+  problemStatsByDivision,
+  scoreboardRowsOverride,
+  teamReads;
 const division = { division_id: 'division', name: '일반부' };
 const row = {
   rank: 1,
@@ -56,7 +58,25 @@ dom.window.HTMLDialogElement.prototype.close = function () {
   this.open = false;
 };
 const mocks = {
-  '@/shared/api/client': { API_BASE_URL: '/api' },
+  '@/shared/api/client': {
+    API_BASE_URL: '/api',
+    apiRequest: async (path, token) => {
+      teamReads.push({ path, token });
+      assert.equal(path, '/operator/contests/contest/participants/team-other');
+      return {
+        participant_team_id: 'team-other',
+        team_name: row.team_name,
+        contest_id: 'contest',
+        division_id: division.division_id,
+        division,
+        status: 'active',
+        created_at: '2020-01-01T00:00:00Z',
+        members: [
+          { name: '확인할 팀장', email: 'leader@example.test', role: 'leader' },
+        ],
+      };
+    },
+  },
   '@/domains/presentationAccess/api': {
     getPresentationAccount: async () => null,
     issuePresentationAccount: async () => ({
@@ -117,7 +137,9 @@ const mocks = {
           'contest.scoreboard.view',
         );
       return {
-        rows: [{ ...row, team_name: live ? row.team_name : '참가자 표시 팀' }],
+        rows: scoreboardRowsOverride ?? [
+          { ...row, team_name: live ? row.team_name : '참가자 표시 팀' },
+        ],
         operator_live_view: live,
         frozen_public_view: true,
         problem_stats: live
@@ -213,6 +235,15 @@ function source(relative) {
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
+    if (id.startsWith('.')) {
+      const resolved = ['.ts', '.tsx']
+        .map((ext) => path.resolve(path.dirname(filename), id + ext))
+        .find((file) => fs.existsSync(file));
+      if (resolved)
+        return source(
+          path.relative(path.resolve(__dirname, '../src'), resolved),
+        );
+    }
     if (!id.startsWith('@/')) return native(id);
     return source(
       ['.ts', '.tsx']
@@ -266,6 +297,8 @@ beforeEach(() => {
   problemStatsOverride = null;
   availableDivisions = [division];
   problemStatsByDivision = null;
+  scoreboardRowsOverride = null;
+  teamReads = [];
   release = {
     mode: 'not_started',
     ranks: [],
@@ -345,6 +378,70 @@ test('scoreboard viewers see results and presentation without problem or managem
   assert.equal(reads.problems, 0);
   assert.equal(reads.release, 0);
   assert.deepEqual(changes, []);
+});
+
+test('opening a revealed team with roster access lazily reads the exact team ID', async () => {
+  session.operatorSession.staff.contest_scopes.contest.push(
+    'contest.participant.view',
+  );
+  scoreboardRowsOverride = [
+    row,
+    { ...row, rank: 2, team_id: 'team-other' },
+    {
+      ...row,
+      rank: 3,
+      team_id: 'team-hidden',
+      team_name: '미공개 팀',
+      is_revealed: false,
+    },
+    { ...row, rank: 4, team_id: undefined, team_name: '이전 기록 팀' },
+  ];
+  await render();
+  assert.deepEqual(teamReads, []);
+  assert.equal(document.querySelector('dialog'), null);
+  assert.equal(button('미공개 팀'), undefined);
+  assert.match(container.textContent, /이전 기록 팀/);
+  assert.equal(button('이전 기록 팀'), undefined);
+
+  const teamButtons = [...container.querySelectorAll('.zoj-score-team button')];
+  assert.deepEqual(
+    teamButtons.map((teamButton) => teamButton.textContent),
+    [row.team_name, row.team_name],
+  );
+  await click(teamButtons[1]);
+
+  const dialog = document.querySelector('dialog');
+  assert.equal(dialog.querySelector('h2').textContent, row.team_name);
+  assert.match(dialog.textContent, /순위2위/);
+  assert.match(dialog.textContent, /일반부/);
+  assert.match(dialog.textContent, /확인할 팀장/);
+  assert.match(dialog.textContent, /leader@example\.test/);
+  assert.doesNotMatch(dialog.textContent, /팀\/팀원 편집/);
+  assert.deepEqual(teamReads, [
+    {
+      path: '/operator/contests/contest/participants/team-other',
+      token: 'token',
+    },
+  ]);
+
+  await click(dialog.querySelector('[aria-label="닫기"]'));
+  assert.equal(document.querySelector('dialog'), null);
+});
+
+test('scoreboard viewers without roster access open the summary without requesting private details', async () => {
+  contest.scoring_mode = 'ioi';
+  scoreboardRowsOverride = [
+    { ...row, rank_is_final: false, total_score: 42.5 },
+  ];
+  await render();
+  await click(button(row.team_name));
+
+  const dialog = document.querySelector('dialog');
+  assert.match(dialog.textContent, /프리즈 순위1위/);
+  assert.match(dialog.textContent, /총점42\.5점/);
+  assert.match(dialog.textContent, /제출 횟수1회/);
+  assert.match(dialog.textContent, /참가팀 조회 권한/);
+  assert.deepEqual(teamReads, []);
 });
 
 test('scoreboard viewers cannot begin or advance rank release after the contest ends', async () => {

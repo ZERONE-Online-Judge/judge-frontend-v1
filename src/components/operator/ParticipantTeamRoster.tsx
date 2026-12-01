@@ -2,6 +2,7 @@ import type {
   ParticipantTeam,
   TeamMember,
 } from '@/domains/teamParticipation/types';
+import { participantProblemRestrictionLabels } from '@/domains/teamParticipation/restrictions';
 import { formatDateTime } from '@/shared/lib/dateTime';
 import ParticipantMemberCard from './ParticipantMemberCard';
 
@@ -16,35 +17,50 @@ export default function ParticipantTeamRoster({
   divisionName,
   pending,
   canManage,
+  showTeamName = true,
   onEdit,
   onDelete,
   onTeamAccess,
   onMemberAccess,
+  onTeamProblemRestriction,
+  onMemberProblemRestriction,
   onWithdrawal,
 }: {
   team: ParticipantTeam;
   divisionName: string;
   pending: boolean;
   canManage: boolean;
-  onEdit: () => void;
-  onDelete: () => void;
+  showTeamName?: boolean;
+  onEdit?: () => void;
+  onDelete?: () => void;
   onTeamAccess?: () => void;
   onMemberAccess?: (member: TeamMember) => void;
+  onTeamProblemRestriction?: () => void;
+  onMemberProblemRestriction?: (member: TeamMember) => void;
   onWithdrawal?: () => void;
 }) {
   const members = [...team.members].sort(
     (a, b) => Number(b.role === 'leader') - Number(a.role === 'leader'),
   );
+  const restriction = team.problem_restriction ?? 'none';
+  const hasMemberAccess = canManage && Boolean(onMemberAccess);
+  const hasMemberProblemRestriction =
+    canManage && Boolean(onMemberProblemRestriction);
   return (
     <section
       className="participant-team-roster"
-      aria-label={team.team_name}
-      data-manage-access={(canManage && Boolean(onMemberAccess)) || undefined}
+      aria-label={showTeamName ? team.team_name : '팀 구성 정보'}
+      data-manage-access={
+        hasMemberAccess || hasMemberProblemRestriction || undefined
+      }
+      data-multiple-member-actions={
+        (hasMemberAccess && hasMemberProblemRestriction) || undefined
+      }
     >
       <div className="participant-roster-heading">
         <div className="participant-roster-team">
           <div className="participant-roster-team-title">
-            <h3>{team.team_name}</h3>
+            {showTeamName ? <h3>{team.team_name}</h3> : null}
             <span
               className={`participant-team-status is-${team.withdrawn ? 'withdrawn' : team.status}`}
             >
@@ -55,6 +71,11 @@ export default function ParticipantTeamRoster({
             {team.access_blocked ? (
               <span className="participant-access-badge is-blocked">
                 팀 전체 차단
+              </span>
+            ) : null}
+            {restriction !== 'none' ? (
+              <span className="participant-access-badge is-problem-restricted">
+                팀 {participantProblemRestrictionLabels[restriction]}
               </span>
             ) : null}
           </div>
@@ -91,6 +112,15 @@ export default function ParticipantTeamRoster({
                 {team.withdrawn ? '기권 취소' : '팀 기권'}
               </button>
             ) : null}
+            {onTeamProblemRestriction ? (
+              <button
+                type="button"
+                disabled={pending}
+                onClick={onTeamProblemRestriction}
+              >
+                팀 문제 제한
+              </button>
+            ) : null}
             {onTeamAccess ? (
               <button
                 type="button"
@@ -103,17 +133,21 @@ export default function ParticipantTeamRoster({
                 {team.access_blocked ? '팀 차단 해제' : '팀 전체 차단'}
               </button>
             ) : null}
-            <button type="button" disabled={pending} onClick={onEdit}>
-              팀/팀원 편집
-            </button>
-            <button
-              type="button"
-              disabled={pending}
-              className="is-destructive"
-              onClick={onDelete}
-            >
-              삭제
-            </button>
+            {onEdit ? (
+              <button type="button" disabled={pending} onClick={onEdit}>
+                팀/팀원 편집
+              </button>
+            ) : null}
+            {onDelete ? (
+              <button
+                type="button"
+                disabled={pending}
+                className="is-destructive"
+                onClick={onDelete}
+              >
+                삭제
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -131,8 +165,14 @@ export default function ParticipantTeamRoster({
             pending={pending}
             teamBlocked={Boolean(team.access_blocked)}
             teamWithdrawn={Boolean(team.withdrawn)}
-            canManageAccess={canManage && Boolean(onMemberAccess)}
-            onAccess={() => onMemberAccess?.(member)}
+            teamProblemRestriction={restriction}
+            canManageAccess={hasMemberAccess}
+            onAccess={onMemberAccess ? () => onMemberAccess(member) : undefined}
+            onProblemRestriction={
+              hasMemberProblemRestriction
+                ? () => onMemberProblemRestriction?.(member)
+                : undefined
+            }
           />
         ))}
       </ul>

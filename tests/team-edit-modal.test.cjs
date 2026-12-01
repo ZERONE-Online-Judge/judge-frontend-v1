@@ -582,7 +582,65 @@ test('retrying after a later member fails updates a previously added member inst
   );
 });
 
-test('read-only participant permissions expose neither registration nor team edit controls', async () => {
+test('problem restrictions send the exact team and member scope and keep inherited limits after a personal reset', async () => {
+  await render();
+  const teamRow = host.querySelector('section[aria-label="첫 팀"]');
+  const otherTeam = structuredClone(records[1]);
+  async function openRestriction(text) {
+    await click(button(teamRow, text));
+    const modal = document.querySelector('dialog[open]');
+    assert.ok(modal);
+    assert.match(modal.textContent, /문제 제한/);
+    assert.equal(button(modal, '저장').disabled, true);
+    return modal;
+  }
+  async function setRestriction(modal, mode) {
+    await click(modal.querySelector(`input[type="radio"][value="${mode}"]`));
+    await click(button(modal, '저장'));
+    assert.equal(document.querySelector('dialog[open]'), null);
+  }
+
+  let modal = await openRestriction('팀 문제 제한');
+  await setRestriction(modal, 'submit_only');
+  assert.match(teamRow.textContent, /팀 제출만 제한/);
+  assert.equal(records[0].problem_restriction, 'submit_only');
+  assert.equal(records[0].withdrawn, undefined);
+  assert.equal(records[0].access_blocked, undefined);
+
+  modal = await openRestriction('첫 팀 팀원 개인 문제 제한');
+  assert.match(modal.textContent, /팀에 제출만 제한이 적용 중입니다/);
+  await setRestriction(modal, 'view_and_submit');
+  assert.match(teamRow.textContent, /개인 열람·제출 제한/);
+
+  modal = await openRestriction('첫 팀 팀원 개인 문제 제한');
+  await click(modal.querySelector('input[type="radio"][value="none"]'));
+  assert.match(modal.textContent, /저장 후 적용 범위는 제출만 제한입니다/);
+  await click(button(modal, '저장'));
+  assert.doesNotMatch(teamRow.textContent, /개인 열람·제출 제한/);
+  assert.match(teamRow.textContent, /팀 제출만 제한/);
+
+  modal = await openRestriction('팀 문제 제한');
+  await setRestriction(modal, 'none');
+  assert.doesNotMatch(teamRow.textContent, /제출만 제한/);
+  assert.deepEqual(records[1], otherTeam);
+  const teamPath = `${base}/team-one/problem-restriction`;
+  const memberPath = `${base}/team-one/members/team-one-member/problem-restriction`;
+  assert.deepEqual(
+    writes.map(({ url, method, body }) => [
+      url,
+      method,
+      body.problem_restriction,
+    ]),
+    [
+      [teamPath, 'PATCH', 'submit_only'],
+      [memberPath, 'PATCH', 'view_and_submit'],
+      [memberPath, 'PATCH', 'none'],
+      [teamPath, 'PATCH', 'none'],
+    ],
+  );
+});
+
+test('read-only participant permissions expose neither registration nor team edit or problem restriction controls', async () => {
   canManage = false;
   await render();
   assert.ok(host.querySelector('section[aria-label="첫 팀"]'));
@@ -592,7 +650,7 @@ test('read-only participant permissions expose neither registration nor team edi
   );
   assert.equal(
     visibleButtons.some((node) =>
-      /팀\/팀원 편집|참가팀 등록/.test(node.textContent),
+      /팀\/팀원 편집|참가팀 등록|문제 제한/.test(node.textContent),
     ),
     false,
   );

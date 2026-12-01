@@ -75,6 +75,7 @@ function toParticipantSession(
   return {
     accessToken: data.access_token,
     isPreview: data.is_preview === true,
+    problemRestriction: data.problem_restriction,
     contestId,
     team: data.team,
     member: data.member,
@@ -165,6 +166,17 @@ export function getParticipantSessionMe(
 export function listParticipantTeams(contestId: string, token: string) {
   return apiRequest<ParticipantTeam[]>(
     `/operator/contests/${contestId}/participants`,
+    token,
+  );
+}
+
+export function getParticipantTeam(
+  contestId: string,
+  teamId: string,
+  token: string,
+) {
+  return apiRequest<ParticipantTeam>(
+    `/operator/contests/${encodeURIComponent(contestId)}/participants/${encodeURIComponent(teamId)}`,
     token,
   );
 }

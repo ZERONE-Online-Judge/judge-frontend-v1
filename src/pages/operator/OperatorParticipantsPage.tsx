@@ -4,6 +4,7 @@ import ParticipantTeamRoster from '@/components/operator/ParticipantTeamRoster';
 import ParticipantAccessDialog, {
   type ParticipantAccessTarget,
 } from '@/components/operator/ParticipantAccessDialog';
+import ParticipantProblemRestrictionDialog from '@/components/operator/ParticipantProblemRestrictionDialog';
 import ParticipantWithdrawalDialog from '@/components/operator/ParticipantWithdrawalDialog';
 import ParticipantBulkImport from '@/components/operator/ParticipantBulkImport';
 import CollapsibleEditor from '@/components/operator/CollapsibleEditor';
@@ -38,6 +39,14 @@ import {
   updateParticipantTeamAccess,
   updateParticipantTeamWithdrawal,
 } from '@/domains/teamParticipation/api';
+import {
+  updateParticipantMemberProblemRestriction,
+  updateParticipantTeamProblemRestriction,
+} from '@/domains/teamParticipation/operatorRestrictions';
+import {
+  participantProblemRestrictionLabels,
+  type ParticipantProblemRestriction,
+} from '@/domains/teamParticipation/restrictions';
 import type {
   ParticipantTeam,
   TeamMember,
@@ -109,6 +118,8 @@ function OperatorParticipantsContent({
   const [divisionFilter, setDivisionFilter] = useState('all');
   const [formError, setFormError] = useState('');
   const [accessTarget, setAccessTarget] =
+    useState<ParticipantAccessTarget | null>(null);
+  const [restrictionTarget, setRestrictionTarget] =
     useState<ParticipantAccessTarget | null>(null);
   const [accessSaved, setAccessSaved] = useState('');
   const [withdrawalTarget, setWithdrawalTarget] =
@@ -236,6 +247,40 @@ function OperatorParticipantsContent({
     },
   });
 
+  const restrictionMutation = useMutation({
+    mutationFn: async ({
+      target: { team, member },
+      restriction,
+    }: {
+      target: ParticipantAccessTarget;
+      restriction: ParticipantProblemRestriction;
+    }) => {
+      if (!member)
+        return updateParticipantTeamProblemRestriction(
+          contestId,
+          team.participant_team_id,
+          token,
+          restriction,
+        );
+      if (!member.team_member_id)
+        throw new Error('대회에 등록된 팀원만 문제 제한을 변경할 수 있습니다.');
+      return updateParticipantMemberProblemRestriction(
+        contestId,
+        team.participant_team_id,
+        member.team_member_id,
+        token,
+        restriction,
+      );
+    },
+    onSuccess: (_, { target: { team, member }, restriction }) => {
+      setAccessSaved(
+        `${member ? `${member.name} 팀원` : `${team.team_name} 팀 전체`}의 문제 제한을 ‘${participantProblemRestrictionLabels[restriction]}’으로 저장했습니다.`,
+      );
+      setRestrictionTarget(null);
+      invalidateParticipants();
+    },
+  });
+
   const withdrawalMutation = useMutation({
     mutationFn: ({ team, reason }: { team: ParticipantTeam; reason: string }) =>
       updateParticipantTeamWithdrawal(
@@ -277,6 +322,7 @@ function OperatorParticipantsContent({
     createTeamMutation.isPending ||
       deleteTeamMutation.isPending ||
       accessMutation.isPending ||
+      restrictionMutation.isPending ||
       withdrawalMutation.isPending,
     'operation',
   );
@@ -293,6 +339,13 @@ function OperatorParticipantsContent({
     accessMutation.reset();
     setAccessSaved('');
     setAccessTarget(target);
+  }
+
+  function openProblemRestrictionDialog(target: ParticipantAccessTarget) {
+    if (!canManageParticipants) return;
+    restrictionMutation.reset();
+    setAccessSaved('');
+    setRestrictionTarget(target);
   }
 
   function submitTeam(event: FormEvent<HTMLFormElement>) {
@@ -337,7 +390,7 @@ function OperatorParticipantsContent({
     <PageLayout
       navigation={<OperatorTabs contestId={contestId} />}
       variant="management"
-      description="참가 유형, 참가팀, 기권·접근 차단과 로그인 세션을 관리합니다."
+      description="참가 유형과 참가팀을 관리하고, 문제 제한·기권·접근 차단 및 로그인 세션을 확인합니다."
       eyebrow="Operator"
       title="참가팀 관리"
       width="full"
@@ -380,6 +433,21 @@ function OperatorParticipantsContent({
           onConfirm={(reason) => {
             if (!accessMutation.isPending)
               accessMutation.mutate({ target: accessTarget, reason });
+          }}
+        />
+      ) : null}
+      {restrictionTarget && canManageParticipants ? (
+        <ParticipantProblemRestrictionDialog
+          target={restrictionTarget}
+          pending={restrictionMutation.isPending}
+          error={restrictionMutation.error}
+          onClose={() => setRestrictionTarget(null)}
+          onConfirm={(restriction) => {
+            if (!restrictionMutation.isPending)
+              restrictionMutation.mutate({
+                target: restrictionTarget,
+                restriction,
+              });
           }}
         />
       ) : null}
@@ -534,15 +602,22 @@ function OperatorParticipantsContent({
                   pending={
                     createTeamMutation.isPending ||
                     accessMutation.isPending ||
+                    restrictionMutation.isPending ||
                     withdrawalMutation.isPending
                   }
                   canManage={canManageParticipants}
                   onEdit={() => editTeam(team)}
                   onDelete={() => confirmDeleteTeam(team)}
                   onTeamAccess={() => openAccessDialog({ team })}
+                  onTeamProblemRestriction={() =>
+                    openProblemRestrictionDialog({ team })
+                  }
                   onWithdrawal={() => openWithdrawalDialog(team)}
                   onMemberAccess={(member) =>
                     openAccessDialog({ team, member })
+                  }
+                  onMemberProblemRestriction={(member) =>
+                    openProblemRestrictionDialog({ team, member })
                   }
                 />
               ))

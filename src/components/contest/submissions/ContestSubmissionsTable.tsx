@@ -15,6 +15,8 @@ import './SubmissionRecency.css';
 
 type ContestSubmissionsTableProps = {
   contestId: string;
+  allowProblemLinks?: boolean;
+  allowResubmit?: boolean;
   /** Render sample submissions without navigation to a real contest. */
   preview?: boolean;
   fallbackMemberName?: string;
@@ -133,6 +135,8 @@ function submissionSourceCode(submission: Submission) {
 
 export default function ContestSubmissionsTable({
   contestId,
+  allowProblemLinks = true,
+  allowResubmit = true,
   preview = false,
   fallbackMemberName,
   fallbackTeamName,
@@ -215,9 +219,13 @@ export default function ContestSubmissionsTable({
                     <td
                       className={`${cellClassName} font-bold`}
                       data-label="문제"
-                      title={submissionProblemTitle(submission, problemById)}
+                      title={
+                        allowProblemLinks
+                          ? submissionProblemTitle(submission, problemById)
+                          : undefined
+                      }
                     >
-                      {preview ? (
+                      {preview || !allowProblemLinks ? (
                         <span className="zoj-truncate-safe max-w-full">
                           {submissionProblem(submission, problemById)}
                         </span>
@@ -265,7 +273,9 @@ export default function ContestSubmissionsTable({
                         >
                           {judgeLanguageLabel(submission.language)}
                         </button>
-                        {(sourceCode || loadSource) && !preview ? (
+                        {(sourceCode || loadSource) &&
+                        !preview &&
+                        allowResubmit ? (
                           <Link
                             className="text-zoj-blue text-xs font-black whitespace-nowrap transition hover:text-slate-950"
                             to={`/contests/${contestId}/problems/${problemId}/submit?submissionId=${encodeURIComponent(submission.submission_id)}`}

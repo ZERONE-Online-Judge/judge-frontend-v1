@@ -18,6 +18,7 @@ import type {
 type ContestScoreboardTableProps = {
   scoringMode?: ContestScoringMode;
   onSelectPenaltyBreakdown?: (row: ScoreboardRow) => void;
+  onSelectTeam?: (row: ScoreboardRow) => void;
   problems?: Problem[];
   release?: ScoreboardRelease | null;
   rows: ScoreboardRow[];
@@ -61,6 +62,7 @@ function submissionCount(row: ScoreboardRow) {
 
 export default function ContestScoreboardTable({
   onSelectPenaltyBreakdown,
+  onSelectTeam,
   scoringMode = 'icpc',
   problems = [],
   release,
@@ -187,7 +189,18 @@ export default function ContestScoreboardTable({
                     className={`${bodyCellClassName} zoj-score-team font-semibold`}
                   >
                     <span className="flex items-center gap-2">
-                      <span>{row.team_name}</span>
+                      {onSelectTeam && row.team_id ? (
+                        <button
+                          aria-haspopup="dialog"
+                          className="cursor-pointer rounded-sm text-left text-indigo-700 decoration-indigo-300 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                          onClick={() => onSelectTeam(row)}
+                          type="button"
+                        >
+                          {row.team_name}
+                        </button>
+                      ) : (
+                        <span>{row.team_name}</span>
+                      )}
                       <ScoreboardMedal release={release} row={row} />
                     </span>
                   </td>

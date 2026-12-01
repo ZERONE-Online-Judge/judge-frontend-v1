@@ -31,6 +31,7 @@ import type { PublicContestDetail } from '@/domains/contestAdministration/types'
 import { hasContestAccess } from '@/domains/identityAccess/permissions';
 import { contestQueryKeys } from '@/domains/contestRuntime/queryKeys';
 import { useContestParticipantSession } from '@/domains/contestRuntime/useContestParticipantSession';
+import { ParticipantProblemRestrictionContext } from '@/domains/teamParticipation/restrictions';
 import PageNotice from '@/shared/ui/PageNotice';
 import { contestLoginPath } from '@/shared/lib/loginRedirect';
 import {
@@ -371,7 +372,11 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
             contest={contest}
           />
 
-          {children(detail)}
+          <ParticipantProblemRestrictionContext.Provider
+            value={detail.problem_restriction}
+          >
+            {children(detail)}
+          </ParticipantProblemRestrictionContext.Provider>
         </>
       ) : null}
     </section>

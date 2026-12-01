@@ -1,9 +1,11 @@
 import type { Contest, Division } from '@/domains/contestAdministration/types';
+import type { ParticipantProblemRestriction } from '@/domains/teamParticipation/restrictions';
 import type { SessionDescription } from '@/shared/lib/sessionEnvironment';
 
 export type TeamMemberRole = 'leader' | 'member';
 
 export type ParticipantAccess = {
+  problem_restriction?: ParticipantProblemRestriction;
   access_blocked?: boolean;
   access_block_reason?: string | null;
   access_blocked_at?: string | null;
@@ -45,6 +47,7 @@ export type ParticipantTeam = ParticipantAccess & {
 
 export type ParticipantSession = {
   isPreview?: boolean;
+  problemRestriction?: ParticipantProblemRestriction;
   accessToken: string;
   contestId: string;
   team: {
@@ -120,6 +123,7 @@ export type ParticipantOtpRequestResponse = {
 
 export type ParticipantSessionApi = {
   is_preview?: boolean;
+  problem_restriction?: ParticipantProblemRestriction;
   access_token: string;
   team: ParticipantSession['team'];
   member: ParticipantSession['member'];

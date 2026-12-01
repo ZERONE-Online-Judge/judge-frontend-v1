@@ -6,6 +6,7 @@ import {
   addContestDiscordWebhook,
   deleteContestDiscordWebhook,
   listContestDiscordWebhooks,
+  testContestDiscordWebhook,
   updateContestDiscordWebhook,
   type ContestDiscordWebhook,
 } from '@/domains/serviceCommunication/api';
@@ -26,7 +27,7 @@ export default function DiscordWebhookSettings(
       <button
         type="button"
         aria-haspopup="dialog"
-        className="operator-action operator-action--secondary"
+        className="operator-action operator-action--secondary gap-2"
         onClick={() => setOpen(true)}
       >
         <InterfaceIcon name="link" />
@@ -54,6 +55,7 @@ function DiscordWebhookDialog({
   const id = useId();
   const nameInput = useRef<HTMLInputElement>(null);
   const urlInput = useRef<HTMLInputElement>(null);
+  const testInFlight = useRef(false);
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState<WebhookEdit | null>(null);
   const [feedback, setFeedback] = useState('');
@@ -69,6 +71,15 @@ function DiscordWebhookDialog({
     queryFn: () => listContestDiscordWebhooks(contestId, token),
     retry: false,
     refetchOnMount: 'always',
+  });
+  const sendTest = useMutation({
+    networkMode: 'always',
+    retry: false,
+    mutationFn: (webhookId: string) =>
+      testContestDiscordWebhook(contestId, token, webhookId),
+    onSettled: () => {
+      testInFlight.current = false;
+    },
   });
   const change = useMutation({
     networkMode: 'always',
@@ -92,6 +103,9 @@ function DiscordWebhookDialog({
       });
     },
     onSuccess: async (saved, action) => {
+      if (action.kind !== 'add' && sendTest.variables === action.webhookId) {
+        sendTest.reset();
+      }
       queryClient.setQueryData<typeof destinations.data>(
         queryKey,
         (previous) => {
@@ -130,20 +144,27 @@ function DiscordWebhookDialog({
       await queryClient.invalidateQueries({ queryKey, exact: true });
     },
   });
-  useFrontendUpdateBlocker(change.isPending, 'operation');
+  const pending = change.isPending || sendTest.isPending;
+  useFrontendUpdateBlocker(pending, 'operation');
 
   const webhooks = destinations.data?.webhooks ?? [];
   const canChange =
     Boolean(destinations.data) &&
     !destinations.isFetching &&
     !destinations.isError &&
-    !change.isPending;
+    !pending;
   const reachedLimit = webhooks.length >= WEBHOOK_LIMIT;
 
   function openEditor(destination: WebhookEdit | null) {
     change.reset();
     setFeedback('');
     setEditing(destination);
+  }
+
+  function testWebhook(webhookId: string) {
+    if (!canChange || testInFlight.current) return;
+    testInFlight.current = true;
+    sendTest.mutate(webhookId);
   }
 
   async function disconnect(destination: ContestDiscordWebhook) {
@@ -164,14 +185,11 @@ function DiscordWebhookDialog({
         title="Discord 질문 알림"
         description="새 질문이 등록되면 연결한 Discord 채널 모두에 알림을 보냅니다."
         icon={<InterfaceIcon name="link" />}
-        onClose={change.isPending ? undefined : onClose}
+        onClose={pending ? undefined : onClose}
         footer={
           editing ? (
             <>
-              <ModalButton
-                disabled={change.isPending}
-                onClick={() => openEditor(null)}
-              >
+              <ModalButton disabled={pending} onClick={() => openEditor(null)}>
                 취소
               </ModalButton>
               <ModalButton
@@ -256,6 +274,18 @@ function DiscordWebhookDialog({
                     <div className="flex flex-wrap gap-1">
                       <button
                         type="button"
+                        aria-label={`${destination.name} 테스트 발송`}
+                        className="rounded px-2 py-1 text-sm font-medium text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"
+                        disabled={!canChange}
+                        onClick={() => testWebhook(destination.webhook_id)}
+                      >
+                        {sendTest.variables === destination.webhook_id &&
+                        sendTest.isPending
+                          ? '발송 중…'
+                          : '테스트 발송'}
+                      </button>
+                      <button
+                        type="button"
                         aria-label={`${destination.name} 수정`}
                         className="rounded px-2 py-1 text-sm font-medium text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"
                         disabled={!canChange}
@@ -273,6 +303,28 @@ function DiscordWebhookDialog({
                         연결 해제
                       </button>
                     </div>
+                    {sendTest.variables === destination.webhook_id &&
+                    sendTest.isSuccess ? (
+                      <p
+                        role="status"
+                        className="basis-full text-sm text-emerald-800"
+                      >
+                        {destination.name} 웹훅으로 테스트 메시지를 보냈습니다.
+                      </p>
+                    ) : null}
+                    {sendTest.variables === destination.webhook_id &&
+                    sendTest.isError ? (
+                      <p
+                        role="alert"
+                        className="basis-full text-sm text-rose-700"
+                      >
+                        <span className="font-medium">{destination.name}</span>{' '}
+                        {formatUserApiError(
+                          sendTest.error,
+                          '테스트 메시지를 보내지 못했습니다.',
+                        )}
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ul>

@@ -96,3 +96,18 @@ test('normalization preserves internal queries and fragments', () => {
     '/contests/example?source=share#A',
   );
 });
+
+test('a callback cannot become its own final login destination', () => {
+  for (const loop of ['/sso/return', '/SSO/return//', '/sso/%72eturn?x=1']) {
+    assert.equal(
+      readLoginRedirectTarget(new URLSearchParams({ moveTo: loop })),
+      null,
+    );
+    assert.equal(
+      readLoginRedirectTarget(
+        new URLSearchParams({ moveTo: loop, next: '/contests/safe#details' }),
+      ),
+      '/contests/safe#details',
+    );
+  }
+});

@@ -11,15 +11,15 @@ import { centralSsoEnabled } from '@/shared/lib/loginRedirect';
 import PageNotice from '@/shared/ui/PageNotice';
 
 export default function ContestSsoReturnPage() {
+  const [params] = useSearchParams();
   return centralSsoEnabled() ? (
-    <ContestSsoReturn />
+    <ContestSsoReturn params={params} />
   ) : (
-    <Navigate replace to="/login" />
+    <Navigate replace to={{ pathname: '/login', search: params.toString() }} />
   );
 }
 
-function ContestSsoReturn() {
-  const [params] = useSearchParams();
+function ContestSsoReturn({ params }: { params: URLSearchParams }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const [failed, setFailed] = useState(false);
@@ -27,18 +27,34 @@ function ContestSsoReturn() {
 
   useEffect(() => {
     let active = true;
-    const before = useSessionStore.getState().generalSession;
-    void apiRequest<GeneralSessionApi>(
-      '/auth/general/sso',
-      before?.refreshToken ? undefined : before?.accessToken,
-      {
-        method: 'POST',
-        body: JSON.stringify(
-          before?.refreshToken ? { refresh_token: before.refreshToken } : {},
-        ),
-      },
-    )
-      .then(async (data) => {
+    let pending = false;
+    let retryOnReturn = false;
+    let done = false;
+
+    async function connect() {
+      if (!active || done || document.hidden) return;
+      if (pending) {
+        // A request sent before the tab returned may predate the new login.
+        retryOnReturn = true;
+        return;
+      }
+      pending = true;
+      retryOnReturn = false;
+      setFailed(false);
+      const before = useSessionStore.getState().generalSession;
+      try {
+        const data = await apiRequest<GeneralSessionApi>(
+          '/auth/general/sso',
+          before?.refreshToken ? undefined : before?.accessToken,
+          {
+            method: 'POST',
+            body: JSON.stringify(
+              before?.refreshToken
+                ? { refresh_token: before.refreshToken }
+                : {},
+            ),
+          },
+        );
         if (!active) return;
         const session = mapGeneralSession(data);
         const canApply = () => {
@@ -50,32 +66,50 @@ function ContestSsoReturn() {
           );
         };
         if (!canApply()) {
+          done = true;
           navigate('/', { replace: true });
           return;
         }
         if (before && before.account.email !== session.account.email) {
           await client.cancelQueries();
           if (!canApply()) {
-            if (active) navigate('/', { replace: true });
+            if (active) {
+              done = true;
+              navigate('/', { replace: true });
+            }
             return;
           }
           client.clear();
           useSessionStore.getState().clearSessions();
         }
         useSessionStore.getState().setGeneralSession(session);
+        done = true;
         navigate(postLoginRedirectPath(session, params), { replace: true });
-      })
-      .catch((error) => {
+      } catch (error) {
         if (!active) return;
         if (isSessionAuthError(error)) {
-          navigate(`/login?${params}`, { replace: true });
+          if (!document.hidden && !retryOnReturn) {
+            done = true;
+            navigate(`/login?${params}`, { replace: true });
+          }
           return;
         }
         setFailed(true);
-      });
+      } finally {
+        pending = false;
+        if (retryOnReturn && !done) void connect();
+      }
+    }
 
+    void connect();
+    window.addEventListener('focus', connect);
+    window.addEventListener('pageshow', connect);
+    document.addEventListener('visibilitychange', connect);
     return () => {
       active = false;
+      window.removeEventListener('focus', connect);
+      window.removeEventListener('pageshow', connect);
+      document.removeEventListener('visibilitychange', connect);
     };
   }, [attempt, client, navigate, params]);
 

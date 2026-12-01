@@ -1,5 +1,7 @@
 declare const __ZOJ_SSO_ORIGIN__: string | undefined;
 
+export const contestSsoReturnPath = '/sso/return';
+
 export function safeLoginRedirectTarget(value: string | null) {
   if (!value) return null;
   if (!value.startsWith('/') || value.startsWith('//')) return null;
@@ -39,9 +41,17 @@ export function contestLoginPath(contestId: string, nextPath?: string) {
 }
 
 export function readLoginRedirectTarget(searchParams: URLSearchParams) {
+  function destination(value: string | null) {
+    const target = safeLoginRedirectTarget(value);
+    if (!target) return null;
+    const pathname = decodeURIComponent(target.split(/[?#]/, 1)[0]);
+    return pathname.toLowerCase().replace(/\/+$/, '') === contestSsoReturnPath
+      ? null
+      : target;
+  }
   return (
-    safeLoginRedirectTarget(searchParams.get('moveTo')) ??
-    safeLoginRedirectTarget(searchParams.get('next'))
+    destination(searchParams.get('moveTo')) ??
+    destination(searchParams.get('next'))
   );
 }
 
@@ -69,8 +79,6 @@ export function centralSsoUrl(
   }).toString();
   return target.href;
 }
-
-export const contestSsoReturnPath = '/sso/return';
 
 export function contestSsoReturnTarget(
   value: string | null,

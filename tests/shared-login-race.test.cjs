@@ -22,6 +22,12 @@ const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');
 const { QueryClient, QueryClientProvider } = require('@tanstack/react-query');
+const {
+  MemoryRouter,
+  Routes,
+  Route,
+  useLocation,
+} = require('react-router-dom');
 let registrationPrompt;
 const cache = new Map();
 function source(relative) {
@@ -32,6 +38,7 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id === '@/utils/Icons') return { SvgIcon: () => null };
     if (id === '@simplewebauthn/browser')
       return { startRegistration: () => registrationPrompt.promise };
     if (!id.startsWith('@/') && !id.startsWith('.')) return native(id);
@@ -64,6 +71,9 @@ function source(relative) {
 const storage = source('domains/identityAccess/sessionStorage.ts');
 const { useSessionStore } = source('domains/identityAccess/sessionStore.ts');
 const { useSharedLogin } = source('domains/identityAccess/useSharedLogin.ts');
+const ContestSsoReturnPage = source(
+  'pages/auth/ContestSsoReturnPage.tsx',
+).default;
 const {
   apiRequest,
   apiPageRequest,
@@ -121,6 +131,38 @@ async function flush() {
     await new Promise(setImmediate);
   });
 }
+async function mountContestReturn(path) {
+  global.__ZOJ_SSO_ORIGIN__ = 'https://sso.zoj.kr';
+  function Destination() {
+    const { pathname, search, hash } = useLocation();
+    return pathname + search + hash;
+  }
+  await act(async () => {
+    root.render(
+      React.createElement(
+        QueryClientProvider,
+        { client },
+        React.createElement(
+          MemoryRouter,
+          { initialEntries: [path] },
+          React.createElement(
+            Routes,
+            null,
+            React.createElement(Route, {
+              path: '/sso/return',
+              element: React.createElement(ContestSsoReturnPage),
+            }),
+            React.createElement(Route, {
+              path: '*',
+              element: React.createElement(Destination),
+            }),
+          ),
+        ),
+      ),
+    );
+  });
+  await flush();
+}
 beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
@@ -139,7 +181,55 @@ function onExpired() {
 afterEach(async () => {
   await act(async () => root.unmount());
   client.clear();
+  delete global.__ZOJ_SSO_ORIGIN__;
   window.removeEventListener(storage.SESSION_EXPIRED_EVENT, onExpired);
+});
+
+test('focusing a failed Contest callback resumes at the requested operator page', async () => {
+  let attempts = 0;
+  global.fetch = async (url) => {
+    assert.ok(url.endsWith('/auth/general/sso'));
+    if (++attempts === 1) throw new TypeError('connection was interrupted');
+    return response(200, {
+      ...profile('from-another-tab'),
+      operator_contests: [
+        { contest: { contest_id: 'demo' }, scopes: ['contest.*'] },
+      ],
+    });
+  };
+  const target = '/operator/contests/demo/board?questionId=12#answer';
+  const params = new URLSearchParams({ contestId: 'demo', moveTo: target });
+  await mountContestReturn('/sso/return?' + params);
+  assert.match(
+    document.querySelector('main').textContent,
+    /확인하지 못했습니다/,
+  );
+  await act(async () => window.dispatchEvent(new Event('focus')));
+  await flush();
+  assert.equal(document.querySelector('main').textContent, target);
+  assert.equal(
+    storage.loadStoredGeneralSession()?.accessToken,
+    'from-another-tab',
+  );
+  assert.equal(attempts, 2);
+});
+
+test('a focus arriving during a failed Contest callback rechecks once before leaving', async () => {
+  const initial = deferred();
+  let attempts = 0;
+  global.fetch = async () =>
+    ++attempts === 1 ? initial.promise : response(200, profile('new-login'));
+  await mountContestReturn('/sso/return?moveTo=%2Fsso%2Freturn');
+  await act(async () => {
+    window.dispatchEvent(new Event('focus'));
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  assert.equal(attempts, 1);
+  await act(async () => initial.resolve(response(401)));
+  await flush();
+  assert.equal(document.querySelector('main').textContent, '/');
+  assert.equal(storage.loadStoredGeneralSession()?.accessToken, 'new-login');
+  assert.equal(attempts, 2);
 });
 after(() => {
   global.fetch = originalFetch;

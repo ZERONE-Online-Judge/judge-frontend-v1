@@ -18,7 +18,7 @@ export function postLoginRedirectPath(
     ? `/contests/${encodeURIComponent(contestId)}`
     : '/';
   const target = moveTo ?? fallback;
-  const targetContestId = contestIdFromParticipantPath(target) ?? contestId;
+  const targetContestId = contestIdFromParticipantPath(target);
   const previewRequested =
     new URL(target, window.location.origin).searchParams.get('preview') === '1';
   const isParticipantContest = session.participantContests.some(

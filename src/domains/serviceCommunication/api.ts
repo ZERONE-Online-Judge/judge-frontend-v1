@@ -198,6 +198,18 @@ export function deleteContestDiscordWebhook(
   );
 }
 
+export function testContestDiscordWebhook(
+  contestId: string,
+  token: string,
+  webhookId: string,
+) {
+  return apiRequest<{ sent: true }>(
+    `${discordWebhooksPath(contestId)}/${encodeURIComponent(webhookId)}/test`,
+    token,
+    { method: 'POST' },
+  );
+}
+
 export function updateContestQuestion(
   contestId: string,
   questionId: string,

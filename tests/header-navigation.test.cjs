@@ -191,6 +191,52 @@ test('choosing a mobile link closes the menu and back does not reopen it', async
   assert.equal(document.querySelector('dialog'), null);
 });
 
+test('support destinations belong to the main header in desktop and mobile navigation', async () => {
+  const Header = source('components/layout/Header.tsx').default;
+  const client = new QueryClient({
+    defaultOptions: { queries: { gcTime: Infinity } },
+  });
+  await act(() =>
+    root.render(
+      h(
+        QueryClientProvider,
+        { client },
+        h(
+          MemoryRouter,
+          { key: 'support', initialEntries: ['/support/rules'] },
+          h(Observer),
+          h(Header),
+        ),
+      ),
+    ),
+  );
+  const expected = [
+    '/support',
+    '/support/rules',
+    '/support/help',
+    '/support/contact',
+  ];
+  const desktop = document.querySelector('.site-desktop-nav');
+  for (const href of expected)
+    assert.ok(desktop.querySelector(`a[href="${href}"]`));
+  assert.equal(
+    desktop.querySelector('[aria-current="page"]').textContent,
+    '대회 규칙',
+  );
+  await click(menuButton());
+  const mobile = document.querySelector('.site-mobile-nav');
+  for (const href of expected)
+    assert.ok(mobile.querySelector(`a[href="${href}"]`));
+  assert.equal(
+    mobile.querySelector('[aria-current="page"]').textContent,
+    '대회 규칙',
+  );
+  await click(mobile.querySelector('a[href="/support/help"]'));
+  assert.equal(currentPath, '/support/help');
+  assert.equal(document.querySelector('dialog'), null);
+  client.clear();
+});
+
 test('contest header uses the default entry, shows timing, and restores site links on exit', async () => {
   const Header = source('components/layout/Header.tsx').default;
   const contestHome = '/contests/sample';

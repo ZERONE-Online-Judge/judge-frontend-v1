@@ -29,6 +29,7 @@ function source(relative) {
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
+    if (id === '@/utils/Icons') return { SvgIcon: () => null };
     if (id === '@/components/common/PublicHero')
       return {
         __esModule: true,
@@ -54,10 +55,18 @@ function source(relative) {
         }),
       };
     if (id === '@/domains/serviceCommunication/api') return {};
-    if (!id.startsWith('@/')) return native(id);
+    const relative = id.startsWith('@/')
+      ? id.slice(2)
+      : id.startsWith('.')
+        ? path.relative(
+            path.resolve(__dirname, '../src'),
+            path.resolve(path.dirname(filename), id),
+          )
+        : undefined;
+    if (!relative) return native(id);
     return source(
       ['.ts', '.tsx']
-        .map((ext) => id.slice(2) + ext)
+        .map((ext) => relative + ext)
         .find((file) => fs.existsSync(path.resolve(__dirname, '../src', file))),
     );
   };
@@ -119,13 +128,12 @@ for (const [url, tab] of [
   test(`${url} opens the expected support content`, async () => {
     await render(url);
     assert.equal(
-      host.querySelector('[role="tabpanel"]').id,
+      host.querySelector('[role="region"]').id,
       `support-panel-${tab}`,
     );
-    assert.equal(
-      host.querySelector('[aria-selected="true"]').id,
-      `support-tab-${tab}`,
-    );
+    assert.equal(host.querySelector('[role="tablist"]'), null);
+    assert.equal(host.querySelector('[role="tab"]'), null);
+    assert.ok(host.querySelector(`#support-title-${tab}`));
   });
 }
 
@@ -137,35 +145,25 @@ for (const url of ['/support/contact', '/support?tab=contact']) {
   });
 }
 
-test('support tabs expose real crawlable URLs and navigate without query-only views', async () => {
-  await render('/support');
-  const tabs = [...host.querySelectorAll('[role="tab"]')];
-  assert.deepEqual(
-    tabs.map((element) => element.getAttribute('href')),
-    ['/support', '/support/rules', '/support/help', '/support/contact'],
-  );
-  await act(async () => tabs[2].click());
-  assert.equal(host.querySelector('#location').textContent, '/support/help');
+test('legacy support links resolve to the header destination and preserve other parameters', async () => {
+  await render('/support?tab=help&from=legacy#support-content');
   assert.equal(
-    host.querySelector('[role="tabpanel"]').id,
-    'support-panel-help',
+    host.querySelector('#location').textContent,
+    '/support/help?from=legacy',
   );
+  assert.equal(host.querySelector('[role="region"]').id, 'support-panel-help');
+  assert.equal(host.querySelectorAll('[role="tablist"]').length, 0);
 });
 
-test('keyboard navigation follows the support links and preserves active-tab focus', async () => {
-  await render('/support');
-  const firstTab = host.querySelector('#support-tab-guide');
-  firstTab.focus();
-  await act(async () =>
-    firstTab.dispatchEvent(
-      new dom.window.KeyboardEvent('keydown', {
-        key: 'ArrowRight',
-        bubbles: true,
-        cancelable: true,
-      }),
-    ),
+test('ranking rules live only in contest rules and preserve both scoring modes', async () => {
+  await render('/support/rules');
+  assert.ok(host.querySelector('#judge-scoreboard'));
+  assert.match(
+    host.querySelector('#judge-scoreboard-icpc').textContent,
+    /마지막으로 푼 시각/,
   );
-  assert.equal(host.querySelector('#location').textContent, '/support/rules');
-  assert.equal(document.activeElement.id, 'support-tab-rules');
-  assert.equal(document.activeElement.getAttribute('tabindex'), '0');
+  assert.match(
+    host.querySelector('#judge-scoreboard-ioi').textContent,
+    /총점이 높은 팀이 앞서고, 같으면 공동 순위/,
+  );
 });

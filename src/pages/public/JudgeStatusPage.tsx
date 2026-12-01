@@ -2,7 +2,7 @@ import InterfaceIcon from '@/components/common/InterfaceIcon';
 import PublicHero from '@/components/common/PublicHero';
 import { useEffect, type CSSProperties } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ExperienceArrow,
   ExperienceReveal,
@@ -13,12 +13,18 @@ import JudgeParticipantExperience from '@/components/public/JudgeParticipantExpe
 import './PublicExperience.css';
 
 export default function JudgeStatusPage() {
+  const navigate = useNavigate();
+  const { hash } = useLocation();
   useEffect(() => {
-    const sectionId = window.location.hash.slice(1);
+    const sectionId = hash.slice(1);
+    if (sectionId.startsWith('judge-scoreboard')) {
+      navigate(`/support/rules${hash}`, { replace: true });
+      return;
+    }
     if (sectionId.startsWith('judge-')) {
       document.getElementById(sectionId)?.scrollIntoView({ block: 'start' });
     }
-  }, []);
+  }, [hash, navigate]);
 
   const isDocumentVisible = useDocumentVisibility();
   const query = useQuery({
@@ -69,7 +75,7 @@ export default function JudgeStatusPage() {
             <p className="experience-eyebrow">ZOJ</p>
             <h1>채점 안내</h1>
             <p className="experience-lead">
-              채점 서버의 연결 상태, 판정 기준과 점수 계산 방식을 확인합니다.
+              채점 서버의 연결 상태, 판정 기준과 실행 환경을 확인합니다.
             </p>
             <a className="experience-button is-lime" href="#judge-now">
               지금 상태 살펴보기 <ExperienceArrow />

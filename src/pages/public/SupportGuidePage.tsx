@@ -1,13 +1,9 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHeading';
+import PublicHero from '@/components/common/PublicHero';
+import { ContestRankingGuide } from '@/components/public/JudgeParticipantExperience';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
-import { createElement, useState } from 'react';
-import {
-  Link,
-  useLocation,
-  useNavigate,
-  useSearchParams,
-} from 'react-router-dom';
+import { createElement, useEffect, useState } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   ExperienceArrow,
   ExperienceReveal,
@@ -20,13 +16,47 @@ import {
 } from '@/data/supportGuideContent';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 
+const supportHero = {
+  guide: {
+    title: '대회 참가 방법',
+    action: '참가 방법 살펴보기',
+    icon: 'list',
+    detail: '로그인 · 대회 참가 · 코드 제출',
+    topics: ['참가', '제출', '채점'],
+    caption: '대회를 더 편리하게',
+  },
+  rules: {
+    title: '대회 규칙',
+    action: '규칙 살펴보기',
+    icon: 'check',
+    detail: '참가 권한 · 순위 · 자료 공개',
+    topics: ['ICPC', 'IOI', '프리즈'],
+    caption: '대회 기준을 한눈에',
+  },
+  help: {
+    title: '대회 도움말',
+    action: '궁금한 점 찾아보기',
+    icon: null,
+    detail: '로그인 · 대회 참가 · 코드 제출',
+    topics: ['로그인', '제출', '채점'],
+    caption: '궁금한 점을 하나씩',
+  },
+  contact: {
+    title: '대회 문의',
+    action: '문의 작성하기',
+    icon: 'mail',
+    detail: '대회 개설 · 참가 · 서비스 문의',
+    topics: ['문의', '이메일', '답변'],
+    caption: '운영팀에 남겨 주세요',
+  },
+} as const;
+
 function supportPath(tabId: SupportTabId) {
   return tabId === 'guide' ? '/support' : `/support/${tabId}`;
 }
 
 export default function SupportGuidePage() {
   const location = useLocation();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const pathTab = location.pathname.split('/')[2];
   const requestedTab = pathTab || searchParams.get('tab');
@@ -35,115 +65,122 @@ export default function SupportGuidePage() {
   )
     ? (requestedTab as SupportTabId)
     : 'guide';
-  const [contactState, setContactState] = useState({ dirty: false, pending: false });
+  const [contactState, setContactState] = useState({
+    dirty: false,
+    pending: false,
+  });
+  const hero = supportHero[activeTab];
   const activeSection =
     supportSections.find((section) => section.id === activeTab) ??
     supportSections[0];
   useFrontendUpdateBlocker(activeTab === 'contact' && contactState.dirty);
-  useFrontendUpdateBlocker(activeTab === 'contact' && contactState.pending, 'operation');
+  useFrontendUpdateBlocker(
+    activeTab === 'contact' && contactState.pending,
+    'operation',
+  );
 
-  function changeTab(tabId: SupportTabId) {
-    navigate(supportPath(tabId));
-  }
-
-  if (activeTab === 'contact') {
-    return createElement('zoj-contact-form', {
-      'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
-        setContactState(event.detail),
-    });
-  }
+  useEffect(() => {
+    if (activeTab !== 'rules' || !location.hash.startsWith('#judge-scoreboard'))
+      return;
+    document
+      .getElementById(location.hash.slice(1))
+      ?.scrollIntoView({ block: 'start' });
+  }, [activeTab, location.hash]);
 
   if (!pathTab && requestedTab === 'privacy') return <PortalRedirectPage />;
 
-  return (
-    <div className="public-experience support-experience">
-      <div className="experience-container contest-public-page-content">
-        <ContestPublicPageHeading
-          title="대회 지원"
-          description="참가 방법과 규칙을 확인하고 대회 이용에 관한 질문을 남길 수 있습니다."
-        />
-      </div>
+  if (pathTab === 'guide' || (!pathTab && activeTab !== 'guide')) {
+    const params = new URLSearchParams(searchParams);
+    params.delete('tab');
+    return (
+      <Navigate
+        replace
+        to={{
+          pathname: supportPath(activeTab),
+          search: params.size ? `?${params}` : '',
+          hash: location.hash,
+        }}
+      />
+    );
+  }
 
-      <div className="support-navigation">
-        <div className="experience-container">
-          <div
-            role="tablist"
-            aria-label="지원 안내 메뉴"
-            onKeyDown={(event) => {
-              if (
-                !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
-              )
-                return;
-              const tabs = Array.from(
-                event.currentTarget.querySelectorAll<HTMLAnchorElement>(
-                  '[role="tab"]',
-                ),
-              );
-              const current = tabs.indexOf(
-                document.activeElement as HTMLAnchorElement,
-              );
-              const next =
-                event.key === 'Home'
-                  ? 0
-                  : event.key === 'End'
-                    ? tabs.length - 1
-                    : (current +
-                        (event.key === 'ArrowRight' ? 1 : -1) +
-                        tabs.length) %
-                      tabs.length;
-              event.preventDefault();
-              tabs[next]?.focus();
-              tabs[next]?.click();
-            }}
-          >
-            {supportSections.map((section) => (
-              <Link
-                aria-controls={`support-panel-${section.id}`}
-                aria-selected={section.id === activeTab}
-                className={section.id === activeTab ? 'is-active' : ''}
-                id={`support-tab-${section.id}`}
-                key={section.id}
-                onClick={(event) => {
-                  if (
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  )
-                    return;
-                  event.preventDefault();
-                  changeTab(section.id);
-                }}
-                role="tab"
-                tabIndex={section.id === activeTab ? 0 : -1}
-                to={supportPath(section.id)}
-              >
-                {section.label}
-              </Link>
-            ))}
+  return (
+    <div className="public-experience judge-experience support-experience">
+      <PublicHero className="support-hero">
+        <div className="experience-hero-grid">
+          <div className="experience-hero-copy">
+            <p className="experience-eyebrow">ZOJ</p>
+            <h1>{hero.title}</h1>
+            <p className="experience-lead">{activeSection.description}</p>
+            <a className="experience-button is-lime" href="#support-content">
+              {hero.action} <ExperienceArrow />
+            </a>
+          </div>
+          <div className="support-art" aria-hidden="true">
+            <div className="support-art-orbit" />
+            <div className="support-art-card back">
+              <span>ZOJ CONTEST</span>
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="support-art-card front">
+              <span className="support-art-mark">
+                {hero.icon ? <InterfaceIcon name={hero.icon} /> : '?'}
+              </span>
+              <strong>{activeSection.label}</strong>
+              <p>{hero.detail}</p>
+              <div>
+                {hero.topics.map((topic) => (
+                  <span key={topic}>{topic}</span>
+                ))}
+              </div>
+            </div>
+            <div className="support-art-ticket">
+              <span>
+                <InterfaceIcon name="check" />
+              </span>
+              <div>{hero.caption}</div>
+              <InterfaceIcon name="arrowUpRight" />
+            </div>
+            <i className="support-spark">
+              <InterfaceIcon name="asterisk" />
+            </i>
           </div>
         </div>
-      </div>
+      </PublicHero>
 
       <article
         className="experience-container experience-section support-content"
         id="support-content"
       >
         <div
-          aria-labelledby={`support-tab-${activeTab}`}
+          aria-labelledby={`support-title-${activeTab}`}
           id={`support-panel-${activeTab}`}
-          role="tabpanel"
-          tabIndex={0}
+          role="region"
         >
           <ExperienceReveal key={activeTab}>
-            <div className="support-section-intro">
-              <p className="experience-eyebrow">{activeSection.eyebrow}</p>
-              <h2>{activeSection.title}</h2>
+            <div className="experience-section-heading">
+              <div>
+                <p className="experience-eyebrow">{activeSection.eyebrow}</p>
+                <h2 id={`support-title-${activeTab}`}>
+                  {activeTab === 'contact'
+                    ? '문의 내용 남기기'
+                    : activeSection.title}
+                </h2>
+              </div>
               <p>{activeSection.description}</p>
             </div>
 
-            {activeTab === 'guide' ? (
+            {activeTab === 'contact' ? (
+              createElement('zoj-contact-form', {
+                'heading-hidden': '',
+                style: { '--zoj-contact-padding': '0' },
+                'onzoj:contact-state': (
+                  event: CustomEvent<{ dirty: boolean; pending: boolean }>,
+                ) => setContactState(event.detail),
+              })
+            ) : activeTab === 'guide' ? (
               <>
                 <ol className="support-steps">
                   {activeSection.groups.map((group, i) => (
@@ -284,25 +321,28 @@ export default function SupportGuidePage() {
           </ExperienceReveal>
         </div>
       </article>
-      <section className="experience-soft-section">
-        <div className="experience-container support-bottom">
-          <div>
-            <h2>찾는 답이 없었나요?</h2>
-            <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
+      {activeTab === 'rules' && <ContestRankingGuide />}
+      {activeTab !== 'contact' && (
+        <section className="experience-soft-section">
+          <div className="experience-container support-bottom">
+            <div>
+              <h2>찾는 답이 없었나요?</h2>
+              <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
+            </div>
+            <Link
+              className="experience-button is-dark"
+              onClick={() => {
+                document
+                  .getElementById('support-content')
+                  ?.scrollIntoView({ block: 'start' });
+              }}
+              to="/support/contact"
+            >
+              문의 남기기 <ExperienceArrow />
+            </Link>
           </div>
-          <Link
-            className="experience-button is-dark"
-            onClick={() => {
-              document
-                .getElementById('support-content')
-                ?.scrollIntoView({ block: 'start' });
-            }}
-            to="/support/contact"
-          >
-            문의 남기기 <ExperienceArrow />
-          </Link>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

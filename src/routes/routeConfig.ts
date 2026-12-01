@@ -180,7 +180,7 @@ export const appRoutes: readonly AppRoute[] = [
     Component: JudgeStatusPage,
   },
   ...[
-    { name: '대회 참가 방법', path: '/support', showInNavigation: false },
+    { name: '대회 참가 방법', path: '/support' },
     { name: '대회 참가 방법', path: '/support/guide', showInNavigation: false },
     { name: '대회 규칙', path: '/support/rules' },
     { name: '대회 도움말', path: '/support/help' },

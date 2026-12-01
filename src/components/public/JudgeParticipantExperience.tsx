@@ -3,6 +3,7 @@ import JudgeSubmissionJourney from '@/components/public/JudgeSubmissionJourney';
 import JudgeMemoryReference from '@/components/public/JudgeMemoryReference';
 import JudgeLanguageReference from '@/components/public/JudgeLanguageReference';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ExperienceReveal } from '@/components/common/PublicExperience';
 import ContestScoreboardProblemCell from '@/components/contest/scoreboard/ContestScoreboardProblemCell';
 import {
@@ -460,7 +461,7 @@ function IoiRanking() {
   );
 }
 
-function Scoreboard() {
+export function ContestRankingGuide() {
   return (
     <section
       className="experience-container experience-section"
@@ -525,16 +526,15 @@ export default function JudgeParticipantExperience() {
         <a href="#judge-verdicts">
           결과 읽기 <InterfaceIcon name="arrowUpRight" />
         </a>
-        <a href="#judge-scoreboard">
-          순위 산정 <InterfaceIcon name="arrowUpRight" />
-        </a>
+        <Link to="/support/rules#judge-scoreboard">
+          대회 순위 규칙 <InterfaceIcon name="arrowUpRight" />
+        </Link>
       </nav>
       <JudgeLanguageReference />
       <JudgeSubmissionJourney />
       <JudgeTimeReference />
       <JudgeMemoryReference />
       <Verdicts />
-      <Scoreboard />
     </>
   );
 }

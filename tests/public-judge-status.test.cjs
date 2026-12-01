@@ -148,7 +148,10 @@ test('the public language table shows current time and memory adjustment formula
 
 test('the public ranking guide explains both scoring modes and their tie rules', () => {
   const { JSDOM } = require('jsdom');
-  const dom = new JSDOM(render(status));
+  const Ranking = source(
+    'components/public/JudgeParticipantExperience.tsx',
+  ).ContestRankingGuide;
+  const dom = new JSDOM(renderToStaticMarkup(React.createElement(Ranking)));
   const guide = dom.window.document.querySelector('#judge-scoreboard');
   const icpc = guide.querySelector('#judge-scoreboard-icpc');
   const ioi = guide.querySelector('#judge-scoreboard-ioi');
@@ -569,4 +572,16 @@ test('time budget distinguishes full pairs, triangular pairs, search calls and e
     assert.equal(calc(c, 'linear', n), null);
   for (const margin of [NaN, Infinity, 0, 11])
     assert.equal(calc(c, 'linear', 100, margin), null);
+});
+
+test('judging information links to the rules without duplicating ranking content', () => {
+  const { JSDOM } = require('jsdom');
+  const dom = new JSDOM(render(status));
+  assert.equal(dom.window.document.querySelector('#judge-scoreboard'), null);
+  assert.ok(
+    dom.window.document.querySelector(
+      'a[href="/support/rules#judge-scoreboard"]',
+    ),
+  );
+  dom.window.close();
 });

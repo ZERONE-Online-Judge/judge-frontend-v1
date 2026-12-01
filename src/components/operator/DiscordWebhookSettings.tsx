@@ -169,10 +169,13 @@ function DiscordWebhookDialog({
 
   async function disconnect(destination: ContestDiscordWebhook) {
     if (
-      await confirm(`“${destination.name}” 채널의 새 질문 알림을 중단합니다.`, {
-        title: 'Discord 연결 해제',
-        confirmLabel: '연결 해제',
-      })
+      await confirm(
+        `“${destination.name}” 채널의 대회 일정과 질문 알림을 중단합니다.`,
+        {
+          title: 'Discord 연결 해제',
+          confirmLabel: '연결 해제',
+        },
+      )
     ) {
       setFeedback('');
       change.mutate({ kind: 'delete', webhookId: destination.webhook_id });
@@ -182,8 +185,8 @@ function DiscordWebhookDialog({
   return (
     <>
       <ModalDialog
-        title="Discord 질문 알림"
-        description="새 질문이 등록되면 연결한 Discord 채널 모두에 알림을 보냅니다."
+        title="Discord 알림"
+        description="연결한 Discord 채널에 대회 일정과 새 게시판 질문을 알립니다."
         icon={<InterfaceIcon name="link" />}
         onClose={pending ? undefined : onClose}
         footer={
@@ -214,6 +217,10 @@ function DiscordWebhookDialog({
       >
         <div className="grid gap-4">
           <div className="grid gap-1.5 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+            <p>
+              프리즈·종료 미리알림은 대회 설정의 프레젠테이션 일정 알림을
+              따릅니다.
+            </p>
             <p>
               제목, 본문, 질문자 이름, 팀 이름과 운영 게시판 링크를 전송합니다.
             </p>

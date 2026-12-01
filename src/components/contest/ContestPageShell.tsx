@@ -115,8 +115,8 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     isApiClientError(contestQuery.error) &&
     contestQuery.error.status === 404,
   );
-  // Draft and scheduled contests cannot be opened by the public API. Only an
-  // explicit overview link can use the existing authenticated operator data.
+  // Only an explicit overview link can use authenticated operator data when
+  // the contest is unavailable through the public API.
   const operatorIntroduction = useQuery<PublicContestDetail>({
     enabled: loadOperatorIntroduction,
     queryKey: [
@@ -125,11 +125,9 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
       tokenQueryIdentity(operatorToken),
     ],
     queryFn: async () => {
-      const { contest, divisions } = await getOperatorContestDashboard(
-        resolvedContestId,
-        operatorToken!,
-      );
-      return { contest, divisions };
+      const { contest, divisions, participation_counts } =
+        await getOperatorContestDashboard(resolvedContestId, operatorToken!);
+      return { contest, divisions, ...participation_counts };
     },
     retry: false,
   });

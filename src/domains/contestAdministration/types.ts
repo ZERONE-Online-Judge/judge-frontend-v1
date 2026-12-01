@@ -111,11 +111,14 @@ export type ContestStaffCredits = {
   reviewers: (ContestStaffCreditMember | string)[];
 };
 
-export type PublicContestDetail = {
+type ContestParticipationCounts = {
+  participant_count: number;
+  team_count: number;
+};
+
+export type PublicContestDetail = Partial<ContestParticipationCounts> & {
   contest: Contest;
   divisions: Division[];
-  participant_count?: number;
-  team_count?: number;
   staff_credits?: ContestStaffCredits | null;
 };
 
@@ -136,6 +139,7 @@ export type PublicVisibility = {
 export type OperatorDashboard = {
   contest: Contest;
   divisions: Division[];
+  participation_counts?: ContestParticipationCounts;
   participant_count: number;
   submission_count: number;
   pending_jobs: number;

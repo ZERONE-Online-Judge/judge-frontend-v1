@@ -39,6 +39,7 @@ let state,
   currentPath,
   currentLocation,
   contestError,
+  operatorParticipationCounts,
   boardNotices,
   boardQuestions;
 const listeners = new Set();
@@ -101,7 +102,12 @@ async function apiRequest(url, token, init) {
   }
   if (url === '/operator/contests/public-contest/dashboard') {
     assert.equal(token, 'general-token');
-    return { contest, divisions: [division] };
+    return {
+      contest,
+      divisions: [division],
+      participant_count: operatorParticipationCounts?.team_count ?? 0,
+      participation_counts: operatorParticipationCounts,
+    };
   }
   if (url.endsWith('/scoreboard'))
     return {
@@ -287,6 +293,7 @@ beforeEach(() => {
   };
   calls = [];
   contestError = null;
+  operatorParticipationCounts = undefined;
   boardNotices = [];
   boardQuestions = [];
   currentPath = undefined;
@@ -476,6 +483,30 @@ test('the explicit draft overview uses authenticated operator data for its own o
     host.querySelector('.contest-public-operator').getAttribute('href'),
     '/operator/contests/public-contest',
   );
+  const facts = host.querySelector('[aria-label="대회 참가 정보"]');
+  assert.equal(facts.querySelectorAll('dt').length, 1);
+});
+
+test('an operator viewing a private running contest sees separate member and team counts', async () => {
+  const now = Date.now();
+  contest.status = 'running';
+  contest.visibility = 'private';
+  contest.start_at = new Date(now - 60_000).toISOString();
+  contest.end_at = new Date(now + 60_000).toISOString();
+  contest.hide_participation_counts_before_start = true;
+  contestError = new ApiClientError(404, 'not_found', 'Unavailable');
+  login();
+  state.generalSession.operatorContests = [
+    { contest, scopes: ['contest.view', 'contest.participant.view'] },
+  ];
+  operatorParticipationCounts = { participant_count: 5, team_count: 2 };
+
+  await render('/contests/public-contest/intro');
+  assertPublicOverview();
+  const facts = host.querySelector('[aria-label="대회 참가 정보"]');
+  assert.match(facts.textContent, /등록된 참가자/);
+  assert.match(facts.textContent, /5명/);
+  assert.match(facts.textContent, /2개 참가팀/);
 });
 
 test('an operator of a different contest cannot access the draft overview or see the operations link', async () => {

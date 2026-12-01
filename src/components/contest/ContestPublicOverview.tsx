@@ -11,11 +11,6 @@ import { contestAccessPhase } from '@/domains/contestAdministration/logic';
 import type { PublicContestDetail } from '@/domains/contestAdministration/types';
 import './ContestPublicOverview.css';
 
-type PublicOverviewDetail = PublicContestDetail & {
-  participant_count?: number;
-  team_count?: number;
-};
-
 function durationLabel(start: string, end: string, scheduleTbd: boolean) {
   const duration = new Date(end).getTime() - new Date(start).getTime();
   if (scheduleTbd || !Number.isFinite(duration) || duration <= 0) return '미정';
@@ -42,7 +37,7 @@ export default function ContestPublicOverview({
   detail,
   showOperatorLink,
 }: {
-  detail: PublicOverviewDetail;
+  detail: PublicContestDetail;
   showOperatorLink: boolean;
 }) {
   const {
@@ -115,18 +110,14 @@ export default function ContestPublicOverview({
                     </strong>
                   </dd>
                 </div>
-                {!hideCounts ? (
+                {!hideCounts && isKnownCount(participantCount) ? (
                   <div className="contest-public-stat">
                     <dt>
                       <InterfaceIcon name="people" size={14} />
                       {ended ? '참가자' : '등록된 참가자'}
                     </dt>
                     <dd>
-                      <strong>
-                        {isKnownCount(participantCount)
-                          ? `${participantCount.toLocaleString('ko-KR')}명`
-                          : '집계 정보 없음'}
-                      </strong>
+                      <strong>{participantCount.toLocaleString('ko-KR')}명</strong>
                       {isKnownCount(teamCount) ? (
                         <span className="contest-public-stat-caption">
                           {teamCount.toLocaleString('ko-KR')}개 참가팀

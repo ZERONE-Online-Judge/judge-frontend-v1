@@ -204,7 +204,7 @@ export default function OperatorSettingsPage() {
   return (
     <OperatorAccessGate
       contestId={contestId}
-      permission="contest.settings.manage"
+      permission={['contest.settings.view', 'contest.settings.manage']}
     >
       {(session) =>
         contestId ? (
@@ -518,7 +518,11 @@ function OperatorSettingsContent({
   return (
     <PageLayout
       navigation={<OperatorTabs contestId={contestId} />}
-      actions={<RecentChangeNotice contestId={contestId} token={token} />}
+      actions={
+        canManageSettings ? (
+          <RecentChangeNotice contestId={contestId} token={token} />
+        ) : undefined
+      }
       variant="management"
       description="대회 정보, 일정과 공개 범위를 조정합니다."
       eyebrow="Operator"
@@ -534,7 +538,8 @@ function OperatorSettingsContent({
         />
       ) : null}
 
-      {canManageSettings ? (
+      {canManageSettings ||
+      hasContestPermission(session, contestId, 'contest.settings.view') ? (
         <div className="grid min-w-0 gap-6">
           <OperatorPanel
             description="대회 기본 정보와 공개 정책을 수정합니다."
@@ -551,7 +556,9 @@ function OperatorSettingsContent({
                   아래에서 언제든 저장할 수 있습니다.
                 </p>
                 <fieldset
-                  disabled={updateSettingsMutation.isPending}
+                  disabled={
+                    !canManageSettings || updateSettingsMutation.isPending
+                  }
                   className="grid min-w-0 gap-3"
                 >
                   {operationLocked ? (
@@ -1241,40 +1248,42 @@ function OperatorSettingsContent({
                     />
                   </SettingsSection>
                 </fieldset>
-                <SettingsSaveBar
-                  changedCount={changedCount}
-                  pending={updateSettingsMutation.isPending}
-                  savedMessage={savedMessage}
-                  saveDisabled={Boolean(alertMinutesError || languageError)}
-                  error={
-                    formError ||
-                    alertMinutesError ||
-                    languageError ||
-                    (updateSettingsMutation.error
-                      ? formatApiError(
-                          updateSettingsMutation.error,
-                          '저장에 실패했습니다. 다시 시도해 주세요.',
-                        )
-                      : '')
-                  }
-                  onReset={async () => {
-                    if (
-                      await confirm(
-                        '아직 저장하지 않은 변경사항을 모두 되돌릴까요?',
-                        {
-                          title: '설정 변경 취소',
-                          confirmLabel: '되돌리기',
-                        },
-                      )
-                    ) {
-                      setSettingsDraft(null);
-                      setLanguageDraft(undefined);
-                      setFormError('');
-                      setSavedMessage('');
-                      updateSettingsMutation.reset();
+                {canManageSettings ? (
+                  <SettingsSaveBar
+                    changedCount={changedCount}
+                    pending={updateSettingsMutation.isPending}
+                    savedMessage={savedMessage}
+                    saveDisabled={Boolean(alertMinutesError || languageError)}
+                    error={
+                      formError ||
+                      alertMinutesError ||
+                      languageError ||
+                      (updateSettingsMutation.error
+                        ? formatApiError(
+                            updateSettingsMutation.error,
+                            '저장에 실패했습니다. 다시 시도해 주세요.',
+                          )
+                        : '')
                     }
-                  }}
-                />
+                    onReset={async () => {
+                      if (
+                        await confirm(
+                          '아직 저장하지 않은 변경사항을 모두 되돌릴까요?',
+                          {
+                            title: '설정 변경 취소',
+                            confirmLabel: '되돌리기',
+                          },
+                        )
+                      ) {
+                        setSettingsDraft(null);
+                        setLanguageDraft(undefined);
+                        setFormError('');
+                        setSavedMessage('');
+                        updateSettingsMutation.reset();
+                      }
+                    }}
+                  />
+                ) : null}
               </form>
             ) : (
               <p className="text-sm font-medium text-slate-600">

@@ -5,6 +5,7 @@ import type {
 
 export type ContestPermissionCode =
   | 'contest.view'
+  | 'contest.settings.view'
   | 'contest.participant.preview'
   | 'contest.settings.manage'
   | 'contest.staff.view'

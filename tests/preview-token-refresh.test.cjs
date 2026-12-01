@@ -7,6 +7,7 @@ const Module = require('node:module');
 const ts = require('typescript');
 let general, participant, calls, expire;
 const originalFetch = global.fetch;
+const originalWindow = global.window;
 const storage = {
   loadStoredGeneralSession: () => general,
   loadStoredParticipantSession: () => participant,
@@ -108,8 +109,43 @@ beforeEach(() => {
   };
 });
 after(() => {
+  global.window = originalWindow;
   global.fetch = originalFetch;
 });
+
+for (const [kind, request] of [
+  ['JSON', () => apiRequest('/account-data', 'general-current')],
+  ['paged', () => apiPageRequest('/account-data', 'general-current')],
+  ['binary', () => apiBlobRequest('/account-data', 'general-current')],
+]) {
+  test(`${kind} suspension clears sessions and preserves the reason without refreshing`, async () => {
+    const events = [];
+    global.window = { dispatchEvent: (event) => events.push(event) };
+    let requests = 0;
+    global.fetch = async () => {
+      requests += 1;
+      return new Response(
+        JSON.stringify({
+          error: {
+            code: 'account_suspended',
+            message: '계정이 정지되었습니다.',
+            details: { reason: '운영정책 위반' },
+          },
+        }),
+        { status: 401, headers: { 'content-type': 'application/json' } },
+      );
+    };
+    await assert.rejects(request(), { code: 'account_suspended' });
+    assert.equal(requests, 1);
+    assert.equal(general, null);
+    assert.equal(participant, null);
+    const event = events.find(
+      (event) => event.type === 'zoj:account-suspended',
+    );
+    assert.equal(event.detail.reason, '운영정책 위반');
+    global.window = originalWindow;
+  });
+}
 
 test('preview requests always prefer the latest general token over an older stored preview token', async () => {
   await apiRequest('/contests/contest/problems', 'general-current');

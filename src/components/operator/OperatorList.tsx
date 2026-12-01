@@ -11,6 +11,7 @@ export default function OperatorList({
   canAssignMaster,
   contestId,
   disabled,
+  canManage = true,
   onEdit,
   onRemove,
   operators,
@@ -18,6 +19,7 @@ export default function OperatorList({
   canAssignMaster: boolean;
   contestId: string;
   disabled: boolean;
+  canManage?: boolean;
   onEdit: (operator: StaffAccount) => void;
   onRemove: (operator: StaffAccount) => void;
   operators: StaffAccount[];
@@ -70,7 +72,7 @@ export default function OperatorList({
                   : '대회 마스터만 이 운영자의 권한을 관리할 수 있습니다.'}
               </p>
             ) : null}
-            {canEdit ? (
+            {canManage && canEdit ? (
               <div className="mt-auto flex gap-2 pt-1">
                 <button
                   className="rounded-lg border border-indigo-200 px-3 py-1.5 text-xs font-semibold text-indigo-700 disabled:opacity-50"

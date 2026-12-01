@@ -6,6 +6,7 @@ export type StaffAccount = {
   email: string;
   display_name: string;
   is_service_master: boolean;
+  service_permissions?: string[];
   contest_scopes: Record<string, string[]>;
   contest_roles?: Record<string, ContestRole[]>;
   protected_master_contests?: string[];

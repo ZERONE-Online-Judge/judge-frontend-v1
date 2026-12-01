@@ -40,6 +40,7 @@ export default function SessionExpiryRedirector() {
   useEffect(() => {
     if (presentationOnly) return;
     function onSessionExpired(event: Event) {
+      if (document.querySelector('.zoj-account-suspension[open]')) return;
       const detail = (event as CustomEvent<SessionExpiredEventDetail>).detail;
       const currentPath =
         detail?.currentPath ??
@@ -49,8 +50,11 @@ export default function SessionExpiryRedirector() {
     }
 
     window.addEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+    const onSuspended = () => setExpiredPath(null);
+    window.addEventListener('zoj:account-suspended', onSuspended);
     return () => {
       window.removeEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+      window.removeEventListener('zoj:account-suspended', onSuspended);
     };
   }, [location.hash, location.pathname, location.search, presentationOnly]);
 

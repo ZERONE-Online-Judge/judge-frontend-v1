@@ -61,7 +61,10 @@ const emptyOperatorForm: OperatorForm = {
 export default function OperatorOperatorsPage() {
   const { contestId } = useParams();
   return (
-    <OperatorAccessGate contestId={contestId} permission="contest.staff.manage">
+    <OperatorAccessGate
+      contestId={contestId}
+      permission={['contest.staff.view', 'contest.staff.manage']}
+    >
       {(session) =>
         contestId ? (
           <OperatorOperatorsContent
@@ -348,129 +351,131 @@ function OperatorOperatorsContent({
         error={transferMutation.error}
         onTransfer={(email) => transferMutation.mutate(email)}
       />
-      <div ref={editorRef} className="scroll-mt-24">
-        <CollapsibleEditor
-          open={editorOpen}
-          onOpenChange={setEditorOpen}
-          busy={saveOperatorMutation.isPending || transferMutation.isPending}
-          draft={Boolean(
-            operatorForm.email ||
-            operatorForm.displayName ||
-            operatorForm.roles.length,
-          )}
-          description="운영자와 담당 권한을 관리합니다. 이메일을 바꾸면 이 대회의 운영자 권한을 다른 계정으로 옮깁니다. 대회 총괄은 위의 총괄 변경 영역을 사용하세요."
-          title={
-            operatorForm.nameOnly
-              ? '총괄 이름 수정'
-              : operatorForm.editingEmail
-                ? '운영자 수정'
-                : '운영자 추가'
-          }
-        >
-          <form className="grid gap-3" onSubmit={handleOperatorSubmit}>
-            <div className="grid items-start gap-4 sm:grid-cols-2">
-              <TextInput
-                disabled={
-                  operatorForm.nameOnly ||
-                  saveOperatorMutation.isPending ||
-                  transferMutation.isPending
-                }
-                helperText={
-                  operatorForm.nameOnly
-                    ? '총괄의 표시 이름을 수정합니다. 로그인 이메일은 유지됩니다.'
-                    : operatorForm.editingEmail
-                      ? '이미 가입된 이메일도 사용할 수 있습니다. 이 대회의 권한만 옮기며 양쪽 계정의 로그인 정보와 작성 기록은 유지합니다.'
-                      : '권한을 부여할 계정의 이메일을 입력하세요. 이미 가입된 계정도 추가할 수 있습니다.'
-                }
-                label="이메일 (필수)"
-                required
-                type="email"
-                onChange={(value) =>
-                  setOperatorForm((prev) => ({ ...prev, email: value }))
-                }
-                value={operatorForm.email}
-              />
-              <TextInput
-                label="이름 (필수)"
-                helperText={
-                  operatorForm.editingEmail &&
-                  operatorForm.editingEmail.trim().toLowerCase() !==
-                    operatorForm.email.trim().toLowerCase()
-                    ? '이미 가입된 계정이면 해당 계정의 기존 이름을 사용합니다.'
-                    : undefined
-                }
-                required
-                disabled={
-                  saveOperatorMutation.isPending || transferMutation.isPending
-                }
-                onChange={(value) =>
-                  setOperatorForm((prev) => ({ ...prev, displayName: value }))
-                }
-                value={operatorForm.displayName}
-              />
-            </div>
-            {operatorForm.nameOnly ? (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                <p className="font-semibold">대회 총괄 · 권한 유지</p>
-                <p className="mt-1 text-xs leading-5">
-                  이름을 바꿔도 총괄 권한은 유지됩니다. 총괄 변경은 위의 대회
-                  총괄 영역에서만 할 수 있습니다.
-                </p>
-              </div>
-            ) : (
-              <ContestRoleSelector
-                canAssignMaster={canAssignMaster}
-                disabled={
-                  saveOperatorMutation.isPending || transferMutation.isPending
-                }
-                value={operatorForm.roles}
-                onChange={(roles) =>
-                  setOperatorForm((prev) => ({ ...prev, roles }))
-                }
-              />
+      {canManageStaff ? (
+        <div ref={editorRef} className="scroll-mt-24">
+          <CollapsibleEditor
+            open={editorOpen}
+            onOpenChange={setEditorOpen}
+            busy={saveOperatorMutation.isPending || transferMutation.isPending}
+            draft={Boolean(
+              operatorForm.email ||
+              operatorForm.displayName ||
+              operatorForm.roles.length,
             )}
-            {operatorFormError || saveOperatorMutation.error ? (
-              <ErrorBox
-                error={saveOperatorMutation.error}
-                fallback={operatorFormError || '운영자 저장에 실패했습니다'}
-              />
-            ) : null}
-            <button
-              className="h-10 w-fit rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white disabled:opacity-50"
-              disabled={
-                transferMutation.isPending ||
-                saveOperatorMutation.isPending ||
-                !operatorForm.email.trim() ||
-                !operatorForm.displayName.trim() ||
-                !operatorForm.roles.length
-              }
-              type="submit"
-            >
-              {saveOperatorMutation.isPending
-                ? '저장 중…'
+            description="운영자와 담당 권한을 관리합니다. 이메일을 바꾸면 이 대회의 운영자 권한을 다른 계정으로 옮깁니다. 대회 총괄은 위의 총괄 변경 영역을 사용하세요."
+            title={
+              operatorForm.nameOnly
+                ? '총괄 이름 수정'
                 : operatorForm.editingEmail
-                  ? '변경사항 저장'
-                  : '운영자 추가'}
-            </button>
-            {operatorForm.editingEmail ? (
+                  ? '운영자 수정'
+                  : '운영자 추가'
+            }
+          >
+            <form className="grid gap-3" onSubmit={handleOperatorSubmit}>
+              <div className="grid items-start gap-4 sm:grid-cols-2">
+                <TextInput
+                  disabled={
+                    operatorForm.nameOnly ||
+                    saveOperatorMutation.isPending ||
+                    transferMutation.isPending
+                  }
+                  helperText={
+                    operatorForm.nameOnly
+                      ? '총괄의 표시 이름을 수정합니다. 로그인 이메일은 유지됩니다.'
+                      : operatorForm.editingEmail
+                        ? '이미 가입된 이메일도 사용할 수 있습니다. 이 대회의 권한만 옮기며 양쪽 계정의 로그인 정보와 작성 기록은 유지합니다.'
+                        : '권한을 부여할 계정의 이메일을 입력하세요. 이미 가입된 계정도 추가할 수 있습니다.'
+                  }
+                  label="이메일 (필수)"
+                  required
+                  type="email"
+                  onChange={(value) =>
+                    setOperatorForm((prev) => ({ ...prev, email: value }))
+                  }
+                  value={operatorForm.email}
+                />
+                <TextInput
+                  label="이름 (필수)"
+                  helperText={
+                    operatorForm.editingEmail &&
+                    operatorForm.editingEmail.trim().toLowerCase() !==
+                      operatorForm.email.trim().toLowerCase()
+                      ? '이미 가입된 계정이면 해당 계정의 기존 이름을 사용합니다.'
+                      : undefined
+                  }
+                  required
+                  disabled={
+                    saveOperatorMutation.isPending || transferMutation.isPending
+                  }
+                  onChange={(value) =>
+                    setOperatorForm((prev) => ({ ...prev, displayName: value }))
+                  }
+                  value={operatorForm.displayName}
+                />
+              </div>
+              {operatorForm.nameOnly ? (
+                <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  <p className="font-semibold">대회 총괄 · 권한 유지</p>
+                  <p className="mt-1 text-xs leading-5">
+                    이름을 바꿔도 총괄 권한은 유지됩니다. 총괄 변경은 위의 대회
+                    총괄 영역에서만 할 수 있습니다.
+                  </p>
+                </div>
+              ) : (
+                <ContestRoleSelector
+                  canAssignMaster={canAssignMaster}
+                  disabled={
+                    saveOperatorMutation.isPending || transferMutation.isPending
+                  }
+                  value={operatorForm.roles}
+                  onChange={(roles) =>
+                    setOperatorForm((prev) => ({ ...prev, roles }))
+                  }
+                />
+              )}
+              {operatorFormError || saveOperatorMutation.error ? (
+                <ErrorBox
+                  error={saveOperatorMutation.error}
+                  fallback={operatorFormError || '운영자 저장에 실패했습니다'}
+                />
+              ) : null}
               <button
-                className="h-10 rounded-lg border border-slate-200 text-sm font-medium text-slate-600"
+                className="h-10 w-fit rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white disabled:opacity-50"
                 disabled={
-                  saveOperatorMutation.isPending || transferMutation.isPending
+                  transferMutation.isPending ||
+                  saveOperatorMutation.isPending ||
+                  !operatorForm.email.trim() ||
+                  !operatorForm.displayName.trim() ||
+                  !operatorForm.roles.length
                 }
-                onClick={() => {
-                  setOperatorForm(emptyOperatorForm);
-                  setOperatorFormError('');
-                  saveOperatorMutation.reset();
-                }}
-                type="button"
+                type="submit"
               >
-                수정 취소 · 새 운영자 추가로 돌아가기
+                {saveOperatorMutation.isPending
+                  ? '저장 중…'
+                  : operatorForm.editingEmail
+                    ? '변경사항 저장'
+                    : '운영자 추가'}
               </button>
-            ) : null}
-          </form>
-        </CollapsibleEditor>
-      </div>
+              {operatorForm.editingEmail ? (
+                <button
+                  className="h-10 rounded-lg border border-slate-200 text-sm font-medium text-slate-600"
+                  disabled={
+                    saveOperatorMutation.isPending || transferMutation.isPending
+                  }
+                  onClick={() => {
+                    setOperatorForm(emptyOperatorForm);
+                    setOperatorFormError('');
+                    saveOperatorMutation.reset();
+                  }}
+                  type="button"
+                >
+                  수정 취소 · 새 운영자 추가로 돌아가기
+                </button>
+              ) : null}
+            </form>
+          </CollapsibleEditor>
+        </div>
+      ) : null}
       {savedMessage ? (
         <p
           className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
@@ -495,6 +500,7 @@ function OperatorOperatorsContent({
           />
         ) : null}
         <OperatorList
+          canManage={canManageStaff}
           contestId={contestId}
           canAssignMaster={canAssignMaster}
           disabled={

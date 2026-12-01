@@ -136,8 +136,36 @@ async function sendApiFetchRaw(
     },
   });
   const payload = await response.json().catch(() => null);
+  rejectSuspendedAccount(response, payload, token);
 
   return { response, payload };
+}
+
+function rejectSuspendedAccount(
+  response: Response,
+  payload: unknown,
+  token?: string,
+) {
+  if (response.ok) return;
+  const error = toApiError(response, payload);
+  if (error.code !== 'account_suspended') return;
+  const general = loadStoredGeneralSession();
+  const participant = loadStoredParticipantSession();
+  if (
+    !token ||
+    token === general?.accessToken ||
+    token === participant?.accessToken
+  ) {
+    saveGeneralSession(null);
+    saveParticipantSession(null);
+    emitSessionSync();
+    window.dispatchEvent(
+      new CustomEvent('zoj:account-suspended', {
+        detail: { reason: error.details?.reason },
+      }),
+    );
+  }
+  throw error;
 }
 
 export function canAttemptAutoRefresh(path: string) {
@@ -756,6 +784,15 @@ export async function apiBlobRequest(
       headers: currentToken ? { authorization: `Bearer ${currentToken}` } : {},
     });
   let response = await send();
+  if (!response.ok && typeof response.clone === 'function')
+    rejectSuspendedAccount(
+      response,
+      await response
+        .clone()
+        .json()
+        .catch(() => null),
+      currentToken,
+    );
   const expiredSession = await expiredParticipantSessionResponse(
     path,
     currentToken,

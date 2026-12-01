@@ -80,13 +80,13 @@ const operatorTabs = [
     label: operatorNavText.settings,
     path: 'settings',
     icon: SettingsIcon,
-    permission: 'contest.settings.manage',
+    permission: ['contest.settings.view', 'contest.settings.manage'],
   },
   {
     label: operatorNavText.operators,
     path: 'operators',
     icon: TeamIcon,
-    permission: 'contest.staff.manage',
+    permission: ['contest.staff.view', 'contest.staff.manage'],
   },
   {
     label: operatorNavText.notices,

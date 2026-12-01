@@ -1062,6 +1062,27 @@ async function selectOwner(email) {
   });
   await flush();
 }
+
+test('read-only service staff can inspect operators without opening mutation controls', async () => {
+  setActor(['contest.view', 'contest.staff.view']);
+  await render(OperatorsPage, 'operators');
+  assert.ok(reads > 0);
+  assert.equal(button('운영자 추가'), undefined);
+  assert.equal(button('이름·이메일·권한 수정'), undefined);
+  assert.equal(button('제거'), undefined);
+  assert.deepEqual(creates, []);
+  assert.deepEqual(updates, []);
+  assert.deepEqual(removals, []);
+});
+
+test('settings view permission shows disabled values without save or notice-edit controls', async () => {
+  setActor(['contest.view', 'contest.settings.view']);
+  await render(SettingsPage, 'settings');
+  assert.equal(button('변경사항 저장'), undefined);
+  assert.ok(container.querySelector('fieldset[disabled]'));
+  assert.ok(container.querySelector('form input'));
+  assert.deepEqual(settingsChanges, []);
+});
 function ownerSetup() {
   setActor(['contest.*', 'contest.owner']);
   operators = [
@@ -1611,10 +1632,7 @@ test('private visibility disables live public scoreboard and preserves the saved
   assert.equal(input.disabled, true);
   assert.equal(input.checked, false);
   assert.match(summary.textContent, /비공개 대회 · 사용 불가/);
-  assert.match(
-    label.textContent,
-    /공개로 바꾸면 이 설정을 사용할 수 있습니다/,
-  );
+  assert.match(label.textContent, /공개로 바꾸면 이 설정을 사용할 수 있습니다/);
 
   await click(
     container.querySelector('input[name="visibility"][value="public"]'),

@@ -28,6 +28,7 @@ import useProblemReviewRuns, {
   type ProblemReviewRun,
 } from '@/domains/problemManagement/useProblemReviewRuns';
 import {
+  effectiveJudgeLanguages,
   isJudgeLanguage,
   loadLastJudgeLanguage,
   saveLastJudgeLanguage,
@@ -114,6 +115,13 @@ function ProblemReviewContent({
     visibleProblems.find(
       (problem) => problem.problem_id === params.get('problemId'),
     ) ?? visibleProblems[0];
+  const allowedLanguages =
+    dashboard.data && selected
+      ? effectiveJudgeLanguages(
+          dashboard.data.contest.allowed_languages,
+          selected.allowed_languages,
+        )
+      : [];
   const selectedIndex = visibleProblems.findIndex(
     (problem) => problem.problem_id === selected?.problem_id,
   );
@@ -295,10 +303,12 @@ function ProblemReviewContent({
               reviewer={reviewer}
               canSubmit={canSubmit}
               canViewEditorial={canViewEditorial}
+              allowedLanguages={allowedLanguages}
               problem={selected}
               runs={selectedRuns}
               onSubmit={(language, code) => {
-                if (canSubmit) submit(selected.problem_id, language, code);
+                if (canSubmit && allowedLanguages.includes(language))
+                  submit(selected.problem_id, language, code);
               }}
               onResume={resume}
             />
@@ -342,6 +352,7 @@ function ReviewWorkspace({
   onResume,
   canSubmit,
   canViewEditorial,
+  allowedLanguages,
 }: {
   contestId: string;
   token: string;
@@ -352,6 +363,7 @@ function ReviewWorkspace({
   onResume: (run: ProblemReviewRun) => void;
   canSubmit: boolean;
   canViewEditorial: boolean;
+  allowedLanguages: JudgeLanguage[];
 }) {
   const draftScope = `operator-review:${reviewer}:${contestId}`;
   const [draft, setDraft] = useState(() => {
@@ -382,6 +394,9 @@ function ReviewWorkspace({
   });
   const pending = runs.some(isReviewRunPending);
   const selectedRun = runs.find((run) => run.id === selectedRunId) ?? runs[0];
+  const activeLanguage = allowedLanguages.includes(draft.language)
+    ? draft.language
+    : (allowedLanguages[0] ?? draft.language);
 
   function updateDraft(patch: Partial<typeof draft>) {
     const next = { ...draft, ...patch };
@@ -444,14 +459,18 @@ function ReviewWorkspace({
               title="검수 코드 제출"
               layout="standalone"
               editorHeight={360}
-              language={draft.language}
+              language={activeLanguage}
+              allowedLanguages={allowedLanguages}
               sourceCode={draft.sourceCode}
               isSubmitting={pending}
-              onLanguageChange={(language) => updateDraft({ language })}
+              onLanguageChange={(language) => {
+                if (allowedLanguages.includes(language))
+                  updateDraft({ language });
+              }}
               onSourceCodeChange={(sourceCode) => updateDraft({ sourceCode })}
               onSubmit={() => {
                 setSelectedRunId('');
-                onSubmit(draft.language, draft.sourceCode);
+                onSubmit(activeLanguage, draft.sourceCode);
               }}
               submitLabel="테스트 제출"
               submittingLabel="채점 진행 중"

@@ -171,9 +171,14 @@ export default function ProblemSubmitPanel({
             onChange={(event) =>
               onLanguageChange(event.target.value as JudgeLanguage)
             }
-            value={hasLanguageOptions ? language : ''}
+            value={languageAllowed ? language : ''}
           >
             {!hasLanguageOptions && <option value="">허용한 언어 없음</option>}
+            {hasLanguageOptions && !languageAllowed && (
+              <option value="" disabled>
+                언어를 선택해 주세요
+              </option>
+            )}
             {languageOptions.map((option) => (
               <option key={option} value={option}>
                 {judgeLanguageLabel(option)}
@@ -189,7 +194,7 @@ export default function ProblemSubmitPanel({
         </p>
       )}
 
-      {hasLanguageOptions && (language === 'java8' || language === 'kotlin') ? (
+      {languageAllowed && (language === 'java8' || language === 'kotlin') ? (
         <p className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-900">
           {language === 'java8' ? (
             <>
@@ -234,9 +239,9 @@ export default function ProblemSubmitPanel({
 
       <div className="mt-3 min-w-0">
         <CodeEditor
-          disabled={isSubmitting}
+          disabled={isSubmitting || !languageAllowed}
           height={resizedEditorHeight ?? editorHeight}
-          language={language}
+          language={languageAllowed ? language : 'plaintext'}
           onChange={onSourceCodeChange}
           value={sourceCode}
         />

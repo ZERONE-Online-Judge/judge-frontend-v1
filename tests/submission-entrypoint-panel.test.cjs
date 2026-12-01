@@ -427,6 +427,7 @@ test('submission offers only the intersection and preserves code if it becomes e
   selector = host.querySelector('select');
   assert.equal(selector.disabled, true);
   assert.equal(button('제출하기').disabled, true);
+  assert.equal(host.querySelector('textarea').disabled, true);
   assert.equal(host.querySelector('textarea').value, code);
   assert.match(host.textContent, /공통으로 허용한 제출 언어가 없습니다/);
   await click('제출하기');

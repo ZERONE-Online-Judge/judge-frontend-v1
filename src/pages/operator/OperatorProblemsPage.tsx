@@ -806,6 +806,24 @@ function OperatorProblemsContent({
   const selectedProblem = problems.find(
     (problem) => problem.problem_id === effectiveSelectedProblemId,
   );
+  const previewAllowedLanguages = dashboardQuery.data ? allowedLanguages : [];
+  const activeTestLanguage = previewAllowedLanguages.includes(testLanguage)
+    ? testLanguage
+    : (previewAllowedLanguages[0] ?? testLanguage);
+  const hasSavedPreviewProblem = Boolean(
+    form.problemId && form.problemId === selectedProblem?.problem_id,
+  );
+  const previewLanguageRequiresSave =
+    hasSavedPreviewProblem &&
+    previewAllowedLanguages.includes(activeTestLanguage) &&
+    !effectiveJudgeLanguages(
+      contestAllowedLanguages,
+      selectedProblem?.allowed_languages,
+    ).includes(activeTestLanguage);
+  const canSubmitPreview =
+    hasSavedPreviewProblem &&
+    previewAllowedLanguages.includes(activeTestLanguage) &&
+    !previewLanguageRequiresSave;
   const changedProblemFieldCount = (
     Object.keys(form) as (keyof ProblemForm)[]
   ).filter((key) => {
@@ -823,10 +841,7 @@ function OperatorProblemsContent({
   const testDraftKey = effectiveSelectedProblemId
     ? `preview:${effectiveSelectedProblemId}`
     : '';
-  const previewProblem = useMemo(
-    () => previewProblemFromForm(form, selectedProblem),
-    [form, selectedProblem],
-  );
+  const previewProblem = previewProblemFromForm(form, selectedProblem);
 
   const assetsQuery = useQuery({
     enabled:
@@ -1422,12 +1437,15 @@ function OperatorProblemsContent({
 
   const testSubmissionMutation = useMutation({
     mutationFn: async () => {
+      if (!canSubmitPreview) {
+        throw new Error('저장된 문제에서 허용한 언어로 테스트해 주세요.');
+      }
       const submitted = await createOperatorTestSubmission(
         contestId,
         effectiveSelectedProblemId,
         token,
         {
-          language: testLanguage,
+          language: activeTestLanguage,
           source_code: testSourceCode,
         },
       );
@@ -1464,6 +1482,7 @@ function OperatorProblemsContent({
   }, [testDraftKey, testDraftScope]);
 
   function handleTestLanguageChange(language: JudgeLanguage) {
+    if (!previewAllowedLanguages.includes(language)) return;
     setTestLanguage(language);
     saveLastJudgeLanguage(language);
     if (testDraftKey) {
@@ -3113,25 +3132,28 @@ function OperatorProblemsContent({
 
       {isPreviewOpen ? (
         <ProblemPreviewModal
+          allowedLanguages={previewAllowedLanguages}
           assets={assetsQuery.data ?? []}
-          canSubmit={Boolean(form.problemId)}
+          canSubmit={canSubmitPreview}
           isSubmitting={testSubmissionMutation.isPending}
           message={
-            !form.problemId
+            !hasSavedPreviewProblem
               ? '테스트 제출은 저장된 문제를 수정 모드로 가져온 뒤 사용할 수 있습니다.'
-              : testSubmissionMutation.isPending && testSubmission
-                ? `채점 중: ${submissionStatusLabel(testSubmission.status)}`
-                : testSubmission
-                  ? `결과: ${submissionStatusLabel(testSubmission.status)}`
-                  : testSubmissionMutation.error
-                    ? formatApiError(
-                        testSubmissionMutation.error,
-                        '테스트 제출에 실패했습니다',
-                      )
-                    : '채점 파일과 테스트케이스 등록 후 정답/오답 코드를 빠르게 검증할 수 있습니다.'
+              : previewLanguageRequiresSave
+                ? '이 언어로 테스트하려면 문제 언어 설정을 먼저 저장해 주세요.'
+                : testSubmissionMutation.isPending && testSubmission
+                  ? `채점 중: ${submissionStatusLabel(testSubmission.status)}`
+                  : testSubmission
+                    ? `결과: ${submissionStatusLabel(testSubmission.status)}`
+                    : testSubmissionMutation.error
+                      ? formatApiError(
+                          testSubmissionMutation.error,
+                          '테스트 제출에 실패했습니다',
+                        )
+                      : '채점 파일과 테스트케이스 등록 후 정답/오답 코드를 빠르게 검증할 수 있습니다.'
           }
           messageStatus={
-            !form.problemId
+            !hasSavedPreviewProblem || previewLanguageRequiresSave
               ? 'idle'
               : testSubmissionMutation.isPending
                 ? 'loading'
@@ -3148,7 +3170,7 @@ function OperatorProblemsContent({
           problem={previewProblem}
           sourceCode={testSourceCode}
           testSubmission={testSubmission}
-          testLanguage={testLanguage}
+          testLanguage={activeTestLanguage}
         />
       ) : null}
     </PageLayout>
@@ -3597,6 +3619,7 @@ function PreviewJudgeLog({ label, value }: { label: string; value: string }) {
 }
 
 function ProblemPreviewModal({
+  allowedLanguages,
   assets,
   canSubmit,
   isSubmitting,
@@ -3611,6 +3634,7 @@ function ProblemPreviewModal({
   testSubmission,
   testLanguage,
 }: {
+  allowedLanguages: JudgeLanguage[];
   assets: ProblemAsset[];
   canSubmit: boolean;
   isSubmitting: boolean;
@@ -3650,6 +3674,7 @@ function ProblemPreviewModal({
         </div>
         <div className="min-w-0 border-t border-slate-200 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <ProblemSubmitPanel
+            allowedLanguages={allowedLanguages}
             canSubmit={canSubmit}
             editorHeight={360}
             isSubmitting={isSubmitting}

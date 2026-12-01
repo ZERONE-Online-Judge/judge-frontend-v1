@@ -54,7 +54,9 @@ let session,
   rejectCreate,
   rejectWait,
   reviewIdentity,
-  currentLocation;
+  currentLocation,
+  contestAllowedLanguages,
+  problemAllowedLanguages;
 function deferred() {
   let resolve, reject;
   const promise = new Promise((done, fail) => {
@@ -73,7 +75,11 @@ const mocks = {
   },
   '@/domains/contestAdministration/api': {
     getOperatorContestDashboard: async () => ({
-      contest: { title: '검수 대회', contest_id: 'contest' },
+      contest: {
+        title: '검수 대회',
+        contest_id: 'contest',
+        allowed_languages: contestAllowedLanguages,
+      },
       divisions,
     }),
   },
@@ -84,7 +90,10 @@ const mocks = {
   '@/domains/problemManagement/api': {
     getOperatorProblems: async (contestId, token) => {
       problemReads.push({ contestId, token });
-      return problems;
+      return problems.map((problem) => ({
+        ...problem,
+        allowed_languages: problemAllowedLanguages[problem.problem_id],
+      }));
     },
     getProblemAssets: async (contestId, problemId, token) => {
       assetReads.push({ contestId, problemId, token });
@@ -163,6 +172,7 @@ function source(relative) {
   return loaded.exports;
 }
 const Page = source('pages/operator/OperatorProblemReviewPage.tsx').default;
+const { saveCodeDraft } = source('shared/lib/codeDraftStorage.ts');
 let root, container, client;
 beforeEach(() => {
   session = {
@@ -184,6 +194,8 @@ beforeEach(() => {
   rejectCreate = false;
   rejectWait = false;
   reviewIdentity = 'reviewer:full-access';
+  contestAllowedLanguages = undefined;
+  problemAllowedLanguages = {};
   document.body.innerHTML = '';
   window.localStorage.clear();
   container = document.createElement('div');
@@ -399,6 +411,57 @@ test('review tab lists all divisions, filters and links to a problem while keepi
   assert.ok(problemButton('경로 찾기'));
   assert.ok(assetReads.some((read) => read.problemId === 'a1'));
   assert.ok(assetReads.some((read) => read.problemId === 'b1'));
+});
+
+test('review uses the intersection of contest and problem languages and preserves drafts when restrictions change', async () => {
+  contestAllowedLanguages = ['python311', 'pypy3', 'kotlin'];
+  problemAllowedLanguages = {
+    a1: ['cpp17', 'python313', 'kotlin'],
+    b1: ['java8'],
+  };
+  const scope = 'operator-review:reviewer@test:contest';
+  saveCodeDraft(scope, 'a1', { language: 'pypy3', sourceCode: 'print(3)' });
+  saveCodeDraft(scope, 'b1', { language: 'java8', sourceCode: 'draft B' });
+  await render();
+
+  const language = () => container.querySelector('.zoj-problem-submit select');
+  const options = () =>
+    Array.from(language().options, (option) => option.value);
+  assert.deepEqual(options(), ['python311', 'kotlin']);
+  assert.equal(language().value, 'python311');
+  assert.equal(editor().value, 'print(3)');
+  await click(button('테스트 제출'));
+  assert.deepEqual(creates[0].body, {
+    language: 'python311',
+    source_code: 'print(3)',
+  });
+  await act(async () =>
+    creates[0].gate.resolve(submission('a-submit', 'accepted')),
+  );
+
+  await click(problemButton('경로 찾기'));
+  assert.deepEqual(options(), ['']);
+  assert.equal(editor().value, 'draft B');
+  assert.equal(language().disabled, true);
+  assert.equal(button('테스트 제출').disabled, true);
+  assert.match(container.textContent, /공통으로 허용한 제출 언어가 없습니다/);
+  await click(button('테스트 제출'));
+  assert.equal(creates.length, 1);
+
+  await click(problemButton('두 수의 합'));
+  await act(async () => {
+    client.setQueryData(
+      ['operator', 'dashboard', 'contest', reviewIdentity],
+      (previous) => ({
+        ...previous,
+        contest: { ...previous.contest, allowed_languages: ['kotlin'] },
+      }),
+    );
+  });
+  await flush();
+  assert.deepEqual(options(), ['kotlin']);
+  assert.equal(language().value, 'kotlin');
+  assert.equal(editor().value, 'print(3)');
 });
 
 test('problem drafts and concurrent submissions stay isolated when switching problems', async () => {

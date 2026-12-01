@@ -198,7 +198,7 @@ test('clipboard receives a production HTTPS auto-login link with account fragmen
   await click('자동 로그인 링크 복사');
   assert.equal(copied.length, 1);
   const url = new URL(copied[0]);
-  assert.equal(url.origin, 'https://zoj.kr');
+  assert.equal(url.origin, 'https://contest.zoj.kr');
   assert.equal(url.pathname, '/presentation/login');
   assert.equal(url.searchParams.get('contestId'), props.contestId);
   assert.deepEqual(url.searchParams.getAll('divisionId'), ['b', 'a']);
@@ -223,12 +223,15 @@ test('clipboard denial offers the complete selectable URL while retaining manual
   await click('자동 로그인 링크 복사');
   const input = host.querySelector('input[readonly]');
   assert.ok(input);
-  assert.match(input.value, /^https:\/\/zoj\.kr\/presentation\/login/);
+  assert.match(input.value, /^https:\/\/contest\.zoj\.kr\/presentation\/login/);
   input.focus();
   assert.equal(input.selectionStart, 0);
   assert.equal(input.selectionEnd, input.value.length);
   assert.match(host.textContent, /직접 복사/);
-  assert.match(host.textContent, /직접 로그인/);
+  assert.equal(
+    host.querySelector('a[href^="/presentation/login"]')?.getAttribute('href'),
+    '/presentation/login?contestId=contest-test&divisionId=b&divisionId=a',
+  );
   assert.match(
     host.textContent,
     new RegExp(initialAccount.email.replaceAll('.', '\\.')),

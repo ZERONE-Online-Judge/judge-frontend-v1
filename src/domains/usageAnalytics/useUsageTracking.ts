@@ -11,9 +11,10 @@ import {
 export default function useUsageTracking() {
   const { pathname, search } = useLocation();
   const path = usagePath(pathname, search);
+  const dedicatedPresentation = isDedicatedPresentationPath(pathname, search);
   useEffect(() => {
     if (
-      isDedicatedPresentationPath(pathname) ||
+      dedicatedPresentation ||
       typeof window.crypto?.randomUUID !== 'function'
     )
       return;
@@ -33,5 +34,5 @@ export default function useUsageTracking() {
         return generalSession?.accessToken;
       },
     });
-  }, [path, pathname]);
+  }, [path, pathname, dedicatedPresentation]);
 }

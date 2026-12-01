@@ -31,7 +31,10 @@ function loginRedirectPath(currentPath: string) {
 export default function SessionExpiryRedirector() {
   const location = useLocation();
   const navigate = useNavigate();
-  const presentationOnly = isDedicatedPresentationPath(location.pathname);
+  const presentationOnly = isDedicatedPresentationPath(
+    location.pathname,
+    location.search,
+  );
   const [expiredPath, setExpiredPath] = useState<string | null>(null);
 
   useEffect(() => {

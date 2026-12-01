@@ -16,7 +16,7 @@ type LayoutProps = {
 };
 
 export default function Layout({ children }: LayoutProps) {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(pathname);
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function Layout({ children }: LayoutProps) {
     previousPath.current = pathname;
   }, [pathname, hash, navigationType]);
   useUsageTracking();
-  const dedicatedPresentation = isDedicatedPresentationPath(pathname);
+  const dedicatedPresentation = isDedicatedPresentationPath(pathname, search);
   useSharedLogin(!dedicatedPresentation);
   const ssoOrigin = centralSsoOrigin();
   const enrollment =

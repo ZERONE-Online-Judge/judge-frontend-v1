@@ -183,9 +183,18 @@ test('presentation-only paths are exact and leave operator controls authenticate
     '/operator/contests/contest/scoreboard/presentation',
   ])
     assert.equal(isDedicatedPresentationPath(pathname), false, pathname);
+  assert.equal(
+    isDedicatedPresentationPath('/login', '?reason=presentation'),
+    true,
+  );
+  assert.equal(isDedicatedPresentationPath('/login', '?reason=session'), false);
 });
 
-for (const route of ['/presentation/login', '/presentation/contests/contest']) {
+for (const route of [
+  '/presentation/login',
+  '/login?reason=presentation',
+  '/presentation/contests/contest',
+]) {
   test(`${route} preserves ordinary credentials without auth, analytics, or expiry interception`, async () => {
     await mount(route);
     assert.equal(availableClient, queryClient);

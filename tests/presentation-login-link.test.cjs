@@ -9,7 +9,7 @@ const ts = require('typescript');
 const { JSDOM } = require('jsdom');
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
-  url: 'https://zoj.kr/presentation/login',
+  url: 'https://contest.zoj.kr/presentation/login',
   pretendToBeVisual: true,
 });
 global.window = dom.window;
@@ -218,7 +218,7 @@ test('presentation login links keep the account in a fragment and preserve selec
       'general',
     ]),
   );
-  assert.equal(url.origin, 'https://zoj.kr');
+  assert.equal(url.origin, 'https://contest.zoj.kr');
   assert.equal(url.pathname, '/presentation/login');
   assert.equal(url.searchParams.get('contestId'), 'contest-one');
   assert.equal(url.searchParams.has('account'), false);
@@ -234,7 +234,7 @@ test('presentation login links keep the account in a fragment and preserve selec
   });
   const target = new URL(
     links.targetPresentationPath(parsed),
-    'https://zoj.kr',
+    'https://contest.zoj.kr',
   );
   assert.equal(target.pathname, '/presentation/contests/contest-one');
   assert.deepEqual(target.searchParams.getAll('divisionId'), [
@@ -281,8 +281,8 @@ test('missing or malformed link information cannot become an automatic login req
   assert.equal(usePresentationSession.getState().session, null);
   assertScrubbed();
   assert.ok(
-    host.querySelector('a[href^="/login"]'),
-    'Invalid links provide the normal login path',
+    host.querySelector('a[href="/presentation/login?contestId=contest-one"]'),
+    'Invalid links provide a manual presentation login for the same contest',
   );
 });
 
@@ -311,6 +311,58 @@ test('link normalization accepts only presentation accounts and carries no unrel
       TypeError,
     );
   }
+});
+
+test('manual sign-in accepts only presentation accounts and returns to the requested contest and divisions', async () => {
+  await mount('/presentation/login?contestId=contest-one&divisionId=general');
+  const input = host.querySelector('form input');
+  const form = input.form;
+  const { set } = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    'value',
+  );
+  async function submit(value) {
+    await act(() => {
+      set.call(input, value);
+      input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+    await act(() => {
+      form.dispatchEvent(
+        new window.Event('submit', { bubbles: true, cancelable: true }),
+      );
+    });
+    await settle();
+  }
+
+  await submit('staff@example.invalid');
+  assert.deepEqual(requests, []);
+  assert.match(
+    host.querySelector('[role="alert"]').textContent,
+    /발급받은 프레젠테이션 계정/,
+  );
+
+  responder = () => response(session('other-contest'));
+  await submit('display@score.zoj.kr');
+  assert.equal(usePresentationSession.getState().session, null);
+  assert.match(
+    host.querySelector('[role="alert"]').textContent,
+    /이 대회에서 발급한/,
+  );
+
+  responder = () => response(session());
+  await submit(' Display@Score.Zoj.Kr ');
+  assert.deepEqual(
+    requests.map(({ url, body }) => [url, body]),
+    [
+      ['/auth/presentation/login', { email: 'display@score.zoj.kr' }],
+      ['/auth/presentation/login', { email: 'display@score.zoj.kr' }],
+    ],
+  );
+  assert.equal(
+    window.location.pathname + window.location.search,
+    '/presentation/contests/contest-one?divisionId=general',
+  );
+  assert.deepEqual(usePresentationSession.getState().session, session());
 });
 
 test('StrictMode consumes the credential once, scrubs it before POST, and navigates without changing operator login', async () => {
@@ -372,7 +424,7 @@ test('expired and revoked accounts expose a safe error and never store a present
     assert.equal(window.sessionStorage.getItem(presentationKey), null);
     assert.match(host.textContent, /링크|로그인/);
     assert.doesNotMatch(host.textContent, /sensitive-|presentation_account_/);
-    assert.ok(host.querySelector('a[href^="/login"]'));
+    assert.ok(host.querySelector('a[href^="/presentation/login"]'));
     await act(() => root.unmount());
     root = createRoot(host);
     requests = [];
@@ -413,7 +465,7 @@ test('a mismatched contest response cannot become the new display session and le
   assert.equal(usePresentationSession.getState().session, null);
   assert.equal(window.sessionStorage.getItem(presentationKey), null);
   assert.equal(window.location.pathname, '/presentation/login');
-  assert.ok(host.querySelector('a[href^="/login"]'));
+  assert.ok(host.querySelector('a[href^="/presentation/login"]'));
 });
 
 test('an expired successful response cannot be stored or navigate to the presentation', async () => {
@@ -427,7 +479,7 @@ test('an expired successful response cannot be stored or navigate to the present
   assert.equal(window.sessionStorage.getItem(presentationKey), null);
   assert.equal(window.location.pathname, '/presentation/login');
   assertScrubbed();
-  assert.ok(host.querySelector('a[href^="/login"]'));
+  assert.ok(host.querySelector('a[href^="/presentation/login"]'));
 });
 
 test('rate limiting disables retry until the server cooldown ends without automatically repeating login', async () => {

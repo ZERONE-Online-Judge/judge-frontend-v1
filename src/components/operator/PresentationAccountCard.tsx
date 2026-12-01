@@ -7,7 +7,10 @@ import {
   issuePresentationAccount,
   revokePresentationAccount,
 } from '@/domains/presentationAccess/api';
-import { presentationLoginUrl } from '@/domains/presentationAccess/loginLink';
+import {
+  presentationLoginPath,
+  presentationLoginUrl,
+} from '@/domains/presentationAccess/loginLink';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { formatDateTime } from '@/shared/lib/dateTime';
 import { formatApiError } from '@/shared/api/errors';
@@ -213,8 +216,16 @@ function ManagedPresentationAccount({
               </ModalButton>
             </div>
             <p className="text-xs leading-5 text-slate-500">
-              링크를 열면 인증번호 없이 발표 화면에 연결됩니다. 직접 로그인할
-              때는 위 계정을 입력하세요.
+              링크를 열면 인증번호 없이 발표 화면에 연결됩니다. 위 계정으로{' '}
+              <a
+                className="font-medium text-indigo-700 underline underline-offset-2"
+                href={presentationLoginPath({ contestId, divisionIds })}
+                target="_blank"
+                rel="noreferrer"
+              >
+                직접 로그인
+              </a>
+              할 수도 있습니다.
             </p>
             {!loginUrl ? (
               <p role="alert" className="text-xs text-amber-700">

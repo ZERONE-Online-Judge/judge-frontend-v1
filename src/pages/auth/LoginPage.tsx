@@ -5,11 +5,16 @@ import {
   usePresentationSession,
 } from '@/domains/presentationAccess/session';
 import { postLoginRedirectPath } from '@/domains/identityAccess/postLoginRedirect';
+import {
+  parsePresentationLoginTarget,
+  presentationLoginPath,
+} from '@/domains/presentationAccess/loginLink';
 import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import { useEffect, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 import {
   Link,
+  Navigate,
   useLocation,
   useNavigate,
   useSearchParams,
@@ -151,8 +156,16 @@ function sessionConflictDetails(error: unknown) {
 
 export default function LoginPage() {
   const [params] = useSearchParams();
-  if (!centralSsoEnabled() || params.get('reason') === 'presentation')
-    return <LegacyLoginPage />;
+  if (params.get('reason') === 'presentation')
+    return (
+      <Navigate
+        replace
+        to={presentationLoginPath(
+          parsePresentationLoginTarget(params.toString()),
+        )}
+      />
+    );
+  if (!centralSsoEnabled()) return <LegacyLoginPage />;
   const redirect = centralSsoUrl(
     'login',
     contestSsoReturnTarget(
@@ -212,13 +225,11 @@ function LegacyLoginPage() {
   const [message, setMessage] = useState(() =>
     searchParams.get('password') === 'changed'
       ? '비밀번호가 변경되어 기존 로그인 연결이 모두 해제되었습니다. 새 비밀번호로 다시 로그인해 주세요.'
-      : searchParams.get('reason') === 'presentation'
-        ? '프레젠테이션 전용 계정으로 로그인해 주세요. 연결이 종료되었다면 계정의 유효기간과 사용 상태를 확인해 주세요.'
-        : searchParams.get('reason') === 'session'
-          ? '로그인 세션이 만료되었거나 다른 위치에서 해제되었습니다. 다시 로그인해 주세요.'
-          : emailChanged
-            ? '이메일을 변경했습니다. 새 이메일로 다시 로그인해 주세요.'
-            : '',
+      : searchParams.get('reason') === 'session'
+        ? '로그인 세션이 만료되었거나 다른 위치에서 해제되었습니다. 다시 로그인해 주세요.'
+        : emailChanged
+          ? '이메일을 변경했습니다. 새 이메일로 다시 로그인해 주세요.'
+          : '',
   );
   const [messageStatus, setMessageStatus] = useState<
     'idle' | 'loading' | 'ready' | 'error'
@@ -479,7 +490,6 @@ function LegacyLoginPage() {
       setMessageStatus('loading');
       try {
         const session = await loginPresentation(values.email);
-        useSessionStore.getState().clearSessions();
         usePresentationSession.getState().setSession(session);
         navigate(presentationPath(session.contest_id), { replace: true });
       } catch (error) {

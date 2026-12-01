@@ -7,8 +7,8 @@ import { isDedicatedPresentationPath } from '@/domains/presentationAccess/paths'
 import { queryClient } from '@/shared/query/queryClient';
 
 export default function AppProviders({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
-  const presentationOnly = isDedicatedPresentationPath(pathname);
+  const { pathname, search } = useLocation();
+  const presentationOnly = isDedicatedPresentationPath(pathname, search);
   return (
     <QueryClientProvider client={queryClient}>
       {presentationOnly ? (

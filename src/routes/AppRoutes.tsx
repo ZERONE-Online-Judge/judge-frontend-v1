@@ -2,6 +2,7 @@ import {
   usePresentationSession,
   presentationPath,
 } from '@/domains/presentationAccess/session';
+import { isPresentationLoginPath } from '@/domains/presentationAccess/paths';
 import { type ReactNode, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isServiceMaster } from '@/domains/identityAccess/permissions';
@@ -66,7 +67,7 @@ function RouteAccessGuard({
   const displaySession = usePresentationSession((state) => state.session);
   if (
     displaySession &&
-    !/^\/presentation\/login\/*$/i.test(location.pathname) &&
+    !isPresentationLoginPath(location.pathname, location.search) &&
     location.pathname !== presentationPath(displaySession.contest_id)
   ) {
     return (

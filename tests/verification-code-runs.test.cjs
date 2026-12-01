@@ -338,7 +338,10 @@ test('runtime-error verification uploads to its own group and matches an RE verd
     source_code: code,
     verification_asset_id: archived.asset_id,
   });
-  await resolve(submissions[0].gate, submission('runtime-run', 'runtime_error'));
+  await resolve(
+    submissions[0].gate,
+    submission('runtime-run', 'runtime_error'),
+  );
   const result = row('runtime.cpp');
   assert.equal(
     result.closest('section').getAttribute('aria-label'),
@@ -797,6 +800,61 @@ function savedEntry(id, status, extra = {}) {
     stale: false,
   };
 }
+
+test('stored extensionless verification uses current file metadata after rendering its old history', async () => {
+  const stored = asset('persisted', 'putdata-wa', 'wrong_answer');
+  savedRuns = {
+    ...savedRuns,
+    runs: [
+      {
+        ...savedEntry('prior', 'wrong_answer', { language: 'java8' }),
+        asset: stored,
+        expected_status: 'wrong_answer',
+      },
+    ],
+  };
+  await act(async () =>
+    client.setQueryData(
+      ['operator', 'problem-assets', 'contest', 'problem-a', 'test-session'],
+      [{ ...stored, source_language: 'cpp17' }],
+    ),
+  );
+  await refreshSaved();
+  assert.match(row('putdata-wa').textContent, /서버 저장/);
+  await act(async () => button(row('putdata-wa'), '채점').click());
+  assert.equal(reads.length, 1);
+  await resolve(reads[0].gate, 'int main() {}');
+  assert.equal(submissions.length, 1);
+  assert.deepEqual(submissions[0].body, {
+    language: 'cpp17',
+    source_code: 'int main() {}',
+    verification_asset_id: 'persisted',
+  });
+  await resolve(submissions[0].gate, submission('fresh', 'wrong_answer'));
+  assert.match(row('putdata-wa').textContent, /기대 판정 일치/);
+});
+
+test('historical judge language can restore extensionless verification without file metadata', async () => {
+  savedRuns = {
+    ...savedRuns,
+    runs: [
+      {
+        ...savedEntry('prior', 'wrong_answer', { language: 'python313' }),
+        asset: asset('persisted', 'legacy-wa', 'wrong_answer'),
+        expected_status: 'wrong_answer',
+      },
+    ],
+  };
+  await refreshSaved();
+  assert.match(row('legacy-wa').textContent, /서버 저장/);
+  await act(async () => button(row('legacy-wa'), '채점').click());
+  assert.equal(reads.length, 1);
+  await resolve(reads[0].gate, 'print(1)');
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].body.language, 'python313');
+  await resolve(submissions[0].gate, submission('fresh', 'wrong_answer'));
+  assert.match(row('legacy-wa').textContent, /기대 판정 일치/);
+});
 
 test('latest accepted verdict and logs survive a fresh browser session without AI configuration', async () => {
   savedRuns.runs = [

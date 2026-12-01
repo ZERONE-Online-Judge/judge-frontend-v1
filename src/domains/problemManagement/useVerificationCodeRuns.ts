@@ -18,6 +18,7 @@ import {
   createOperatorTestSubmission,
   waitOperatorTestSubmissionStatus,
 } from '@/domains/submissionScoreboard/api';
+import { isJudgeLanguage } from '@/domains/submissionScoreboard/languagePreference';
 import { isSubmissionPending } from '@/domains/submissionScoreboard/status';
 import type {
   JudgeLanguage,
@@ -193,12 +194,26 @@ export default function useVerificationCodeRuns({
         queryKey: ['operator', 'verification-runs', contestId, run.problemId],
       });
     try {
+      const savedRun = run.asset
+        ? history.data?.runs.find(
+            (item) => item.asset_id === run.asset?.asset_id,
+          )
+        : undefined;
+      const previousLanguage = savedRun?.submission.language;
       const language =
-        run.asset?.source_language ?? languageFromFilename(run.filename);
+        run.asset?.source_language ??
+        savedRun?.asset.source_language ??
+        languageFromFilename(run.filename) ??
+        (isJudgeLanguage(previousLanguage) || previousLanguage === 'python313'
+          ? previousLanguage
+          : null);
       if (!language) {
-        throw new Error(
-          '지원하지 않는 코드 파일입니다. .c, .cc, .cpp, .cxx, .py, .kt, .java 파일을 사용해 주세요.',
-        );
+        updateRun(run.id, {
+          error:
+            '코드의 실행 언어를 확인할 수 없습니다. .c, .cc, .cpp, .cxx, .py, .kt, .java 확장자가 있는 소스 파일을 등록해 주세요.',
+          stage: 'done',
+        });
+        return;
       }
       let verificationAsset = run.asset;
       if (file) {

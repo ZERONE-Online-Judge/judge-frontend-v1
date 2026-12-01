@@ -90,6 +90,9 @@ export default function VerificationCodeSection({
       <div className="grid gap-3">
         {VERIFICATION_CODE_KINDS.map((kind) => {
           const assets = assetsByKind.get(kind.expectedStatus) ?? [];
+          const assetsById = new Map(
+            assets.map((asset) => [asset.asset_id, asset]),
+          );
           const kindResults = results.filter(
             (result) => result.expectedStatus === kind.expectedStatus,
           );
@@ -105,12 +108,17 @@ export default function VerificationCodeSection({
                 asset,
                 result: undefined as VerificationRunResult | undefined,
               })),
-            ...kindResults.map((result) => ({
-              id: result.id,
-              filename: result.filename,
-              asset: result.asset,
-              result,
-            })),
+            ...kindResults.map((result) => {
+              const asset = result.asset
+                ? (assetsById.get(result.asset.asset_id) ?? result.asset)
+                : undefined;
+              return {
+                id: result.id,
+                filename: asset?.original_filename ?? result.filename,
+                asset,
+                result,
+              };
+            }),
           ].sort((a, b) =>
             a.filename.localeCompare(b.filename, 'ko-KR', { numeric: true }),
           );

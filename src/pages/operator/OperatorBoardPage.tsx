@@ -1,4 +1,5 @@
 import Select from '@/shared/ui/Select';
+import DiscordWebhookSettings from '@/components/operator/DiscordWebhookSettings';
 import QuestionInlineDetail, {
   type AnswerForm,
 } from '@/components/operator/QuestionInlineDetail';
@@ -8,9 +9,9 @@ import {
   matchesQuestionSearch,
 } from '@/domains/serviceCommunication/boardPresentation';
 import useConfirmation from '@/shared/ui/useConfirmation';
-import { type FormEvent, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import PageLayout from '@/components/common/PageLayout';
 import { sharedUiText } from '@/data/uiText';
@@ -103,12 +104,28 @@ function OperatorBoardContent({
 
   const queryClient = useQueryClient();
   const queryIdentity = tokenQueryIdentity(token);
+  const { key: pageKey, search: pageSearch } = useLocation();
+  const requestedQuestionId =
+    new URLSearchParams(pageSearch).get('questionId') ?? '';
+  const linkedQuestionRow = useRef<HTMLLIElement>(null);
+  const scrolledLink = useRef<string | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [visibilityFilter, setVisibilityFilter] = useState('all');
-  const [expandedQuestionId, setExpandedQuestionId] = useState('');
+  const [expandedQuestion, setExpandedQuestion] = useState<{
+    pageKey: string;
+    id: string;
+  }>();
+  const expandedQuestionId =
+    expandedQuestion?.pageKey === pageKey
+      ? expandedQuestion.id
+      : requestedQuestionId;
   const [answerForm, setAnswerForm] = useState(emptyAnswerForm);
   const [formError, setFormError] = useState('');
+
+  function setExpandedQuestionId(id: string) {
+    setExpandedQuestion({ pageKey, id });
+  }
 
   const dashboardQuery = useQuery({
     queryKey: ['operator', 'dashboard', contestId, queryIdentity],
@@ -140,6 +157,23 @@ function OperatorBoardContent({
         (statusFilter === 'answered') === hasOperatorAnswer(question)) &&
       (visibilityFilter === 'all' || question.visibility === visibilityFilter),
   );
+  const linkedQuestionVisible = Boolean(
+    requestedQuestionId &&
+    filteredQuestions.some(
+      (question) => question.contest_question_id === requestedQuestionId,
+    ),
+  );
+  useEffect(() => {
+    if (
+      linkedQuestionVisible &&
+      expandedQuestionId === requestedQuestionId &&
+      scrolledLink.current !== pageKey
+    ) {
+      scrolledLink.current = pageKey;
+      linkedQuestionRow.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [expandedQuestionId, linkedQuestionVisible, pageKey, requestedQuestionId]);
+
   const draftingQuestion = questions.find(
     (question) => question.contest_question_id === answerForm.questionId,
   );
@@ -327,9 +361,7 @@ function OperatorBoardContent({
   }
 
   function toggleQuestion(questionId: string) {
-    setExpandedQuestionId((current) =>
-      current === questionId ? '' : questionId,
-    );
+    setExpandedQuestionId(expandedQuestionId === questionId ? '' : questionId);
     setFormError('');
   }
 
@@ -356,6 +388,15 @@ function OperatorBoardContent({
       ) : null}
 
       <OperatorPanel
+        actions={
+          canManage ? (
+            <DiscordWebhookSettings
+              key={contestId}
+              contestId={contestId}
+              token={token}
+            />
+          ) : undefined
+        }
         description="운영자 답변이 없는 질문부터 표시합니다. 15초마다 새 질문을 확인합니다."
         title="질문 목록"
       >
@@ -453,7 +494,14 @@ function OperatorBoardContent({
               expandedQuestionId === question.contest_question_id;
 
             return (
-              <li key={question.contest_question_id}>
+              <li
+                key={question.contest_question_id}
+                ref={
+                  question.contest_question_id === requestedQuestionId
+                    ? linkedQuestionRow
+                    : null
+                }
+              >
                 <button
                   aria-expanded={isExpanded}
                   aria-controls={`question-detail-${question.contest_question_id}`}

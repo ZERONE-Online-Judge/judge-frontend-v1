@@ -140,6 +140,64 @@ export function listOperatorContestQuestions(contestId: string, token: string) {
   );
 }
 
+export type ContestDiscordWebhook = { webhook_id: string; name: string };
+
+function discordWebhooksPath(contestId: string) {
+  return `/operator/contests/${encodeURIComponent(contestId)}/board/discord-webhooks`;
+}
+
+export function listContestDiscordWebhooks(contestId: string, token: string) {
+  return apiRequest<{ webhooks: ContestDiscordWebhook[] }>(
+    discordWebhooksPath(contestId),
+    token,
+  );
+}
+
+export function addContestDiscordWebhook(
+  contestId: string,
+  token: string,
+  body: { name: string; webhook_url: string },
+) {
+  return apiRequest<ContestDiscordWebhook>(
+    discordWebhooksPath(contestId),
+    token,
+    {
+      method: 'POST',
+      body: JSON.stringify(body),
+    },
+  );
+}
+
+export function updateContestDiscordWebhook(
+  contestId: string,
+  token: string,
+  webhookId: string,
+  body: { name: string; webhook_url?: string },
+) {
+  return apiRequest<ContestDiscordWebhook>(
+    `${discordWebhooksPath(contestId)}/${encodeURIComponent(webhookId)}`,
+    token,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    },
+  );
+}
+
+export function deleteContestDiscordWebhook(
+  contestId: string,
+  token: string,
+  webhookId: string,
+) {
+  return apiRequest<{ deleted: true }>(
+    `${discordWebhooksPath(contestId)}/${encodeURIComponent(webhookId)}`,
+    token,
+    {
+      method: 'DELETE',
+    },
+  );
+}
+
 export function updateContestQuestion(
   contestId: string,
   questionId: string,

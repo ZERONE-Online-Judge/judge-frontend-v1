@@ -235,6 +235,7 @@ function judgeBundleStatusLabel(status?: JudgeBundleStatus | null) {
   if (status.status === 'pending') return '번들 대기중';
   if (status.status === 'running') return '번들 준비중';
   if (status.status === 'failed') return '번들 실패';
+  if (status.status === 'individual_files') return '개별 파일로 채점';
   if (status.status === 'no_active_testcase_set') return '활성 세트 없음';
   return '번들 미생성';
 }
@@ -242,6 +243,9 @@ function judgeBundleStatusLabel(status?: JudgeBundleStatus | null) {
 function judgeBundleStatusClassName(status?: JudgeBundleStatus | null) {
   if (!status) return 'border-slate-200 bg-slate-50 text-slate-500';
   if (status.ready) return 'border-emerald-200 bg-emerald-50 text-emerald-700';
+  if (status.status === 'individual_files') {
+    return 'border-slate-200 bg-slate-50 text-slate-600';
+  }
   if (status.status === 'running' || status.status === 'pending') {
     return 'border-sky-200 bg-sky-50 text-sky-700';
   }
@@ -260,6 +264,9 @@ function judgeBundleStatusDetail(status?: JudgeBundleStatus | null) {
   if (status.status === 'pending') return '생성 작업이 큐에서 대기 중입니다.';
   if (status.status === 'failed') {
     return status.queue?.last_error || '생성 작업이 실패했습니다.';
+  }
+  if (status.status === 'individual_files') {
+    return '큰 테스트 데이터는 파일 단위로 채점기에 전송합니다.';
   }
   if (status.status === 'no_active_testcase_set') {
     return '활성 테스트케이스 세트가 필요합니다.';
@@ -3014,6 +3021,8 @@ function OperatorProblemsContent({
                               warmJudgeBundleMutation.isPending ||
                               packageStatusQuery.data?.judge_bundle?.status ===
                                 'pending' ||
+                              packageStatusQuery.data?.judge_bundle?.status ===
+                                'individual_files' ||
                               packageStatusQuery.data?.judge_bundle?.status ===
                                 'running'
                             }

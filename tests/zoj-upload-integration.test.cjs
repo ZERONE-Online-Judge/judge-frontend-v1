@@ -159,6 +159,7 @@ test('archive drop uses the existing inspection endpoint and waits for explicit 
   const file = new window.File(['zip'], 'problem.zoj.zip', {
     type: 'application/zip',
   });
+  Object.defineProperty(file, 'size', { value: 2 * 1024 ** 3 });
   const event = await drop(zone, [file]);
   assert.equal(event.defaultPrevented, true);
   assert.equal(inspections.length, 1);
@@ -168,13 +169,13 @@ test('archive drop uses the existing inspection endpoint and waits for explicit 
   await drop(zone, [file]);
   assert.equal(inspections.length, 1);
 });
-test('archive drop rejects an oversized file before any upload', async () => {
+test('archive drop rejects a file one byte over 2 GiB before any upload', async () => {
   const zone = await archive();
   const file = new window.File(['zip'], 'large.zip');
-  Object.defineProperty(file, 'size', { value: 513 * 1024 * 1024 });
+  Object.defineProperty(file, 'size', { value: 2 * 1024 ** 3 + 1 });
   await drop(zone, [file]);
   assert.equal(inspections.length, 0);
-  assert.match(host.textContent, /512 MiB 이하/);
+  assert.match(host.textContent, /2 GiB 이하/);
 });
 async function enterCode(value) {
   const input = host.querySelector('input[pattern]');

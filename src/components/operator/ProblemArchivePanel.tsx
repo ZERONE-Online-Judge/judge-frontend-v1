@@ -18,6 +18,8 @@ import EditorTransferLink from './EditorTransferLink';
 import EditorPackageImportHint from '@/components/operator/EditorPackageImportHint';
 import { FileDropZone } from '@/shared/ui/FileDropZone';
 
+const MAX_PROBLEM_ARCHIVE_BYTES = 2 * 1024 ** 3;
+
 function sizeLabel(bytes: number) {
   return bytes >= 1024 * 1024
     ? `${(bytes / 1024 / 1024).toFixed(1)} MiB`
@@ -93,8 +95,8 @@ export default function ProblemArchivePanel({
     inspect.reset();
     importing.reset();
     if (!selected) return;
-    if (selected.size > 512 * 1024 * 1024) {
-      setFileError('512 MiB 이하의 ZIP을 선택해 주세요.');
+    if (selected.size > MAX_PROBLEM_ARCHIVE_BYTES) {
+      setFileError('2 GiB 이하의 ZIP을 선택해 주세요.');
       return;
     }
     if (!selected.name.toLowerCase().endsWith('.zip')) {
@@ -216,7 +218,7 @@ export default function ProblemArchivePanel({
                   }}
                 />
                 <span className="text-xs leading-5 font-normal text-slate-600">
-                  최대 512 MiB · 압축 해제 후 2 GiB · ZOJ 문제 ZIP 형식 v1
+                  최대 2 GiB · 압축 해제 후 2 GiB · ZOJ 문제 ZIP 형식 v1
                 </span>
               </label>
             </FileDropZone>

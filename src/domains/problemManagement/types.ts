@@ -114,6 +114,7 @@ export type JudgeBundleStatus = {
     | 'running'
     | 'failed'
     | 'missing'
+    | 'individual_files'
     | 'no_active_testcase_set';
   storage_key?: string | null;
   size_bytes?: number | null;

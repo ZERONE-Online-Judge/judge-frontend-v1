@@ -174,6 +174,10 @@ export async function uploadToPresignedUrl(
   if (!response.ok) {
     throw new Error(`upload failed: HTTP ${response.status}`);
   }
+  const checksum = response.headers.get('X-Content-SHA256');
+  return checksum && /^[a-f0-9]{64}$/.test(checksum)
+    ? checksum
+    : sha256Hex(file);
 }
 
 export async function getStorageObjectPreview(
@@ -230,7 +234,7 @@ export async function uploadProblemAsset(
     filename: file.name,
     content_type: file.type || 'application/octet-stream',
   });
-  await uploadToPresignedUrl(file, presigned);
+  const checksum = await uploadToPresignedUrl(file, presigned);
 
   return apiRequest<ProblemAsset>(
     `/operator/contests/${contestId}/problems/${problemId}/assets`,
@@ -243,7 +247,7 @@ export async function uploadProblemAsset(
         mime_type:
           file.type || presigned.content_type || 'application/octet-stream',
         file_size: file.size,
-        sha256: await sha256Hex(file),
+        sha256: checksum,
       }),
     },
   );
@@ -405,11 +409,11 @@ async function uploadTestcaseFile(
     filename: `${Date.now()}-${filename}`,
     content_type: file.type || 'text/plain',
   });
-  await uploadToPresignedUrl(file, presigned);
+  const checksum = await uploadToPresignedUrl(file, presigned);
 
   return {
     storageKey: presigned.storage_key,
-    sha: await sha256Hex(file),
+    sha: checksum,
   };
 }
 

@@ -321,6 +321,48 @@
   gap: 50px;
   align-items: start;
 }
+.judge-ranking-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 32px;
+}
+.judge-ranking-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--zoj-border);
+  border-radius: 8px;
+  color: var(--xp-purple);
+  font-size: 13px;
+  font-weight: 650;
+}
+.judge-ranking-links a:hover {
+  background: #f1eff8;
+}
+.judge-ranking-links svg {
+  width: 14px;
+  height: 14px;
+}
+.judge-ranking-format {
+  scroll-margin-top: 100px;
+}
+.judge-ranking-format + .judge-ranking-format {
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--zoj-border);
+}
+.judge-experience .judge-ranking-format > h3 {
+  margin-bottom: 22px;
+  font-size: clamp(21px, 3vw, 28px);
+}
+.judge-ranking-note {
+  margin-top: 22px;
+}
+.judge-ranking-note > div {
+  color: var(--xp-muted);
+}
 .judge-rank-rules {
   list-style: none;
   padding: 0;
@@ -340,8 +382,12 @@
     monospace;
   padding-top: 5px;
 }
-.judge-experience .judge-rank-rules h3 {
+.judge-experience .judge-rank-rules h4,
+.judge-experience .judge-score-demo h4 {
+  margin: 0;
   font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
 }
 .judge-experience .judge-rank-rules p {
   font-size: 13px;
@@ -384,6 +430,39 @@
   border-bottom: 1px solid #e1ddec;
   font-size: 11px;
 }
+.judge-ioi-example {
+  margin-top: 18px;
+}
+.judge-ioi-example table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.judge-ioi-example th,
+.judge-ioi-example td {
+  padding: 11px 8px;
+}
+.judge-ioi-example th:first-child {
+  text-align: left;
+  padding-left: 14px;
+}
+.judge-ioi-example thead {
+  color: var(--xp-muted);
+  background: #f1eff8;
+}
+.judge-ioi-example tr {
+  border-bottom: 1px solid #e1ddec;
+}
+.judge-ioi-example tfoot {
+  color: #6746b8;
+  background: #f9f8fd;
+  font-weight: 700;
+}
+.judge-ioi-example tfoot tr {
+  border-bottom: 0;
+}
 .judge-score-equation {
   display: flex;
   justify-content: space-between;
@@ -419,16 +498,6 @@
 .judge-score-demo > button {
   width: 100%;
   justify-content: center;
-}
-.judge-score-notes {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: start;
-}
-.judge-score-notes .judge-inline-details > div {
-  color: var(--xp-muted);
 }
 .judge-animate-in {
   animation: judge-example-arrive 0.4s ease both;
@@ -470,8 +539,7 @@
     gap: 12px 22px;
     font-size: 12px;
   }
-  .judge-score-layout,
-  .judge-score-notes {
+  .judge-score-layout {
     grid-template-columns: 1fr;
   }
   .judge-flow-steps {
@@ -525,9 +593,6 @@
   .judge-experience .judge-verdict-visual {
     font-size: 12px;
     padding: 16px;
-  }
-  .judge-experience .judge-score-notes {
-    gap: 0;
   }
   .judge-score-equation > span {
     font-size: 22px;

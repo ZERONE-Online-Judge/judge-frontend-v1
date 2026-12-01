@@ -146,6 +146,42 @@ test('the public language table shows current time and memory adjustment formula
   dom.window.close();
 });
 
+test('the public ranking guide explains both scoring modes and their tie rules', () => {
+  const { JSDOM } = require('jsdom');
+  const dom = new JSDOM(render(status));
+  const guide = dom.window.document.querySelector('#judge-scoreboard');
+  const icpc = guide.querySelector('#judge-scoreboard-icpc');
+  const ioi = guide.querySelector('#judge-scoreboard-ioi');
+  assert.equal(guide.querySelector('h2').textContent, '순위 산정 방식');
+  assert.match(icpc.querySelector('h3').textContent, /^ICPC/);
+  assert.match(icpc.textContent, /첫 정답 중 가장 늦은 제출 시각/);
+  assert.match(
+    icpc.textContent,
+    /미해결 문제에서 나온 실패는 총시간과 순위에 영향을 주지/,
+  );
+  assert.match(icpc.textContent, /경과 시간을 분 단위로 내림/);
+  assert.match(icpc.textContent, /초까지 포함한 실제 제출 시각/);
+  assert.match(
+    icpc.textContent,
+    /컴파일 에러·시스템 에러와 채점이 끝나지 않은 제출은 제외/,
+  );
+  assert.match(ioi.querySelector('h3').textContent, /^IOI/);
+  assert.match(ioi.textContent, /서브태스크마다 가장 높은 점수/);
+  assert.match(ioi.textContent, /총점이 높은 팀이 앞서고, 같으면 공동 순위/);
+  assert.match(ioi.textContent, /제출 시각과 오답 페널티는 순위에 반영하지/);
+  assert.deepEqual(
+    [...ioi.querySelectorAll('table tbody tr, table tfoot tr')].map((row) =>
+      [...row.cells].map((cell) => cell.textContent),
+    ),
+    [
+      ['첫 제출', '30점', '0점', '30점'],
+      ['두 번째 제출', '0점', '70점', '70점'],
+      ['문제 점수', '30점', '70점', '100점'],
+    ],
+  );
+  dom.window.close();
+});
+
 test('unloaded judge status shows unknown counts instead of fabricated zeros or a connected state', () => {
   const html = render(undefined, { isFetching: true });
   assert.match(html, /채점 서버 연결 확인 중/);
@@ -301,7 +337,6 @@ test('memory reference matches all real measurements and MLE probes', () => {
   const html = render(status);
   assert.match(html, /메모리 실측 원소 수/);
   assert.match(html, /41.56/);
-  assert.match(html, /시스템 에러와 채점 진행 중인 제출은 제외/);
   assert.match(html, /72회 측정 기록/);
 });
 

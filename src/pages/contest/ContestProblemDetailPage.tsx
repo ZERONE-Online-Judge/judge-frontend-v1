@@ -304,8 +304,10 @@ function ContestProblemDetailContent({
       contestId,
       problemId,
       generalQueryIdentity,
-      activeParticipantSession?.contestId ??
-        participantContest?.contest.contest_id,
+      shouldUseParticipantScope
+        ? (activeParticipantSession?.contestId ??
+            participantContest?.contest.contest_id)
+        : undefined,
       participantQueryIdentity,
     ),
     queryFn: async () => {
@@ -406,9 +408,10 @@ function ContestProblemDetailContent({
   });
   const problemViewDenied =
     problemViewRestricted ||
-    [problemQuery.error, problemsQuery.error, problemAssetsQuery.error].some(
-      isParticipantProblemViewRestrictedError,
-    );
+    (accessPhase !== 'ended' &&
+      [problemQuery.error, problemsQuery.error, problemAssetsQuery.error].some(
+        isParticipantProblemViewRestrictedError,
+      ));
   const problems = sortProblemsByCode(
     problemViewDenied ? [] : (problemsQuery.data ?? []),
   );

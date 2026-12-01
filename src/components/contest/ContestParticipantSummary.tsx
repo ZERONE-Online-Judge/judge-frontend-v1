@@ -98,7 +98,7 @@ export default function ContestParticipantSummary({
     queryKey: contestQueryKeys.problems(
       contestId,
       generalIdentity,
-      participantContestId,
+      phase === 'ended' ? undefined : participantContestId,
       divisionId,
       participantIdentity,
     ),
@@ -130,7 +130,8 @@ export default function ContestParticipantSummary({
   const ordered = list ? sortProblemsByCode(list) : undefined;
   const emptyMessage =
     problemRestriction === 'view_and_submit' ||
-    isParticipantProblemViewRestrictedError(problems.error)
+    (phase !== 'ended' &&
+      isParticipantProblemViewRestrictedError(problems.error))
       ? problemViewRestrictedMessage
       : !started
         ? '대회 시작 후 표시됩니다.'

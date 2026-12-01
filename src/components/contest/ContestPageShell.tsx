@@ -26,6 +26,8 @@ import {
   canViewContestResource,
   contestAccessPhase,
   contestResourceAccess,
+  isContestEnded,
+  isScheduleTbd,
 } from '@/domains/contestAdministration/logic';
 import type { PublicContestDetail } from '@/domains/contestAdministration/types';
 import { hasContestAccess } from '@/domains/identityAccess/permissions';
@@ -85,6 +87,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     path === `${contestPath}/me`;
   const [checkedParticipantAccessKey, setCheckedParticipantAccessKey] =
     useState('');
+  const [endBoundaryTick, setEndBoundaryTick] = useState(0);
   const [reportedBlock, setReportedBlock] = useState<
     (ParticipantAccessBlockedEventDetail & { at: number }) | null
   >(null);
@@ -163,6 +166,21 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
         ? undefined
         : contestQuery.data;
   const contest = detail?.contest;
+  const ended = Boolean(contest && isContestEnded(contest));
+  const endTime =
+    contest && !ended && !isScheduleTbd(contest)
+      ? Date.parse(contest.end_at)
+      : NaN;
+  useEffect(() => {
+    if (!Number.isFinite(endTime)) return;
+    // An unchanged polling response can keep the same React Query data at end time.
+    const delay = Math.min(Math.max(0, endTime - Date.now()), 2_147_483_647);
+    const timer = window.setTimeout(
+      () => setEndBoundaryTick((tick) => tick + 1),
+      delay,
+    );
+    return () => window.clearTimeout(timer);
+  }, [endBoundaryTick, endTime]);
   const hasSessionAccess = Boolean(
     participantContest || activeParticipantSession,
   );
@@ -188,9 +206,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
     ),
   );
   const shouldRequireParticipantAccess =
-    !isContestLandingPage &&
-    !isPublicLiveScoreboard &&
-    (!contest || contestAccessPhase(contest) !== 'ended');
+    !isContestLandingPage && !isPublicLiveScoreboard && !ended;
   const hasContestParticipantAccess =
     isContestLandingPage ||
     !generalSession ||
@@ -373,7 +389,7 @@ function StandardContestPageShell({ children }: ContestPageShellProps) {
           />
 
           <ParticipantProblemRestrictionContext.Provider
-            value={detail.problem_restriction}
+            value={ended ? 'none' : detail.problem_restriction}
           >
             {children(detail)}
           </ParticipantProblemRestrictionContext.Provider>

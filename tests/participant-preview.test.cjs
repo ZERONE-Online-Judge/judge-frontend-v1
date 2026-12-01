@@ -29,7 +29,7 @@ const {
 const { QueryClient, QueryClientProvider } = require('@tanstack/react-query');
 let state, calls, serverDivision, rejectOptions, savedSession, currentPath;
 let notices, questions, notificationItems;
-let publicContest, problemRestriction;
+let publicContest, publicContestError, problemRestriction, problemReadError;
 const listeners = new Set();
 const division = (id) => ({
   division_id: id,
@@ -114,12 +114,14 @@ async function apiRequest(url, token, init) {
       division: next.division,
     };
   }
-  if (url === '/public/contests/contest')
+  if (url === '/public/contests/contest') {
+    if (publicContestError) throw publicContestError;
     return {
       contest: publicContest,
       divisions: [division('a'), division('b')],
       problem_restriction: problemRestriction,
     };
+  }
   if (url.includes('/problems') && init?.method === 'POST')
     return {
       submission_id: 'submission',
@@ -127,7 +129,10 @@ async function apiRequest(url, token, init) {
       status: 'accepted',
     };
   if (url.endsWith('/problems/problem/assets')) return [];
-  if (url.endsWith('/problems/problem')) return problem;
+  if (url.endsWith('/problems/problem')) {
+    if (problemReadError) throw problemReadError;
+    return problem;
+  }
   if (url.endsWith('/problems'))
     return [{ ...problem, division_id: serverDivision || 'a' }];
   if (url.endsWith('/boards') && init?.method === 'POST') {
@@ -258,6 +263,7 @@ const Navigation = source(
 ).default;
 const Problems = source('pages/contest/ContestProblemsPage.tsx').default;
 const Detail = source('pages/contest/ContestProblemDetailPage.tsx').default;
+const { ApiClientError } = source('shared/api/errors.ts');
 const { getFrontendUpdateSafety } = source(
   'shared/lib/frontendUpdateSafety.ts',
 );
@@ -300,7 +306,9 @@ beforeEach(() => {
   };
   calls = [];
   publicContest = contest;
+  publicContestError = undefined;
   problemRestriction = undefined;
+  problemReadError = undefined;
   serverDivision = null;
   rejectOptions = false;
   savedSession = null;
@@ -509,6 +517,172 @@ test('live team or member restrictions remove the editor and cached statement wi
   assert.ok(await waitForElement('textarea[aria-label="제출 코드"]'));
   assert.equal(state.participantSession, participant);
 });
+
+function enrollWithStoredProblemRestriction(restriction) {
+  const participantSession = {
+    ...previewSession(),
+    accessToken: 'participant-token',
+    isPreview: false,
+    problemRestriction: restriction,
+  };
+  setState({ participantSession });
+  return participantSession;
+}
+
+test('stored problem restrictions expire at the scheduled end in an open tab', async (t) => {
+  const endDelay = 7_500;
+  let now = Date.now();
+  const endsAt = now + endDelay;
+  const windowTimeout = window.setTimeout.bind(window);
+  let reachEnd;
+  t.mock.method(Date, 'now', () => now);
+  t.mock.method(window, 'setTimeout', (callback, delay, ...args) => {
+    if (delay === endDelay) {
+      reachEnd = callback;
+      return 0;
+    }
+    return windowTimeout(callback, delay, ...args);
+  });
+  publicContest = {
+    ...contest,
+    status: 'running',
+    start_at: new Date(now - 60_000).toISOString(),
+    end_at: new Date(endsAt).toISOString(),
+    problem_access_after_end: 'participants',
+  };
+  const participant = enrollWithStoredProblemRestriction('view_and_submit');
+  problemRestriction = 'view_and_submit';
+  await render('/contests/contest/problems/problem/combined');
+  assert.match(container.textContent, /문제 열람과 제출이 제한되었습니다/);
+  assert.ok(button('문제집').disabled);
+  assert.equal(container.querySelector('article'), null);
+  assert.equal(typeof reachEnd, 'function');
+  const overviewReads = calls.filter(
+    ({ url }) => url === '/public/contests/contest',
+  ).length;
+
+  // The API can keep returning the same status and restriction until the next poll.
+  now = endsAt;
+  await act(async () => reachEnd());
+  assert.match(
+    (await waitForElement('article')).textContent,
+    /두 수를 더하세요/,
+  );
+  assert.ok(container.querySelector('a[href="/contests/contest/problems"]'));
+  assert.doesNotMatch(
+    container.textContent,
+    /문제 열람과 제출이 제한되었습니다/,
+  );
+  assert.equal(button('제출하기'), undefined);
+  assert.equal(state.participantSession, participant);
+  assert.equal(
+    calls.filter(({ url }) => url === '/public/contests/contest').length,
+    overviewReads,
+  );
+});
+
+test('an archived detail fetch does not reuse a live problem restriction error', async () => {
+  const now = Date.now();
+  publicContest = {
+    ...contest,
+    status: 'running',
+    start_at: new Date(now - 60_000).toISOString(),
+    end_at: new Date(now + 60_000).toISOString(),
+    problem_access_after_end: 'public',
+  };
+  enrollWithStoredProblemRestriction('none');
+  problemReadError = new ApiClientError(
+    403,
+    'participant_problem_view_restricted',
+    '문제 열람 제한',
+  );
+  await render('/contests/contest/problems/problem/combined');
+  assert.match(container.textContent, /문제 열람과 제출이 제한되었습니다/);
+  assert.equal(container.querySelector('article'), null);
+
+  publicContest = { ...publicContest, status: 'archived' };
+  problemReadError = undefined;
+  await act(async () => {
+    await client.refetchQueries({ queryKey: ['public-contest', 'contest'] });
+  });
+  assert.match(
+    (await waitForElement('article')).textContent,
+    /두 수를 더하세요/,
+  );
+  assert.equal(
+    calls.filter(({ url }) => url.endsWith('/problems/problem')).length,
+    2,
+  );
+});
+
+test('an archived contest keeps its private problem policy after restrictions expire', async () => {
+  publicContest = { ...contest, status: 'archived' };
+  enrollWithStoredProblemRestriction('view_and_submit');
+  problemRestriction = 'view_and_submit';
+  await render('/contests/contest/problems/problem/combined');
+  assert.match(
+    container.textContent,
+    /문제집은 대회 설정에서 종료 후 비공개로 설정되어 있습니다/,
+  );
+  assert.doesNotMatch(
+    container.textContent,
+    /문제 열람과 제출이 제한되었습니다/,
+  );
+  assert.equal(container.querySelector('article'), null);
+  assert.equal(
+    calls.some(({ url }) => url.includes('/problems')),
+    false,
+  );
+});
+
+test('ended contests use the existing practice judging policy for participants', async () => {
+  publicContest = {
+    ...contest,
+    status: 'ended',
+    problem_access_after_end: 'participants',
+    mock_judging_enabled: true,
+  };
+  enrollWithStoredProblemRestriction('submit_only');
+  // Simulate a pre-expiry participant session even when the overview no longer reports a limit.
+  await render('/contests/contest/problems/problem/combined');
+  const editor = await waitForElement('textarea[aria-label="제출 코드"]');
+  assert.doesNotMatch(container.textContent, /코드 제출이 제한되었습니다/);
+  assert.equal(button('제출하기'), undefined);
+  await input(editor, 'int main() {}');
+  await click(button('모의채점 실행'));
+  assert.ok(
+    calls.some(
+      ({ url, token, body }) =>
+        url.endsWith('/mock-submissions') &&
+        token === 'participant-token' &&
+        body?.source_code === 'int main() {}',
+    ),
+  );
+});
+
+for (const [withdrawn, text] of [
+  [false, /대회 접근이 차단되었습니다/],
+  [true, /소속 팀이 기권했습니다/],
+]) {
+  test(`an ended contest preserves ${withdrawn ? 'withdrawal' : 'access blocks'}`, async () => {
+    publicContest = { ...contest, status: 'ended' };
+    enrollWithStoredProblemRestriction('view_and_submit');
+    publicContestError = new ApiClientError(
+      403,
+      'participant_access_blocked',
+      '대회 접근이 차단되었습니다',
+      undefined,
+      { withdrawn },
+    );
+    await render('/contests/contest/problems/problem/combined');
+    assert.match(container.textContent, text);
+    assert.equal(container.querySelector('article'), null);
+    assert.equal(
+      calls.some(({ url }) => url.includes('/problems')),
+      false,
+    );
+  });
+}
 
 test('private scheduled contest starts preview through division selection then uses actual participant problems API', async () => {
   await render();

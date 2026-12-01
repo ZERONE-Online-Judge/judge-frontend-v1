@@ -173,7 +173,7 @@ function ContestProblemsContent({
   const problems = sortProblemsByCode(problemsQuery.data ?? []);
   const problemViewDenied =
     problemsRestricted ||
-    isParticipantProblemViewRestrictedError(problemsQuery.error);
+    (!isEnded && isParticipantProblemViewRestrictedError(problemsQuery.error));
   const problemDetailSearch =
     !shouldUseParticipantScope && selectedPublicDivisionId
       ? `?divisionId=${encodeURIComponent(selectedPublicDivisionId)}`

@@ -608,13 +608,14 @@ test('problem restrictions send the exact team and member scope and keep inherit
   assert.equal(records[0].access_blocked, undefined);
 
   modal = await openRestriction('첫 팀 팀원 개인 문제 제한');
-  assert.match(modal.textContent, /팀에 제출만 제한이 적용 중입니다/);
+  assert.match(modal.textContent, /팀에 제출만 제한이 설정되어 있습니다/);
+  assert.match(modal.textContent, /설정한 제한은 대회 종료까지 적용됩니다/);
   await setRestriction(modal, 'view_and_submit');
   assert.match(teamRow.textContent, /개인 열람·제출 제한/);
 
   modal = await openRestriction('첫 팀 팀원 개인 문제 제한');
   await click(modal.querySelector('input[type="radio"][value="none"]'));
-  assert.match(modal.textContent, /저장 후 적용 범위는 제출만 제한입니다/);
+  assert.match(modal.textContent, /대회 중 적용 범위는 제출만 제한입니다/);
   await click(button(modal, '저장'));
   assert.doesNotMatch(teamRow.textContent, /개인 열람·제출 제한/);
   assert.match(teamRow.textContent, /팀 제출만 제한/);

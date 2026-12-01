@@ -55,7 +55,7 @@ export default function ParticipantProblemRestrictionDialog({
   return (
     <ModalDialog
       title={member ? '개인 문제 제한' : '팀 전체 문제 제한'}
-      description="중도퇴실 등으로 팀이나 팀원의 문제 이용 범위를 조정합니다."
+      description="설정한 제한은 대회 종료까지 적용됩니다. 종료 후에는 대회의 자료 공개 설정을 따릅니다."
       size="md"
       onClose={close}
       closeOnBackdrop={!pending}
@@ -132,14 +132,14 @@ export default function ParticipantProblemRestrictionDialog({
             <strong>
               {participantProblemRestrictionLabels[teamRestriction]}
             </strong>
-            이 적용 중입니다. 이 팀원의 저장 후 적용 범위는{' '}
+            이 설정되어 있습니다. 저장 후 이 팀원의 대회 중 적용 범위는{' '}
             <strong>{participantProblemRestrictionLabels[applied]}</strong>
             입니다.
           </p>
         ) : !member && individualCount > 0 ? (
           <p className="rounded-lg bg-slate-50 p-3 text-sm leading-6 text-slate-600">
-            개인 제한이 설정된 {individualCount}명에게는 팀 설정과 개인 설정 중
-            더 엄격한 제한이 적용됩니다.
+            대회 중에는 개인 제한이 설정된 {individualCount}명에게 팀 설정과
+            개인 설정 중 더 엄격한 제한이 적용됩니다.
           </p>
         ) : null}
         {error ? (

@@ -109,6 +109,7 @@ export default function Header() {
       }
       ariaLabel="대회 탐색"
       contestHome={contestHome}
+      currentContestId={contestId ?? operatorContestId}
       navItems={navItems}
     />
   );

@@ -25,6 +25,7 @@ type HeaderShellProps = {
   ariaLabel: string;
   navItems?: HeaderNavItem[];
   contestHome?: { to: string; title?: string; status?: ReactNode };
+  currentContestId?: string;
 };
 
 export default function HeaderShell({
@@ -32,6 +33,7 @@ export default function HeaderShell({
   ariaLabel,
   navItems = [],
   contestHome,
+  currentContestId,
 }: HeaderShellProps) {
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
@@ -228,6 +230,11 @@ export default function HeaderShell({
           </section>
         </Modal>
       )}
+      {createElement('zoj-contest-reminder', {
+        hidden: true,
+        product: 'contest',
+        'current-contest-id': currentContestId,
+      })}
     </header>
   );
 }

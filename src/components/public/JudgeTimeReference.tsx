@@ -43,7 +43,7 @@ export default function JudgeTimeReference() {
         <div className="experience-section-heading">
           <div>
             <p className="experience-eyebrow">A FEEL FOR SPEED</p>
-            <h2>이전 장비의 연산별 실행 시간 · 2026년 10월</h2>
+            <h2>하는 일에 따라 달라지는 실행 시간</h2>
           </div>
           <p>반복문 안에서 무엇을 하는지부터 살펴봐요.</p>
         </div>
@@ -60,7 +60,7 @@ export default function JudgeTimeReference() {
               </option>
             ))}
           </Select>
-          <span>작업별 단독 8회 평균 CPU 시간이에요.</span>
+          <span>작업별 단독 3회 평균 CPU 시간이에요.</span>
         </div>
         <p className="judge-section-footnote">
           {data.languages.find((item) => item.id === language)!.version}
@@ -103,14 +103,14 @@ export default function JudgeTimeReference() {
           })}
         </div>
         <p className="judge-section-footnote">
-          {data.displayDate} · 연산 6종 × 언어 6종 · 단독 8회씩, 총 288건. 이진
+          {data.displayDate} · 연산 6종 × 언어 6종 · 단독 3회씩, 총 108건. 이진
           탐색은 탐색 1회 전체를 작업 1회로 셉니다.
         </p>
         <details className="judge-inline-details judge-time-source">
           <summary>선택한 작업의 코드·입력·반복 측정값 보기</summary>
           <div>
             <p>
-              단독 8회:{' '}
+              단독 3회:{' '}
               {evidence.serialMs.map((ms) => seconds(ms) + '초').join(' · ')}
             </p>
             {(language === 'python311' || language === 'pypy3') && (
@@ -140,7 +140,7 @@ export default function JudgeTimeReference() {
             <h3>내 반복문에는 시간이 얼마나 필요할까요?</h3>
             <p>
               선택한 작업: <strong>{profile.label}</strong>. 실제 코드의 반복문
-              본문과 비슷한 작업을 골라 주세요. 아래 계산기는 평균 대신 8회 중
+              본문과 비슷한 작업을 골라 주세요. 아래 계산기는 평균 대신 3회 중
               최댓값을 사용합니다.
             </p>
           </div>
@@ -221,18 +221,18 @@ export default function JudgeTimeReference() {
           </summary>
           <div>
             <p>
-              이 자료는 이전 Intel Xeon E5-2698 v4 @ 2.20GHz 서버의 VM 6대에서 측정했으며,
-              에이전트 0.3.0의 ZOJ 실행 정책 v1을 사용합니다. 각 실행에는 게스트
-              논리 CPU 하나를 배정합니다. C/C++은 GCC 14.2.0의 -O2, CPython은
-              3.11.17, PyPy는 8.0.1(Python 3.11.17)입니다. Java는 JDK 21에서
-              Java 8 호환 대상으로 빌드하며, Kotlin 1.9.24도 같은 Temurin
-              21.0.12.1 JVM을 사용합니다.
+              채점기는 AMD EPYC 7452 × 2 서버이며, 채점 CPU는 2.0GHz 고정·부스트
+              해제 정책입니다. VM 12대에서 에이전트 0.3.5의 ZOJ 실행 정책 v1을
+              사용합니다. 각 실행에는 게스트 논리 CPU 하나를 배정합니다. C/C++은
+              GCC 14.2.0의 -O2, CPython은 3.11.17, PyPy는 8.0.1(Python
+              3.11.17)입니다. Java는 JDK 21에서 Java 8 호환 대상으로 빌드하며,
+              Kotlin 1.9.24도 같은 Temurin 21.0.12.1+1 JVM을 사용합니다.
             </p>
             <p>
-              각 작업·언어를 단독으로 8번 실행했습니다. 총 288개 제출이 모두
+              각 작업·언어를 단독으로 3번 실행했습니다. 총 108개 제출이 모두
               정답이고 다른 채점 작업 유입은 없었습니다. 카드는 산술평균과
-              최솟값·최댓값·표본 표준편차를, 계산기는 8회 중 최댓값을
-              사용합니다. 언어·작업마다 반복 횟수가 다르며, 8회 동안에는 같은
+              최솟값·최댓값·표본 표준편차를, 계산기는 3회 중 최댓값을
+              사용합니다. 언어·작업마다 반복 횟수가 다르며, 3회 동안에는 같은
               코드와 입력을 유지했습니다.
             </p>
             <p>

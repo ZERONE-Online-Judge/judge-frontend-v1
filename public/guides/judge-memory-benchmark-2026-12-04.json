@@ -1,0 +1,871 @@
+{
+  "schemaVersion": 1,
+  "displayDate": "2026. 12. 04.",
+  "measuredAt": "2026-12-04T11:48:25.796071+00:00",
+  "finishedAt": "2026-12-04T11:55:48.561584+00:00",
+  "snapshotPath": "/guides/judge-memory-benchmark-2026-12-04.json",
+  "measurementCount": 48,
+  "method": "원본16개조건을 각각3회 한 제출·한 테스트씩 단독 실행했습니다. 정상조건36회·기대한MLE조건12회가 모두 기대 판정과 일치했습니다. 측정값은 실제 Isolate 보고값입니다.",
+  "timeLimitMs": 30000,
+  "measurementMemoryLimitMb": 512,
+  "measurementUnit": "KiB (1024 bytes); UI MiB = KiB / 1024",
+  "memoryMetric": "isolate cg-mem, fallback max-rss",
+  "excludedReadRaceSamples": 0,
+  "environment": {
+    "cpu": "AMD EPYC 7452 × 2",
+    "nodeCount": 12,
+    "agentVersion": "0.3.5",
+    "runtimePolicy": "zoj-runtime-v1",
+    "cpuPerExecution": 1
+  },
+  "cases": [
+    {
+      "id": "c99-0",
+      "label": "C99 · int32_t 배열",
+      "language": "c99",
+      "source": "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\nint main(void) {\n  int n; if (scanf(\"%d\", &n) != 1 || n < 0) return 1;\n  volatile int32_t *a = n ? malloc((size_t)n * sizeof(int32_t)) : NULL;\n  if (n && !a) return 2;\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  printf(\"%lld\\n\", total);\n  free((void *)a);\n  return 0;\n}\n",
+      "input": "0\n",
+      "output": "0\n",
+      "elements": 0,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 328,
+        "max": 328,
+        "mean": 328
+      },
+      "runs": [
+        {
+          "runtime_ms": 1,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:25.796071+00:00",
+          "finished_at": "2026-12-04T11:48:26.119062+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 1,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:51:52.428266+00:00",
+          "finished_at": "2026-12-04T11:51:52.655627+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 1,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:22.053727+00:00",
+          "finished_at": "2026-12-04T11:55:22.383357+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "c99-1000000",
+      "label": "C99 · int32_t 배열",
+      "language": "c99",
+      "source": "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\nint main(void) {\n  int n; if (scanf(\"%d\", &n) != 1 || n < 0) return 1;\n  volatile int32_t *a = n ? malloc((size_t)n * sizeof(int32_t)) : NULL;\n  if (n && !a) return 2;\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  printf(\"%lld\\n\", total);\n  free((void *)a);\n  return 0;\n}\n",
+      "input": "1000000\n",
+      "output": "499999500000\n",
+      "elements": 1000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 4168,
+        "max": 4368,
+        "mean": 4234.666666666667
+      },
+      "runs": [
+        {
+          "runtime_ms": 4,
+          "memory_kb": 4168,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:26.410837+00:00",
+          "finished_at": "2026-12-04T11:48:26.636278+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 4,
+          "memory_kb": 4168,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:51:52.946541+00:00",
+          "finished_at": "2026-12-04T11:51:53.168416+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 4,
+          "memory_kb": 4368,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:22.569292+00:00",
+          "finished_at": "2026-12-04T11:55:22.886635+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "c99-10000000",
+      "label": "C99 · int32_t 배열",
+      "language": "c99",
+      "source": "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\nint main(void) {\n  int n; if (scanf(\"%d\", &n) != 1 || n < 0) return 1;\n  volatile int32_t *a = n ? malloc((size_t)n * sizeof(int32_t)) : NULL;\n  if (n && !a) return 2;\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  printf(\"%lld\\n\", total);\n  free((void *)a);\n  return 0;\n}\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 39356,
+        "max": 39524,
+        "mean": 39457.333333333336
+      },
+      "runs": [
+        {
+          "runtime_ms": 38,
+          "memory_kb": 39356,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:26.925900+00:00",
+          "finished_at": "2026-12-04T11:48:28.046484+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 37,
+          "memory_kb": 39492,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:51:53.461412+00:00",
+          "finished_at": "2026-12-04T11:51:53.747736+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 37,
+          "memory_kb": 39524,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:23.083848+00:00",
+          "finished_at": "2026-12-04T11:55:23.462888+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "c99-mle",
+      "label": "C99 · int32_t 배열",
+      "language": "c99",
+      "source": "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\nint main(void) {\n  int n; if (scanf(\"%d\", &n) != 1 || n < 0) return 1;\n  volatile int32_t *a = n ? malloc((size_t)n * sizeof(int32_t)) : NULL;\n  if (n && !a) return 2;\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  printf(\"%lld\\n\", total);\n  free((void *)a);\n  return 0;\n}\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 32,
+      "expected_status": "memory_limit_exceeded",
+      "group": "limit-probe",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 32768,
+        "max": 32768,
+        "mean": 32768
+      },
+      "runs": [
+        {
+          "runtime_ms": 24,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:48:28.143773+00:00",
+          "finished_at": "2026-12-04T11:48:29.071443+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 24,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:51:53.975682+00:00",
+          "finished_at": "2026-12-04T11:52:05.885314+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 23,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:55:23.596239+00:00",
+          "finished_at": "2026-12-04T11:55:24.024815+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "cpp17-0",
+      "label": "C++17 · vector<int32_t>",
+      "language": "cpp17",
+      "source": "#include <cstdint>\n#include <iostream>\n#include <vector>\nint main() {\n  int n; std::cin >> n;\n  std::vector<int32_t> values(n);\n  volatile int32_t *a = values.data();\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  std::cout << total << \"\\n\";\n}\n",
+      "input": "0\n",
+      "output": "0\n",
+      "elements": 0,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 584,
+        "max": 1600,
+        "mean": 922.6666666666666
+      },
+      "runs": [
+        {
+          "runtime_ms": 2,
+          "memory_kb": 584,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:29.264291+00:00",
+          "finished_at": "2026-12-04T11:48:39.807753+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 3,
+          "memory_kb": 1600,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:05.946497+00:00",
+          "finished_at": "2026-12-04T11:52:07.358097+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 2,
+          "memory_kb": 584,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:24.112098+00:00",
+          "finished_at": "2026-12-04T11:55:35.805717+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "cpp17-1000000",
+      "label": "C++17 · vector<int32_t>",
+      "language": "cpp17",
+      "source": "#include <cstdint>\n#include <iostream>\n#include <vector>\nint main() {\n  int n; std::cin >> n;\n  std::vector<int32_t> values(n);\n  volatile int32_t *a = values.data();\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  std::cout << total << \"\\n\";\n}\n",
+      "input": "1000000\n",
+      "output": "499999500000\n",
+      "elements": 1000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 4396,
+        "max": 4424,
+        "mean": 4414.666666666667
+      },
+      "runs": [
+        {
+          "runtime_ms": 6,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:39.923494+00:00",
+          "finished_at": "2026-12-04T11:48:40.773494+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 6,
+          "memory_kb": 4396,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:07.565867+00:00",
+          "finished_at": "2026-12-04T11:52:08.349438+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 6,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:35.877777+00:00",
+          "finished_at": "2026-12-04T11:55:36.827120+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "cpp17-10000000",
+      "label": "C++17 · vector<int32_t>",
+      "language": "cpp17",
+      "source": "#include <cstdint>\n#include <iostream>\n#include <vector>\nint main() {\n  int n; std::cin >> n;\n  std::vector<int32_t> values(n);\n  volatile int32_t *a = values.data();\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  std::cout << total << \"\\n\";\n}\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 39516,
+        "max": 40624,
+        "mean": 39936
+      },
+      "runs": [
+        {
+          "runtime_ms": 44,
+          "memory_kb": 40624,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:40.938653+00:00",
+          "finished_at": "2026-12-04T11:48:41.857631+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 42,
+          "memory_kb": 39516,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:08.582137+00:00",
+          "finished_at": "2026-12-04T11:52:09.475400+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 43,
+          "memory_kb": 39668,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:36.994977+00:00",
+          "finished_at": "2026-12-04T11:55:37.729089+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "cpp17-mle",
+      "label": "C++17 · vector<int32_t>",
+      "language": "cpp17",
+      "source": "#include <cstdint>\n#include <iostream>\n#include <vector>\nint main() {\n  int n; std::cin >> n;\n  std::vector<int32_t> values(n);\n  volatile int32_t *a = values.data();\n  for (int i = 0; i < n; ++i) a[i] = i;\n  long long total = 0;\n  for (int i = 0; i < n; ++i) total += a[i];\n  std::cout << total << \"\\n\";\n}\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 32,
+      "expected_status": "memory_limit_exceeded",
+      "group": "limit-probe",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 32768,
+        "max": 32768,
+        "mean": 32768
+      },
+      "runs": [
+        {
+          "runtime_ms": 23,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:48:41.954390+00:00",
+          "finished_at": "2026-12-04T11:48:42.824991+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 24,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:52:09.599791+00:00",
+          "finished_at": "2026-12-04T11:52:10.602624+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 23,
+          "memory_kb": 32768,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:55:38.012909+00:00",
+          "finished_at": "2026-12-04T11:55:38.740871+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "python313-0",
+      "label": "Python 3.13 · list(range(N))",
+      "language": "python313",
+      "source": "n = int(input())\nvalues = list(range(n))\nprint(sum(values))\n",
+      "input": "0\n",
+      "output": "0\n",
+      "elements": 0,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 3188,
+        "max": 3232,
+        "mean": 3204
+      },
+      "runs": [
+        {
+          "runtime_ms": 19,
+          "memory_kb": 3232,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:42.971457+00:00",
+          "finished_at": "2026-12-04T11:48:43.251083+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 20,
+          "memory_kb": 3188,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:10.717621+00:00",
+          "finished_at": "2026-12-04T11:52:11.088628+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 20,
+          "memory_kb": 3192,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:38.828163+00:00",
+          "finished_at": "2026-12-04T11:55:39.076525+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "python313-1000000",
+      "label": "Python 3.13 · list(range(N))",
+      "language": "python313",
+      "source": "n = int(input())\nvalues = list(range(n))\nprint(sum(values))\n",
+      "input": "1000000\n",
+      "output": "499999500000\n",
+      "elements": 1000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 42444,
+        "max": 42544,
+        "mean": 42505.333333333336
+      },
+      "runs": [
+        {
+          "runtime_ms": 96,
+          "memory_kb": 42444,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:43.587302+00:00",
+          "finished_at": "2026-12-04T11:48:43.948977+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 95,
+          "memory_kb": 42544,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:11.231503+00:00",
+          "finished_at": "2026-12-04T11:52:11.699055+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 97,
+          "memory_kb": 42528,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:39.340293+00:00",
+          "finished_at": "2026-12-04T11:55:39.684565+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "python313-10000000",
+      "label": "Python 3.13 · list(range(N))",
+      "language": "python313",
+      "source": "n = int(input())\nvalues = list(range(n))\nprint(sum(values))\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 395792,
+        "max": 395924,
+        "mean": 395862.6666666667
+      },
+      "runs": [
+        {
+          "runtime_ms": 757,
+          "memory_kb": 395872,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:44.104097+00:00",
+          "finished_at": "2026-12-04T11:48:45.109147+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 746,
+          "memory_kb": 395924,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:12.045073+00:00",
+          "finished_at": "2026-12-04T11:52:13.113904+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 756,
+          "memory_kb": 395792,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:39.854594+00:00",
+          "finished_at": "2026-12-04T11:55:40.830274+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "python313-mle",
+      "label": "Python 3.13 · list(range(N))",
+      "language": "python313",
+      "source": "n = int(input())\nvalues = list(range(n))\nprint(sum(values))\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 128,
+      "expected_status": "memory_limit_exceeded",
+      "group": "limit-probe",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 131072,
+        "max": 131072,
+        "mean": 131072
+      },
+      "runs": [
+        {
+          "runtime_ms": 158,
+          "memory_kb": 131072,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:48:45.318792+00:00",
+          "finished_at": "2026-12-04T11:48:45.749081+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 158,
+          "memory_kb": 131072,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:52:13.261124+00:00",
+          "finished_at": "2026-12-04T11:52:13.831293+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 155,
+          "memory_kb": 131072,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:55:40.872760+00:00",
+          "finished_at": "2026-12-04T11:55:41.307623+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "java8-0",
+      "label": "Java 8 호환 · int[]",
+      "language": "java8",
+      "source": "import java.io.BufferedReader;\nimport java.io.InputStreamReader;\npublic class Main {\n  static volatile int[] values;\n  public static void main(String[] args) throws Exception {\n    int n = Integer.parseInt(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int[] a = new int[n];\n    values = a;\n    for (int i = 0; i < n; ++i) a[i] = i;\n    long total = 0;\n    for (int value : a) total += value;\n    System.out.println(total);\n  }\n}\n",
+      "input": "0\n",
+      "output": "0\n",
+      "elements": 0,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 17280,
+        "max": 17464,
+        "mean": 17394.666666666668
+      },
+      "runs": [
+        {
+          "runtime_ms": 43,
+          "memory_kb": 17280,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:45.933007+00:00",
+          "finished_at": "2026-12-04T11:48:47.521241+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 43,
+          "memory_kb": 17464,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:14.077251+00:00",
+          "finished_at": "2026-12-04T11:52:15.752790+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 42,
+          "memory_kb": 17440,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:41.385449+00:00",
+          "finished_at": "2026-12-04T11:55:42.977458+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "java8-1000000",
+      "label": "Java 8 호환 · int[]",
+      "language": "java8",
+      "source": "import java.io.BufferedReader;\nimport java.io.InputStreamReader;\npublic class Main {\n  static volatile int[] values;\n  public static void main(String[] args) throws Exception {\n    int n = Integer.parseInt(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int[] a = new int[n];\n    values = a;\n    for (int i = 0; i < n; ++i) a[i] = i;\n    long total = 0;\n    for (int value : a) total += value;\n    System.out.println(total);\n  }\n}\n",
+      "input": "1000000\n",
+      "output": "499999500000\n",
+      "elements": 1000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 21792,
+        "max": 21972,
+        "mean": 21856
+      },
+      "runs": [
+        {
+          "runtime_ms": 63,
+          "memory_kb": 21792,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:47.752598+00:00",
+          "finished_at": "2026-12-04T11:48:49.383482+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 65,
+          "memory_kb": 21804,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:15.903883+00:00",
+          "finished_at": "2026-12-04T11:52:17.590849+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 67,
+          "memory_kb": 21972,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:43.308018+00:00",
+          "finished_at": "2026-12-04T11:55:44.964816+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "java8-10000000",
+      "label": "Java 8 호환 · int[]",
+      "language": "java8",
+      "source": "import java.io.BufferedReader;\nimport java.io.InputStreamReader;\npublic class Main {\n  static volatile int[] values;\n  public static void main(String[] args) throws Exception {\n    int n = Integer.parseInt(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int[] a = new int[n];\n    values = a;\n    for (int i = 0; i < n; ++i) a[i] = i;\n    long total = 0;\n    for (int value : a) total += value;\n    System.out.println(total);\n  }\n}\n",
+      "input": "10000000\n",
+      "output": "49999995000000\n",
+      "elements": 10000000,
+      "memory_limit_mb": 512,
+      "expected_status": "accepted",
+      "group": "measurement",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 57392,
+        "max": 57636,
+        "mean": 57512
+      },
+      "runs": [
+        {
+          "runtime_ms": 103,
+          "memory_kb": 57508,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:49.571361+00:00",
+          "finished_at": "2026-12-04T11:48:51.193216+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 100,
+          "memory_kb": 57636,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:17.726682+00:00",
+          "finished_at": "2026-12-04T11:52:19.331738+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 102,
+          "memory_kb": 57392,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:55:45.131588+00:00",
+          "finished_at": "2026-12-04T11:55:46.784864+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "java8-mle",
+      "label": "Java 8 호환 · int[]",
+      "language": "java8",
+      "source": "import java.io.BufferedReader;\nimport java.io.InputStreamReader;\npublic class Main {\n  static volatile int[] values;\n  public static void main(String[] args) throws Exception {\n    int n = Integer.parseInt(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int[] a = new int[n];\n    values = a;\n    for (int i = 0; i < n; ++i) a[i] = i;\n    long total = 0;\n    for (int value : a) total += value;\n    System.out.println(total);\n  }\n}\n",
+      "input": "20000000\n",
+      "output": "199999990000000\n",
+      "elements": 20000000,
+      "memory_limit_mb": 128,
+      "expected_status": "memory_limit_exceeded",
+      "group": "limit-probe",
+      "sampleCount": 3,
+      "memoryKiB": {
+        "min": 17544,
+        "max": 17672,
+        "mean": 17618.666666666668
+      },
+      "runs": [
+        {
+          "runtime_ms": 48,
+          "memory_kb": 17544,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:48:51.388945+00:00",
+          "finished_at": "2026-12-04T11:48:52.975169+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 1
+        },
+        {
+          "runtime_ms": 48,
+          "memory_kb": 17672,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:52:19.543389+00:00",
+          "finished_at": "2026-12-04T11:52:21.101188+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 2
+        },
+        {
+          "runtime_ms": 48,
+          "memory_kb": 17640,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "memory_limit_exceeded",
+          "submitted_at": "2026-12-04T11:55:46.949694+00:00",
+          "finished_at": "2026-12-04T11:55:48.561584+00:00",
+          "other_jobs_observed": 0,
+          "repeat": 3
+        }
+      ]
+    }
+  ]
+}

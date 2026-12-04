@@ -1,7 +1,8 @@
+// Generated from verified current single-execution CPU records.
 export const judgeMemoryBenchmark = {
-  displayDate: '2026. 9. 26.',
-  snapshotPath: '/guides/judge-memory-benchmark-2026-09-26.json',
-  measurementCount: 72,
+  displayDate: '2026. 12. 04.',
+  snapshotPath: '/guides/judge-memory-benchmark-2026-12-04.json',
+  measurementCount: 48,
   timeLimitMs: 30000,
   measurementMemoryLimitMb: 512,
   cases: [
@@ -13,11 +14,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 335.2,
         min: 328,
-        max: 340,
+        max: 328,
+        mean: 328,
       },
     },
     {
@@ -28,11 +29,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 4176,
         min: 4168,
-        max: 4180,
+        max: 4368,
+        mean: 4234.666666666667,
       },
     },
     {
@@ -43,11 +44,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 39490.4,
-        min: 39488,
-        max: 39500,
+        min: 39356,
+        max: 39524,
+        mean: 39457.333333333336,
       },
     },
     {
@@ -60,9 +61,9 @@ export const judgeMemoryBenchmark = {
       group: 'limit-probe',
       sampleCount: 3,
       memoryKiB: {
-        mean: 32768,
         min: 32768,
         max: 32768,
+        mean: 32768,
       },
     },
     {
@@ -73,11 +74,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 833.6,
-        min: 576,
-        max: 1848,
+        min: 584,
+        max: 1600,
+        mean: 922.6666666666666,
       },
     },
     {
@@ -88,11 +89,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 4624.8,
-        min: 4416,
-        max: 5436,
+        min: 4396,
+        max: 4424,
+        mean: 4414.666666666667,
       },
     },
     {
@@ -103,11 +104,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 39492,
-        min: 39488,
-        max: 39500,
+        min: 39516,
+        max: 40624,
+        mean: 39936,
       },
     },
     {
@@ -120,9 +121,9 @@ export const judgeMemoryBenchmark = {
       group: 'limit-probe',
       sampleCount: 3,
       memoryKiB: {
-        mean: 32768,
         min: 32768,
         max: 32768,
+        mean: 32768,
       },
     },
     {
@@ -133,11 +134,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 3140.8,
-        min: 3136,
-        max: 3160,
+        min: 3188,
+        max: 3232,
+        mean: 3204,
       },
     },
     {
@@ -148,11 +149,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 42560,
-        min: 42560,
-        max: 42560,
+        min: 42444,
+        max: 42544,
+        mean: 42505.333333333336,
       },
     },
     {
@@ -163,11 +164,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 395823.2,
-        min: 395752,
-        max: 395844,
+        min: 395792,
+        max: 395924,
+        mean: 395862.6666666667,
       },
     },
     {
@@ -180,9 +181,9 @@ export const judgeMemoryBenchmark = {
       group: 'limit-probe',
       sampleCount: 3,
       memoryKiB: {
-        mean: 131072,
         min: 131072,
         max: 131072,
+        mean: 131072,
       },
     },
     {
@@ -193,11 +194,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 19404.8,
-        min: 19224,
-        max: 19548,
+        min: 17280,
+        max: 17464,
+        mean: 17394.666666666668,
       },
     },
     {
@@ -208,11 +209,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 23883.2,
-        min: 23596,
-        max: 24132,
+        min: 21792,
+        max: 21972,
+        mean: 21856,
       },
     },
     {
@@ -223,11 +224,11 @@ export const judgeMemoryBenchmark = {
       memory_limit_mb: 512,
       expected_status: 'accepted',
       group: 'measurement',
-      sampleCount: 5,
+      sampleCount: 3,
       memoryKiB: {
-        mean: 59027.2,
-        min: 58684,
-        max: 59716,
+        min: 57392,
+        max: 57636,
+        mean: 57512,
       },
     },
     {
@@ -240,9 +241,9 @@ export const judgeMemoryBenchmark = {
       group: 'limit-probe',
       sampleCount: 3,
       memoryKiB: {
-        mean: 19252,
-        min: 19228,
-        max: 19268,
+        min: 17544,
+        max: 17672,
+        mean: 17618.666666666668,
       },
     },
   ],

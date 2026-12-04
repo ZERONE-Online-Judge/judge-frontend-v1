@@ -1,4 +1,3 @@
-// Historical Intel measurements; current guides render the shared Core reference.
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { useState } from 'react';
 import { ExperienceReveal } from '@/components/common/PublicExperience';
@@ -68,13 +67,14 @@ export default function JudgeMemoryReference() {
           ))}
         </div>
         <p className="judge-section-footnote">
-          {benchmark.displayDate} 실측 · 조건별 5회 평균 · 막대는 측정용 제한
+          {benchmark.displayDate} 실측 · 조건별 3회 평균 · 막대는 측정용 제한
           512MiB 대비 사용량이에요. 선택하면 저장된 측정값이 바뀌며 새 채점은
           발생하지 않아요.
         </p>
         <p className="judge-section-footnote">
-          Python 3.13을 포함한 과거 환경의 측정 자료예요. 현재 지원 언어와
-          버전은 <a href="#judge-languages">지원 언어 표</a>에서 확인하세요.
+          현재 장비의 Python 3.13 호환 환경을 포함한 측정 자료예요. 현재 지원
+          언어와 버전은 <a href="#judge-languages">지원 언어 표</a>에서
+          확인하세요.
         </p>
         <div className="judge-speed-example">
           <span className="judge-small-label">크기를 가늠하는 첫 계산</span>
@@ -90,7 +90,7 @@ export default function JudgeMemoryReference() {
           <div>
             <p>
               0부터 N−1까지 저장하고 모든 원소의 합을 출력했어요. 배열 공간을
-              실제로 사용했으며, 정상 측정 60회는 모두 정답입니다. 단순히 공간만
+              실제로 사용했으며, 정상 측정 36회는 모두 정답입니다. 단순히 공간만
               예약한 결과가 아니에요. 빈 배열 값도 같은 프로그램을 N=0으로
               실행한 측정값이에요.
             </p>
@@ -140,7 +140,7 @@ export default function JudgeMemoryReference() {
               href={benchmark.snapshotPath}
               download
             >
-              4개 언어 코드와 72회 측정 기록 다운로드{' '}
+              4개 언어 코드와 48회 측정 기록 다운로드{' '}
               <InterfaceIcon name="arrowDown" />
             </a>
           </div>

@@ -1,21 +1,22 @@
-// Arithmetic means of all five current real-queue CPU-time runs.
+// Current five-sample CPU measurements.
 export const participantJudgeBenchmark = {
-  displayDate: '2026. 10. 16.',
-  snapshotPath: '/guides/judge-100m-benchmark-2026-10-16.json',
+  displayDate: '2026. 12. 04. 21:36~21:39 KST',
+  snapshotPath: '/guides/judge-100m-benchmark-2026-12-04.json',
   iterations: 100000000,
   runtimeMetric: 'isolate_cpu_time_ms',
   clockPolicy: {
-    target_mhz: 2200,
-    source: 'service-owner-confirmed host policy',
-    host_policy_independently_verified: false,
+    target_mhz: 2000,
+    source:
+      'pve01 acpi-cpufreq min=max and per-policy boost=0 for dedicated judge threads',
+    host_policy_independently_verified: true,
   },
   environment: {
-    scope: '전체 채점 에이전트 공통',
-    cpu: 'Intel Xeon E5-2698 v4 @ 2.20GHz',
+    scope: '실제 공용 큐의 12대 채점기; 각 표본은 배정된 한 노드에서 단독 실행',
+    cpu: 'AMD EPYC 7452 × 2',
     gcc: '14.2.0',
-    python: '3.13.16',
+    python: '3.11.17 (기본), 3.13.16 (이전 문제 호환)',
     configurationNote:
-      'CPU 클럭 2.2GHz 고정 정책 · 에이전트 0.2.23 · 테스트별 isolate CPU 시간. 호스트 클럭 정책은 서비스 운영자가 제공한 설정이며 이 실행에서 호스트 설정을 변경하지 않았습니다.',
+      '채점 전용 물리 24코어/48스레드만 2.0GHz 고정, 서비스 CPU 정책과 구분. 에이전트 0.3.5, 제출 12슬롯, 제출별 2테스트 병렬. 이 자료는 1제출·1테스트씩 순차 실행.',
   },
   cases: [
     {
@@ -23,9 +24,10 @@ export const participantJudgeBenchmark = {
       label: 'C99',
       sampleCount: 5,
       runtimeMs: {
-        min: 174,
-        max: 175,
-        mean: 174.2,
+        min: 196,
+        max: 199,
+        mean: 198.2,
+        median: 199,
       },
     },
     {
@@ -33,9 +35,10 @@ export const participantJudgeBenchmark = {
       label: 'C++17',
       sampleCount: 5,
       runtimeMs: {
-        min: 175,
-        max: 176,
-        mean: 175.4,
+        min: 200,
+        max: 201,
+        mean: 200.4,
+        median: 200,
       },
     },
     {
@@ -43,9 +46,10 @@ export const participantJudgeBenchmark = {
       label: 'Python 3.13',
       sampleCount: 5,
       runtimeMs: {
-        min: 22535,
-        max: 26781,
-        mean: 24178.2,
+        min: 22515,
+        max: 23631,
+        mean: 23145.8,
+        median: 23234,
       },
     },
     {
@@ -53,9 +57,10 @@ export const participantJudgeBenchmark = {
       label: 'Java 8 호환',
       sampleCount: 5,
       runtimeMs: {
-        min: 243,
-        max: 247,
-        mean: 245.2,
+        min: 229,
+        max: 235,
+        mean: 231.8,
+        median: 232,
       },
     },
   ],

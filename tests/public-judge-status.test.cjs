@@ -74,12 +74,75 @@ const status = {
   active_node_count: 5,
 };
 
-test('public guide loads the same canonical reference used by the other services', () => {
+test('the public language table shows current time and memory adjustment formulas and examples', () => {
   const { JSDOM } = require('jsdom');
   const dom = new JSDOM(render(status));
-  assert.equal(dom.window.document.querySelectorAll('zoj-judge-reference[product="contest"]').length, 1);
-  assert.equal(dom.window.document.querySelector('#judge-languages'), null);
-  assert.ok(fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8').includes('https://sso.zoj.kr/static/zoj-shared/v12/zoj-judge-reference.js'));
+  const guide = dom.window.document.querySelector('#judge-languages');
+  assert.deepEqual(
+    [...guide.querySelectorAll('thead th')]
+      .slice(1, 3)
+      .map((cell) => cell.textContent),
+    ['시간 제한 자동 보정', '메모리 제한 자동 보정'],
+  );
+  assert.deepEqual(
+    [...guide.querySelectorAll('tbody tr')].map((row) => [
+      row.querySelector('th').textContent,
+      ...[...row.querySelectorAll('.judge-language-adjustment')].flatMap(
+        (cell) => [
+          cell.querySelector('strong').textContent,
+          cell.querySelector('small').textContent,
+        ],
+      ),
+    ]),
+    [
+      [
+        'C99',
+        '기본 시간 그대로',
+        '기본 1초 → 1초',
+        '기본 메모리 그대로',
+        '기본 256 MiB → 256 MiB',
+      ],
+      [
+        'C++17',
+        '기본 시간 그대로',
+        '기본 1초 → 1초',
+        '기본 메모리 그대로',
+        '기본 256 MiB → 256 MiB',
+      ],
+      [
+        'Python 3.11',
+        '기본 시간 × 3 + 2초',
+        '기본 1초 → 5초',
+        '기본 메모리 × 2 + 32 MiB',
+        '기본 256 MiB → 544 MiB',
+      ],
+      [
+        'PyPy 3.11',
+        '기본 시간 × 3 + 2초',
+        '기본 1초 → 5초',
+        '기본 메모리 × 2 + 128 MiB',
+        '기본 256 MiB → 640 MiB',
+      ],
+      [
+        'Java 8 호환',
+        '기본 시간 × 2 + 1초',
+        '기본 1초 → 3초',
+        '기본 메모리 × 2 + 16 MiB',
+        '기본 256 MiB → 528 MiB',
+      ],
+      [
+        'Kotlin',
+        '기본 시간 × 2 + 1초',
+        '기본 1초 → 3초',
+        '기본 메모리 × 2 + 16 MiB',
+        '기본 256 MiB → 528 MiB',
+      ],
+    ],
+  );
+  assert.match(
+    guide.textContent,
+    /테스트별 제한, 언어별 직접 설정값, 자동 보정 순/,
+  );
   dom.window.close();
 });
 
@@ -247,15 +310,15 @@ test('memory reference matches all real measurements and MLE probes', () => {
       'utf8',
     ),
   );
-  assert.equal(raw.measurementCount, 72);
+  assert.equal(raw.measurementCount, 48);
   assert.equal(
     raw.cases.reduce((n, c) => n + c.runs.length, 0),
-    72,
+    48,
   );
   for (const example of curated.cases) {
     const recorded = raw.cases.find((c) => c.id === example.id);
     const values = recorded.runs.map((r) => r.memory_kb);
-    assert.equal(values.length, example.group === 'measurement' ? 5 : 3);
+    assert.equal(values.length, 3);
     assert.equal(
       example.memoryKiB.mean,
       values.reduce((a, b) => a + b, 0) / values.length,
@@ -275,10 +338,17 @@ test('memory reference matches all real measurements and MLE probes', () => {
     );
   }
   const html = render(status);
-  assert.equal(raw.historical, true);
-  assert.match(raw.supersededBy, /sso\.zoj\.kr.*judge-reference/);
-  assert.doesNotMatch(html, /메모리 실측 원소 수/);
-  assert.match(html, /zoj-judge-reference/);
+  assert.match(html, /메모리 실측 원소 수/);
+  assert.ok(
+    html.includes(
+      (
+        curated.cases.find(
+          (c) => c.language === 'python313' && c.elements === 1000000,
+        ).memoryKiB.mean / 1024
+      ).toFixed(2),
+    ),
+  );
+  assert.match(html, /48회 측정 기록/);
 });
 
 test('participant walkthrough autoplays and loops without controls or operator progress', async () => {
@@ -401,7 +471,7 @@ test('time reference publishes all six languages and verified solo CPU samples',
   );
   const { judgeTimeSources: sources } = source('data/judgeTimeSources.ts');
   assert.equal(raw.cases.length, 36);
-  assert.equal(raw.cases.flatMap((c) => c.runs).length, 288);
+  assert.equal(raw.cases.flatMap((c) => c.runs).length, 108);
   assert.deepEqual(
     data.languages.map((l) => l.id),
     ['c99', 'cpp17', 'python311', 'pypy3', 'java8', 'kotlin'],
@@ -427,11 +497,11 @@ test('time reference publishes all six languages and verified solo CPU samples',
       );
     const values = evidence.runs.map((r) => r.runtime_ms);
     assert.deepEqual(sources[c.id].serialMs, values);
-    assert.equal(c.sampleCount, 8);
-    assert.equal(values.length, 8);
+    assert.equal(c.sampleCount, 3);
+    assert.equal(values.length, 3);
     assert.deepEqual(
       evidence.runs.map((r) => r.round),
-      [1, 2, 3, 4, 5, 6, 7, 8],
+      [1, 2, 3],
     );
     assert.ok(
       evidence.runs.every(
@@ -444,10 +514,10 @@ test('time reference publishes all six languages and verified solo CPU samples',
     );
     assert.equal(c.runtimeMs.max, Math.max(...values));
     assert.equal(c.runtimeMs.min, Math.min(...values));
-    const mean = values.reduce((sum, value) => sum + value, 0) / 8;
+    const mean = values.reduce((sum, value) => sum + value, 0) / 3;
     assert.equal(c.runtimeMs.mean, mean);
     const sd = Math.sqrt(
-      values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / 7,
+      values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / 2,
     );
     assert.ok(Math.abs(c.runtimeMs.sampleSd - sd) < 1e-9);
     assert.equal(c.serialMaxMs, c.runtimeMs.max);
@@ -456,10 +526,29 @@ test('time reference publishes all six languages and verified solo CPU samples',
     assert.equal('loadMaxMs' in c, false);
   }
   const html = render(status);
-  assert.equal(raw.historical, true);
-  assert.match(raw.supersededBy, /sso\.zoj\.kr.*judge-reference/);
-  assert.match(html, /zoj-judge-reference/);
-  assert.doesNotMatch(html, /288건|단독 8회/);
+  assert.match(html, /평균 CPU 시간/);
+  assert.match(html, /표준편차/);
+  assert.match(html, /단독 3회/);
+  assert.match(html, /108건/);
+  assert.match(html, /PyPy 3.11/);
+  assert.match(html, /Kotlin/);
+  assert.match(html, /보수적 시간 예산/);
+  assert.doesNotMatch(
+    html,
+    /동시 요청 최대|단독.*병렬.*차이|CPython 3.13.16|같은 1억 번도/,
+  );
+  assert.match(html, /isolate가 기록한 CPU 시간/);
+  const selected = data.cases.find(
+    (c) => c.profile === 'pointer' && c.language === 'cpp17',
+  );
+  assert.ok(
+    html.includes(
+      (selected.runtimeMs.mean / 1000).toLocaleString('ko-KR', {
+        maximumFractionDigits: 3,
+      }),
+    ),
+  );
+  assert.match(html, /최악 실행시간의 상한이 아니/);
 });
 
 test('time budget distinguishes full pairs, triangular pairs, search calls and extrapolation', () => {

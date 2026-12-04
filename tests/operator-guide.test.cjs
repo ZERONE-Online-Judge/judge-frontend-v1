@@ -586,143 +586,133 @@ test('the guide distinguishes all four release modes, new defaults and live bulk
   );
 });
 
-test('operator guide mounts the canonical measured reference without an old local renderer', async () => {
+test('original execution example controls use current single-only values', async () => {
   await render('?section=judge-servers');
-  assert.equal(host.querySelectorAll('zoj-judge-reference[product="contest"]').length, 1);
-  assert.equal(host.querySelector('.og-benchmark-select'), null);
-  assert.equal(host.querySelector('.og-runtime-facts'), null);
-  assert.ok(fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8').includes('https://sso.zoj.kr/static/zoj-shared/v12/zoj-judge-reference.js'));
+  assert.match(
+    host.querySelector('.og-runtime-facts').textContent,
+    /12대.*4 vCPU.*8GiB/,
+  );
+  assert.equal(
+    host.querySelector('.og-benchmark-select select').options.length,
+    8,
+  );
+  assert.match(host.querySelector('.og-load-selector').textContent, /총 3건/);
+  assert.equal(button('동시 100건'), undefined);
+  assert.equal(button('동시 10건'), undefined);
+  const choice = host.querySelector('.og-benchmark-select select');
+  await act(async () => {
+    choice.value = 'array-python';
+    choice.dispatchEvent(new window.Event('change', { bubbles: true }));
+  });
+  assert.match(
+    host.querySelector('.og-benchmark-code').textContent,
+    /list\(range\(n\)\)/,
+  );
+  const example = source('data/judgeBenchmark.ts').judgeBenchmark.cases.find(
+    (item) => item.id === 'array-python',
+  );
+  assert.match(
+    host.querySelector('.og-benchmark-metrics').textContent,
+    /CPU 시간 평균/,
+  );
+  assert.equal(
+    host.querySelectorAll('.og-benchmark-records tbody tr').length,
+    3,
+  );
+  assert.equal(host.querySelectorAll('.og-load-comparison tbody tr').length, 1);
+  assert.doesNotMatch(
+    host.querySelector('.og-measured-example').textContent,
+    /큐 대기 시간 중앙값|전체 묶음 완료|동시 100/,
+  );
+  assert.ok(
+    host.querySelector(
+      'a[download][href="/guides/judge-benchmark-2026-12-04.json"]',
+    ),
+  );
 });
 
-test('downloadable benchmark preserves every displayed measurement and source', () => {
+test('all eight original examples retain exact current sources and three actual CPU samples', () => {
   const { judgeBenchmark } = source('data/judgeBenchmark.ts');
   const download = JSON.parse(
     fs.readFileSync(
-      path.resolve(
-        __dirname,
-        '../public/guides/judge-benchmark-2026-09-26.json',
-      ),
+      path.resolve(__dirname, '../public' + judgeBenchmark.snapshotPath),
       'utf8',
     ),
   );
-  const { historical, retiredAt, supersededBy, ...original } = download;
-  assert.deepEqual(judgeBenchmark, original);
-  assert.equal(historical, true);
-  assert.equal(retiredAt, '2026-12-04');
-  assert.match(supersededBy, /sso\.zoj\.kr.*judge-reference\.json/);
+  assert.deepEqual(judgeBenchmark, download);
   assert.equal(judgeBenchmark.cases.length, 8);
   for (const example of judgeBenchmark.cases) {
     assert.equal(example.runs.length, 3);
-    assert.ok(example.runs.every((run) => run.status === 'accepted'));
+    assert.ok(
+      example.runs.every(
+        (run) => run.status === 'accepted' && run.agent_version === '0.3.5',
+      ),
+    );
+    assert.deepEqual(
+      example.loadScenarios.map((s) => s.batchSize),
+      [1],
+    );
+    const scenario = example.loadScenarios[0],
+      values = example.runs.map((run) => run.runtime_ms);
+    const mean = values.reduce((a, b) => a + b, 0) / values.length;
+    assert.equal(scenario.runtimeMs.mean, mean);
+    assert.equal(scenario.runtimeMs.min, Math.min(...values));
+    assert.equal(scenario.runtimeMs.max, Math.max(...values));
+    const sd = Math.sqrt(values.reduce((n, v) => n + (v - mean) ** 2, 0) / 2);
+    assert.ok(Math.abs(scenario.runtimeMs.sampleSd - sd) < 1e-9);
+    assert.equal('queueWaitMs' in scenario, false);
+    assert.equal('completionMs' in scenario, false);
   }
+});
+
+test('operator guide evaluates every current data lookup with the original sixty options', () => {
+  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
+  assert.equal(
+    source('data/judgeTimeBenchmark.ts').judgeTimeBenchmark.cases.length,
+    36,
+  );
+  assert.equal(
+    source('data/judgeMemoryBenchmark.ts').judgeMemoryBenchmark.cases.length,
+    16,
+  );
+  assert.equal(source('data/judgeBenchmark.ts').judgeBenchmark.cases.length, 8);
+  const text = JSON.stringify(judgeServerGuide);
+  assert.match(text, /12대/);
+  assert.match(text, /4 vCPU/);
+  assert.match(text, /8GiB/);
+  assert.match(text, /AMD EPYC/);
+  assert.doesNotMatch(
+    text,
+    /Intel Xeon|2\.2GHz|26GiB|단独8回|288회|7대·14슬롯|동시 100건/,
+  );
   assert.ok(
-    searchOperatorGuide('전체 소요').some(
+    searchOperatorGuide('경과 시간').some(
       (result) => result.article.id === 'judge-time-metrics',
     ),
   );
-});
-
-test('current guide shows the shared single-code reference without public load comparisons', async () => {
-  await render('?section=judge-servers&article=judge-measured-examples');
-  assert.equal(host.querySelectorAll('zoj-judge-reference').length, 1);
-  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
-  const text = JSON.stringify(judgeServerGuide);
-  assert.match(text, /단독/);
-  assert.doesNotMatch(text, /2,000|judge-concurrent-load|부하 시험|단독·동시/);
-  assert.doesNotMatch(text, /7대·14슬롯|6대 운영|2.2GHz/);
-});
-
-test('archived load summaries preserve their historical raw records', () => {
-  const { judgeBenchmark } = source('data/judgeBenchmark.ts');
-  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
-  const environment = judgeServerGuide.articles.find(
-    (a) => a.id === 'server-speed',
+  assert.ok(
+    judgeServerGuide.articles.find(
+      (article) => article.id === 'judge-hundred-million',
+    ).table.rows.length === 36,
   );
-  const text = JSON.stringify(environment);
-  assert.doesNotMatch(text, /03번|07번/);
-  assert.match(text, /공용 채점 환경 표/);
-  assert.doesNotMatch(text, /Intel Xeon|26GiB|2.2GHz|6대/);
-  const raw = JSON.parse(
+});
+
+test('current hardware download is the same verified configuration shown in the guide', () => {
+  const { judgeInfrastructure: config } = source('data/judgeInfrastructure.ts');
+  const downloaded = JSON.parse(
     fs.readFileSync(
       path.resolve(
         __dirname,
-        '../public/guides/judge-load-benchmark-2026-09-26.json',
+        '../public/guides/judge-environment-2026-12-04.json',
       ),
       'utf8',
     ),
   );
-  assert.equal(raw.batches.length, 72);
-  assert.equal(
-    raw.batches.reduce((sum, b) => sum + b.samples.length, 0),
-    2664,
-  );
-  const median = (values) => {
-    const v = [...values].sort((a, b) => a - b);
-    return (
-      Math.round(
-        ((v[Math.floor((v.length - 1) / 2)] + v[Math.floor(v.length / 2)]) /
-          2) *
-          1000,
-      ) / 1000
-    );
-  };
-  for (const example of judgeBenchmark.cases) {
-    for (const scenario of example.loadScenarios) {
-      const batches = raw.batches.filter(
-        (b) => b.case_id === example.id && b.batch_size === scenario.batchSize,
-      );
-      const samples = batches.flatMap((b) => b.samples);
-      assert.equal(batches.length, 3);
-      assert.equal(samples.length, scenario.sampleCount);
-      assert.equal(samples.length, scenario.batchSize * 3);
-      assert.equal(
-        scenario.statuses.accepted,
-        samples.filter((s) => s.status === 'accepted').length,
-      );
-      assert.ok(batches.every((b) => b.other_jobs_observed === 0));
-      for (const [field, stats] of [
-        ['runtime_ms', scenario.runtimeMs],
-        ['queue_wait_ms', scenario.queueWaitMs],
-        ['completion_ms', scenario.completionMs],
-        ['memory_kb', scenario.memoryKb],
-      ]) {
-        const values = samples.map((s) => s[field]).sort((a, b) => a - b);
-        assert.equal(stats.min, values[0]);
-        assert.equal(stats.max, values.at(-1));
-        assert.ok(
-          Math.abs(stats.median - median(values)) <= 0.00101,
-          `${example.id} ${scenario.batchSize}: median rounding`,
-        );
-        assert.equal(stats.p95, values[Math.ceil(values.length * 0.95) - 1]);
-      }
-      assert.equal(
-        scenario.batchCompletionMs.median,
-        median(
-          batches.map((b) =>
-            Math.max(...b.samples.map((s) => s.completion_ms)),
-          ),
-        ),
-      );
-      assert.ok(
-        samples.every(
-          (s) => s.completion_ms >= s.queue_wait_ms && !s.reassigned,
-        ),
-      );
-    }
-  }
-});
-
-test('operator guide separates archived Intel data from the central current report', () => {
-  const { judgeInfrastructure: archivedConfig } = source('data/judgeInfrastructure.ts');
-  const archive = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../public/guides/judge-environment-2026-10-16.json'), 'utf8'));
-  const { historical, retiredAt, supersededBy, ...original } = archive;
-  assert.deepEqual(archivedConfig, original);
-  assert.equal(historical, true);
-  assert.equal(retiredAt, '2026-12-04');
-  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
-  const measured = judgeServerGuide.articles.find(a => a.id === 'judge-hundred-million');
-  assert.equal(measured.table, undefined);
-  assert.match(JSON.stringify(measured), /현재 구성의 공용 표/);
-  assert.match(JSON.stringify(measured), /보장 상한이 아닙니다/);
-  assert.ok(judgeServerGuide.articles.flatMap(a => a.references ?? []).some(r => r.url === supersededBy));
+  assert.deepEqual(config, downloaded);
+  assert.equal(config.vm.planned_count, 12);
+  assert.equal(config.vm.vcpus_per_agent, 4);
+  assert.equal(config.vm.memory_gib_per_agent, 8);
+  assert.equal(config.runtime_verification.agent_version, '0.3.5');
+  assert.equal(config.host.clock_policy.target_mhz, 2000);
+  assert.equal(config.agent_configuration.output_limit_bytes, 128 * 1024 ** 2);
 });

@@ -1,0 +1,2290 @@
+{
+  "schemaVersion": 4,
+  "measuredAt": "2026-12-04T11:34:16.229120+00:00",
+  "finishedAt": "2026-12-04T11:55:14.082973+00:00",
+  "displayDate": "2026. 12. 04.",
+  "snapshotPath": "/guides/judge-solo-benchmark-2026-12-04.json",
+  "runtimeMetric": "isolate_cpu_time_ms",
+  "profiles": [
+    {
+      "id": "simple",
+      "label": "단순 나머지 누적",
+      "countLabel": "반복",
+      "description": "상수 97로 나머지를 구하고 더해요. 최적화가 잘 되는 반복이에요."
+    },
+    {
+      "id": "dependent",
+      "label": "의존 곱셈·나머지",
+      "countLabel": "반복",
+      "description": "직전 계산값으로 다음 값을 구해요. 계산 사이에 의존성이 있어요."
+    },
+    {
+      "id": "sequential",
+      "label": "연속 메모리 접근",
+      "countLabel": "반복",
+      "description": "4,194,304개 정수 배열을 연속으로 읽고 더해요."
+    },
+    {
+      "id": "pointer",
+      "label": "의존 무작위 메모리 접근",
+      "countLabel": "반복",
+      "description": "4,194,304개 정수 배열에서 읽은 값으로 다음 위치를 찾아가요."
+    },
+    {
+      "id": "search",
+      "label": "배열 이진 탐색",
+      "countLabel": "반복",
+      "description": "1,048,576개 정렬 배열을 검색해요. 탐색 1회 전체가 작업 단위예요."
+    },
+    {
+      "id": "branches",
+      "label": "분기·비트 연산",
+      "countLabel": "반복",
+      "description": "입력값의 비트에 따라 분기하고 시프트·XOR 연산을 해요."
+    }
+  ],
+  "languages": [
+    {
+      "id": "c99",
+      "label": "C99",
+      "version": "GCC 14.2.0 · -O2 · C99"
+    },
+    {
+      "id": "cpp17",
+      "label": "C++17",
+      "version": "GCC 14.2.0 · -O2 · C++17"
+    },
+    {
+      "id": "python311",
+      "label": "Python 3.11",
+      "version": "CPython 3.11.17"
+    },
+    {
+      "id": "pypy3",
+      "label": "PyPy 3.11",
+      "version": "PyPy 8.0.1 · Python 3.11.17"
+    },
+    {
+      "id": "java8",
+      "label": "Java 8 호환",
+      "version": "Temurin 21.0.12.1+1-LTS · javac --release 8"
+    },
+    {
+      "id": "kotlin",
+      "label": "Kotlin",
+      "version": "Kotlin 1.9.24 · Temurin 21.0.12.1+1-LTS"
+    }
+  ],
+  "safetyFactor": 2,
+  "method": "같은 코드·입력으로 6개 언어 × 6개 작업을 각각3회 단독 실행했습니다. 총108건의 공식 Isolate CPU 시간이며 외부 작업과 겹치지 않은 완료 기록을 사용했습니다. 큐·컴파일·준비·의도적인 대기는 CPU 시간에 포함하지 않습니다. 격리 준비·큐 대기·컴파일은 CPU 시간에서 제외했습니다.",
+  "limits": {
+    "time_ms": 120000,
+    "memory_mib": 1024
+  },
+  "environment": {
+    "cpu": "AMD EPYC 7452 × 2",
+    "nodeCount": 12,
+    "agentVersion": "0.3.5",
+    "runtimePolicy": "zoj-runtime-v1",
+    "cpuPerExecution": 1
+  },
+  "calibrationNote": "언어·작업별로 약 1.2초를 목표로 반복 횟수를 보정한 뒤 고정했습니다. 작업 수가 서로 다르므로 CPU 시간만으로 언어 간 속도 순위를 비교하지 마세요.",
+  "cases": [
+    {
+      "id": "simple-c99",
+      "profile": "simple",
+      "language": "c99",
+      "iterations": 589635316,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1137,
+        "max": 1150,
+        "mean": 1142.3333333333333,
+        "sampleSd": 6.8068592855540455
+      },
+      "serialMaxMs": 1150,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "0 589635316 123456789 0\n",
+      "output": "28302494037\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "2ccaf80148608f780e266123beb89b3e1e685994918dcee756bb81e877eda9b7",
+      "output_sha256": "e07c915fbbe9b923e7e3763f9176c9e2fc7e1ec1cd72d5027013bd9e9c4ec863",
+      "runs": [
+        {
+          "runtime_ms": 1140,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:16.229120+00:00",
+          "finished_at": "2026-12-04T11:34:17.688290+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1150,
+          "memory_kb": 468,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:10.588624+00:00",
+          "finished_at": "2026-12-04T11:49:12.195816+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1137,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:39.651392+00:00",
+          "finished_at": "2026-12-04T11:52:41.122622+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-c99",
+      "profile": "dependent",
+      "language": "c99",
+      "iterations": 171428571,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1346,
+        "max": 1365,
+        "mean": 1355.6666666666667,
+        "sampleSd": 9.504384952922168
+      },
+      "serialMaxMs": 1365,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "1 171428571 123456789 0\n",
+      "output": "900765148\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "46a9c2066c305f00f722837af14a2b4c43f90b65ceec62bf79cb146092aa5bba",
+      "output_sha256": "18622a23e4b8869e80b4ab0e538919336e11591329ef17487fe1d58c487dfcdd",
+      "runs": [
+        {
+          "runtime_ms": 1346,
+          "memory_kb": 468,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:17.752380+00:00",
+          "finished_at": "2026-12-04T11:34:19.456757+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1356,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:12.411240+00:00",
+          "finished_at": "2026-12-04T11:49:14.247551+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1365,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:41.272361+00:00",
+          "finished_at": "2026-12-04T11:52:42.971012+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-c99",
+      "profile": "sequential",
+      "language": "c99",
+      "iterations": 1000000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 850,
+        "max": 860,
+        "mean": 853.3333333333334,
+        "sampleSd": 5.773502691896257
+      },
+      "serialMaxMs": 860,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "2 1000000000 123456789 0\n",
+      "output": "495427335\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "cd273aba8e2955186564eba1cb738ca33f3c371c40ffc665a87c224fcc9528db",
+      "output_sha256": "17091af2707253d2c6353c6723a01d5891dfd9a475ec0b69284d8e4003c6e459",
+      "runs": [
+        {
+          "runtime_ms": 850,
+          "memory_kb": 16644,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:19.574888+00:00",
+          "finished_at": "2026-12-04T11:34:20.732329+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 850,
+          "memory_kb": 16720,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:14.535080+00:00",
+          "finished_at": "2026-12-04T11:49:15.812777+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 860,
+          "memory_kb": 16800,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:43.090171+00:00",
+          "finished_at": "2026-12-04T11:52:44.213457+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-c99",
+      "profile": "pointer",
+      "language": "c99",
+      "iterations": 16000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 869,
+        "max": 914,
+        "mean": 889,
+        "sampleSd": 22.9128784747792
+      },
+      "serialMaxMs": 914,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "3 16000000 123456789 0\n",
+      "output": "2478357\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "1cba782802a8089c6eea33b88d1d8044de36cc3daff61aac7fac369b0f3e53dc",
+      "output_sha256": "e74d1c8914e926230d9dbc45b56a5f273c5830d8a4f9da62f3bc62337e6346d2",
+      "runs": [
+        {
+          "runtime_ms": 869,
+          "memory_kb": 16712,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:20.893608+00:00",
+          "finished_at": "2026-12-04T11:34:22.063173+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 884,
+          "memory_kb": 16864,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:16.055211+00:00",
+          "finished_at": "2026-12-04T11:49:17.392070+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 914,
+          "memory_kb": 16864,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:44.410190+00:00",
+          "finished_at": "2026-12-04T11:52:45.795475+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-c99",
+      "profile": "search",
+      "language": "c99",
+      "iterations": 2560000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 848,
+        "max": 877,
+        "mean": 859,
+        "sampleSd": 15.716233645501712
+      },
+      "serialMaxMs": 877,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "4 2560000 123456789 0\n",
+      "output": "82374478\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "ec66a3a67765bdeb0fe54cb0701881a35496cdb844518e1e3d16a819a9b60681",
+      "output_sha256": "e61f8c1eeaa5ca404bb4d64b6fbfcee28dd8476b7b250c5098eadf0823f547d4",
+      "runs": [
+        {
+          "runtime_ms": 852,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:22.210051+00:00",
+          "finished_at": "2026-12-04T11:34:23.273927+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 877,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:17.673236+00:00",
+          "finished_at": "2026-12-04T11:49:18.963910+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 848,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:45.929138+00:00",
+          "finished_at": "2026-12-04T11:52:47.278913+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-c99",
+      "profile": "branches",
+      "language": "c99",
+      "iterations": 154838709,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1020,
+        "max": 1031,
+        "mean": 1027,
+        "sampleSd": 6.082762530298219
+      },
+      "serialMaxMs": 1031,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "5 154838709 123456789 0\n",
+      "output": "1552092965\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "cf22dddd37aacb8fdbc23dd9899f14e9d2b9cd72632631a576131e398749c6a8",
+      "output_sha256": "aad0b6eb0d3185d9e0baf91be90dc2d100691a66eb4b5050eb35e07aca9a7a10",
+      "runs": [
+        {
+          "runtime_ms": 1031,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:23.526327+00:00",
+          "finished_at": "2026-12-04T11:34:24.997002+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1020,
+          "memory_kb": 464,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:19.194793+00:00",
+          "finished_at": "2026-12-04T11:49:20.597570+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1030,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:47.548404+00:00",
+          "finished_at": "2026-12-04T11:52:48.986534+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-cpp17",
+      "profile": "simple",
+      "language": "cpp17",
+      "iterations": 589635316,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1137,
+        "max": 1151,
+        "mean": 1145.3333333333333,
+        "sampleSd": 7.371114795831994
+      },
+      "serialMaxMs": 1151,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "0 589635316 123456789 0\n",
+      "output": "28302494037\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "2ccaf80148608f780e266123beb89b3e1e685994918dcee756bb81e877eda9b7",
+      "output_sha256": "e07c915fbbe9b923e7e3763f9176c9e2fc7e1ec1cd72d5027013bd9e9c4ec863",
+      "runs": [
+        {
+          "runtime_ms": 1148,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:25.146850+00:00",
+          "finished_at": "2026-12-04T11:34:26.631908+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1137,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:20.815489+00:00",
+          "finished_at": "2026-12-04T11:49:22.396530+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1151,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:49.068783+00:00",
+          "finished_at": "2026-12-04T11:52:53.191318+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-cpp17",
+      "profile": "dependent",
+      "language": "cpp17",
+      "iterations": 171428571,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1344,
+        "max": 1354,
+        "mean": 1350.3333333333333,
+        "sampleSd": 5.507570547286102
+      },
+      "serialMaxMs": 1354,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "1 171428571 123456789 0\n",
+      "output": "900765148\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "46a9c2066c305f00f722837af14a2b4c43f90b65ceec62bf79cb146092aa5bba",
+      "output_sha256": "18622a23e4b8869e80b4ab0e538919336e11591329ef17487fe1d58c487dfcdd",
+      "runs": [
+        {
+          "runtime_ms": 1353,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:26.969374+00:00",
+          "finished_at": "2026-12-04T11:34:28.603765+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1344,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:22.637716+00:00",
+          "finished_at": "2026-12-04T11:49:24.491670+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1354,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:53.295707+00:00",
+          "finished_at": "2026-12-04T11:52:54.919184+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-cpp17",
+      "profile": "sequential",
+      "language": "cpp17",
+      "iterations": 1000000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 845,
+        "max": 853,
+        "mean": 848,
+        "sampleSd": 4.358898943540674
+      },
+      "serialMaxMs": 853,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "2 1000000000 123456789 0\n",
+      "output": "495427335\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "cd273aba8e2955186564eba1cb738ca33f3c371c40ffc665a87c224fcc9528db",
+      "output_sha256": "17091af2707253d2c6353c6723a01d5891dfd9a475ec0b69284d8e4003c6e459",
+      "runs": [
+        {
+          "runtime_ms": 846,
+          "memory_kb": 16736,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:28.790230+00:00",
+          "finished_at": "2026-12-04T11:34:29.908011+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 845,
+          "memory_kb": 16796,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:24.659562+00:00",
+          "finished_at": "2026-12-04T11:49:25.781083+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 853,
+          "memory_kb": 16772,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:55.114119+00:00",
+          "finished_at": "2026-12-04T11:52:56.244791+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-cpp17",
+      "profile": "pointer",
+      "language": "cpp17",
+      "iterations": 16000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 852,
+        "max": 891,
+        "mean": 876.3333333333334,
+        "sampleSd": 21.221058723196006
+      },
+      "serialMaxMs": 891,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "3 16000000 123456789 0\n",
+      "output": "2478357\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "1cba782802a8089c6eea33b88d1d8044de36cc3daff61aac7fac369b0f3e53dc",
+      "output_sha256": "e74d1c8914e926230d9dbc45b56a5f273c5830d8a4f9da62f3bc62337e6346d2",
+      "runs": [
+        {
+          "runtime_ms": 891,
+          "memory_kb": 16632,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:30.108392+00:00",
+          "finished_at": "2026-12-04T11:34:31.453877+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 886,
+          "memory_kb": 16832,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:25.976057+00:00",
+          "finished_at": "2026-12-04T11:49:28.422095+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 852,
+          "memory_kb": 16732,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:56.432505+00:00",
+          "finished_at": "2026-12-04T11:52:57.587923+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-cpp17",
+      "profile": "search",
+      "language": "cpp17",
+      "iterations": 2560000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 825,
+        "max": 855,
+        "mean": 839.6666666666666,
+        "sampleSd": 15.01110699893027
+      },
+      "serialMaxMs": 855,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "4 2560000 123456789 0\n",
+      "output": "82374478\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "ec66a3a67765bdeb0fe54cb0701881a35496cdb844518e1e3d16a819a9b60681",
+      "output_sha256": "e61f8c1eeaa5ca404bb4d64b6fbfcee28dd8476b7b250c5098eadf0823f547d4",
+      "runs": [
+        {
+          "runtime_ms": 839,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:31.630793+00:00",
+          "finished_at": "2026-12-04T11:34:37.603437+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 825,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:28.600157+00:00",
+          "finished_at": "2026-12-04T11:49:29.863463+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 855,
+          "memory_kb": 4424,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:57.750814+00:00",
+          "finished_at": "2026-12-04T11:52:58.877326+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-cpp17",
+      "profile": "branches",
+      "language": "cpp17",
+      "iterations": 154838709,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1020,
+        "max": 1035,
+        "mean": 1029.6666666666667,
+        "sampleSd": 8.386497083606082
+      },
+      "serialMaxMs": 1035,
+      "source": "\n#define _POSIX_C_SOURCE 200809L\n#include <time.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nint main(void) {\n    int p; long long n, x, start=0;\n    if (scanf(\"%d %lld %lld %lld\", &p, &n, &x, &start)<3) return 2;\n    if(start>0){\n        struct timespec t;clock_gettime(CLOCK_REALTIME,&t);\n        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);\n        if(delay>0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&wait,&wait)!=0){}}\n        clock_gettime(CLOCK_REALTIME,&t);\n        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start>500){fprintf(stderr,\"BENCHMARK_BARRIER_MISSED\");return 9;}\n    }\n    long long out=0;\n    const int size=4194304, mask=size-1;\n    if(p==0) {\n        for(long long i=0;i<n;i++) out+=i%97;\n    } else if(p==1) {\n        for(long long i=0;i<n;i++) x=(x*1664525+1013904223)%1000000007;\n        out=x;\n    } else if(p==2 || p==3) {\n        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&mask);\n        if(p==2) {\n            for(long long i=0;i<n;i++) out+=a[i&mask];\n            out%=1000000007;\n        } else {\n            x&=mask;\n            for(long long i=0;i<n;i++) x=a[x];\n            out=x;\n        }\n        free(a);\n    } else if(p==4) {\n        const int m=1048576;\n        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));\n        if(!a) return 3;\n        for(int i=0;i<m;i++) a[i]=(uint32_t)(2*i+1);\n        for(long long i=0;i<n;i++){\n            x=(x*1664525+1013904223)&(2*m-1);\n            int lo=0, hi=m;\n            while(lo<hi){int mid=(lo+hi)/2; if(a[mid]<x)lo=mid+1;else hi=mid;}\n            out+=lo;\n        }\n        out%=1000000007; free(a);\n    } else if(p==5) {\n        for(long long i=0;i<n;i++) {\n            x=(x*1103515245+12345)&2147483647;\n            if(x&1024) out+=x%97; else out^=x&65535;\n            out&=2147483647;\n        }\n    } else return 4;\n    printf(\"%lld\\n\",out);\n    return 0;\n}\n",
+      "input": "5 154838709 123456789 0\n",
+      "output": "1552092965\n",
+      "source_sha256": "79c32bdd98393d5630ebb8a73e399e1a31ac29b4d201ed037a6d80c3b5702307",
+      "input_sha256": "cf22dddd37aacb8fdbc23dd9899f14e9d2b9cd72632631a576131e398749c6a8",
+      "output_sha256": "aad0b6eb0d3185d9e0baf91be90dc2d100691a66eb4b5050eb35e07aca9a7a10",
+      "runs": [
+        {
+          "runtime_ms": 1035,
+          "memory_kb": 328,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:37.669473+00:00",
+          "finished_at": "2026-12-04T11:34:39.084117+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1034,
+          "memory_kb": 340,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:30.221744+00:00",
+          "finished_at": "2026-12-04T11:49:33.369691+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1020,
+          "memory_kb": 468,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:52:59.065777+00:00",
+          "finished_at": "2026-12-04T11:53:02.379473+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-python311",
+      "profile": "simple",
+      "language": "python311",
+      "iterations": 4633204,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 872,
+        "max": 906,
+        "mean": 889.6666666666666,
+        "sampleSd": 17.039170558842745
+      },
+      "serialMaxMs": 906,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "0 4633204 123456789 0\n",
+      "output": "222393744\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "fccabdff2ab54ee2c82fcaa7c12dd4e93c9ba1b65571f14cddf6217b8402f95b",
+      "output_sha256": "747a8d0095e374f010f4afeecc23d49d76558e650cb1d000eb02412f01dd700f",
+      "runs": [
+        {
+          "runtime_ms": 906,
+          "memory_kb": 7140,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:39.288630+00:00",
+          "finished_at": "2026-12-04T11:34:40.556389+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 872,
+          "memory_kb": 7068,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:33.552896+00:00",
+          "finished_at": "2026-12-04T11:49:35.058402+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 891,
+          "memory_kb": 7092,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:02.696464+00:00",
+          "finished_at": "2026-12-04T11:53:04.032954+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-python311",
+      "profile": "dependent",
+      "language": "python311",
+      "iterations": 3438395,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 832,
+        "max": 858,
+        "mean": 847.6666666666666,
+        "sampleSd": 13.79613472438325
+      },
+      "serialMaxMs": 858,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "1 3438395 123456789 0\n",
+      "output": "18951183\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "6ff93718a307a694bb285532b77053953b7fb50d80f5e80139e021d66b2f6a0a",
+      "output_sha256": "6d19bc1a3baf6962644064da2ebc0a459e9a96575b73d05fc0601116801378cf",
+      "runs": [
+        {
+          "runtime_ms": 832,
+          "memory_kb": 7072,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:40.809675+00:00",
+          "finished_at": "2026-12-04T11:34:42.057541+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 858,
+          "memory_kb": 7096,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:35.173862+00:00",
+          "finished_at": "2026-12-04T11:49:36.863836+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 853,
+          "memory_kb": 7136,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:04.215535+00:00",
+          "finished_at": "2026-12-04T11:53:05.539945+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-python311",
+      "profile": "sequential",
+      "language": "python311",
+      "iterations": 1000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1298,
+        "max": 1375,
+        "mean": 1324.3333333333333,
+        "sampleSd": 43.89001405027496
+      },
+      "serialMaxMs": 1375,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "2 1000000 123456789 0\n",
+      "output": "151415753\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "c3561abe93a85780dd58748c7884d9cbccb2f9004a3342638f312b60ae87c179",
+      "output_sha256": "65f4c138fa81d6e24e720e008da97eb2dd871f0a1f7f5fb0045445ec5259ad0d",
+      "runs": [
+        {
+          "runtime_ms": 1375,
+          "memory_kb": 22976,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:42.128928+00:00",
+          "finished_at": "2026-12-04T11:34:44.385633+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1300,
+          "memory_kb": 22844,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:36.996472+00:00",
+          "finished_at": "2026-12-04T11:49:39.369155+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1298,
+          "memory_kb": 23004,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:05.835680+00:00",
+          "finished_at": "2026-12-04T11:53:07.764319+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-python311",
+      "profile": "pointer",
+      "language": "python311",
+      "iterations": 1000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1218,
+        "max": 1228,
+        "mean": 1222,
+        "sampleSd": 5.291502622129181
+      },
+      "serialMaxMs": 1228,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "3 1000000 123456789 0\n",
+      "output": "626005\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "164405b9000e547df0ca402b7df7ac22f7b648a946df699e222e7a31ec161106",
+      "output_sha256": "f5aa8e586cc23f8e9e7203bf6150c83985686e4caa2bbe01ffe1a3a90e90537a",
+      "runs": [
+        {
+          "runtime_ms": 1228,
+          "memory_kb": 22808,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:44.550847+00:00",
+          "finished_at": "2026-12-04T11:34:46.272373+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1220,
+          "memory_kb": 22988,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:39.522376+00:00",
+          "finished_at": "2026-12-04T11:49:41.111068+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1218,
+          "memory_kb": 22972,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:07.957692+00:00",
+          "finished_at": "2026-12-04T11:53:09.771006+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-python311",
+      "profile": "search",
+      "language": "python311",
+      "iterations": 69181,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 785,
+        "max": 810,
+        "mean": 795.3333333333334,
+        "sampleSd": 13.051181300301261
+      },
+      "serialMaxMs": 810,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "4 69181 123456789 0\n",
+      "output": "310416958\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "8d4c7a6dab2fb80467ff362ba17d2e8159a9f3e2a77cce011422fcc761ecb539",
+      "output_sha256": "6e3fa13e83ad4462d67cea92ffc7b5f7b18f03571a6323bb3e54c46aab2093e9",
+      "runs": [
+        {
+          "runtime_ms": 810,
+          "memory_kb": 10712,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:46.371846+00:00",
+          "finished_at": "2026-12-04T11:34:47.640014+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 785,
+          "memory_kb": 10564,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:41.345147+00:00",
+          "finished_at": "2026-12-04T11:49:42.485693+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 791,
+          "memory_kb": 10676,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:09.978484+00:00",
+          "finished_at": "2026-12-04T11:53:11.122760+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-python311",
+      "profile": "branches",
+      "language": "python311",
+      "iterations": 1000000,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 713,
+        "max": 757,
+        "mean": 736.6666666666666,
+        "sampleSd": 22.18858565419016
+      },
+      "serialMaxMs": 757,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "5 1000000 123456789 0\n",
+      "output": "23707073\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "787e211909dd50bbdf9502fe3e3b069d13a20e2151b3f9c71506200d941ba188",
+      "output_sha256": "f5d2082a12ec161278f387fd451289b7c098a6c55203c058be87ca7b1a0fcec2",
+      "runs": [
+        {
+          "runtime_ms": 740,
+          "memory_kb": 7120,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:47.892908+00:00",
+          "finished_at": "2026-12-04T11:34:49.083900+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 757,
+          "memory_kb": 7104,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:42.662479+00:00",
+          "finished_at": "2026-12-04T11:49:43.967292+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 713,
+          "memory_kb": 7064,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:11.297976+00:00",
+          "finished_at": "2026-12-04T11:53:12.560108+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-pypy3",
+      "profile": "simple",
+      "language": "pypy3",
+      "iterations": 307692297,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1407,
+        "max": 1428,
+        "mean": 1417.6666666666667,
+        "sampleSd": 10.503967504392486
+      },
+      "serialMaxMs": 1428,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "0 307692297 123456789 0\n",
+      "output": "14769229086\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "d6036b4dc0d6cff6122256498cded9c9660dbf72613b78ef9fdae28acf199eb0",
+      "output_sha256": "7b04891f1c9d484db0b74fd1da751794192c5a1ab5b28bc6b31b94e01368e4ae",
+      "runs": [
+        {
+          "runtime_ms": 1407,
+          "memory_kb": 19564,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:49.210469+00:00",
+          "finished_at": "2026-12-04T11:34:51.140913+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1428,
+          "memory_kb": 19936,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:44.281883+00:00",
+          "finished_at": "2026-12-04T11:49:46.203961+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1418,
+          "memory_kb": 19528,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:12.621502+00:00",
+          "finished_at": "2026-12-04T11:53:16.750508+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-pypy3",
+      "profile": "dependent",
+      "language": "pypy3",
+      "iterations": 72800807,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 926,
+        "max": 934,
+        "mean": 928.6666666666666,
+        "sampleSd": 4.618802153517006
+      },
+      "serialMaxMs": 934,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "1 72800807 123456789 0\n",
+      "output": "671856756\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "25256ac64037d78a2b2e2189b5603ae0dc79800916e0ff9b68c2bb5d23d7d6a5",
+      "output_sha256": "5402b5e87aa87479f66badf553e6861b3838d9552e7b6c72f448e42c2e410539",
+      "runs": [
+        {
+          "runtime_ms": 926,
+          "memory_kb": 19704,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:51.331486+00:00",
+          "finished_at": "2026-12-04T11:34:52.966213+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 934,
+          "memory_kb": 19684,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:46.304287+00:00",
+          "finished_at": "2026-12-04T11:49:47.869544+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 926,
+          "memory_kb": 19700,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:16.861479+00:00",
+          "finished_at": "2026-12-04T11:53:18.292066+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-pypy3",
+      "profile": "sequential",
+      "language": "pypy3",
+      "iterations": 189761040,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1008,
+        "max": 1014,
+        "mean": 1011.3333333333334,
+        "sampleSd": 3.0550504633038935
+      },
+      "serialMaxMs": 1014,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "2 189761040 123456789 0\n",
+      "output": "647121765\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "ae1892cf684679464cdfd61c852863a964ff96e0351dd7e764509e118081817c",
+      "output_sha256": "a9154ca29503f16d626847d6af05f613c25e12338275077bd36994bcafa5c860",
+      "runs": [
+        {
+          "runtime_ms": 1012,
+          "memory_kb": 51148,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:53.153953+00:00",
+          "finished_at": "2026-12-04T11:34:54.823465+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1008,
+          "memory_kb": 51012,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:48.128696+00:00",
+          "finished_at": "2026-12-04T11:49:49.704313+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1014,
+          "memory_kb": 51072,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:18.380580+00:00",
+          "finished_at": "2026-12-04T11:53:19.961384+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-pypy3",
+      "profile": "pointer",
+      "language": "pypy3",
+      "iterations": 9447267,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 725,
+        "max": 747,
+        "mean": 734,
+        "sampleSd": 11.532562594670797
+      },
+      "serialMaxMs": 747,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "3 9447267 123456789 0\n",
+      "output": "3893762\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "34b4de92987809eddf62847b024579985969989e4245fa8b9e4c67c428df9359",
+      "output_sha256": "08b56952e83206ba197f428ca6c62f0516b1bed9ef38c02cf84db08dc2dce3c7",
+      "runs": [
+        {
+          "runtime_ms": 725,
+          "memory_kb": 51492,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:54.974859+00:00",
+          "finished_at": "2026-12-04T11:34:56.343075+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 747,
+          "memory_kb": 51060,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:49.950260+00:00",
+          "finished_at": "2026-12-04T11:49:51.534791+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 730,
+          "memory_kb": 51140,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:20.200933+00:00",
+          "finished_at": "2026-12-04T11:53:21.506209+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-pypy3",
+      "profile": "search",
+      "language": "pypy3",
+      "iterations": 1691002,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 835,
+        "max": 856,
+        "mean": 844.6666666666666,
+        "sampleSd": 10.598742063723098
+      },
+      "serialMaxMs": 856,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "4 1691002 123456789 0\n",
+      "output": "444776925\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "548473f198d8765ff9aa8008de810234d930aaca1d5211c35303531e0bba71d7",
+      "output_sha256": "cc66c21dc4129c2e387dbd747b84d10dc9f248078c630847d3cbc3f3f1bab230",
+      "runs": [
+        {
+          "runtime_ms": 843,
+          "memory_kb": 27708,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:34:56.593663+00:00",
+          "finished_at": "2026-12-04T11:35:00.852231+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 835,
+          "memory_kb": 27580,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:51.768583+00:00",
+          "finished_at": "2026-12-04T11:49:53.136381+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 856,
+          "memory_kb": 27492,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:21.820171+00:00",
+          "finished_at": "2026-12-04T11:53:23.152313+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-pypy3",
+      "profile": "branches",
+      "language": "pypy3",
+      "iterations": 176616036,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1275,
+        "max": 1287,
+        "mean": 1281.6666666666667,
+        "sampleSd": 6.110100926607787
+      },
+      "serialMaxMs": 1287,
+      "source": "\nfrom array import array\nimport sys,time\np,n,x,*control=map(int,sys.stdin.buffer.readline().split())\nstart=control[0] if control else 0\nif start>0:\n    delay=start/1000-time.time()\n    if delay>0: time.sleep(delay)\n    if time.time()*1000-start>500:\n        print(\"BENCHMARK_BARRIER_MISSED\",file=sys.stderr)\n        sys.exit(9)\nout=0\nif p==0:\n    for i in range(n):\n        out+=i%97\nelif p==1:\n    for i in range(n):\n        x=(x*1664525+1013904223)%1000000007\n    out=x\nelif p in (2,3):\n    size=4194304\n    mask=size-1\n    a=array('I', ((i*1664525+1013904223)&mask for i in range(size)))\n    assert a.itemsize==4\n    if p==2:\n        for i in range(n):\n            out+=a[i&mask]\n        out%=1000000007\n    else:\n        x&=mask\n        for i in range(n):\n            x=a[x]\n        out=x\nelif p==4:\n    m=1048576\n    a=array('I',(2*i+1 for i in range(m)))\n    assert a.itemsize==4\n    for i in range(n):\n        x=(x*1664525+1013904223)&(2*m-1)\n        lo,hi=0,m\n        while lo<hi:\n            mid=(lo+hi)//2\n            if a[mid]<x: lo=mid+1\n            else: hi=mid\n        out+=lo\n    out%=1000000007\nelif p==5:\n    for i in range(n):\n        x=(x*1103515245+12345)&2147483647\n        if x&1024: out+=x%97\n        else: out^=x&65535\n        out&=2147483647\nelse:\n    raise ValueError(p)\nprint(out)\n",
+      "input": "5 176616036 123456789 0\n",
+      "output": "2074225398\n",
+      "source_sha256": "345af39912c1c7a5360a4e3a0f2f0ab7bfb0d5607ff1767290585088cd91a431",
+      "input_sha256": "b6d412495026b3c1009509be576c5672ad3f0a027a554faceb1aaa977380d184",
+      "output_sha256": "b09d75ad0b24dfb4ebd359a5417f4d436c07871931c4b8467c3840ad4930808e",
+      "runs": [
+        {
+          "runtime_ms": 1275,
+          "memory_kb": 19584,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:01.027327+00:00",
+          "finished_at": "2026-12-04T11:35:02.856518+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1287,
+          "memory_kb": 19636,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:53.385988+00:00",
+          "finished_at": "2026-12-04T11:49:56.890166+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1283,
+          "memory_kb": 19912,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:23.339856+00:00",
+          "finished_at": "2026-12-04T11:53:25.901530+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-java8",
+      "profile": "simple",
+      "language": "java8",
+      "iterations": 498345335,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1074,
+        "max": 1081,
+        "mean": 1077.6666666666667,
+        "sampleSd": 3.511884584284246
+      },
+      "serialMaxMs": 1081,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "0 498345335 123456789 0\n",
+      "output": "23920575255\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "67d6f786e869900a88daa0445c35b65c6ed48c5f8a7187ca9f609682b84cde43",
+      "output_sha256": "6ea322b73ef44d8feab1258b640011cc5d13073760328ca1cebb84f770f4ca8f",
+      "runs": [
+        {
+          "runtime_ms": 1081,
+          "memory_kb": 18048,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:03.147700+00:00",
+          "finished_at": "2026-12-04T11:35:05.920224+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1078,
+          "memory_kb": 18132,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:49:57.015999+00:00",
+          "finished_at": "2026-12-04T11:49:59.870002+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1074,
+          "memory_kb": 18088,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:25.963292+00:00",
+          "finished_at": "2026-12-04T11:53:28.848575+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-java8",
+      "profile": "dependent",
+      "language": "java8",
+      "iterations": 96096090,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 904,
+        "max": 926,
+        "mean": 913,
+        "sampleSd": 11.532562594670797
+      },
+      "serialMaxMs": 926,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "1 96096090 123456789 0\n",
+      "output": "181772551\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "c595d6eba6e01b3b8778cec4f192f79b8dfa8e14074806038606643ddf54c05f",
+      "output_sha256": "37d26c587fd639a1014c0ecb205a54ec89fbd1b1aea4547c27980cf489ed5bc9",
+      "runs": [
+        {
+          "runtime_ms": 904,
+          "memory_kb": 18132,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:06.073871+00:00",
+          "finished_at": "2026-12-04T11:35:08.795127+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 909,
+          "memory_kb": 18080,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:00.145622+00:00",
+          "finished_at": "2026-12-04T11:50:02.884938+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 926,
+          "memory_kb": 18052,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:29.088977+00:00",
+          "finished_at": "2026-12-04T11:53:31.854795+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-java8",
+      "profile": "sequential",
+      "language": "java8",
+      "iterations": 527717331,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 695,
+        "max": 707,
+        "mean": 701.6666666666666,
+        "sampleSd": 6.110100926607787
+      },
+      "serialMaxMs": 707,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "2 527717331 123456789 0\n",
+      "output": "201054579\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "1b2ddfdf78db56aa69ef574c8a928d320e389be5c760fd8aca3f75df8af129d1",
+      "output_sha256": "eb6f25b19b939a1407eb2fc890cdae0861a34a348b965c85be56e28efdaf36fd",
+      "runs": [
+        {
+          "runtime_ms": 703,
+          "memory_kb": 34704,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:08.900253+00:00",
+          "finished_at": "2026-12-04T11:35:11.328848+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 707,
+          "memory_kb": 34780,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:03.071174+00:00",
+          "finished_at": "2026-12-04T11:50:05.455590+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 695,
+          "memory_kb": 34624,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:32.016993+00:00",
+          "finished_at": "2026-12-04T11:53:34.341363+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-java8",
+      "profile": "pointer",
+      "language": "java8",
+      "iterations": 16354157,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 961,
+        "max": 1000,
+        "mean": 979,
+        "sampleSd": 19.672315572906
+      },
+      "serialMaxMs": 1000,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "3 16354157 123456789 0\n",
+      "output": "2687148\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "6fd06b3589d3108c44bc256d066a526a6eaed8ae5cf62310ad88c47e5d7a7d55",
+      "output_sha256": "200866b23dd682b36ca872e6dc635eaab5f2188e7d9d67341d4c31f994661e3a",
+      "runs": [
+        {
+          "runtime_ms": 1000,
+          "memory_kb": 34776,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:11.525618+00:00",
+          "finished_at": "2026-12-04T11:35:14.181996+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 976,
+          "memory_kb": 34780,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:05.597555+00:00",
+          "finished_at": "2026-12-04T11:50:08.250087+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 961,
+          "memory_kb": 34660,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:34.640927+00:00",
+          "finished_at": "2026-12-04T11:53:37.441513+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-java8",
+      "profile": "search",
+      "language": "java8",
+      "iterations": 3201775,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1056,
+        "max": 1087,
+        "mean": 1068.3333333333333,
+        "sampleSd": 16.441816606851365
+      },
+      "serialMaxMs": 1087,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "4 3201775 123456789 0\n",
+      "output": "861987996\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "50e723bc5f5af90c0254c140743b7e19c09ecee97dfc3ecfdb4ff1420630bb35",
+      "output_sha256": "73937390560cc87eddf89521150e4cfbf3bdfb125db86958e628b0e7f6934409",
+      "runs": [
+        {
+          "runtime_ms": 1087,
+          "memory_kb": 22308,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:14.453304+00:00",
+          "finished_at": "2026-12-04T11:35:17.375620+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1062,
+          "memory_kb": 22228,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:08.523512+00:00",
+          "finished_at": "2026-12-04T11:50:11.377980+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1056,
+          "memory_kb": 22300,
+          "node": "zoj-judge-agent-04",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:37.767692+00:00",
+          "finished_at": "2026-12-04T11:53:40.497131+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-java8",
+      "profile": "branches",
+      "language": "java8",
+      "iterations": 341555975,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1194,
+        "max": 1201,
+        "mean": 1198,
+        "sampleSd": 3.605551275463989
+      },
+      "serialMaxMs": 1201,
+      "source": "\nimport java.io.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args)throws Exception {\n    StringTokenizer t=new StringTokenizer(new BufferedReader(new InputStreamReader(System.in)).readLine());\n    int p=Integer.parseInt(t.nextToken());\n    long n=Long.parseLong(t.nextToken()),x=Long.parseLong(t.nextToken()),out=0;\n    long start=t.hasMoreTokens()?Long.parseLong(t.nextToken()):0;\n    if(start>0){long delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay);\n      if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");System.exit(9);}}\n    final int size=4194304,mask=size-1;\n    if(p==0){\n      for(long i=0;i<n;i++)out+=i%97;\n    }else if(p==1){\n      for(long i=0;i<n;i++)x=(x*1664525+1013904223)%1000000007;\n      out=x;\n    }else if(p==2||p==3){\n      int[] a=new int[size];\n      for(int i=0;i<size;i++)a[i]=(int)(((long)i*1664525+1013904223)&mask);\n      if(p==2){\n        for(long i=0;i<n;i++)out+=a[(int)(i&mask)];\n        out%=1000000007;\n      }else{\n        x&=mask;for(long i=0;i<n;i++)x=a[(int)x];out=x;\n      }\n    }else if(p==4){\n      int m=1048576;int[] a=new int[m];for(int i=0;i<m;i++)a[i]=2*i+1;\n      for(long i=0;i<n;i++){\n        x=(x*1664525+1013904223)&(2*m-1);\n        int lo=0,hi=m;\n        while(lo<hi){int mid=(lo+hi)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}\n        out+=lo;\n      }out%=1000000007;\n    }else if(p==5){\n      for(long i=0;i<n;i++){\n        x=(x*1103515245+12345)&2147483647L;\n        if((x&1024)!=0)out+=x%97;else out^=x&65535;\n        out&=2147483647L;\n      }\n    }else throw new IllegalArgumentException();\n    System.out.println(out);\n  }\n}\n",
+      "input": "5 341555975 123456789 0\n",
+      "output": "1752256201\n",
+      "source_sha256": "bc2b4dda2ca03434716d2620b1e457752dc9315952a42d07816837212722eb2a",
+      "input_sha256": "83c828d64b1f4bb18b27a55b905ca550003db86533e6293240ab0fe989dc1430",
+      "output_sha256": "f93834b098af9872a991d3e905c60699a8b58be6ab0714fdc0a0323107d1a9ca",
+      "runs": [
+        {
+          "runtime_ms": 1199,
+          "memory_kb": 18104,
+          "node": "zoj-judge-agent-09",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:17.582833+00:00",
+          "finished_at": "2026-12-04T11:35:20.460497+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1201,
+          "memory_kb": 18032,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:11.651393+00:00",
+          "finished_at": "2026-12-04T11:50:14.513321+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1194,
+          "memory_kb": 18068,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:40.693743+00:00",
+          "finished_at": "2026-12-04T11:53:43.698146+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-kotlin",
+      "profile": "simple",
+      "language": "kotlin",
+      "iterations": 389610375,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 896,
+        "max": 901,
+        "mean": 898.3333333333334,
+        "sampleSd": 2.516611478423583
+      },
+      "serialMaxMs": 901,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "0 389610375 123456789 0\n",
+      "output": "18701297259\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "10c381b4626d96463aaf63064946c2659c11efa6e09bb6a0621cfe6bef33dde7",
+      "output_sha256": "902524fb85834816b998022d9a924a5d1d938e4e3dc65035389c10f5fb15d068",
+      "runs": [
+        {
+          "runtime_ms": 896,
+          "memory_kb": 19568,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:20.708438+00:00",
+          "finished_at": "2026-12-04T11:35:35.327864+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 898,
+          "memory_kb": 19236,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:14.783344+00:00",
+          "finished_at": "2026-12-04T11:50:29.554495+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 901,
+          "memory_kb": 19492,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:43.819356+00:00",
+          "finished_at": "2026-12-04T11:53:58.413949+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "dependent-kotlin",
+      "profile": "dependent",
+      "language": "kotlin",
+      "iterations": 128182978,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1218,
+        "max": 1244,
+        "mean": 1231,
+        "sampleSd": 13.0
+      },
+      "serialMaxMs": 1244,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "1 128182978 123456789 0\n",
+      "output": "900755081\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "037bde21b0b25b89d18bd0ff87f82a883ab7fa02b90f74ef7153333165f648f2",
+      "output_sha256": "83fae877f854252c522b3361e82ad9ba3b52fd9cef9a1dede887841f6d527e7f",
+      "runs": [
+        {
+          "runtime_ms": 1218,
+          "memory_kb": 19216,
+          "node": "zoj-judge-agent-12",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:35.491704+00:00",
+          "finished_at": "2026-12-04T11:35:50.452257+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1231,
+          "memory_kb": 19388,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:29.666621+00:00",
+          "finished_at": "2026-12-04T11:50:44.609506+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1244,
+          "memory_kb": 19416,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:53:58.704050+00:00",
+          "finished_at": "2026-12-04T11:54:13.571222+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "sequential-kotlin",
+      "profile": "sequential",
+      "language": "kotlin",
+      "iterations": 709919986,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 944,
+        "max": 961,
+        "mean": 952,
+        "sampleSd": 8.54400374531753
+      },
+      "serialMaxMs": 961,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "2 709919986 123456789 0\n",
+      "output": "763042052\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "5889787d7f9cec693945db5b717028d7fb4b51efc137777ccd8e4ab237ca9227",
+      "output_sha256": "e9a52481fdeea947770981da2a5f2946ffe01709d11e1d990cb3c44f7c5fbe99",
+      "runs": [
+        {
+          "runtime_ms": 951,
+          "memory_kb": 36012,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:35:50.671448+00:00",
+          "finished_at": "2026-12-04T11:36:05.050356+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 944,
+          "memory_kb": 35916,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:44.852077+00:00",
+          "finished_at": "2026-12-04T11:50:59.575458+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 961,
+          "memory_kb": 36056,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:54:13.683725+00:00",
+          "finished_at": "2026-12-04T11:54:28.361525+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "pointer-kotlin",
+      "profile": "pointer",
+      "language": "kotlin",
+      "iterations": 16968924,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 949,
+        "max": 954,
+        "mean": 952.3333333333334,
+        "sampleSd": 2.8867513459481287
+      },
+      "serialMaxMs": 954,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "3 16968924 123456789 0\n",
+      "output": "3468593\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "6c37a9a27d5bc528a3d258c2065179ee8d0b7a10981251414cba33905c05bc8a",
+      "output_sha256": "6651dfa16f3622363ecf0d32878240a8bef9a44a36e769aeb77f82e46ab35da6",
+      "runs": [
+        {
+          "runtime_ms": 954,
+          "memory_kb": 35836,
+          "node": "zoj-judge-agent-02",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:36:05.147816+00:00",
+          "finished_at": "2026-12-04T11:36:19.954124+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 949,
+          "memory_kb": 35872,
+          "node": "zoj-judge-agent-11",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:50:59.634132+00:00",
+          "finished_at": "2026-12-04T11:51:14.272702+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 954,
+          "memory_kb": 35872,
+          "node": "zoj-judge-agent-07",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:54:28.567897+00:00",
+          "finished_at": "2026-12-04T11:54:43.566106+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "search-kotlin",
+      "profile": "search",
+      "language": "kotlin",
+      "iterations": 2569132,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 911,
+        "max": 959,
+        "mean": 932.6666666666666,
+        "sampleSd": 24.33789911502908
+      },
+      "serialMaxMs": 959,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "4 2569132 123456789 0\n",
+      "output": "846778926\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "eef1661bc686a8ab9d41f69c04f4b2e37d54d66ae4b4bfad0a18ac39b0b0cdbd",
+      "output_sha256": "dd49edfdd047e68e70363268df92278f3d45f96ee8bb4cdcd17121dca18825ae",
+      "runs": [
+        {
+          "runtime_ms": 928,
+          "memory_kb": 23320,
+          "node": "zoj-judge-agent-05",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:36:20.125408+00:00",
+          "finished_at": "2026-12-04T11:36:34.938111+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 911,
+          "memory_kb": 23328,
+          "node": "zoj-judge-agent-01",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:51:14.521753+00:00",
+          "finished_at": "2026-12-04T11:51:29.294844+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 959,
+          "memory_kb": 23588,
+          "node": "zoj-judge-agent-08",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:54:43.748559+00:00",
+          "finished_at": "2026-12-04T11:54:58.701060+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "id": "branches-kotlin",
+      "profile": "branches",
+      "language": "kotlin",
+      "iterations": 279349094,
+      "sampleCount": 3,
+      "runtimeMs": {
+        "min": 1027,
+        "max": 1040,
+        "mean": 1031.6666666666667,
+        "sampleSd": 7.234178138070235
+      },
+      "serialMaxMs": 1040,
+      "source": "\nimport java.util.StringTokenizer\nfun main() {\n    val t=StringTokenizer(readLine()!!)\n    val p=t.nextToken().toInt()\n    val n=t.nextToken().toLong()\n    var x=t.nextToken().toLong()\n    val start=if(t.hasMoreTokens())t.nextToken().toLong() else 0L\n    if(start>0){val delay=start-System.currentTimeMillis();if(delay>0)Thread.sleep(delay)\n        if(System.currentTimeMillis()-start>500){System.err.print(\"BENCHMARK_BARRIER_MISSED\");kotlin.system.exitProcess(9)}}\n    var out=0L\n    val size=4194304\n    val mask=size-1\n    when(p) {\n        0 -> { var i=0L;while(i<n){out+=i%97L;i++} }\n        1 -> { var i=0L;while(i<n){x=(x*1664525L+1013904223L)%1000000007L;i++};out=x }\n        2,3 -> {\n            val a=IntArray(size)\n            var j=0\n            while(j<size){a[j]=((j.toLong()*1664525L+1013904223L) and mask.toLong()).toInt();j++}\n            if(p==2){\n                var i=0L;while(i<n){out+=a[(i and mask.toLong()).toInt()].toLong();i++}\n                out%=1000000007L\n            }else{\n                x=x and mask.toLong()\n                var i=0L;while(i<n){x=a[x.toInt()].toLong();i++};out=x\n            }\n        }\n        4 -> {\n            val m=1048576\n            val a=IntArray(m){2*it+1}\n            var i=0L\n            while(i<n){\n                x=(x*1664525L+1013904223L) and (2*m-1).toLong()\n                var lo=0;var hi=m\n                while(lo<hi){val mid=(lo+hi)/2;if(a[mid].toLong()<x)lo=mid+1 else hi=mid}\n                out+=lo.toLong();i++\n            }\n            out%=1000000007L\n        }\n        5 -> {\n            var i=0L\n            while(i<n){\n                x=(x*1103515245L+12345L) and 2147483647L\n                if((x and 1024L)!=0L)out+=x%97L else out=out xor (x and 65535L)\n                out=out and 2147483647L;i++\n            }\n        }\n        else -> error(\"profile\")\n    }\n    println(out)\n}\n",
+      "input": "5 279349094 123456789 0\n",
+      "output": "251211246\n",
+      "source_sha256": "c7c8a0651934af45fab43d0a8b26ea4b66466a852fa79b2007f9a3d3f4d4feb3",
+      "input_sha256": "4635666fcaa74fd1c5be4ecd1e4fe440668c20d512a7b5bab52915df21bd9495",
+      "output_sha256": "2b6ab6baac85264ed709fdd8610b3efc48bb01547db2481e93ef13039aa69d0d",
+      "runs": [
+        {
+          "runtime_ms": 1040,
+          "memory_kb": 19360,
+          "node": "zoj-judge-agent-06",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:48:02.876590+00:00",
+          "finished_at": "2026-12-04T11:48:17.809057+00:00",
+          "other_jobs_observed": 0,
+          "round": 1,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1028,
+          "memory_kb": 19408,
+          "node": "zoj-judge-agent-10",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:51:29.405953+00:00",
+          "finished_at": "2026-12-04T11:51:44.323517+00:00",
+          "other_jobs_observed": 0,
+          "round": 2,
+          "condition": "serial",
+          "testcases": 1
+        },
+        {
+          "runtime_ms": 1027,
+          "memory_kb": 19324,
+          "node": "zoj-judge-agent-03",
+          "agent_version": "0.3.5",
+          "status": "accepted",
+          "submitted_at": "2026-12-04T11:54:58.936857+00:00",
+          "finished_at": "2026-12-04T11:55:14.082973+00:00",
+          "other_jobs_observed": 0,
+          "round": 3,
+          "condition": "serial",
+          "testcases": 1
+        }
+      ]
+    }
+  ]
+}

@@ -28,8 +28,8 @@ export default function JudgeBenchmarkExamples({
   return (
     <section className="og-measured-example" aria-label="채점 성능 측정 기록">
       <p className="og-muted">
-        현재 채점 환경에서 원본 코드와 입력을 각각 3회 단독 실행한 CPU
-        시간입니다.
+        2026-12-04 이전 실행 환경에서 원본 코드와 입력을 각각 3회 단독 실행한
+        CPU 시간입니다. 현재 언어·버전의 성능으로 환산하지 않습니다.
       </p>
       <label className="og-benchmark-select">
         확인할 코드

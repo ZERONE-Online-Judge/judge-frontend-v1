@@ -416,7 +416,7 @@ test('review tab lists all divisions, filters and links to a problem while keepi
 test('review uses the intersection of contest and problem languages and preserves drafts when restrictions change', async () => {
   contestAllowedLanguages = ['python311', 'pypy3', 'kotlin'];
   problemAllowedLanguages = {
-    a1: ['cpp17', 'python313', 'kotlin'],
+    a1: ['cpp17', 'python311', 'kotlin'],
     b1: ['java8'],
   };
   const scope = 'operator-review:reviewer@test:contest';

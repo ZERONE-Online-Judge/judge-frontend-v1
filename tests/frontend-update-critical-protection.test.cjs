@@ -95,6 +95,7 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
     if (mock[id]) return mock[id];
     if (id.endsWith('.css')) return {};
     if (id.endsWith('?raw'))

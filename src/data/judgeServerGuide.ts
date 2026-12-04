@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGES } from '../shared/judgeCatalog.ts';
 import { judgeMemoryBenchmark as memoryBenchmark } from './judgeMemoryBenchmark';
 import type { GuideCategory } from './operatorGuideContent';
 import { judgeBenchmark } from './judgeBenchmark';
@@ -14,7 +15,7 @@ const runRange = (id: string, field: 'runtime_ms' | 'memory_kb') => {
 };
 
 const agentSource =
-  'https://github.com/ZERONE-Online-Judge/judge-agent-v1/blob/78d0102d37cc787d26d7c79319334406e2829fe7/app/executor.py';
+  'https://github.com/ZERONE-Online-Judge/judge-agent-v1/blob/main/app/executor.py';
 const languageNames: Record<string, string> = {
   cpp17: 'C++17',
   python313: 'Python 3.13',
@@ -42,9 +43,9 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '대회 운영자가 관리하는 범위',
       steps: [
         '채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.',
-        `물리 서버에는 AMD EPYC7452 CPU2소켓과256GB DDR4-2933 ECC 메모리가 장착되어 있습니다. 채점 전용 CPU 클럭은 2.0GHz 고정 정책입니다. 채점 VM의 CPU 할당은 ${infrastructure.vm.vcpus_per_agent} vCPU, 메모리 할당은 8GiB입니다. DDR4-2933 ECC는 장착 모듈 규격이며 실제 동작 클럭을 뜻하는 표기는 아닙니다.`,
+        `물리 서버에는 AMD EPYC 7452 CPU 2소켓과 256GiB DDR4-2933 ECC 메모리가 장착되어 있습니다. 채점 전용 CPU 클럭은 2.0GHz 고정 정책입니다. 채점 VM의 CPU 할당은 ${infrastructure.vm.vcpus_per_agent} vCPU, 메모리 할당은 8GiB입니다. DDR4-2933 ECC는 장착 모듈 규격이며 실제 동작 클럭을 뜻하는 표기는 아닙니다.`,
         `12대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
-        'ZOJ 실행 정책 v1은 CPython과 PyPy를 Python 3.11.17로 맞추고, Java와 Kotlin에 같은 JDK 21과 JVM 자원 정책을 적용합니다. 각 테스트는 게스트 논리 CPU 하나에 배정하며, 전체 채점 VM이 같은 실행 환경을 사용하며 최신 CPU 벤치마크도 이 환경에서 측정했습니다.',
+        `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 성능 측정은 2026-12-04 이전 실행 환경의 기록으로 현재 언어 환경의 성능과 구분합니다.`,
         `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 이번 연산별 TLE 기준은 제출당 테스트 1개를 전체 큐에서 단독으로 실행한 자료입니다.`,
         '같은 코드도 서버 성능과 실행 환경에 따라 시간이 달라집니다. 출제자 PC의 측정값을 그대로 시간 제한으로 옮기기보다 아래 실측 예제를 참고하고, 본인의 문제는 ZOJ 검증 코드 채점으로 확인하세요.',
       ],
@@ -68,11 +69,7 @@ export const judgeServerGuide: GuideCategory = {
             'AMD EPYC7452 × 2소켓',
             '채점 VM이 공유하는 호스트',
           ],
-          [
-            '물리 서버 메모리',
-            '256GB · DDR4-2933 ECC ECC',
-            '장착 용량·모듈 규격',
-          ],
+          ['물리 서버 메모리', '256GiB · DDR4-2933 ECC', '장착 용량·모듈 규격'],
           [
             'VM별 자원',
             `${infrastructure.vm.vcpus_per_agent} vCPU · 8GiB`,
@@ -93,23 +90,15 @@ export const judgeServerGuide: GuideCategory = {
             '128MiB',
             '테스트케이스마다 표준출력과 표준오류에 각각 적용',
           ],
-          ['C/C++ 컴파일러', 'GCC 14.2.0', '전체 채점 에이전트 공통'],
+          ...ACTIVE_LANGUAGES.map((profile) => [
+            profile.label,
+            profile.version,
+            profile.compileCommand + ' / ' + profile.runCommand,
+          ]),
           [
-            'Python',
-            'CPython 3.11.17 / PyPy 8.0.1 (Python 3.11.17)',
-            '새 제출의 기본 환경',
-          ],
-          [
-            'JVM',
-            'Temurin 21.0.12.1 · Java / Kotlin 공통',
-            'SerialGC · 스택 8MiB · 힙 외 메모리 여유 확보',
-          ],
-          ['Kotlin 빌드', 'Kotlin 1.9.24', 'Java와 같은 Temurin 21 JVM 사용'],
-          ['C / C++ 빌드', 'C99 / C++17 · -O2', '현재 에이전트의 컴파일 옵션'],
-          [
-            'Java 빌드',
-            'javac --release 8',
-            'Java 8 호환 대상으로 빌드 · 실제 JVM 버전과는 별개',
+            'Java·Kotlin 실행 설정',
+            'SerialGC · UTF-8 · 스택 512MiB · CPU 1개',
+            'JVM 힙은 유효 메모리 제한에 맞춰 동적으로 계산',
           ],
           [
             '격리와 제한',
@@ -118,12 +107,12 @@ export const judgeServerGuide: GuideCategory = {
           ],
         ],
       },
-      note: `위 구성은 서비스 운영자가 제공한 ${infrastructure.as_of} 운영 기준입니다. 실제 가동 대수는 채점 현황에서 확인합니다. 아래 예제와 연산·메모리 표는 현재 장비에서 다시 단독 실행한 기록입니다.`,
+      note: `위 구성은 서비스 운영자가 제공한 ${infrastructure.as_of} 운영 기준입니다. 실제 가동 대수는 채점 현황에서 확인합니다. 아래 예제와 연산·메모리 표는 같은 장비의 2026-12-04 이전 언어 환경에서 단독 실행한 기록입니다. 현재 카탈로그의 성능으로 해석하지 않습니다.`,
       references: [
         { label: '현재 채점 현황', url: '/judge-status' },
         {
           label: '채점기 구현 · 언어별 실행 준비',
-          url: agentSource + '#L180',
+          url: agentSource,
         },
       ],
     },
@@ -160,7 +149,7 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '화면에 표시되는 상태의 의미',
       steps: [
         '문제의 제한과 활성 테스트 세트, checker와 공용 리소스를 준비합니다. 채점 번들이 있으면 파일을 묶어서 전달받고, 없으면 개별 자료를 읽는 경로를 사용합니다.',
-        'C/C++/Java/Kotlin 소스는 격리 환경에서 컴파일합니다. C/C++은 -O2 최적화를 사용하고 Java는 Java 8 호환 대상으로 빌드합니다. CPython과 PyPy는 문법 검사를 거친 소스 파일을 인터프리터로 실행합니다. 컴파일이 실패하면 테스트 실행으로 넘어가지 않습니다.',
+        '각 언어의 공통 카탈로그에 지정된 명령으로 격리 환경에서 컴파일하거나 문법을 검사합니다. C/C++ 표준과 Java 버전은 선택한 프로필을 따르며 Java 8 호환과 Java 17·21·25는 구분합니다. Python·PyPy는 문법 검사 뒤 해당 인터프리터로 실행합니다. JavaScript는 Node.js로 직접 실행하고, TypeScript는 컴파일한 JavaScript를 실행합니다. 컴파일이나 문법 검사가 실패하면 테스트 실행으로 넘어가지 않습니다.',
         '각 테스트 입력으로 프로그램을 새로 실행하고 해당 테스트의 유효 시간·메모리 제한을 적용합니다. 제출 프로그램에는 해당 테스트의 실행 파일이 보이며, 다른 테스트나 checker의 정답 파일을 함께 공개하지 않습니다.',
         '정상 종료했다면 checker로 출력을 검사합니다. checker가 없으면 줄바꿈 형식과 끝 공백을 정리한 기본 출력 비교를 사용합니다. 프로그램이 종료됐다는 이유만으로 정답 처리되지는 않습니다.',
         '테스트 실행 단위는 에이전트에 설정된 병렬 수입니다. 한 묶음에서 실패하면 그 묶음의 결과를 모은 뒤 테스트 번호 순으로 실패를 선택하고 다음 묶음은 실행하지 않습니다. 순차 실행은 첫 실패에서 멈춥니다.',
@@ -172,7 +161,7 @@ export const judgeServerGuide: GuideCategory = {
       references: [
         {
           label: '채점기 · 테스트 묶음 실행과 결과 집계',
-          url: agentSource + '#L260',
+          url: agentSource,
         },
       ],
     },
@@ -191,7 +180,7 @@ export const judgeServerGuide: GuideCategory = {
         'CPU 시간을 사용해도 캐시·메모리 대역폭·공유 자원 경합에 따른 실제 연산 지연은 남습니다. 아주 짧은 작업에는 밀리초 반올림과 실행 편차가 있으므로 최대 입력을 여러 번 실행하여 확인합니다.',
       ],
       effect:
-        '2.0GHz 고정 정책으로 다시 실행한 아래 연산별 자료는 현재 CPU 시간 기준입니다. 아래 실행 예제와 연산별 표는 모두 공식 Isolate CPU 시간으로 다시 측정했습니다. 문제의 시간 제한은 정답 풀이의 반복 실행 결과에 여유를 두어 정합니다.',
+        '아래 예제와 연산별 표는 2026-12-04의 2.0GHz 고정·이전 언어 환경에서 측정한 Isolate CPU 시간입니다. 현재 프로필의 성능을 나타내지는 않습니다. 문제의 시간 제한은 현재 환경에서 정답 풀이를 반복 검증한 결과에 여유를 두어 정합니다.',
       table: {
         headers: ['값', '포함하는 범위'],
         rows: [
@@ -215,7 +204,7 @@ export const judgeServerGuide: GuideCategory = {
         ],
       },
       references: [
-        { label: '현재 표시 시간 계산 코드', url: agentSource + '#L1046' },
+        { label: '현재 표시 시간 계산 코드', url: agentSource },
         {
           label: 'isolate 공식 매뉴얼 · CPU time과 wall time',
           url: 'https://github.com/ioi/isolate/blob/master/isolate.1.txt',
@@ -242,13 +231,13 @@ export const judgeServerGuide: GuideCategory = {
       references: [
         {
           label: '채점기 · isolate 메모리 값 읽기',
-          url: agentSource + '#L980',
+          url: agentSource,
         },
       ],
     },
     {
       id: 'judge-memory-reference',
-      title: '정수 100만·1000만 개의 언어별 메모리 실측',
+      title: '이전 실행 환경의 정수 배열 메모리 실측',
       summary:
         'C·C++·Python·Java에서 같은 수를 저장하고 합산한 결과입니다. 조건별 3회, 정상 실행 36회 모두 정답입니다.',
       stepsTitle: '측정 방법과 숫자 읽기',
@@ -282,7 +271,7 @@ export const judgeServerGuide: GuideCategory = {
       references: [
         {
           label: '4개 언어 소스·48회 측정 원본',
-          url: `https://zoj.kr${memoryBenchmark.snapshotPath}`,
+          url: memoryBenchmark.snapshotPath,
         },
       ],
     },
@@ -295,7 +284,7 @@ export const judgeServerGuide: GuideCategory = {
       steps: [
         '실패 테스트의 입력 크기와 유효 메모리 제한을 확인합니다. 테스트별 지정, 언어별 지정, 문제 기본값·언어 보정 순서입니다. 전체 VM 메모리나 예제용 512MiB와 혼동하지 않습니다.',
         '배열·DP·그래프·문자열·객체의 최대 개수와 동시에 살아 있는 복사본을 계산합니다. 필요한 행만 남기는 DP, 불필요한 복사 제거, 더 작은 자료형·저장 방식 등 문제에 맞는 수정 후보를 검토합니다.',
-        'Java·Kotlin은 전체 메모리M(MiB)에서 reserve=min((M+1)//2,max(64,(M+3)//4))를 남기고 힙을 max(1,M-reserve)로 지정합니다. 128·256·512MiB 제한의 힙 상한은 각각64·192·384MiB이며, 스레드 스택은 -Xss8m입니다.',
+        'Java·Kotlin은 전체 메모리M(MiB)에서 reserve=min((M+1)//2,max(64,(M+3)//4))를 남기고 힙을 max(1,M-reserve)로 지정합니다. 128·256·512MiB 제한의 힙 상한은 각각64·192·384MiB이며, 현재 실행 환경의 스레드 스택 상한은 BOJ 공개 설정과 같은 -Xss512m입니다. 이전 실측 자료의 실행 설정과는 구분합니다.',
         'Java의 int[20,000,000]은 데이터만 약 76.29MiB입니다. 전체 제한 128MiB·힙 64MiB에서 배열 할당 자체가 실패하여 3회 모두 MLE였고, 보고 메모리는 실제 측정표에 기록했습니다. 사용량이 제한보다 낮다는 이유로 오판정으로 보지 않습니다.',
         '최대 입력과 실패 입력에서 원본·수정 후보를 같은 제한으로 재채점합니다. 메모리를 줄인 대신 시간이 늘어날 수 있으므로 TLE도 함께 확인합니다. 스택 초과·할당 실패는 언어와 종료 경로에 따라 런타임 에러일 수 있어 상세 메시지도 읽습니다.',
       ],
@@ -316,7 +305,7 @@ export const judgeServerGuide: GuideCategory = {
       references: [
         {
           label: '실제 MLE 실행 기록',
-          url: `https://zoj.kr${memoryBenchmark.snapshotPath}`,
+          url: memoryBenchmark.snapshotPath,
         },
         {
           label: 'isolate 메모리 제한과 보고값',
@@ -330,9 +319,9 @@ export const judgeServerGuide: GuideCategory = {
     },
     {
       id: 'judge-hundred-million',
-      title: '6개 언어·6종 작업의 단독 실행 CPU 시간',
+      title: '이전 실행 환경의 6개 언어·6종 작업 CPU 시간',
       summary:
-        '단순 계산·의존 산술·연속 및 무작위 메모리 접근·이진 탐색·분기 연산을 각각 3회 측정했습니다. 표에는 평균과 관측 최댓값을 표시합니다.',
+        '2026-12-04 이전 실행 환경에서 단순 계산·의존 산술·연속 및 무작위 메모리 접근·이진 탐색·분기 연산을 각각 3회 측정했습니다. 표에는 평균과 관측 최댓값을 표시합니다.',
       stepsTitle: '실측 조건과 단위',
       effectTitle: '최악 입력의 시간 예산 계산',
       steps: [
@@ -356,7 +345,7 @@ export const judgeServerGuide: GuideCategory = {
       references: [
         {
           label: '6개 언어 소스·입력·기대 출력·108회 단독 실행 기록',
-          url: 'https://zoj.kr' + timeBenchmark.snapshotPath,
+          url: timeBenchmark.snapshotPath,
         },
         {
           label: '참가자용 연산별 시간 예산 계산기',
@@ -433,23 +422,22 @@ export const judgeServerGuide: GuideCategory = {
       steps: [
         '테스트에 개별 시간·메모리 제한을 지정했다면 해당 항목은 그 값이 우선합니다. 시간과 메모리는 각각 결정합니다.',
         '테스트별 지정이 없는 항목은 해당 제출 언어에 명시한 제한을 사용합니다. 언어별 명시값에는 기본 언어 보정을 다시 더하지 않습니다.',
-        '언어별 명시값도 없으면 C/C++은 문제 기본값을 사용합니다. CPython과 PyPy의 시간은 기본 × 3 + 2,000ms입니다. 메모리는 CPython 기본 × 2 + 32MB, PyPy 기본 × 2 + 128MB입니다. Java와 Kotlin은 기본 시간 × 2 + 1,000ms, 기본 메모리 × 2 + 16MB입니다.',
+        '언어별 명시값도 없으면 문제 기본값에 해당 언어의 공개 자동 보정식을 적용합니다. 언어·버전마다 보정이 다르므로 아래 표와 공통 채점 안내의 지원 언어 표를 확인하세요. 자동 보정을 끄면 문제 기본값을 그대로 사용합니다.',
         '검증 결과를 비교할 때에는 문제의 기본 제한만 보지 말고 해당 언어·테스트에 실제 적용되는 값을 확인하세요. 언어 보정은 CPU 모델별 속도 차이를 보정하는 기능이 아닙니다.',
       ],
       effect:
-        '아래는 기본 1,000ms·128MB이고 언어별·테스트별 명시값이 없는 경우입니다. 예를 들어 Python을 2,000ms·256MB로 명시하면 그 값이 적용되고 5,000ms·288MB를 추가로 적용하지 않습니다.',
+        '아래는 기본 1,000ms·128MiB이고 언어별·테스트별 명시값이 없는 경우입니다. 언어별 제한을 직접 지정하면 그 값에 자동 보정을 다시 적용하지 않습니다.',
       table: {
         headers: ['언어', '유효 시간 제한', '유효 메모리 제한'],
-        rows: [
-          ['C99 / C++17', '1,000ms', '128MB'],
-          ['Python 3.11', '5,000ms', '288MB'],
-          ['PyPy 3.11', '5,000ms', '384MB'],
-          ['Java 8 호환 / Kotlin', '3,000ms', '272MB'],
-        ],
+        rows: ACTIVE_LANGUAGES.map((profile) => [
+          profile.label,
+          `${(1000 * profile.timeMultiplier + profile.timeBonusMs).toLocaleString('ko-KR')}ms`,
+          `${128 * profile.memoryMultiplier + profile.memoryBonusMb}MiB`,
+        ]),
       },
       note: '언어별 실행 특성과 데이터 크기는 문제마다 다릅니다. 보정 공식만 믿고 확정하지 말고 허용할 언어의 정답·느린 풀이를 실제 검증하세요.',
       references: [
-        { label: '채점기 · 제한 적용과 언어 보정', url: agentSource + '#L692' },
+        { label: '채점기 · 제한 적용과 언어 보정', url: agentSource },
       ],
     },
     {

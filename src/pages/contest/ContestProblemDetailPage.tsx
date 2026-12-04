@@ -1,3 +1,4 @@
+import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionScoreDetails';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -47,6 +48,7 @@ import {
 } from '@/domains/submissionScoreboard/api';
 import {
   effectiveJudgeLanguages,
+  submissionSourceLanguage,
   isJudgeLanguage,
   loadLastJudgeLanguage,
   saveLastJudgeLanguage,
@@ -520,9 +522,21 @@ function ContestProblemDetailContent({
     contest.allowed_languages,
     problem?.allowed_languages,
   );
-  const activeLanguage = allowedLanguages.includes(preferredLanguage)
-    ? preferredLanguage
-    : (allowedLanguages[0] ?? preferredLanguage);
+  const viewedSourceLanguage = selectedSubmission
+    ? submissionSourceLanguage(
+        selectedSubmission.language,
+        draftLanguages[activeDraftKey],
+        allowedLanguages,
+        lastJudgeLanguage,
+      )
+    : undefined;
+  const activeLanguage =
+    viewedSourceLanguage?.language ??
+    (allowedLanguages.includes(preferredLanguage)
+      ? preferredLanguage
+      : (allowedLanguages[0] ?? preferredLanguage));
+  const requiresLanguageSelection =
+    viewedSourceLanguage?.requiresSelection ?? false;
   const activeSourceCode =
     draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
   const submitFeedback =
@@ -533,10 +547,12 @@ function ContestProblemDetailContent({
     ? '선택한 제출 코드를 불러오지 못했습니다.'
     : selectedSubmissionProblemMismatch
       ? '선택한 제출 코드의 문제와 현재 문제 페이지가 일치하지 않습니다.'
-      : submitFeedback.message ||
-        (isViewingSubmissionCode
-          ? '선택한 제출 코드입니다. 수정 후 다시 제출할 수 있습니다.'
-          : '');
+      : requiresLanguageSelection
+        ? '원본 언어는 현재 제출 언어로 사용할 수 없습니다. 코드는 보존되며, 현재 허용된 언어를 직접 선택한 뒤 새로 제출할 수 있습니다.'
+        : submitFeedback.message ||
+          (isViewingSubmissionCode
+            ? '선택한 제출 코드입니다. 수정 후 다시 제출할 수 있습니다.'
+            : '');
   const submitPanelMessageStatus: SubmitFeedbackStatus =
     selectedSubmissionQuery.isError
       ? 'error'
@@ -551,6 +567,8 @@ function ContestProblemDetailContent({
     canShowSubmit &&
     !problemViewDenied &&
     allowedLanguages.length > 0 &&
+    allowedLanguages.includes(activeLanguage) &&
+    !requiresLanguageSelection &&
     !selectedSubmissionQuery.isError &&
     !selectedSubmissionProblemMismatch;
   const submitPanelTitle = canMockJudge ? '모의채점' : '코드 제출';
@@ -928,6 +946,8 @@ function ContestProblemDetailContent({
                     submitMutation.isPending || mockSubmitMutation.isPending
                   }
                   language={activeLanguage}
+                  languageSelectionRequired={requiresLanguageSelection}
+                  editorLanguage={viewedSourceLanguage?.editorLanguage}
                   message={submitFeedback.message}
                   messageStatus={submitFeedback.status}
                   onLanguageChange={handleLanguageChange}
@@ -940,7 +960,25 @@ function ContestProblemDetailContent({
                   submitLabel={submitPanelButtonLabel}
                   submittingLabel={canMockJudge ? '채점 중' : '제출 중'}
                   title={submitPanelTitle}
-                  footer={<MockJudgeResult result={mockResult} />}
+                  footer={
+                    <>
+                      {selectedSubmission && (
+                        <p className="mb-3 text-xs text-slate-500">
+                          원본 제출 언어:{' '}
+                          {submissionLanguageLabel(selectedSubmission)}.
+                          {selectedSubmission.legacy_language && (
+                            <>
+                              {' '}
+                              이전 실행 환경의 제출 코드입니다. 다시 제출하면
+                              현재 실행 환경의 새 제출로 처리되며 이전 결과는
+                              변경되지 않습니다.
+                            </>
+                          )}
+                        </p>
+                      )}
+                      <MockJudgeResult result={mockResult} />
+                    </>
+                  }
                 />
               </section>
             ) : null}
@@ -976,6 +1014,8 @@ function ContestProblemDetailContent({
                     submitMutation.isPending || mockSubmitMutation.isPending
                   }
                   language={activeLanguage}
+                  languageSelectionRequired={requiresLanguageSelection}
+                  editorLanguage={viewedSourceLanguage?.editorLanguage}
                   layout="standalone"
                   message={submitPanelMessage}
                   messageStatus={submitPanelMessageStatus}
@@ -989,7 +1029,25 @@ function ContestProblemDetailContent({
                   submitLabel={submitPanelButtonLabel}
                   submittingLabel={canMockJudge ? '채점 중' : '제출 중'}
                   title={submitPanelTitle}
-                  footer={<MockJudgeResult result={mockResult} />}
+                  footer={
+                    <>
+                      {selectedSubmission && (
+                        <p className="mb-3 text-xs text-slate-500">
+                          원본 제출 언어:{' '}
+                          {submissionLanguageLabel(selectedSubmission)}.
+                          {selectedSubmission.legacy_language && (
+                            <>
+                              {' '}
+                              이전 실행 환경의 제출 코드입니다. 다시 제출하면
+                              현재 실행 환경의 새 제출로 처리되며 이전 결과는
+                              변경되지 않습니다.
+                            </>
+                          )}
+                        </p>
+                      )}
+                      <MockJudgeResult result={mockResult} />
+                    </>
+                  }
                 />
               </section>
             ) : null}

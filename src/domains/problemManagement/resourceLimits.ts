@@ -1,35 +1,32 @@
+import {
+  ACTIVE_LANGUAGES,
+  ACTIVE_LANGUAGE_IDS,
+} from '../../shared/judgeCatalog.ts';
 import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import type { Problem } from '@/domains/problemManagement/types';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 
-const LANGUAGE_ORDER: JudgeLanguage[] = [
-  'cpp17',
-  'python311',
-  'java8',
-  'c99',
-  'pypy3',
-  'kotlin',
-];
-
+const LANGUAGE_ORDER: JudgeLanguage[] = [...ACTIVE_LANGUAGE_IDS];
 export const LANGUAGE_TIME_ADJUSTMENTS: Partial<
   Record<JudgeLanguage, { multiplier: number; bonusMs: number }>
-> = {
-  java8: { multiplier: 2, bonusMs: 1000 },
-  python311: { multiplier: 3, bonusMs: 2000 },
-  python313: { multiplier: 3, bonusMs: 2000 },
-  pypy3: { multiplier: 3, bonusMs: 2000 },
-  kotlin: { multiplier: 2, bonusMs: 1000 },
-};
-
+> = Object.fromEntries(
+  ACTIVE_LANGUAGES.filter(
+    (profile) => profile.timeMultiplier !== 1 || profile.timeBonusMs !== 0,
+  ).map((profile) => [
+    profile.id,
+    { multiplier: profile.timeMultiplier, bonusMs: profile.timeBonusMs },
+  ]),
+);
 export const LANGUAGE_MEMORY_ADJUSTMENTS: Partial<
   Record<JudgeLanguage, { multiplier: number; bonusMb: number }>
-> = {
-  java8: { multiplier: 2, bonusMb: 16 },
-  python311: { multiplier: 2, bonusMb: 32 },
-  python313: { multiplier: 2, bonusMb: 32 },
-  pypy3: { multiplier: 2, bonusMb: 128 },
-  kotlin: { multiplier: 2, bonusMb: 16 },
-};
+> = Object.fromEntries(
+  ACTIVE_LANGUAGES.filter(
+    (profile) => profile.memoryMultiplier !== 1 || profile.memoryBonusMb !== 0,
+  ).map((profile) => [
+    profile.id,
+    { multiplier: profile.memoryMultiplier, bonusMb: profile.memoryBonusMb },
+  ]),
+);
 
 function formatTime(ms: number) {
   return ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`;

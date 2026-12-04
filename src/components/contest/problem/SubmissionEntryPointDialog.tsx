@@ -1,3 +1,4 @@
+import { languageProfile } from '../../../shared/judgeCatalog.ts';
 import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import type { SubmissionEntryPointCheck } from '@/domains/submissionScoreboard/submissionEntryPoint';
 
@@ -13,7 +14,10 @@ export default function SubmissionEntryPointDialog({
   onConfirm,
 }: Props) {
   if (!check.issues.length) return null;
-  const languageLabel = check.language === 'java8' ? 'Java' : 'Kotlin';
+  const languageLabel =
+    languageProfile(check.language)?.monacoLanguage === 'java'
+      ? 'Java'
+      : 'Kotlin';
   return (
     <ModalDialog
       title={`${languageLabel} 제출 전 확인`}

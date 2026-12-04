@@ -46,6 +46,12 @@ export type RejudgingDetail = Rejudging & {
   items: {
     submission_id: string;
     language: string;
+    language_catalog?: string | null;
+    language_catalog_digest?: string | null;
+    runtime_profile_id?: string | null;
+    legacy_language?: boolean;
+    rejudge_allowed?: boolean;
+    rejudge_unavailable_reason?: string | null;
     submitted_at: string;
     original_result: RejudgingResult;
     candidate_result: RejudgingResult;
@@ -77,6 +83,8 @@ export const rejudgingStatusLabel: Record<Rejudging['status'], string> = {
 export function canRejudgeSubmission(submission?: Submission) {
   return Boolean(
     submission &&
+    !submission.legacy_language &&
+    submission.rejudge_allowed !== false &&
     !submission.rejudging_progress &&
     [
       'accepted',

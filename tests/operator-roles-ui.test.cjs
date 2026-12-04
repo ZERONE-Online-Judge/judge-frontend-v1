@@ -186,6 +186,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
     if (!id.startsWith('@/') && !id.startsWith('.')) return native(id);
@@ -627,7 +629,7 @@ test('contest settings save an explicit language selection and reset to platform
   assert.equal(policy('default').checked, true);
   assert.equal(languages().length, 0);
   await click(policy('custom'));
-  assert.equal(languages().filter((item) => item.checked).length, 6);
+  assert.equal(languages().filter((item) => item.checked).length, 22);
   for (const item of languages().filter(
     (language) => !['cpp17', 'python311'].includes(language.value),
   )) {
@@ -658,14 +660,14 @@ test('contest language selection restores the persisted set and blocks an empty 
       `input[name="allowed_languages"][value="${value}"]`,
     );
   assert.equal(language('cpp17').checked, true);
-  assert.equal(language('python311').checked, true);
-  assert.equal(language('python313'), null);
+  assert.equal(language('python313').checked, true);
+  assert.equal(language('python311').checked, false);
 
   await click(language('cpp17'));
   await click(language('cpp17'));
   assert.equal(button('변경사항 저장').disabled, true);
   await click(language('cpp17'));
-  await click(language('python311'));
+  await click(language('python313'));
   assert.equal(button('변경사항 저장').disabled, true);
   assert.match(
     container.textContent,
@@ -675,7 +677,8 @@ test('contest language selection restores the persisted set and blocks an empty 
   await click(button('되돌리기'));
   await click(button('되돌리기', document.querySelector('dialog')));
   assert.equal(language('cpp17').checked, true);
-  assert.equal(language('python311').checked, true);
+  assert.equal(language('python313').checked, true);
+  assert.equal(language('python311').checked, false);
   assert.equal(button('변경사항 저장').disabled, true);
   assert.deepEqual(settingsChanges, []);
 });

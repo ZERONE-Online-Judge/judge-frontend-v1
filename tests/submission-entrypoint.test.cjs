@@ -9,6 +9,8 @@ const file = path.resolve(
   '../src/domains/submissionScoreboard/submissionEntryPoint.ts',
 );
 const loaded = new Module(file, module);
+loaded.filename = file;
+loaded.paths = Module._nodeModulePaths(path.dirname(file));
 loaded._compile(
   ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: {
@@ -29,7 +31,7 @@ test('only languages with the deployed JVM filename contract opt in', () => {
   assert.equal(inspect('java8', '').filename, 'Main.java');
   assert.match(inspect('java8', '').launchCommand, / Main$/);
   assert.equal(inspect('kotlin', '').filename, 'Main.kt');
-  assert.equal(inspect('kotlin', '').launchCommand, 'java -jar program.jar');
+  assert.equal(inspect('kotlin', '').launchCommand, require('../src/shared/judgeCatalog.ts').languageProfile('kotlin').runCommand);
 });
 
 test('ordinary Java signatures accepted by the real compiler remain accepted', () => {
@@ -207,4 +209,21 @@ test('Java filename guidance explains Main once without a duplicate missing-clas
   assert.match(result.issues[0].title, /Main.java/);
   assert.match(result.issues[0].description, /Solution.*Main/);
   assert.deepEqual(codes('java8', 'class Solution {}'), ['java-main-type']);
+});
+
+test('every active JVM version uses the same entrypoint guidance', () => {
+  const catalog = require('../src/shared/judgeCatalog.ts');
+  const jvm = catalog.ACTIVE_LANGUAGES.filter((profile) =>
+    ['java', 'kotlin'].includes(profile.monacoLanguage),
+  );
+  assert.equal(jvm.length, 6);
+  for (const profile of jvm) {
+    const java = profile.monacoLanguage === 'java';
+    const code = java
+      ? 'public class Main { public static void main(String[] args) {} }'
+      : 'fun main() { println(1) }';
+    const result = inspect(profile.id, code);
+    assert.equal(result.filename, java ? 'Main.java' : 'Main.kt');
+    assert.deepEqual(result.issues, []);
+  }
 });

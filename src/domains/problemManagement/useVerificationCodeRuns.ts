@@ -1,3 +1,7 @@
+import {
+  inferSourceLanguage,
+  languagesForFilename,
+} from '../../shared/judgeCatalog.ts';
 import { sourceFileText } from '@/shared/lib/largeText';
 import { useEffect, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
@@ -96,20 +100,8 @@ export function verificationKindFromAsset(
     : null;
 }
 
-function languageFromFilename(filename: string): JudgeLanguage | null {
-  const lower = filename.toLowerCase();
-  if (
-    lower.endsWith('.cpp') ||
-    lower.endsWith('.cc') ||
-    lower.endsWith('.cxx')
-  ) {
-    return 'cpp17';
-  }
-  if (lower.endsWith('.c')) return 'c99';
-  if (lower.endsWith('.py')) return 'python311';
-  if (lower.endsWith('.kt')) return 'kotlin';
-  if (lower.endsWith('.java')) return 'java8';
-  return null;
+export function languageFromFilename(filename: string): JudgeLanguage | null {
+  return inferSourceLanguage(filename) ?? null;
 }
 
 export function isVerificationRunning(result?: VerificationRunResult) {
@@ -128,10 +120,12 @@ export default function useVerificationCodeRuns({
   contestId,
   problemId,
   token,
+  allowedLanguages,
 }: {
   contestId: string;
   problemId: string;
   token: string;
+  allowedLanguages?: readonly JudgeLanguage[];
 }) {
   const queryClient = useQueryClient();
   const [runs, setRuns] = useState<Record<string, VerificationRunResult>>({});
@@ -200,17 +194,38 @@ export default function useVerificationCodeRuns({
           )
         : undefined;
       const previousLanguage = savedRun?.submission.language;
+      const inferredLanguage = languageFromFilename(run.filename);
+      const uploadLanguage =
+        file && allowedLanguages !== undefined
+          ? (languagesForFilename(run.filename).find(
+              (profile) =>
+                profile.id === inferredLanguage &&
+                allowedLanguages.includes(profile.id),
+            )?.id ??
+            languagesForFilename(run.filename).find((profile) =>
+              allowedLanguages.includes(profile.id),
+            )?.id)
+          : inferredLanguage;
       const language =
         run.asset?.source_language ??
         savedRun?.asset.source_language ??
-        languageFromFilename(run.filename) ??
-        (isJudgeLanguage(previousLanguage) || previousLanguage === 'python313'
-          ? previousLanguage
-          : null);
+        uploadLanguage ??
+        (isJudgeLanguage(previousLanguage) ? previousLanguage : null);
       if (!language) {
         updateRun(run.id, {
           error:
-            '코드의 실행 언어를 확인할 수 없습니다. .c, .cc, .cpp, .cxx, .py, .kt, .java 확장자가 있는 소스 파일을 등록해 주세요.',
+            '코드의 실행 언어를 확인할 수 없습니다. .c, .cpp, .py, .kt, .java, .js, .ts, .cs, .go, .rs 등 지원 언어의 소스 파일을 등록해 주세요.',
+          stage: 'done',
+        });
+        return;
+      }
+      if (
+        !isJudgeLanguage(language) ||
+        (allowedLanguages !== undefined && !allowedLanguages.includes(language))
+      ) {
+        updateRun(run.id, {
+          error:
+            '현재 대회와 문제에서 허용된 실행 언어를 직접 선택해 주세요. 이전 기록은 변경되지 않습니다.',
           stage: 'done',
         });
         return;

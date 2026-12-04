@@ -7,7 +7,7 @@ import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionS
 import BoundedText from '@/shared/ui/BoundedText';
 import { useState, type ReactNode } from 'react';
 import { parseVerificationDetails } from '@/domains/problemManagement/verificationDetails';
-import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import {
   isSubmissionPending,
   submissionProgressPercent,
@@ -52,7 +52,7 @@ export default function SubmissionDetailContent({
   const detail = parseVerificationDetails(submission.judge_message);
   const failedCase = submission.failed_testcase_order ?? detail.testcaseOrder;
   const pending = isSubmissionPending(submission.status);
-  const language = judgeLanguageLabel(submission.language);
+  const language = submissionLanguageLabel(submission);
   const hasDiagnostics = Boolean(
     submission.compile_message?.trim() || submission.judge_message?.trim(),
   );

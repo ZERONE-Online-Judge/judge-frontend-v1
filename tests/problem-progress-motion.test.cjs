@@ -22,6 +22,8 @@ function source(relative) {
   compiled.paths = Module._nodeModulePaths(path.dirname(filename));
   const nativeRequire = compiled.require.bind(compiled);
   compiled.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id === '@tanstack/react-query')
       return { useQuery: () => ({ data: undefined }) };

@@ -33,6 +33,7 @@ function source(relative) {
   mod.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = mod.require.bind(mod);
   mod.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id === '@/domains/problemManagement/archive')
       return {

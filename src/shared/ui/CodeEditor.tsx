@@ -4,7 +4,7 @@ import { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import { sharedUiText } from '@/data/uiText';
 import { editorLanguageForJudgeLanguage } from '@/domains/problemManagement/document';
 
-const MonacoEditor = lazy(() => import('@monaco-editor/react'));
+const MonacoEditor = lazy(() => import('./LocalMonacoEditor'));
 
 type CodeEditorProps = {
   value: string;

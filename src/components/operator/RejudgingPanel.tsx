@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGE_IDS } from '../../shared/judgeCatalog.ts';
 import { MotionNumber, ResultTransition } from '@/shared/ui/ProgressMotion';
 import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionScoreDetails';
 import Select from '@/shared/ui/Select';
@@ -16,7 +17,10 @@ import type {
   RejudgingResult,
   RejudgingTarget,
 } from '@/domains/submissionScoreboard/rejudging';
-import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import {
+  judgeLanguageLabel,
+  submissionLanguageLabel,
+} from '@/domains/submissionScoreboard/languageLabel';
 import { formatApiError, isApiClientError } from '@/shared/api/errors';
 import { isSubmissionPending } from '@/domains/submissionScoreboard/status';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
@@ -252,8 +256,9 @@ function RequestModal({
           <>
             <p className="text-slate-600">
               선택한 문제{target.team_id ? '와 팀' : '의 모든 팀'}에서 채점이
-              완료된 참가자 제출을 대상으로 합니다. 진행 중인 제출, 운영자
-              검증·미리보기와 이후 들어오는 제출은 포함하지 않습니다.
+              완료된 현재 실행 환경의 참가자 제출을 대상으로 합니다. 이전 실행
+              환경의 제출, 진행 중인 제출, 운영자 검증·미리보기와 이후 들어오는
+              제출은 포함하지 않습니다.
             </p>
             <label className="grid gap-2 font-semibold text-slate-700">
               언어
@@ -263,15 +268,7 @@ function RequestModal({
                 onChange={(event) => setLanguage(event.target.value)}
               >
                 <option value="">모든 언어</option>
-                {[
-                  'c99',
-                  'cpp17',
-                  'python311',
-                  'python313',
-                  'java8',
-                  'pypy3',
-                  'kotlin',
-                ].map((value) => (
+                {ACTIVE_LANGUAGE_IDS.map((value) => (
                   <option key={value} value={value}>
                     {judgeLanguageLabel(value)}
                   </option>
@@ -460,7 +457,7 @@ function ComparisonModal({
                     <span className="font-mono">
                       {item.submission_id.slice(0, 8)}
                     </span>
-                    <span>{judgeLanguageLabel(item.language)}</span>
+                    <span>{submissionLanguageLabel(item)}</span>
                     {item.changed ? (
                       <strong className="text-amber-700">판정·점수 변경</strong>
                     ) : null}
@@ -505,7 +502,7 @@ function ComparisonModal({
                           {item.submission_id.slice(0, 8)}
                         </span>
                         <p className="mt-1 text-xs text-slate-500">
-                          {judgeLanguageLabel(item.language)}
+                          {submissionLanguageLabel(item)}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
                           {formatDateTime(item.submitted_at)}

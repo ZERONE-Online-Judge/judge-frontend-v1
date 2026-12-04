@@ -1,3 +1,4 @@
+import { languageProfile } from '../../shared/judgeCatalog.ts';
 import {
   PACKAGE_FILE_ROLES,
   PROBLEM_META_PREFIX,
@@ -141,15 +142,11 @@ export function newTestcaseDraft(displayOrder: number): TestcaseDraft {
 }
 
 export function editorLanguageForJudgeLanguage(language: string) {
-  if (language === 'c99') return 'c';
-  if (language === 'cpp17') return 'cpp';
-  if (language === 'kotlin') return 'kotlin';
-  if (
-    language === 'python311' ||
-    language === 'python313' ||
-    language === 'pypy3'
-  )
-    return 'python';
-  if (language === 'java8') return 'java';
-  return 'plaintext';
+  return (
+    languageProfile(language)?.monacoLanguage ??
+    ({ c17: 'c', java17: 'java', python3: 'python' } as Record<string, string>)[
+      language
+    ] ??
+    'plaintext'
+  );
 }

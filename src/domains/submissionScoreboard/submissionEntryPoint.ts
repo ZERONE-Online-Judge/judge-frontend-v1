@@ -1,7 +1,8 @@
+import { languageProfile } from '../../shared/judgeCatalog.ts';
 import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 
 export type SubmissionEntryPointCheck = {
-  language: 'java8' | 'kotlin';
+  language: JudgeLanguage;
   filename: string;
   launchCommand: string;
   issues: { code: string; title: string; description: string }[];
@@ -319,14 +320,13 @@ export function inspectSubmissionEntryPoint(
   language: JudgeLanguage,
   sourceCode: string,
 ): SubmissionEntryPointCheck | null {
-  if (language !== 'java8' && language !== 'kotlin') return null;
-  const java = language === 'java8';
+  const family = languageProfile(language)?.monacoLanguage;
+  if (family !== 'java' && family !== 'kotlin') return null;
+  const java = family === 'java';
   return {
     language,
     filename: java ? 'Main.java' : 'Main.kt',
-    launchCommand: java
-      ? 'java -cp <채점 작업 폴더> Main'
-      : 'java -jar program.jar',
+    launchCommand: languageProfile(language)!.runCommand,
     issues: java
       ? javaIssues(tokenize(sourceCode, false))
       : kotlinIssues(tokenize(sourceCode, true)),

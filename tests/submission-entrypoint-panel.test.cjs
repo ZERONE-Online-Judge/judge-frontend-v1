@@ -31,6 +31,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id.endsWith('?raw')) {
       const relativeAsset = id.replace(/^@\//, '').replace(/\?raw$/, '');
@@ -383,7 +385,7 @@ test('blank code, pending state, denied permission and disallowed languages cann
   }
 });
 
-test('contest and problem language settings combine without changing legacy defaults', () => {
+test('contest and problem language settings combine without aliasing independent Python runtimes', () => {
   const { effectiveJudgeLanguages, judgeLanguages } = source(
     'domains/submissionScoreboard/languagePreference.ts',
   );
@@ -392,7 +394,7 @@ test('contest and problem language settings combine without changing legacy defa
   assert.deepEqual(effectiveJudgeLanguages(['c99'], undefined), ['c99']);
   assert.deepEqual(
     effectiveJudgeLanguages(['cpp17', 'python311'], ['python313', 'java8']),
-    ['python311'],
+    [],
   );
   assert.deepEqual(effectiveJudgeLanguages(['cpp17'], ['java8']), []);
   assert.deepEqual(effectiveJudgeLanguages([], ['cpp17']), []);
@@ -461,4 +463,37 @@ test('valid JVM direct submissions prevent same-batch duplicates but allow an im
     2,
     'A completed failure must not impose an artificial retry delay',
   );
+});
+
+test('a legacy source waits for an explicit allowed language without rewriting the code', async () => {
+  const original = 'print("original code")';
+  await render({
+    language: 'cpp17',
+    allowedLanguages: ['cpp17'],
+    sourceCode: original,
+    languageSelectionRequired: true,
+    editorLanguage: 'python3',
+  });
+  const select = host.querySelector('select');
+  assert.equal(select.value, '');
+  assert.equal(button('제출하기').disabled, true);
+  assert.equal(host.querySelector('textarea').value, original);
+  assert.equal(host.querySelector('textarea').disabled, true);
+  await click('제출하기');
+  assert.deepEqual(submissions, []);
+  await act(() => {
+    select.value = 'cpp17';
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  });
+  assert.deepEqual(languageChanges, ['cpp17']);
+  languageChanges.length = 0;
+  await render({
+    language: 'cpp17',
+    allowedLanguages: ['cpp17'],
+    sourceCode: original,
+    languageSelectionRequired: false,
+    editorLanguage: 'cpp17',
+  });
+  assert.equal(button('제출하기').disabled, false);
+  assert.equal(host.querySelector('textarea').value, original);
 });

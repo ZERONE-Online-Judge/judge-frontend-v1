@@ -2,7 +2,10 @@ import {
   inferSourceLanguage,
   languagesForFilename,
 } from '../../shared/judgeCatalog.ts';
-import { sourceFileText } from '@/shared/lib/largeText';
+import {
+  readSubmissionFile,
+  SourceValidationError,
+} from '@/domains/submissionScoreboard/sourceLimits';
 import { useEffect, useRef, useState } from 'react';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 import type { VerificationExecution } from './verificationExecution';
@@ -230,6 +233,11 @@ export default function useVerificationCodeRuns({
         });
         return;
       }
+      const sourceCode = file
+        ? await readSubmissionFile(file)
+        : await getStorageObjectText(run.asset!.storage_key, token);
+      if (!isActive()) return;
+
       let verificationAsset = run.asset;
       if (file) {
         const asset = await uploadProblemAsset(
@@ -257,11 +265,6 @@ export default function useVerificationCodeRuns({
           ],
         );
       }
-
-      const sourceCode = file
-        ? await sourceFileText(file)
-        : await getStorageObjectText(run.asset!.storage_key, token);
-      if (!isActive()) return;
 
       updateRun(run.id, { stage: 'submitting' });
       let submission = await createOperatorTestSubmission(
@@ -328,7 +331,10 @@ export default function useVerificationCodeRuns({
       }
     } catch (error) {
       updateRun(run.id, {
-        error: formatUserApiError(error, '검증 코드 처리에 실패했습니다.'),
+        error:
+          error instanceof SourceValidationError
+            ? error.message
+            : formatUserApiError(error, '검증 코드 처리에 실패했습니다.'),
         stage: 'done',
         statusDelayed: false,
       });

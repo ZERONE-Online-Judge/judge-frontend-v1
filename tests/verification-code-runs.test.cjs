@@ -1629,3 +1629,25 @@ test('verification hooks reject a disabled saved source before reading or submit
   assert.equal(submissions.length, 0);
   assert.match(row('old.cpp').textContent, /허용된 실행 언어를 직접 선택/);
 });
+
+test('server verification uploads a full1MiB UTF-8 source, separately from browser limits', async () => {
+  const source = '가'.repeat(349525) + 'x';
+  await select('정답 코드', [file('limit.cpp', source)]);
+  assert.equal(uploads.length, 1);
+  await resolve(uploads[0].gate, asset('limit', 'limit.cpp'));
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].body.source_code, source);
+});
+
+test('oversized and malformed UTF-8 verification files fail before uploading an asset', async () => {
+  await select('정답 코드', [file('too-large.cpp', '가'.repeat(349526))]);
+  assert.equal(uploads.length, 0);
+  assert.equal(submissions.length, 0);
+  assert.match(row('too-large.cpp').textContent, /UTF-8.*1 MiB/);
+  await select('정답 코드', [
+    new global.File([new Uint8Array([0xff])], 'invalid.cpp'),
+  ]);
+  assert.equal(uploads.length, 0);
+  assert.equal(submissions.length, 0);
+  assert.match(row('invalid.cpp').textContent, /UTF-8/);
+});

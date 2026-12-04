@@ -1,8 +1,9 @@
-import { textPreview } from '@/shared/lib/largeText';
-import BoundedText from './BoundedText';
 import { Suspense, lazy, useMemo, useRef, useState } from 'react';
-import { sharedUiText } from '@/data/uiText';
 import { editorLanguageForJudgeLanguage } from '@/domains/problemManagement/document';
+import {
+  checkSubmissionSource,
+  SOURCE_LIMIT_MESSAGE,
+} from '@/domains/submissionScoreboard/sourceLimits';
 
 const MonacoEditor = lazy(() => import('./LocalMonacoEditor'));
 
@@ -21,36 +22,31 @@ export default function CodeEditor({
   disabled = false,
   height = 320,
 }: CodeEditorProps) {
-  const preview = useMemo(() => textPreview(value), [value]);
+  const oversized = useMemo(
+    () => Boolean(checkSubmissionSource(value)),
+    [value],
+  );
   const [rejected, setRejected] = useState(false);
   const restoring = useRef(false);
   const editorRef = useRef<{ setValue: (value: string) => void } | null>(null);
   const editorHeight = typeof height === 'number' ? `${height}px` : height;
 
   return (
-    <div
-      className="overflow-hidden rounded-md border border-slate-800 bg-slate-950 shadow-inner"
-      onPasteCapture={(event) => {
-        const incoming = event.clipboardData.getData('text/plain');
-        if (
-          textPreview(incoming).truncated ||
-          incoming.length + value.length > 524288
-        ) {
-          event.preventDefault();
-          setRejected(true);
-        }
-      }}
-    >
-      {(preview.truncated || rejected) && (
+    <div className="overflow-hidden rounded-md border border-slate-800 bg-slate-950 shadow-inner">
+      {(oversized || rejected) && (
         <p role="status" className="p-3 text-xs text-amber-200">
-          편집기 표시 한도를 넘었습니다. 큰 소스는 파일로 관리하거나 크기를 줄여
-          주세요. 원본 내용은 변경하지 않았습니다.
+          {SOURCE_LIMIT_MESSAGE} 원본 내용은 변경하지 않았습니다.
         </p>
       )}
-      {preview.truncated ? (
-        <BoundedText className="max-h-96 overflow-auto p-4 font-mono text-xs whitespace-pre text-slate-100">
-          {preview.text}
-        </BoundedText>
+      {oversized ? (
+        <textarea
+          aria-label="제출 소스 코드"
+          className="w-full resize-y p-4 font-mono text-xs text-slate-100"
+          disabled={disabled}
+          style={{ height: editorHeight }}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
       ) : (
         <Suspense
           fallback={
@@ -58,7 +54,7 @@ export default function CodeEditor({
               className="flex items-center justify-center text-sm font-semibold text-slate-400"
               style={{ height: editorHeight }}
             >
-              {sharedUiText.codeEditorLoading}
+              코드 에디터를 불러오는 중입니다.
             </div>
           }
         >
@@ -71,9 +67,11 @@ export default function CodeEditor({
             onChange={(nextValue) => {
               if (restoring.current) return;
               const next = nextValue ?? '';
-              if (textPreview(next).truncated) {
+              if (checkSubmissionSource(next)) {
                 setRejected(true);
+                restoring.current = true;
                 editorRef.current?.setValue(value);
+                restoring.current = false;
                 return;
               }
               setRejected(false);

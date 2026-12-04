@@ -1,4 +1,5 @@
-// Current configuration snapshot; verification sources are recorded below.
+// Historical 2026-10-16 snapshot, retired 2026-12-04.
+// Current public reference: https://sso.zoj.kr/static/zoj-shared/v12/judge-reference.json
 export const judgeInfrastructure = {
   version: 'zoj-judge-environment-2026-10-16-v2',
   as_of: '2026-10-16',

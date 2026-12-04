@@ -1,4 +1,7 @@
 {
+  "historical": true,
+  "retiredAt": "2026-12-04",
+  "supersededBy": "https://sso.zoj.kr/static/zoj-shared/v12/judge-reference.json",
   "measuredAt": "2026-09-25T23:54:32+09:00",
   "method": "운영 채점 큐 → 자동 배정 → 실제 채점기 실행. 예제별 1개 테스트, 3회. 한 번에 1개 제출만 요청하고 다른 대기·실행 작업이 없는지 매번 확인. 노드 지정 없음. 전체 노드의 동일 부하 비교 실험은 아님.",
   "timeLimitMs": 3000,

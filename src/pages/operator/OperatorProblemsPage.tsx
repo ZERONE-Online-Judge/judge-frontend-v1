@@ -168,7 +168,11 @@ type ProblemForm = {
 };
 
 const TEST_SUBMISSION_MAX_WAIT_ATTEMPTS = 60;
-const LIMIT_BOUNDARIES = {
+const BASE_LIMIT_BOUNDARIES = {
+  memoryMb: { max: 1024, min: 4 },
+  timeMs: { max: 15000, min: 100 },
+} as const;
+const LANGUAGE_LIMIT_BOUNDARIES = {
   memoryMb: { max: 1024, min: 16 },
   timeMs: { max: 10000, min: 100 },
 } as const;
@@ -463,13 +467,13 @@ function normalizeProblemLimitForm(form: ProblemForm) {
     form.timeLimitMs,
     '시간 제한',
     'ms',
-    LIMIT_BOUNDARIES.timeMs,
+    BASE_LIMIT_BOUNDARIES.timeMs,
   );
   const memory = normalizeLimitValue(
     form.memoryLimitMb,
     '메모리 제한',
     'MB',
-    LIMIT_BOUNDARIES.memoryMb,
+    BASE_LIMIT_BOUNDARIES.memoryMb,
   );
   const normalizedLanguageLimits = { ...form.languageResourceLimits };
   const languageMessages: string[] = [];
@@ -481,13 +485,13 @@ function normalizeProblemLimitForm(form: ProblemForm) {
       limit.timeLimitMs,
       `${label} 시간 제한`,
       'ms',
-      LIMIT_BOUNDARIES.timeMs,
+      LANGUAGE_LIMIT_BOUNDARIES.timeMs,
     );
     const languageMemory = normalizeOptionalLimitValue(
       limit.memoryLimitMb,
       `${label} 메모리 제한`,
       'MB',
-      LIMIT_BOUNDARIES.memoryMb,
+      LANGUAGE_LIMIT_BOUNDARIES.memoryMb,
     );
     languageMessages.push(languageTime.message, languageMemory.message);
     normalizedLanguageLimits[language] = {
@@ -523,12 +527,12 @@ function automaticLanguageLimitText(
   const baseTimeMs = limitValueOrFallback(
     form.timeLimitMs,
     1000,
-    LIMIT_BOUNDARIES.timeMs,
+    BASE_LIMIT_BOUNDARIES.timeMs,
   );
   const baseMemoryMb = limitValueOrFallback(
     form.memoryLimitMb,
     256,
-    LIMIT_BOUNDARIES.memoryMb,
+    BASE_LIMIT_BOUNDARIES.memoryMb,
   );
   const adjustedTimeMs =
     baseTimeMs * adjustment.timeMultiplier + adjustment.timeBonusMs;
@@ -571,7 +575,7 @@ function previewProblemFromForm(
     memory_limit_mb: limitValueOrFallback(
       form.memoryLimitMb,
       selectedProblem?.memory_limit_mb ?? 256,
-      LIMIT_BOUNDARIES.memoryMb,
+      BASE_LIMIT_BOUNDARIES.memoryMb,
     ),
     problem_code:
       form.problemCode.trim() || selectedProblem?.problem_code || 'Preview',
@@ -583,7 +587,7 @@ function previewProblemFromForm(
     time_limit_ms: limitValueOrFallback(
       form.timeLimitMs,
       selectedProblem?.time_limit_ms ?? 1000,
-      LIMIT_BOUNDARIES.timeMs,
+      BASE_LIMIT_BOUNDARIES.timeMs,
     ),
     title: form.title.trim() || selectedProblem?.title || '문제 미리보기',
   };
@@ -2087,7 +2091,7 @@ function OperatorProblemsContent({
                                 timeLimitMs: value,
                               }));
                             }}
-                            helperText={`설정 가능 범위: ${LIMIT_BOUNDARIES.timeMs.min.toLocaleString('ko-KR')}~${LIMIT_BOUNDARIES.timeMs.max.toLocaleString('ko-KR')}ms`}
+                            helperText={`설정 가능 범위: ${BASE_LIMIT_BOUNDARIES.timeMs.min.toLocaleString('ko-KR')}~${BASE_LIMIT_BOUNDARIES.timeMs.max.toLocaleString('ko-KR')}ms`}
                             inputMode="numeric"
                             value={form.timeLimitMs}
                           />
@@ -2101,7 +2105,7 @@ function OperatorProblemsContent({
                                 memoryLimitMb: value,
                               }));
                             }}
-                            helperText={`설정 가능 범위: ${LIMIT_BOUNDARIES.memoryMb.min.toLocaleString('ko-KR')}~${LIMIT_BOUNDARIES.memoryMb.max.toLocaleString('ko-KR')}MB`}
+                            helperText={`설정 가능 범위: ${BASE_LIMIT_BOUNDARIES.memoryMb.min.toLocaleString('ko-KR')}~${BASE_LIMIT_BOUNDARIES.memoryMb.max.toLocaleString('ko-KR')}MB`}
                             inputMode="numeric"
                             value={form.memoryLimitMb}
                           />

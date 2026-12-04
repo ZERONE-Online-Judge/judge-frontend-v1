@@ -1,4 +1,7 @@
 {
+  "historical": true,
+  "retiredAt": "2026-12-04",
+  "supersededBy": "https://sso.zoj.kr/static/zoj-shared/v12/judge-reference.json",
   "version": "zoj-judge-environment-2026-10-16-v2",
   "as_of": "2026-10-16",
   "source": "Service-owner host/VM allocation; current real-queue runtime probes and live registered slots",

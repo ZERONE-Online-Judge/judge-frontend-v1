@@ -1,3 +1,4 @@
+// Historical Intel measurements; current guides render the shared Core reference.
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { useState } from 'react';
 import { ExperienceReveal } from '@/components/common/PublicExperience';

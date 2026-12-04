@@ -1,4 +1,7 @@
 {
+  "historical": true,
+  "retiredAt": "2026-12-04",
+  "supersededBy": "https://sso.zoj.kr/static/zoj-shared/v12/judge-reference.json",
   "schemaVersion": 1,
   "measuredAt": "2026-09-26T09:29:36.897709+09:00",
   "finishedAt": "2026-09-26T09:34:15.238152+09:00",

@@ -43,7 +43,7 @@ export default function JudgeTimeReference() {
         <div className="experience-section-heading">
           <div>
             <p className="experience-eyebrow">A FEEL FOR SPEED</p>
-            <h2>하는 일에 따라 달라지는 실행 시간</h2>
+            <h2>이전 장비의 연산별 실행 시간 · 2026년 10월</h2>
           </div>
           <p>반복문 안에서 무엇을 하는지부터 살펴봐요.</p>
         </div>
@@ -221,7 +221,7 @@ export default function JudgeTimeReference() {
           </summary>
           <div>
             <p>
-              채점기는 Intel Xeon E5-2698 v4 @ 2.20GHz 서버의 VM 6대이며,
+              이 자료는 이전 Intel Xeon E5-2698 v4 @ 2.20GHz 서버의 VM 6대에서 측정했으며,
               에이전트 0.3.0의 ZOJ 실행 정책 v1을 사용합니다. 각 실행에는 게스트
               논리 CPU 하나를 배정합니다. C/C++은 GCC 14.2.0의 -O2, CPython은
               3.11.17, PyPy는 8.0.1(Python 3.11.17)입니다. Java는 JDK 21에서

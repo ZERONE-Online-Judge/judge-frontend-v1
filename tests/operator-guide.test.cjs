@@ -586,47 +586,12 @@ test('the guide distinguishes all four release modes, new defaults and live bulk
   );
 });
 
-test('real execution examples show recorded source, input and measurements without executing code', async () => {
+test('operator guide mounts the canonical measured reference without an old local renderer', async () => {
   await render('?section=judge-servers');
-  assert.match(
-    host.querySelector('.og-runtime-facts').textContent,
-    /6대.*5 vCPU.*26GiB/,
-  );
-  assert.match(host.querySelector('.og-benchmark-metrics').textContent, /33ms/);
-  assert.match(host.querySelector('.og-load-selector').textContent, /총 3건/);
-  assert.match(host.querySelector('.og-benchmark-code').textContent, /i % 97/);
-  const choice = host.querySelector('.og-benchmark-select select');
-  await act(async () => {
-    choice.value = 'array-python';
-    choice.dispatchEvent(new window.Event('change', { bubbles: true }));
-  });
-  assert.match(
-    host.querySelector('.og-benchmark-code').textContent,
-    /list\(range\(n\)\)/,
-  );
-  assert.match(
-    host.querySelector('.og-benchmark-metrics').textContent,
-    /116ms/,
-  );
-  assert.match(
-    host.querySelector('.og-benchmark-metrics').textContent,
-    new RegExp(
-      (
-        source('data/judgeBenchmark.ts').judgeBenchmark.cases.find(
-          (item) => item.id === 'array-python',
-        ).loadScenarios[0].memoryKb.max / 1024
-      ).toFixed(2) + 'MiB',
-    ),
-  );
-  assert.equal(
-    host.querySelectorAll('.og-benchmark-records tbody tr').length,
-    3,
-  );
-  assert.ok(
-    host.querySelector(
-      'a[download][href="/guides/judge-benchmark-2026-09-26.json"]',
-    ),
-  );
+  assert.equal(host.querySelectorAll('zoj-judge-reference[product="contest"]').length, 1);
+  assert.equal(host.querySelector('.og-benchmark-select'), null);
+  assert.equal(host.querySelector('.og-runtime-facts'), null);
+  assert.ok(fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8').includes('https://sso.zoj.kr/static/zoj-shared/v12/zoj-judge-reference.js'));
 });
 
 test('downloadable benchmark preserves every displayed measurement and source', () => {
@@ -640,57 +605,34 @@ test('downloadable benchmark preserves every displayed measurement and source', 
       'utf8',
     ),
   );
-  assert.deepEqual(judgeBenchmark, download);
+  const { historical, retiredAt, supersededBy, ...original } = download;
+  assert.deepEqual(judgeBenchmark, original);
+  assert.equal(historical, true);
+  assert.equal(retiredAt, '2026-12-04');
+  assert.match(supersededBy, /sso\.zoj\.kr.*judge-reference\.json/);
   assert.equal(judgeBenchmark.cases.length, 8);
   for (const example of judgeBenchmark.cases) {
     assert.equal(example.runs.length, 3);
     assert.ok(example.runs.every((run) => run.status === 'accepted'));
   }
   assert.ok(
-    searchOperatorGuide('경과 시간').some(
+    searchOperatorGuide('전체 소요').some(
       (result) => result.article.id === 'judge-time-metrics',
     ),
   );
 });
 
-test('load selection compares measured execution, queue wait and batch completion without starting work', async () => {
-  await render('?section=judge-servers');
-  const choice = host.querySelector('.og-benchmark-select select');
-  await act(async () => {
-    choice.value = 'loop-python';
-    choice.dispatchEvent(new window.Event('change', { bubbles: true }));
-  });
-  await click(button('동시 100건'));
-  assert.equal(button('동시 100건').getAttribute('aria-pressed'), 'true');
-  assert.match(host.querySelector('.og-load-selector').textContent, /총 300건/);
-  const metrics = host.querySelector('.og-benchmark-metrics').textContent;
-  assert.match(metrics, /1,018ms/);
-  assert.match(metrics, /큐 대기 시간 중앙값6\.95초/);
-  assert.match(metrics, /100건 모두 완료.*15\.80초/);
-  assert.match(metrics, /300 \/ 300건/);
-  assert.equal(host.querySelectorAll('.og-load-comparison tbody tr').length, 3);
-  assert.equal(
-    host.querySelector('.og-load-selected').dataset.batchSize,
-    '100',
-  );
-  await click(button('동시 10건'));
-  assert.match(host.querySelector('.og-load-selector').textContent, /총 30건/);
-  assert.match(
-    host.querySelector('.og-benchmark-metrics').textContent,
-    /969ms/,
-  );
-  assert.match(
-    host.querySelector('.og-benchmark-records').textContent,
-    /HTTP 요청 처리 시간/,
-  );
-  assert.ok(
-    host.querySelector(
-      'a[download][href="/guides/judge-load-benchmark-2026-09-26.json"]',
-    ),
-  );
+test('current guide shows the shared single-code reference without public load comparisons', async () => {
+  await render('?section=judge-servers&article=judge-measured-examples');
+  assert.equal(host.querySelectorAll('zoj-judge-reference').length, 1);
+  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
+  const text = JSON.stringify(judgeServerGuide);
+  assert.match(text, /단독/);
+  assert.doesNotMatch(text, /2,000|judge-concurrent-load|부하 시험|단독·동시/);
+  assert.doesNotMatch(text, /7대·14슬롯|6대 운영|2.2GHz/);
 });
 
-test('common environment is described for every node and load summaries match all raw records', () => {
+test('archived load summaries preserve their historical raw records', () => {
   const { judgeBenchmark } = source('data/judgeBenchmark.ts');
   const { judgeServerGuide } = source('data/judgeServerGuide.ts');
   const environment = judgeServerGuide.articles.find(
@@ -698,11 +640,8 @@ test('common environment is described for every node and load summaries match al
   );
   const text = JSON.stringify(environment);
   assert.doesNotMatch(text, /03번|07번/);
-  assert.match(text, /전체 채점 VM이 같은 실행 환경/);
-  assert.match(text, /6대/);
-  assert.match(text, /5 vCPU/);
-  assert.match(text, /26GiB/);
-  assert.match(text, /전체 채점 에이전트 공통/);
+  assert.match(text, /공용 채점 환경 표/);
+  assert.doesNotMatch(text, /Intel Xeon|26GiB|2.2GHz|6대/);
   const raw = JSON.parse(
     fs.readFileSync(
       path.resolve(
@@ -773,45 +712,17 @@ test('common environment is described for every node and load summaries match al
   }
 });
 
-test('operator guide separates the planned VM allocation from historical benchmarks', () => {
-  const { judgeInfrastructure: config } = source('data/judgeInfrastructure.ts');
-  const archived = JSON.parse(
-    fs.readFileSync(
-      path.resolve(
-        __dirname,
-        '../public/guides/judge-environment-2026-10-16.json',
-      ),
-      'utf8',
-    ),
-  );
-  assert.deepEqual(config, archived);
-  assert.equal(config.vm.planned_count, 6);
-  assert.equal(config.vm.vcpus_per_agent, 5);
-  assert.equal(config.vm.memory_gib_per_agent, 26);
-  assert.equal(
-    config.agent_configuration.submission_slots *
-      config.agent_configuration.testcases_parallel_per_submission,
-    4,
-  );
-  const guide = source('data/judgeServerGuide.ts').judgeServerGuide;
-  const measured = guide.articles.find((a) => a.id === 'judge-hundred-million');
-  assert.equal(measured.table.rows.length, 36);
-  const current = source('data/judgeTimeBenchmark.ts').judgeTimeBenchmark;
-  const memory = current.cases.find(
-    (c) => c.profile === 'pointer' && c.language === 'cpp17',
-  );
-  assert.ok(
-    JSON.stringify(measured).includes(
-      (memory.serialMaxMs / 1000).toFixed(3) + '초',
-    ),
-  );
-  assert.match(JSON.stringify(measured), /ZOJ 실행 정책 v1/);
-  assert.match(JSON.stringify(measured), /isolate CPU 시간/);
+test('operator guide separates archived Intel data from the central current report', () => {
+  const { judgeInfrastructure: archivedConfig } = source('data/judgeInfrastructure.ts');
+  const archive = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../public/guides/judge-environment-2026-10-16.json'), 'utf8'));
+  const { historical, retiredAt, supersededBy, ...original } = archive;
+  assert.deepEqual(archivedConfig, original);
+  assert.equal(historical, true);
+  assert.equal(retiredAt, '2026-12-04');
+  const { judgeServerGuide } = source('data/judgeServerGuide.ts');
+  const measured = judgeServerGuide.articles.find(a => a.id === 'judge-hundred-million');
+  assert.equal(measured.table, undefined);
+  assert.match(JSON.stringify(measured), /현재 구성의 공용 표/);
   assert.match(JSON.stringify(measured), /보장 상한이 아닙니다/);
-  assert.match(
-    JSON.stringify(
-      guide.articles.find((a) => a.id === 'judge-tle-investigation'),
-    ),
-    /estimate_runtime/,
-  );
+  assert.ok(judgeServerGuide.articles.flatMap(a => a.references ?? []).some(r => r.url === supersededBy));
 });

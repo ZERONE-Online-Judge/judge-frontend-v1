@@ -42,7 +42,7 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '대회 운영자가 관리하는 범위',
       steps: [
         '채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.',
-        `물리 서버에는 AMD EPYC7452 CPU2소켓과256GB DDR4-2933 ECC 메모리가 장착되어 있습니다. CPU 클럭은 2.0GHz 고정 정책입니다. 채점 VM의 CPU 할당은 ${infrastructure.vm.vcpus_per_agent} vCPU, 메모리 할당은 8GiB입니다. DDR4-2933 ECC는 장착 모듈 규격이며 실제 동작 클럭을 뜻하는 표기는 아닙니다.`,
+        `물리 서버에는 AMD EPYC7452 CPU2소켓과256GB DDR4-2933 ECC 메모리가 장착되어 있습니다. 채점 전용 CPU 클럭은 2.0GHz 고정 정책입니다. 채점 VM의 CPU 할당은 ${infrastructure.vm.vcpus_per_agent} vCPU, 메모리 할당은 8GiB입니다. DDR4-2933 ECC는 장착 모듈 규격이며 실제 동작 클럭을 뜻하는 표기는 아닙니다.`,
         `12대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
         'ZOJ 실행 정책 v1은 CPython과 PyPy를 Python 3.11.17로 맞추고, Java와 Kotlin에 같은 JDK 21과 JVM 자원 정책을 적용합니다. 각 테스트는 게스트 논리 CPU 하나에 배정하며, 전체 채점 VM이 같은 실행 환경을 사용하며 최신 CPU 벤치마크도 이 환경에서 측정했습니다.',
         `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 이번 연산별 TLE 기준은 제출당 테스트 1개를 전체 큐에서 단독으로 실행한 자료입니다.`,

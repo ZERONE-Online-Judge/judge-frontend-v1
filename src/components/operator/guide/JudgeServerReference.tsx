@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { JudgeHardwareSpecs } from '@zoj/judge-guide-ui';
+import '@zoj/judge-guide-ui/styles.css';
 import { judgeBenchmark } from '@/data/judgeBenchmark';
 import { judgeInfrastructure } from '@/data/judgeInfrastructure';
 import JudgeBenchmarkExamples from './JudgeBenchmarkExamples';
@@ -18,20 +20,7 @@ export default function JudgeServerReference() {
           {judgeInfrastructure.as_of} 구성
         </span>
       </header>
-      <div className="og-runtime-facts">
-        <div>
-          <strong>{judgeInfrastructure.vm.planned_count}대</strong>
-          <span>운영 구성 · 실제 연결 상태와 구분</span>
-        </div>
-        <div>
-          <strong>{judgeInfrastructure.vm.vcpus_per_agent} vCPU</strong>
-          <span>각 채점 VM의 CPU 할당</span>
-        </div>
-        <div>
-          <strong>{judgeInfrastructure.vm.memory_gib_per_agent}GiB</strong>
-          <span>각 채점 VM의 메모리 할당</span>
-        </div>
-      </div>
+      <JudgeHardwareSpecs />
       <p className="og-reference-note">
         아래 예제는 {judgeBenchmark.displayDate} 환경의 CPU 시간 기록입니다.
         현재 2.0GHz 고정 정책의 CPU 시간은 이 가이드의 연산별 실측 자료를

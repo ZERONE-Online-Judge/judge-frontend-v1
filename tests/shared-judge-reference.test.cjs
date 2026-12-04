@@ -12,9 +12,11 @@ test('original public guide sections and styles remain in use', () => {
     'JudgeSubmissionJourney',
     'JudgeTimeReference',
     'JudgeMemoryReference',
-    'Verdicts',
+    'JudgeVerdictReference',
   ])
     assert.match(entry, new RegExp(name));
+  assert.match(entry, /@zoj\/judge-guide-ui/);
+  assert.match(entry, /@zoj\/judge-guide-ui\/styles\.css/);
   assert.doesNotMatch(entry, /zoj-judge-reference/);
   assert.doesNotMatch(
     read('index.html'),
@@ -32,4 +34,26 @@ test('original public guide sections and styles remain in use', () => {
       expected,
       file,
     );
+});
+
+test('the execution reference includes verified host, VM and testcase scopes', () => {
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const { JSDOM } = require('jsdom');
+  const { JudgeTimeReference } = require('@zoj/judge-guide-ui');
+  const doc = new JSDOM(
+    renderToStaticMarkup(React.createElement(JudgeTimeReference)),
+  ).window.document;
+  const time = doc.querySelector('#judge-performance');
+  const specs = time.querySelector('[data-zoj-judge-section="hardware"]');
+  assert.ok(specs, 'hardware stays beside the original execution controls');
+  assert.match(specs.textContent, /AMD EPYC 7452.*64.*128.*256/);
+  assert.match(specs.textContent, /채점 전용 CPU.*2\.0GHz.*부스트 해제/);
+  assert.match(specs.textContent, /12대.*4vCPU.*8GiB/);
+  assert.match(
+    specs.textContent,
+    /컨테이너 3CPU.*6GiB.*테스트 하나당 논리 CPU 1개/,
+  );
+  assert.equal(time.querySelectorAll('.judge-time-profile').length, 6);
+  assert.ok(time.querySelector('.judge-time-calculator'));
 });

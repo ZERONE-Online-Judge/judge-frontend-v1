@@ -268,7 +268,11 @@ test('participant runtime averages come from all five actual 100M runs for each 
   ).participantJudgeBenchmark;
   const recorded = JSON.parse(
     fs.readFileSync(
-      path.resolve(__dirname, '../public' + curated.snapshotPath),
+      path.resolve(
+        __dirname,
+        '../public' +
+          new URL(curated.snapshotPath, 'https://contest.zoj.kr').pathname,
+      ),
       'utf8',
     ),
   );
@@ -306,7 +310,11 @@ test('memory reference matches all real measurements and MLE probes', () => {
   const curated = source('data/judgeMemoryBenchmark.ts').judgeMemoryBenchmark;
   const raw = JSON.parse(
     fs.readFileSync(
-      path.resolve(__dirname, '../public' + curated.snapshotPath),
+      path.resolve(
+        __dirname,
+        '../public' +
+          new URL(curated.snapshotPath, 'https://contest.zoj.kr').pathname,
+      ),
       'utf8',
     ),
   );
@@ -465,7 +473,11 @@ test('time reference publishes all six languages and verified solo CPU samples',
   const { judgeTimeBenchmark: data } = source('data/judgeTimeBenchmark.ts');
   const raw = JSON.parse(
     fs.readFileSync(
-      path.resolve(__dirname, '../public' + data.snapshotPath),
+      path.resolve(
+        __dirname,
+        '../public' +
+          new URL(data.snapshotPath, 'https://contest.zoj.kr').pathname,
+      ),
       'utf8',
     ),
   );

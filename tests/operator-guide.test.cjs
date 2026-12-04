@@ -589,8 +589,8 @@ test('the guide distinguishes all four release modes, new defaults and live bulk
 test('original execution example controls use current single-only values', async () => {
   await render('?section=judge-servers');
   assert.match(
-    host.querySelector('.og-runtime-facts').textContent,
-    /12대.*4 vCPU.*8GiB/,
+    host.querySelector('[data-zoj-judge-section=hardware]').textContent,
+    /64물리 코어.*128스레드.*256GiB.*2\.0GHz.*12대.*4vCPU.*8GiB/,
   );
   assert.equal(
     host.querySelector('.og-benchmark-select select').options.length,

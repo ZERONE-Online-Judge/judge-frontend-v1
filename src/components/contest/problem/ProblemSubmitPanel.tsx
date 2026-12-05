@@ -14,13 +14,17 @@ import {
 import SubmissionEntryPointDialog from '@/components/contest/problem/SubmissionEntryPointDialog';
 import SubmissionHeaderCaseDialog from '@/components/contest/problem/SubmissionHeaderCaseDialog';
 import {
-  inspectCHeaderCase,
-  type CHeaderCaseIssue,
-} from '@/shared/lib/cHeaderCase';
+  inspectStandardLibraryCase,
+  type StandardLibraryCaseIssue,
+} from '@/shared/lib/standardLibraryCase';
 
 type SubmissionCheck =
-  | { kind: 'entry-point'; value: SubmissionEntryPointCheck }
-  | { kind: 'header-case'; issues: CHeaderCaseIssue[] };
+  | {
+      kind: 'entry-point';
+      value: SubmissionEntryPointCheck;
+      libraryIssues: StandardLibraryCaseIssue[];
+    }
+  | { kind: 'header-case'; issues: StandardLibraryCaseIssue[] };
 
 type ProblemSubmitPanelProps = {
   allowedLanguages?: JudgeLanguage[];
@@ -128,27 +132,37 @@ export default function ProblemSubmitPanel({
   function requestSubmission() {
     if (submitDisabled || submitLock.current) return;
     const check = inspectSubmissionEntryPoint(language, sourceCode);
+    const issues = inspectStandardLibraryCase(language, sourceCode);
+    const snapshot = { language, sourceCode, context, allowed };
     if (check && check.issues.length > 0) {
       setConfirmation({
-        language,
-        sourceCode,
-        context,
-        allowed,
-        check: { kind: 'entry-point', value: check },
+        ...snapshot,
+        check: { kind: 'entry-point', value: check, libraryIssues: issues },
+      });
+    } else if (issues.length) {
+      setConfirmation({ ...snapshot, check: { kind: 'header-case', issues } });
+    } else {
+      sendSubmission();
+    }
+  }
+
+  function confirmEntryPoint() {
+    if (
+      !confirmationCurrent ||
+      !confirmation ||
+      confirmation.check.kind !== 'entry-point'
+    )
+      return;
+    const issues = confirmation.check.libraryIssues;
+    if (issues.length) {
+      // Continue with the same exact source/language snapshot, never bypass
+      // another finding or recompute against a later edited source.
+      setConfirmation({
+        ...confirmation,
+        check: { kind: 'header-case', issues },
       });
     } else {
-      const issues = inspectCHeaderCase(language, sourceCode);
-      if (issues.length) {
-        setConfirmation({
-          language,
-          sourceCode,
-          context,
-          allowed,
-          check: { kind: 'header-case', issues },
-        });
-      } else {
-        sendSubmission();
-      }
+      sendSubmission();
     }
   }
 
@@ -205,7 +219,13 @@ export default function ProblemSubmitPanel({
         languageProfile(language)?.monacoLanguage ?? '',
       ) ? (
         <p className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-900">
-          {languageProfile(language)?.monacoLanguage === 'java' ? (
+          {language === 'java25' ? (
+            <>
+              파일 이름은 <strong className="font-mono">Main.java</strong>
+              입니다. class Main 또는 최상위 void main(...)을 사용할 수
+              있습니다.
+            </>
+          ) : languageProfile(language)?.monacoLanguage === 'java' ? (
             <>
               클래스 이름은 <strong className="font-mono">Main</strong>, 메인
               메서드 이름은 <strong className="font-mono">main</strong>으로
@@ -277,9 +297,7 @@ export default function ProblemSubmitPanel({
         <SubmissionEntryPointDialog
           check={confirmation.check.value}
           onClose={() => setConfirmation(null)}
-          onConfirm={() => {
-            if (confirmationCurrent) sendSubmission();
-          }}
+          onConfirm={confirmEntryPoint}
         />
       ) : null}
       {confirmation &&
@@ -287,9 +305,11 @@ export default function ProblemSubmitPanel({
       confirmation.check.kind === 'header-case' ? (
         <SubmissionHeaderCaseDialog
           language={
-            languageProfile(confirmation.language)?.monacoLanguage === 'c'
-              ? 'C'
-              : 'C++'
+            ({ c: 'C', cpp: 'C++' } as Record<string, string>)[
+              languageProfile(confirmation.language)?.monacoLanguage ?? ''
+            ] ??
+            languageProfile(confirmation.language)?.label ??
+            confirmation.language
           }
           issues={confirmation.check.issues}
           onClose={() => setConfirmation(null)}

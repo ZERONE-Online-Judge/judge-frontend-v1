@@ -43,9 +43,9 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '대회 운영자가 관리하는 범위',
       steps: [
         '채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.',
-        `물리 서버에는 AMD EPYC 7452 CPU 2소켓과 256GiB DDR4-2933 ECC 메모리가 장착되어 있습니다. 채점 전용 CPU 클럭은 2.0GHz 고정 정책입니다. 채점 VM의 CPU 할당은 ${infrastructure.vm.vcpus_per_agent} vCPU, 메모리 할당은 8GiB입니다. DDR4-2933 ECC는 장착 모듈 규격이며 실제 동작 클럭을 뜻하는 표기는 아닙니다.`,
+        `AMD EPYC 7452의 전체 64물리 코어 중 24개를 채점에 전용으로 배정합니다. 채점 전용 CPU는 2.0GHz 고정·부스트 비활성화 정책입니다. 채점 VM은 12대이며 각 VM에 2물리 코어·${infrastructure.vm.vcpus_per_agent} vCPU와 14GiB 메모리를 할당합니다.`,
         `12대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
-        `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 성능 측정은 2026-12-04 이전 실행 환경의 기록으로 현재 언어 환경의 성능과 구분합니다.`,
+        `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 단일 실행 측정은 현재 카탈로그의 22언어로 측정한 자료입니다. 이전 환경의 자료는 과거 측정으로 구분합니다.`,
         `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 이번 연산별 TLE 기준은 제출당 테스트 1개를 전체 큐에서 단독으로 실행한 자료입니다.`,
         '같은 코드도 서버 성능과 실행 환경에 따라 시간이 달라집니다. 출제자 PC의 측정값을 그대로 시간 제한으로 옮기기보다 아래 실측 예제를 참고하고, 본인의 문제는 ZOJ 검증 코드 채점으로 확인하세요.',
       ],
@@ -56,7 +56,7 @@ export const judgeServerGuide: GuideCategory = {
         rows: [
           [
             '채점 에이전트',
-            `12대 · 각 ${infrastructure.vm.vcpus_per_agent} vCPU / 8GiB`,
+            `12대 · 각 2물리 코어 / ${infrastructure.vm.vcpus_per_agent} vCPU / 14GiB`,
             '운영 구성 · 실제 연결 상태는 실시간 조회',
           ],
           [
@@ -65,14 +65,13 @@ export const judgeServerGuide: GuideCategory = {
             '각 에이전트가 동시에 맡는 제출 수',
           ],
           [
-            '물리 서버 CPU',
-            'AMD EPYC7452 × 2소켓',
-            '채점 VM이 공유하는 호스트',
+            '채점 전용 CPU',
+            'AMD EPYC 7452 · 64물리 코어 중 24개',
+            '2.0GHz 고정 · 부스트 비활성화',
           ],
-          ['물리 서버 메모리', '256GiB · DDR4-2933 ECC', '장착 용량·모듈 규격'],
           [
             'VM별 자원',
-            `${infrastructure.vm.vcpus_per_agent} vCPU · 8GiB`,
+            `${infrastructure.vm.vcpus_per_agent} vCPU · 14GiB`,
             'VM 할당량 · 제출별 시간·메모리 제한과 구분',
           ],
           [
@@ -254,7 +253,13 @@ export const judgeServerGuide: GuideCategory = {
           '100만 개 평균',
           '1000만 개 평균',
         ],
-        rows: [...new Set(memoryBenchmark.cases.filter((c) => c.group === 'measurement').map((c) => c.language))].map((language) => {
+        rows: [
+          ...new Set(
+            memoryBenchmark.cases
+              .filter((c) => c.group === 'measurement')
+              .map((c) => c.language),
+          ),
+        ].map((language) => {
           const cases = memoryBenchmark.cases.filter(
             (c) => c.language === language && c.group === 'measurement',
           );
@@ -328,7 +333,7 @@ export const judgeServerGuide: GuideCategory = {
         timeBenchmark.method.cpu,
         timeBenchmark.calibrationNote,
         '연속 접근과 의존 무작위 접근은 4,194,304개 32비트 정수 배열(16MiB), 이진 탐색은 1,048,576개 정수 배열(4MiB)을 사용합니다. 반복 횟수와 시드 123456789를 입력으로 받고 기대 출력과 비교했습니다.',
-        '에이전트0.4.0의 현재22언어 카탈로그를 사용합니다. VM14GiB 중 단일 실측의 부모 컨테이너는2CPU·8GiB이며 테스트는1CPU입니다. 실험 제한은10초·512MiB 직접 설정으로 문제 제한과 별개입니다. 표시값은 isolate CPU 시간이며 각 실행은 새 프로세스입니다.',
+        '에이전트0.4.0의 현재22언어 카탈로그를 사용합니다. 현재 채점 VM은14GiB이며 단일 실측의 각 프로그램은 논리CPU 하나에서 실행됩니다. 실험 제한은10초·512MiB 직접 설정으로 문제 제한과 별개입니다. 표시값은 isolate CPU 시간이며 각 실행은 새 프로세스입니다.',
       ],
       table: {
         headers: ['언어 · 작업', '측정 작업 수', '평균 CPU 시간', '관측 최대'],
@@ -384,7 +389,7 @@ export const judgeServerGuide: GuideCategory = {
         '에이전트는 원본과 수정 후보를 기존 채점기의 run_code로 실패 테스트·최대 입력에서 검증합니다. 제한에 가까우면 반복 실행의 편차도 확인하고, 실행 범위와 실제 시간·판정에 근거해 결론을 작성합니다.',
       ],
       effect:
-        '보고서에서 “복잡도로 추정한 시간”과 “실제로 채점한 시간”을 구분하세요. 플레이그라운드의 성능은 공식 채점기와 다르며, 8GiB VM 메모리는 해당 문제에 허용된 메모리가 아닙니다. 기준 파일을 수정하거나 시간 제한을 자동으로 완화하여 통과시키지 않습니다.',
+        '보고서에서 “복잡도로 추정한 시간”과 “실제로 채점한 시간”을 구분하세요. 플레이그라운드의 성능은 공식 채점기와 다르며, 14GiB VM 메모리는 해당 문제에 허용된 메모리가 아닙니다. 기준 파일을 수정하거나 시간 제한을 자동으로 완화하여 통과시키지 않습니다.',
       note: 'N²=1억이라는 숫자만으로 TLE를 확정하지 않습니다. 무한 루프, 느린 입출력, 컨테이너·문자열 연산 비용과 실제 유효 제한도 함께 조사합니다.',
     },
     {

@@ -1,0 +1,13 @@
+{
+  "schema": "zoj-submission-source-checks/v1",
+  "owner": "core-services-v1/packages/submission-source-checks",
+  "generator_version": 1,
+  "files": {
+    "src/components/contest/problem/SubmissionEntryPointDialog.tsx": "cc018167af203fb6283f01d859479b4660e0d21f38bbf5d451768d2e44c17517",
+    "src/components/contest/problem/SubmissionHeaderCaseDialog.tsx": "64fa1a921881d030ba66e3f338e501fff94e10b0f7a6c2412195553146eb5233",
+    "src/domains/submissionScoreboard/submissionEntryPoint.ts": "b00d54ad2aabb355bd8c50962f0afc8e1c09b3073b224249e740163bff6813c0",
+    "src/shared/lib/cHeaderCase.ts": "334bca38a20ac1104ea02477b075a90b88401219b649e1ff334a40acd5d86c45",
+    "src/shared/lib/sourceTokens.ts": "453585afdb57ed5608a2ec4d78aa716fa4ec102c068910133ff1f2ddf9f709bf",
+    "src/shared/lib/standardLibraryCase.ts": "9ef8d12e69bfc7128cd4085aa2f8eaaa8dc4a3561f0cd6379d99b94738f435f8"
+  }
+}

@@ -11,6 +11,12 @@ const dom = new JSDOM('<!doctype html><html><body></body></html>', {
 global.window = dom.window;
 global.document = dom.window.document;
 global.IS_REACT_ACT_ENVIRONMENT = true;
+dom.window.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+dom.window.HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};
 const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');
@@ -262,8 +268,20 @@ function problemButton(title) {
 }
 async function click(element) {
   assert.ok(element);
+  const submitsReview = element.textContent.trim() === '테스트 제출';
   await act(async () => element.click());
   await flush();
+  // These tests exercise job/history behavior with intentionally arbitrary
+  // source text. Explicitly continue any new advisory guard, as a user would.
+  if (submitsReview)
+    for (let stage = 0; stage < 2; stage++) {
+      const confirmation = [
+        ...document.querySelectorAll('dialog[open] button'),
+      ].find((button) => button.textContent.trim() === '그대로 제출');
+      if (!confirmation) break;
+      await act(async () => confirmation.click());
+      await flush();
+    }
 }
 async function input(element, value) {
   await act(async () => {

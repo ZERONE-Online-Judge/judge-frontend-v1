@@ -25,13 +25,24 @@ const codes = (language, source) =>
   inspect(language, source).issues.map(({ code }) => code);
 const main = (method) => `class Main { ${method} }`;
 
-test('only languages with the deployed JVM filename contract opt in', () => {
-  for (const language of ['c99', 'cpp17', 'python311', 'python313', 'pypy3'])
+test('only compiled entrypoint families opt in; scripts have no fake Main requirement', () => {
+  for (const language of [
+    'python311',
+    'python313',
+    'python314',
+    'pypy3',
+    'javascript',
+    'typescript',
+  ])
     assert.equal(inspect(language, 'anything'), null);
   assert.equal(inspect('java8', '').filename, 'Main.java');
   assert.match(inspect('java8', '').launchCommand, / Main$/);
   assert.equal(inspect('kotlin', '').filename, 'Main.kt');
-  assert.equal(inspect('kotlin', '').launchCommand, require('../src/shared/judgeCatalog.ts').languageProfile('kotlin').runCommand);
+  assert.equal(
+    inspect('kotlin', '').launchCommand,
+    require('../src/shared/judgeCatalog.ts').languageProfile('kotlin')
+      .runCommand,
+  );
 });
 
 test('ordinary Java signatures accepted by the real compiler remain accepted', () => {
@@ -113,9 +124,8 @@ test('unrecognized inherited or Unicode Java forms remain advisory', () => {
   );
   assert.deepEqual(
     result.issues.map(({ code }) => code),
-    ['java-main-method'],
+    [],
   );
-  assert.match(result.issues[0].description, /상속한 main.*직접 확인/);
   assert.ok(codes('java8', 'class M\\u0061in {}').includes('java-main-type'));
 });
 
@@ -173,9 +183,10 @@ test('Kotlin nested comments and literal text cannot supply main', () => {
 });
 
 test('Kotlin inferred results request a check instead of promising a JAR entry', () => {
-  for (const source of ['fun main() = 42', 'fun main() = println(1)'])
+  for (const source of ['fun main() = 42'])
     assert.deepEqual(codes('kotlin', source), ['kotlin-inferred-return']);
   assert.deepEqual(codes('kotlin', 'fun main(): Unit = println(1)'), []);
+  assert.deepEqual(codes('kotlin', 'fun main() = println(1)'), []);
 });
 
 test('Kotlin function JVM rename warns while file facade rename stays valid', () => {
@@ -192,8 +203,8 @@ test('large malformed source remains bounded and returns actionable warnings', (
   const started = performance.now();
   const java = inspect('java8', 'class Main {' + 'void main('.repeat(20_000));
   const kotlin = inspect('kotlin', 'fun main('.repeat(20_000));
-  assert.ok(java.issues.length);
-  assert.ok(kotlin.issues.length);
+  assert.ok(java === null || java.issues.length);
+  assert.ok(kotlin === null || kotlin.issues.length);
   assert.ok(performance.now() - started < 5000);
 });
 

@@ -590,7 +590,7 @@ test('original execution example controls use current single-only values', async
   await render('?section=judge-servers');
   assert.match(
     host.querySelector('[data-zoj-judge-section=hardware]').textContent,
-    /64물리 코어.*128스레드.*256GiB.*2\.0GHz.*12대.*4vCPU.*8GiB/,
+    /64코어 중 채점 전용 24코어.*2\.0GHz.*12대.*4vCPU.*14GiB/,
   );
   assert.equal(
     host.querySelector('.og-benchmark-select select').options.length,
@@ -669,17 +669,17 @@ test('operator guide evaluates every current data lookup with the original sixty
   const { judgeServerGuide } = source('data/judgeServerGuide.ts');
   assert.equal(
     source('data/judgeTimeBenchmark.ts').judgeTimeBenchmark.cases.length,
-    36,
+    132,
   );
   assert.equal(
     source('data/judgeMemoryBenchmark.ts').judgeMemoryBenchmark.cases.length,
-    16,
+    88,
   );
   assert.equal(source('data/judgeBenchmark.ts').judgeBenchmark.cases.length, 8);
   const text = JSON.stringify(judgeServerGuide);
   assert.match(text, /12대/);
   assert.match(text, /4 vCPU/);
-  assert.match(text, /8GiB/);
+  assert.match(text, /14GiB/);
   assert.match(text, /AMD EPYC/);
   assert.doesNotMatch(
     text,
@@ -693,7 +693,7 @@ test('operator guide evaluates every current data lookup with the original sixty
   assert.ok(
     judgeServerGuide.articles.find(
       (article) => article.id === 'judge-hundred-million',
-    ).table.rows.length === 36,
+    ).table.rows.length === 132,
   );
 });
 
@@ -703,7 +703,7 @@ test('current hardware download is the same verified configuration shown in the 
     fs.readFileSync(
       path.resolve(
         __dirname,
-        '../public/guides/judge-environment-2026-12-04.json',
+        '../public/guides/judge-environment-2026-12-05.json',
       ),
       'utf8',
     ),
@@ -711,8 +711,8 @@ test('current hardware download is the same verified configuration shown in the 
   assert.deepEqual(config, downloaded);
   assert.equal(config.vm.planned_count, 12);
   assert.equal(config.vm.vcpus_per_agent, 4);
-  assert.equal(config.vm.memory_gib_per_agent, 8);
-  assert.equal(config.runtime_verification.agent_version, '0.3.5');
+  assert.equal(config.vm.memory_gib_per_agent, 14);
+  assert.equal(config.runtime_verification.agent_version, '0.4.0');
   assert.equal(config.host.clock_policy.target_mhz, 2000);
   assert.equal(config.agent_configuration.output_limit_bytes, 128 * 1024 ** 2);
 });

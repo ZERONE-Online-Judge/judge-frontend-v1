@@ -95,7 +95,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
-    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (mock[id]) return mock[id];
     if (id.endsWith('.css')) return {};
     if (id.endsWith('?raw'))
@@ -107,9 +108,7 @@ function source(relative) {
       const base = id.startsWith('@/')
         ? path.resolve(__dirname, '../src', id.slice(2))
         : path.resolve(path.dirname(filename), id);
-      const target = ['.ts', '.tsx']
-        .map((ext) => base + ext)
-        .find(fs.existsSync);
+      const target = [base, base + '.ts', base + '.tsx'].find(fs.existsSync);
       assert.ok(target, `Cannot resolve ${id}`);
       return source(path.relative(path.resolve(__dirname, '../src'), target));
     }

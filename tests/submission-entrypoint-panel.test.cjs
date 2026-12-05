@@ -56,9 +56,9 @@ function source(relative) {
       const base = id.startsWith('@/')
         ? path.resolve(__dirname, '../src', id.slice(2))
         : path.resolve(path.dirname(filename), id);
-      const target = ['.ts', '.tsx']
-        .map((ext) => base + ext)
-        .find((file) => fs.existsSync(file));
+      const target = [base, base + '.ts', base + '.tsx'].find((file) =>
+        fs.existsSync(file),
+      );
       assert.ok(target, `Cannot resolve ${id}`);
       return source(path.relative(path.resolve(__dirname, '../src'), target));
     }
@@ -496,4 +496,106 @@ test('a legacy source waits for an explicit allowed language without rewriting t
   });
   assert.equal(button('제출하기').disabled, false);
   assert.equal(host.querySelector('textarea').value, original);
+});
+
+test('entrypoint and library findings both require confirmation of the same exact snapshot', async () => {
+  const code =
+    'import java.Util.Scanner;\r\npublic class Different { public static void main(String[] args){} }\r\n';
+  await render({ language: 'java21', sourceCode: code });
+  await click('제출하기');
+  assert.match(
+    document.querySelector('dialog').textContent,
+    /Main.java와 클래스 이름/,
+  );
+  assert.equal(submissions.length, 0);
+  await click('그대로 제출');
+  assert.match(
+    document.querySelector('dialog').textContent,
+    /표준 라이브러리 이름/,
+  );
+  assert.match(
+    document.querySelector('dialog').textContent,
+    /java.Util.Scanner.*java.util.Scanner/,
+  );
+  assert.equal(submissions.length, 0);
+  const confirm = button('그대로 제출');
+  await act(() => {
+    confirm.click();
+    confirm.click();
+  });
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].sourceCode, code);
+});
+test('editing after entry confirmation invalidates library continuation permanently', async () => {
+  const code = 'import java.Util.Scanner;\npublic class Wrong {}';
+  await render({ language: 'java21', sourceCode: code });
+  await click('제출하기');
+  await click('그대로 제출');
+  assert.ok(document.querySelector('dialog'));
+  await render({ sourceCode: code + '\n// edit' });
+  assert.equal(document.querySelector('dialog'), null);
+  await render({ sourceCode: code });
+  assert.equal(document.querySelector('dialog'), null);
+  assert.equal(submissions.length, 0);
+});
+test('every relevant compiled family uses the existing soft confirmation without changing code', async () => {
+  for (const [language, code, label] of [
+    ['csharp', 'class Program { void Solve(){} }', 'C#'],
+    ['go', 'package wrong\nfunc main(){}', 'Go'],
+    ['rust2024', 'fn helper(){}', 'Rust'],
+    ['c17', 'void helper(void){}', 'C'],
+  ]) {
+    await render({ language, sourceCode: code });
+    await click('제출하기');
+    assert.match(
+      document.querySelector('dialog').textContent,
+      new RegExp(label.replace('#', '\\#') + ' 제출 전 확인'),
+    );
+    await click('그대로 제출');
+    assert.equal(submissions.at(-1).sourceCode, code);
+  }
+});
+test('Python/Node/TypeScript run top-level code but still confirm known stdlib spelling', async () => {
+  for (const [language, code] of [
+    ['python314', 'import Sys\nprint(42)'],
+    ['javascript', "require('FS'); console.log(42)"],
+    ['typescript', "import fs from 'FS'; console.log(42)"],
+  ]) {
+    await render({ language, sourceCode: code });
+    await click('제출하기');
+    assert.match(
+      document.querySelector('dialog').textContent,
+      /표준 라이브러리 이름/,
+    );
+    assert.doesNotMatch(
+      document.querySelector('dialog').textContent,
+      /Main\.(java|kt|py|js|ts)/,
+    );
+    await click('그대로 제출');
+    assert.equal(submissions.at(-1).sourceCode, code);
+  }
+});
+test('server all-22 language response renders all choices while explicit subsets remain exact', async () => {
+  const ids = require('../src/shared/judgeCatalog.ts').ACTIVE_LANGUAGE_IDS;
+  await render({
+    allowedLanguages: [...ids],
+    language: 'java25',
+    sourceCode: 'void main(){}',
+  });
+  assert.deepEqual(
+    [...host.querySelector('select').options].map((o) => o.value),
+    [...ids],
+  );
+  assert.match(host.textContent, /최상위 void main/);
+  await click('제출하기');
+  assert.equal(document.querySelector('dialog'), null);
+  await render({
+    allowedLanguages: ['python314', 'kotlin24'],
+    language: 'python314',
+    sourceCode: 'print(42)',
+  });
+  assert.deepEqual(
+    [...host.querySelector('select').options].map((o) => o.value),
+    ids.filter((id) => ['python314', 'kotlin24'].includes(id)),
+  );
 });

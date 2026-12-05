@@ -40,7 +40,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
-    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (mocks[id]) return mocks[id];
     if (id.endsWith('.css')) return {};
     if (!id.startsWith('@/') && !id.startsWith('.')) return native(id);
@@ -51,9 +52,9 @@ function source(relative) {
           path.resolve(path.dirname(filename), id),
         );
     return source(
-      ['.ts', '.tsx']
-        .map((ext) => next + ext)
-        .find((file) => fs.existsSync(path.resolve(__dirname, '../src', file))),
+      [next, next + '.ts', next + '.tsx'].find((file) =>
+        fs.existsSync(path.resolve(__dirname, '../src', file)),
+      ),
     );
   };
   cache.set(filename, loaded);

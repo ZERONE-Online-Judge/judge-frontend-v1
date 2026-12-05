@@ -274,7 +274,7 @@ test('participant runtime averages come from all five actual 100M runs for each 
 });
 
 test('memory reference matches all real measurements and MLE probes', () => {
-  const curated = source('data/judgeMemoryBenchmark.ts').judgeMemoryBenchmark;
+  const curated = require('@zoj/judge-guide-ui').historicalJudgeMemoryBenchmark;
   const raw = JSON.parse(
     fs.readFileSync(
       path.resolve(
@@ -313,17 +313,18 @@ test('memory reference matches all real measurements and MLE probes', () => {
     );
   }
   const html = render(status);
+  const current = source('data/judgeMemoryBenchmark.ts').judgeMemoryBenchmark;
   assert.match(html, /메모리 실측 원소 수/);
   assert.ok(
     html.includes(
       (
-        curated.cases.find(
-          (c) => c.language === 'python313' && c.elements === 1000000,
+        current.cases.find(
+          (c) => c.language === 'python311' && c.elements === 1000000,
         ).memoryKiB.mean / 1024
       ).toFixed(2),
     ),
   );
-  assert.match(html, /48회 측정 기록/);
+  assert.match(html, /264회 측정 기록/);
 });
 
 test('participant walkthrough autoplays and loops without controls or operator progress', async () => {
@@ -437,7 +438,7 @@ test('participant walkthrough autoplays and loops without controls or operator p
 });
 
 test('time reference publishes all six languages and verified solo CPU samples', () => {
-  const { judgeTimeBenchmark: data } = source('data/judgeTimeBenchmark.ts');
+  const { historicalJudgeTimeBenchmark: data } = require('@zoj/judge-guide-ui');
   const raw = JSON.parse(
     fs.readFileSync(
       path.resolve(
@@ -448,7 +449,7 @@ test('time reference publishes all six languages and verified solo CPU samples',
       'utf8',
     ),
   );
-  const { judgeTimeSources: sources } = source('data/judgeTimeSources.ts');
+  const { historicalJudgeTimeSources: sources } = require('@zoj/judge-guide-ui');
   assert.equal(raw.cases.length, 36);
   assert.equal(raw.cases.flatMap((c) => c.runs).length, 108);
   assert.deepEqual(
@@ -508,16 +509,16 @@ test('time reference publishes all six languages and verified solo CPU samples',
   assert.match(html, /평균 CPU 시간/);
   assert.match(html, /표준편차/);
   assert.match(html, /단독 3회/);
-  assert.match(html, /108건/);
+  assert.match(html, /396건/);
   assert.match(html, /PyPy 3.11/);
   assert.match(html, /Kotlin/);
   assert.match(html, /보수적 시간 예산/);
   assert.doesNotMatch(
     html,
-    /동시 요청 최대|단독.*병렬.*차이|CPython 3.13.16|같은 1억 번도/,
+    /동시 요청 최대|단독.*병렬.*차이|같은 1억 번도/,
   );
   assert.match(html, /isolate가 기록한 CPU 시간/);
-  const selected = data.cases.find(
+  const selected = source('data/judgeTimeBenchmark.ts').judgeTimeBenchmark.cases.find(
     (c) => c.profile === 'pointer' && c.language === 'cpp17',
   );
   assert.ok(
@@ -571,4 +572,20 @@ test('judging information links to the rules without duplicating ranking content
     ),
   );
   dom.window.close();
+});
+
+test('current catalog raw downloads preserve132CPU and88memory conditions', () => {
+  const current = require('@zoj/judge-guide-ui');
+  for (const [data,count] of [[current.judgeTimeBenchmark,132],[current.judgeMemoryBenchmark,88]]) {
+    const raw = JSON.parse(fs.readFileSync(path.resolve(__dirname,'../public'+new URL(data.snapshotPath).pathname),'utf8'));
+    assert.equal(raw.cases.length,count);
+    assert.equal(raw.catalog_digest,current.CATALOG_DIGEST);
+    assert.equal(data.cases.reduce((n,c)=>n+c.sampleCount,0),count*3);
+    for (const item of data.cases) {
+      const evidence=raw.sources[item.id];
+      assert.ok(evidence.source && evidence.input);
+      assert.equal(item.sampleCount,3);
+      if (item.group === 'measurement' || item.profile) assert.deepEqual(item.actualStatusCounts,{accepted:3});
+    }
+  }
 });

@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGES } from '../../shared/judgeCatalog.ts';
 import ProblemCodeInput from '@/components/operator/ProblemCodeInput';
 import {
   normalizeProblemCode,
@@ -176,51 +177,34 @@ const LANGUAGE_LIMIT_BOUNDARIES = {
   memoryMb: { max: 1024, min: 16 },
   timeMs: { max: 10000, min: 100 },
 } as const;
-const LANGUAGE_LABELS: Record<JudgeLanguage, string> = {
-  c99: 'C99',
-  pypy3: 'PyPy 3.11 (8.0.1)',
-  kotlin: 'Kotlin 1.9.24',
-  cpp17: 'C++17',
-  java8: 'Java 8',
-  python311: 'Python 3.11',
-  python313: 'Python 3.13 (이전 환경)',
-};
-const AUTOMATIC_LANGUAGE_ADJUSTMENTS: Partial<
-  Record<
-    JudgeLanguage,
+const LANGUAGE_LABELS = Object.fromEntries(
+  ACTIVE_LANGUAGES.map((profile) => [profile.id, profile.label]),
+) as Record<JudgeLanguage, string>;
+const AUTOMATIC_LANGUAGE_ADJUSTMENTS = Object.fromEntries(
+  ACTIVE_LANGUAGES.filter(
+    (profile) =>
+      profile.timeMultiplier !== 1 ||
+      profile.timeBonusMs !== 0 ||
+      profile.memoryMultiplier !== 1 ||
+      profile.memoryBonusMb !== 0,
+  ).map((profile) => [
+    profile.id,
     {
-      memoryBonusMb: number;
-      memoryMultiplier: number;
-      timeBonusMs: number;
-      timeMultiplier: number;
-    }
-  >
-> = {
-  java8: {
-    memoryBonusMb: 16,
-    memoryMultiplier: 2,
-    timeBonusMs: 1000,
-    timeMultiplier: 2,
-  },
-  python311: {
-    memoryBonusMb: 32,
-    memoryMultiplier: 2,
-    timeBonusMs: 2000,
-    timeMultiplier: 3,
-  },
-  pypy3: {
-    memoryBonusMb: 128,
-    memoryMultiplier: 2,
-    timeBonusMs: 2000,
-    timeMultiplier: 3,
-  },
-  kotlin: {
-    memoryBonusMb: 16,
-    memoryMultiplier: 2,
-    timeBonusMs: 1000,
-    timeMultiplier: 2,
-  },
-};
+      memoryBonusMb: profile.memoryBonusMb,
+      memoryMultiplier: profile.memoryMultiplier,
+      timeBonusMs: profile.timeBonusMs,
+      timeMultiplier: profile.timeMultiplier,
+    },
+  ]),
+) as Record<
+  JudgeLanguage,
+  {
+    memoryBonusMb: number;
+    memoryMultiplier: number;
+    timeBonusMs: number;
+    timeMultiplier: number;
+  }
+>;
 
 function sleep(ms: number) {
   return new Promise((resolve) => {
@@ -809,14 +793,22 @@ function OperatorProblemsContent({
     ? problems.filter((problem) => problem.division_id !== activeDivisionId)
     : [];
   const effectiveSelectedProblemId = selectedProblemId;
+  const selectedProblem = problems.find(
+    (problem) => problem.problem_id === effectiveSelectedProblemId,
+  );
+  const verificationAllowedLanguages =
+    dashboardQuery.data && selectedProblem
+      ? effectiveJudgeLanguages(
+          contestAllowedLanguages,
+          selectedProblem.allowed_languages,
+        )
+      : [];
   const verificationRuns = useVerificationCodeRuns({
     contestId,
     problemId: effectiveSelectedProblemId,
     token,
+    allowedLanguages: verificationAllowedLanguages,
   });
-  const selectedProblem = problems.find(
-    (problem) => problem.problem_id === effectiveSelectedProblemId,
-  );
   const previewAllowedLanguages = dashboardQuery.data ? allowedLanguages : [];
   const activeTestLanguage = previewAllowedLanguages.includes(testLanguage)
     ? testLanguage
@@ -3061,6 +3053,7 @@ function OperatorProblemsContent({
                     />
                   ) : null}
                   <VerificationCodeSection
+                    allowedLanguages={verificationAllowedLanguages}
                     contestId={contestId}
                     token={token}
                     aiAvailable={verificationRuns.aiAvailable}

@@ -1,7 +1,7 @@
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
 import Select from '@/shared/ui/Select';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import ModalDialog from '@/shared/ui/ModalDialog';
 import SubmissionDetailContent from '@/components/operator/SubmissionDetailContent';
 import RejudgingPanel from '@/components/operator/RejudgingPanel';
@@ -1006,7 +1006,9 @@ function OperatorSubmissionsTable({
                 </td>
                 <td className={cellClass}>
                   <OperatorSubmissionResult submission={submission} />
-                  {onRetry && submission.status === 'system_error' ? (
+                  {onRetry &&
+                  submission.status === 'system_error' &&
+                  canRejudgeSubmission(submission) ? (
                     <button
                       type="button"
                       disabled={retryPending}
@@ -1018,7 +1020,7 @@ function OperatorSubmissionsTable({
                   ) : null}
                 </td>
                 <td className={`${cellClass} font-medium`}>
-                  {judgeLanguageLabel(submission.language)}
+                  {submissionLanguageLabel(submission)}
                 </td>
                 <td className={cellClass}>
                   {formatRuntime(
@@ -1307,6 +1309,13 @@ function SubmissionDetailModal({
             {formatApiError(error, '제출 상세를 불러오지 못했습니다')}
           </p>
         ) : null}
+        {submission?.legacy_language ||
+        submission?.rejudge_allowed === false ? (
+          <p className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+            이전 실행 환경의 제출 기록입니다. 코드와 결과를 열람할 수 있으며
+            재채점은 지원하지 않습니다.
+          </p>
+        ) : null}
         {onRejudge && canRejudgeSubmission(submission) ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-200 p-4">
             <p className="text-sm text-slate-600">
@@ -1322,7 +1331,9 @@ function SubmissionDetailModal({
             </button>
           </div>
         ) : null}
-        {onRetry && submission?.status === 'system_error' ? (
+        {onRetry &&
+        submission?.status === 'system_error' &&
+        canRejudgeSubmission(submission) ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-indigo-50 p-4">
             <p className="text-sm text-indigo-800">
               시스템 에러는 오답 패널티에 포함되지 않습니다. 같은 코드를 현재

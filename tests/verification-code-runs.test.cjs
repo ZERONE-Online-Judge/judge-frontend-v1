@@ -114,6 +114,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const nativeRequire = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
     if (!id.startsWith('@/') && !id.startsWith('.')) return nativeRequire(id);
@@ -146,13 +148,14 @@ const Section = source(
 ).default;
 let root, client, api, changeProblem;
 
-function Editor({ token = 'token' } = {}) {
+function Editor({ token = 'token', allowedLanguages } = {}) {
   const [problemId, setProblemId] = React.useState('problem-a');
   changeProblem = setProblemId;
   api = useVerificationCodeRuns({
     contestId: 'contest',
     problemId,
     token,
+    allowedLanguages,
   });
   const assetsQuery = useQuery({
     queryKey: [
@@ -176,6 +179,7 @@ function Editor({ token = 'token' } = {}) {
     token: 'token',
     aiAvailable: api.aiAvailable,
     historyError: api.historyError,
+    allowedLanguages,
     assetsByKind,
     results: api.results,
     onUpload: api.upload,
@@ -1047,6 +1051,9 @@ test('restored legacy verdict remains visible and explains why AI requires a fre
       {
         ...savedEntry('legacy', 'wrong_answer', {
           judge_message: 'old saved output',
+          language: 'python313',
+          legacy_language: true,
+          rejudge_allowed: false,
         }),
         snapshot_available: false,
       },
@@ -1056,6 +1063,11 @@ test('restored legacy verdict remains visible and explains why AI requires a fre
   const entry = row('persisted.py');
   assert.match(entry.textContent, /기대 판정 불일치/);
   assert.match(entry.textContent, /old saved output/);
+  assert.match(entry.textContent, /이전 환경 · python313/);
+  assert.match(
+    entry.textContent,
+    /새 검증 제출.*이전 제출 결과는 변경하지 않습니다/,
+  );
   assert.match(
     entry.textContent,
     /AI 분석은 다시 채점한 뒤 요청할 수 있습니다/,
@@ -1535,4 +1547,107 @@ test('a collapsed running row uses the final shared verdict without reopening it
     entry.querySelectorAll('button[aria-label^="테스트 #"]').length,
     0,
   );
+});
+
+test('verification file options keep the saved disabled language until an explicit permitted choice', async () => {
+  const previous = savedEntry('prior', 'accepted', {
+    language: 'cpp17',
+    legacy_language: true,
+  });
+  previous.asset = {
+    ...asset('persisted', 'persisted.cpp'),
+    source_language: 'cpp17',
+  };
+  savedRuns = { ...savedRuns, available: true, runs: [previous] };
+  await act(() =>
+    root.render(
+      h(
+        QueryClientProvider,
+        { client },
+        h(Editor, { allowedLanguages: ['cpp23'] }),
+      ),
+    ),
+  );
+  await refreshSaved();
+  const entry = row('persisted.cpp'),
+    select = entry.querySelector('select');
+  assert.deepEqual(
+    [...select.options].map((o) => o.value),
+    ['', 'cpp23'],
+  );
+  assert.equal(select.value, '');
+  assert.equal(button(entry, '채점').disabled, true);
+  assert.match(entry.textContent, /이전 환경 · cpp17/);
+  await act(() => {
+    select.value = 'cpp23';
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  });
+  assert.equal(button(entry, '채점').disabled, false);
+  await act(() => button(entry, '채점').click());
+  await resolve(reads[0].gate, 'int main(){}');
+  assert.equal(submissions[0].body.language, 'cpp23');
+});
+
+test('a new upload chooses its permitted file-family runtime and rejects families with no allowed option', async () => {
+  await act(() =>
+    root.render(
+      h(
+        QueryClientProvider,
+        { client },
+        h(Editor, { allowedLanguages: ['cpp23'] }),
+      ),
+    ),
+  );
+  await select('정답 코드', [file('new.cpp')]);
+  assert.equal(uploads.length, 1);
+  assert.equal(row('new.cpp').querySelector('select').value, 'cpp23');
+  await resolve(uploads[0].gate, asset('new', 'new.cpp'));
+  assert.equal(submissions[0].body.language, 'cpp23');
+  await select('정답 코드', [file('not-allowed.py')]);
+  assert.equal(uploads.length, 1);
+  assert.equal(submissions.length, 1);
+  assert.match(row('not-allowed.py').textContent, /실행 언어|허용/);
+});
+
+test('verification hooks reject a disabled saved source before reading or submitting it', async () => {
+  await act(() =>
+    root.render(
+      h(
+        QueryClientProvider,
+        { client },
+        h(Editor, { allowedLanguages: ['cpp23'] }),
+      ),
+    ),
+  );
+  await act(() =>
+    api.rerun(
+      { ...asset('disabled', 'old.cpp'), source_language: 'cpp17' },
+      'accepted',
+    ),
+  );
+  assert.equal(reads.length, 0);
+  assert.equal(submissions.length, 0);
+  assert.match(row('old.cpp').textContent, /허용된 실행 언어를 직접 선택/);
+});
+
+test('server verification uploads a full1MiB UTF-8 source, separately from browser limits', async () => {
+  const source = '가'.repeat(349525) + 'x';
+  await select('정답 코드', [file('limit.cpp', source)]);
+  assert.equal(uploads.length, 1);
+  await resolve(uploads[0].gate, asset('limit', 'limit.cpp'));
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].body.source_code, source);
+});
+
+test('oversized and malformed UTF-8 verification files fail before uploading an asset', async () => {
+  await select('정답 코드', [file('too-large.cpp', '가'.repeat(349526))]);
+  assert.equal(uploads.length, 0);
+  assert.equal(submissions.length, 0);
+  assert.match(row('too-large.cpp').textContent, /UTF-8.*1 MiB/);
+  await select('정답 코드', [
+    new global.File([new Uint8Array([0xff])], 'invalid.cpp'),
+  ]);
+  assert.equal(uploads.length, 0);
+  assert.equal(submissions.length, 0);
+  assert.match(row('invalid.cpp').textContent, /UTF-8/);
 });

@@ -1,3 +1,11 @@
+import {
+  languagesForFilename,
+  inferSourceLanguage,
+  ACTIVE_LANGUAGES,
+  isActiveLanguage,
+} from '../../shared/judgeCatalog.ts';
+import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import type { JudgeLanguage } from '@/domains/submissionScoreboard/types';
 import BoundedText from '@/shared/ui/BoundedText';
 import { FileDropZone } from '@/shared/ui/FileDropZone';
 import Select from '@/shared/ui/Select';
@@ -38,6 +46,7 @@ export default function VerificationCodeSection({
   token,
   aiAvailable,
   historyError,
+  allowedLanguages,
   assetsByKind,
   onDelete,
   onDismiss,
@@ -50,6 +59,7 @@ export default function VerificationCodeSection({
   token: string;
   aiAvailable: boolean;
   historyError?: string | null;
+  allowedLanguages?: readonly JudgeLanguage[];
   assetsByKind: Map<VerificationCodeKind, ProblemAsset[]>;
   onDelete: (asset: ProblemAsset) => void;
   onDismiss: (id: string) => void;
@@ -125,7 +135,7 @@ export default function VerificationCodeSection({
 
           return (
             <FileDropZone
-              accept=".c,.cc,.cpp,.cxx,.py,.kt,.java,text/plain"
+              accept=".c,.cc,.cpp,.cxx,.c++,.py,.kt,.java,.js,.ts,.cs,.go,.rs,text/plain"
               multiple
               key={kind.expectedStatus}
               label={`${kind.label} 파일 업로드`}
@@ -163,7 +173,7 @@ export default function VerificationCodeSection({
                     </svg>
                     파일 추가
                     <input
-                      accept=".c,.cc,.cpp,.cxx,.py,.kt,.java,text/plain"
+                      accept=".c,.cc,.cpp,.cxx,.c++,.py,.kt,.java,.js,.ts,.cs,.go,.rs,text/plain"
                       aria-label={`${kind.label} 파일 선택`}
                       className="sr-only"
                       multiple
@@ -187,6 +197,7 @@ export default function VerificationCodeSection({
                         token={token}
                         aiAvailable={aiAvailable}
                         asset={row.asset}
+                        allowedLanguages={allowedLanguages}
                         expectedStatus={kind.expectedStatus}
                         filename={row.filename}
                         key={row.id}
@@ -217,6 +228,7 @@ function VerificationCodeRow({
   contestId,
   token,
   aiAvailable,
+  allowedLanguages,
   asset,
   expectedStatus,
   filename,
@@ -231,6 +243,7 @@ function VerificationCodeRow({
   token: string;
   aiAvailable: boolean;
   asset?: ProblemAsset;
+  allowedLanguages?: readonly JudgeLanguage[];
   expectedStatus: VerificationCodeKind;
   filename: string;
   label: string;
@@ -280,14 +293,27 @@ function VerificationCodeRow({
           shownResult.execution,
         )
       : 'unavailable';
-  const [pythonRuntime, setPythonRuntime] = useState(
-    asset?.source_language === 'pypy3' ||
-      result?.submission?.language === 'pypy3'
-      ? 'pypy3'
-      : asset?.source_language === 'python313'
-        ? 'python313'
-        : 'python311',
+  const filenameOptions = languagesForFilename(filename);
+  const languageOptions = (
+    filenameOptions.length ? filenameOptions : ACTIVE_LANGUAGES
+  ).filter(
+    (profile) =>
+      allowedLanguages === undefined || allowedLanguages.includes(profile.id),
   );
+  const [sourceLanguage, setSourceLanguage] = useState(() => {
+    const saved = asset?.source_language ?? result?.submission?.language;
+    if (saved !== undefined && saved !== null) return saved;
+    const inferred = inferSourceLanguage(filename);
+    if (inferred && languageOptions.some((profile) => profile.id === inferred))
+      return inferred;
+    // A new upload has no historic runtime choice; use its permitted file family.
+    if (result && !result.persisted) return languageOptions[0]?.id ?? '';
+    return inferred ?? '';
+  });
+  const languageAllowed =
+    isActiveLanguage(sourceLanguage) &&
+    languageOptions.some((profile) => profile.id === sourceLanguage);
+
   return (
     <div
       aria-label={filename}
@@ -327,6 +353,9 @@ function VerificationCodeRow({
             {result ? (
               <p className="flex flex-wrap gap-2 text-xs text-slate-500">
                 <span>기대 {submissionStatusLabel(expectedStatus)}</span>
+                {result.submission?.legacy_language && (
+                  <span>{submissionLanguageLabel(result.submission)}</span>
+                )}
                 {!isBusy ? (
                   <span
                     className={
@@ -353,21 +382,26 @@ function VerificationCodeRow({
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-          {filename.endsWith('.py') ? (
-            <Select
-              aria-label={`${filename} 실행 언어`}
-              className="h-8 rounded-md border border-slate-200 bg-white px-2 text-xs"
-              disabled={isBusy}
-              value={pythonRuntime}
-              onChange={(event) => setPythonRuntime(event.target.value)}
-            >
-              <option value="python311">Python 3.11</option>
-              {pythonRuntime === 'python313' ? (
-                <option value="python313">Python 3.13 (이전 환경)</option>
-              ) : null}
-              <option value="pypy3">PyPy 3.11</option>
-            </Select>
-          ) : null}
+          <Select
+            aria-label={`${filename} 실행 언어`}
+            className="h-8 rounded-md border border-slate-200 bg-white px-2 text-xs"
+            disabled={isBusy}
+            value={languageAllowed ? sourceLanguage : ''}
+            onChange={(event) =>
+              setSourceLanguage(event.target.value as JudgeLanguage)
+            }
+          >
+            {!languageAllowed && (
+              <option value="" disabled>
+                {languageOptions.length ? '실행 언어 선택' : '허용된 언어 없음'}
+              </option>
+            )}
+            {languageOptions.map((profile) => (
+              <option key={profile.id} value={profile.id}>
+                {profile.label}
+              </option>
+            ))}
+          </Select>
           <button
             className="h-8 rounded-md border border-slate-200 px-2.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={!asset}
@@ -378,19 +412,13 @@ function VerificationCodeRow({
           </button>
           <button
             className="h-8 rounded-md border border-indigo-200 bg-indigo-50/60 px-2.5 text-xs font-medium text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-40"
-            disabled={!asset || isBusy}
+            disabled={!asset || isBusy || !languageAllowed}
             onClick={() =>
               asset &&
+              isActiveLanguage(sourceLanguage) &&
+              languageAllowed &&
               onRun(
-                filename.endsWith('.py')
-                  ? {
-                      ...asset,
-                      source_language: pythonRuntime as
-                        | 'pypy3'
-                        | 'python311'
-                        | 'python313',
-                    }
-                  : asset,
+                { ...asset, source_language: sourceLanguage },
                 expectedStatus,
               )
             }
@@ -412,6 +440,12 @@ function VerificationCodeRow({
       </div>
       {expanded ? (
         <div className="grid min-w-0 gap-4">
+          {result?.submission?.legacy_language && (
+            <p className="text-xs leading-5 text-slate-500">
+              이전 실행 환경의 기록입니다. ‘채점’은 현재 선택한 언어 환경으로 새
+              검증 제출을 만들며 이전 제출 결과는 변경하지 않습니다.
+            </p>
+          )}
           {shownResult ? (
             <VerificationResultSummary
               expectation={expectation}

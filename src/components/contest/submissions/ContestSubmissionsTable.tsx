@@ -1,4 +1,4 @@
-import { judgeLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
+import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import { Fragment, useState, type CSSProperties } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -271,7 +271,7 @@ export default function ContestSubmissionsTable({
                           }
                           type="button"
                         >
-                          {judgeLanguageLabel(submission.language)}
+                          {submissionLanguageLabel(submission)}
                         </button>
                         {(sourceCode || loadSource) &&
                         !preview &&
@@ -393,7 +393,7 @@ function SubmissionCodeAccordion({
           <p className="text-xs font-black text-slate-400">제출 코드</p>
           <h2 className="mt-1 font-mono text-sm font-black">
             {displaySubmissionId(submission.submission_id)} ·{' '}
-            {judgeLanguageLabel(submission.language)}
+            {submissionLanguageLabel(submission)}
           </h2>
         </div>
         <button

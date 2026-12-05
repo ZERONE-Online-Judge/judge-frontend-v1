@@ -1,3 +1,4 @@
+import { languageProfile } from '../../../shared/judgeCatalog.ts';
 import Select from '@/shared/ui/Select';
 import { type ReactNode, useRef, useState } from 'react';
 import CodeEditor from '@/shared/ui/CodeEditor';
@@ -35,6 +36,8 @@ type ProblemSubmitPanelProps = {
   onSourceCodeChange: (sourceCode: string) => void;
   onSubmit: () => void;
   canSubmit?: boolean;
+  languageSelectionRequired?: boolean;
+  editorLanguage?: string;
   editorHeight?: number | string;
   layout?: 'side' | 'standalone';
   title?: string;
@@ -57,6 +60,8 @@ export default function ProblemSubmitPanel({
   onSourceCodeChange,
   onSubmit,
   canSubmit = true,
+  languageSelectionRequired = false,
+  editorLanguage,
   editorHeight = 'clamp(280px, 52dvh, 560px)',
   layout = 'side',
   title = '코드 제출',
@@ -91,7 +96,8 @@ export default function ProblemSubmitPanel({
     ? judgeLanguages.filter((option) => allowedLanguages.includes(option))
     : judgeLanguages;
   const hasLanguageOptions = languageOptions.length > 0;
-  const languageAllowed = languageOptions.includes(language);
+  const languageAllowed =
+    !languageSelectionRequired && languageOptions.includes(language);
   const submitDisabled =
     isSubmitting || !sourceCode.trim() || !canSubmit || !languageAllowed;
   const confirmationCurrent = Boolean(
@@ -194,9 +200,12 @@ export default function ProblemSubmitPanel({
         </p>
       )}
 
-      {languageAllowed && (language === 'java8' || language === 'kotlin') ? (
+      {languageAllowed &&
+      ['java', 'kotlin'].includes(
+        languageProfile(language)?.monacoLanguage ?? '',
+      ) ? (
         <p className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-900">
-          {language === 'java8' ? (
+          {languageProfile(language)?.monacoLanguage === 'java' ? (
             <>
               클래스 이름은 <strong className="font-mono">Main</strong>, 메인
               메서드 이름은 <strong className="font-mono">main</strong>으로
@@ -241,7 +250,9 @@ export default function ProblemSubmitPanel({
         <CodeEditor
           disabled={isSubmitting || !languageAllowed}
           height={resizedEditorHeight ?? editorHeight}
-          language={languageAllowed ? language : 'plaintext'}
+          language={
+            editorLanguage ?? (languageAllowed ? language : 'plaintext')
+          }
           onChange={onSourceCodeChange}
           value={sourceCode}
         />
@@ -275,7 +286,11 @@ export default function ProblemSubmitPanel({
       confirmationCurrent &&
       confirmation.check.kind === 'header-case' ? (
         <SubmissionHeaderCaseDialog
-          language={confirmation.language === 'c99' ? 'C' : 'C++'}
+          language={
+            languageProfile(confirmation.language)?.monacoLanguage === 'c'
+              ? 'C'
+              : 'C++'
+          }
           issues={confirmation.check.issues}
           onClose={() => setConfirmation(null)}
           onConfirm={() => {

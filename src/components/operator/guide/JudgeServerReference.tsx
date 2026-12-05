@@ -14,7 +14,7 @@ export default function JudgeServerReference() {
       <header className="og-reference-header">
         <div>
           <span className="og-eyebrow">ZOJ가 제공하는 채점 환경</span>
-          <h3>현재 채점 환경과 단독 실행 기록</h3>
+          <h3>채점 장비와 이전 환경의 단독 실행 기록</h3>
         </div>
         <span className="og-reference-date">
           {judgeInfrastructure.as_of} 구성
@@ -22,9 +22,9 @@ export default function JudgeServerReference() {
       </header>
       <JudgeHardwareSpecs />
       <p className="og-reference-note">
-        아래 예제는 {judgeBenchmark.displayDate} 환경의 CPU 시간 기록입니다.
-        현재 2.0GHz 고정 정책의 CPU 시간은 이 가이드의 연산별 실측 자료를
-        기준으로 확인하세요.
+        아래 예제는 {judgeBenchmark.displayDate} 이전 실행 환경의 CPU 시간
+        기록입니다. 언어·컴파일러·런타임이 바뀌면 실행 시간도 달라지므로 현재
+        환경의 성능으로 사용하지 마세요.
       </p>
       <JudgeBenchmarkExamples example={example} onSelect={setSelected} />
       <p className="og-reference-note">

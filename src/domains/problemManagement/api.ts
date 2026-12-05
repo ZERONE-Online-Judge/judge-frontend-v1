@@ -1,3 +1,8 @@
+import {
+  SUBMISSION_SOURCE_LIMIT,
+  SourceValidationError,
+  SOURCE_LIMIT_MESSAGE,
+} from '@/domains/submissionScoreboard/sourceLimits';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
 import { responsePreview } from '@/shared/lib/largeText';
 import type {
@@ -202,11 +207,12 @@ export async function getStorageObjectText(storageKey: string, token: string) {
     storageKey,
     token,
     undefined,
-    512 * 1024,
+    SUBMISSION_SOURCE_LIMIT,
     false,
   );
-  if (preview.truncated || preview.binary)
-    throw new Error('512KiB 이하의 텍스트 소스 코드를 사용하세요.');
+  if (preview.truncated) throw new SourceValidationError(SOURCE_LIMIT_MESSAGE);
+  if (preview.binary || preview.text.includes('\0'))
+    throw new SourceValidationError('UTF-8 텍스트 소스 코드를 사용하세요.');
   return preview.text;
 }
 export async function downloadStorageObject(storageKey: string, token: string) {

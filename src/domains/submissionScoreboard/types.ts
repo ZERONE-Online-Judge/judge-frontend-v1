@@ -5,13 +5,7 @@ import type {
 } from '@/domains/contestAdministration/types';
 
 export type JudgeLanguage =
-  | 'c99'
-  | 'cpp17'
-  | 'python311'
-  | 'python313'
-  | 'java8'
-  | 'pypy3'
-  | 'kotlin';
+  import('../../shared/judgeCatalog.ts').ActiveLanguage;
 
 export type SubmissionKindFilter =
   | 'all'
@@ -30,6 +24,13 @@ export type SubtaskResult = {
 };
 
 export type Submission = {
+  language_catalog?: string | null;
+  language_catalog_digest?: string | null;
+  runtime_profile_id?: string | null;
+  legacy_language?: boolean;
+  rejudge_allowed?: boolean;
+  rejudge_unavailable_reason?: string | null;
+
   /** Candidate grading stays separate from the published result until applied. */
   rejudging_progress?: RejudgingProgress | null;
   rejudged?: boolean;

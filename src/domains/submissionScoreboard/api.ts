@@ -1,3 +1,4 @@
+import { checkSubmissionSource } from './sourceLimits';
 import type {
   Rejudging,
   RejudgingDetail,
@@ -70,12 +71,14 @@ export function getOperatorSubmissionFilters(contestId: string, token: string) {
   );
 }
 
-export function createSubmission(
+export async function createSubmission(
   contestId: string,
   problemId: string,
   token: string,
   body: SubmissionCreateRequest,
 ) {
+  const error = checkSubmissionSource(body.source_code);
+  if (error) throw new Error(error);
   return apiRequest<Submission>(
     `/contests/${contestId}/problems/${problemId}/submissions`,
     token,
@@ -154,12 +157,14 @@ export function waitSubmissionStatus(
   );
 }
 
-export function createMockSubmission(
+export async function createMockSubmission(
   contestId: string,
   problemId: string,
   token: string | undefined,
   body: SubmissionCreateRequest,
 ) {
+  const error = checkSubmissionSource(body.source_code);
+  if (error) throw new Error(error);
   return apiRequest<Submission>(
     `/contests/${contestId}/problems/${problemId}/mock-submissions`,
     token,
@@ -419,12 +424,14 @@ export function listAdminJudgeSubmissionsPage(
   );
 }
 
-export function createOperatorTestSubmission(
+export async function createOperatorTestSubmission(
   contestId: string,
   problemId: string,
   token: string,
   body: SubmissionCreateRequest & { verification_asset_id?: string },
 ) {
+  const error = checkSubmissionSource(body.source_code);
+  if (error) throw new Error(error);
   return apiRequest<Submission>(
     `/operator/contests/${contestId}/problems/${problemId}/test-submissions`,
     token,

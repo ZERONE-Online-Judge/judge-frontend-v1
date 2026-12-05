@@ -11,7 +11,9 @@ const filename = path.resolve(
 const loaded = new Module(filename, module);
 loaded.filename = filename;
 loaded.paths = Module._nodeModulePaths(path.dirname(filename));
+const nativeRequire = loaded.require.bind(loaded);
 loaded.require = (id) => {
+  if (id.endsWith('judgeCatalog.ts')) return nativeRequire(id);
   assert.equal(id, '@/domains/submissionScoreboard/languageLabel');
   return { judgeLanguageLabel: (language) => language };
 };
@@ -88,7 +90,7 @@ test('Disabling correction follows base changes and preserves explicit values', 
   assert.match(problemTimeLimitLabel(problem, options), /kotlin : 700ms/);
   assert.doesNotMatch(
     problemMemoryLimitLabel(problem, options),
-    /pypy3|kotlin/,
+    /\bpypy3\s*:|\bkotlin\s*:/,
   );
   assert.doesNotMatch(
     problemTimeLimitLabel({ ...problem, time_limit_ms: 2000 }, options),

@@ -1651,3 +1651,83 @@ test('oversized and malformed UTF-8 verification files fail before uploading an 
   assert.equal(submissions.length, 0);
   assert.match(row('invalid.cpp').textContent, /UTF-8/);
 });
+
+test('verification polling keeps one case panel and replaces pending cases with the final 45 results', async () => {
+  function updateCases(completed, status = 'judging') {
+    executionCases = {
+      execution: {
+        collect_all_results: true,
+        total: 45,
+        completed,
+        full_suite_complete: completed === 45,
+        node_name: 'core-contest-dispatcher',
+        agent_version: 'core-bridge',
+        testcase_version: 1,
+        observed_statuses: completed ? ['accepted'] : [],
+        runtime_ms: completed ? 743 : null,
+        memory_kb: completed ? 51184 : null,
+      },
+      indices: Array.from({ length: 45 }, (_, i) => i + 1),
+      testcases: Array.from({ length: completed }, (_, i) => ({
+        index: i + 1,
+        final_status: 'accepted',
+        runtime_ms: 743,
+        memory_kb: 51184,
+        output_available: true,
+        output_truncated: false,
+      })),
+    };
+    savedRuns = {
+      ...savedRuns,
+      runs: [
+        {
+          ...savedEntry('polling-submission', status, {
+            progress_current: completed,
+            progress_total: 45,
+            judge_message: completed === 45 ? 'all tests passed' : null,
+          }),
+          execution: executionCases.execution,
+        },
+      ],
+    };
+  }
+  for (const completed of [0, 1, 7, 23, 44, 45, 45, 45, 45]) {
+    updateCases(completed, completed === 45 ? 'accepted' : 'judging');
+    await refreshSaved();
+    await act(async () =>
+      client.invalidateQueries({
+        queryKey: ['operator', 'verification-cases'],
+      }),
+    );
+    await flush();
+    const entry = row('persisted.py');
+    assert.equal(
+      entry.querySelectorAll('table').length,
+      1,
+      `one case panel after ${completed}/45`,
+    );
+    assert.equal(
+      entry.querySelectorAll('button[aria-label^="테스트 #"]').length,
+      45,
+    );
+    assert.equal(
+      entry.querySelectorAll('button[aria-label*="채점 대기 상세 보기"]')
+        .length,
+      45 - completed,
+    );
+    assert.equal(
+      entry.querySelectorAll('button[aria-label*="맞았습니다 상세 보기"]')
+        .length,
+      completed,
+    );
+  }
+  const entry = row('persisted.py');
+  assert.match(entry.textContent, /검증 종료 · 판정 확인 45 \/ 45개 · 100%/);
+  assert.equal(entry.querySelector('tbody td:last-child').textContent, '일치');
+  assert.match(entry.textContent, /최대 실행 시간 743ms/);
+  assert.match(entry.textContent, /최대 메모리 49.98 MiB/);
+  assert.doesNotMatch(
+    entry.textContent,
+    /채점기 배정 대기|판정 확인 불가|미완료/,
+  );
+});

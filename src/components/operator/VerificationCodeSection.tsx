@@ -454,7 +454,7 @@ function VerificationCodeRow({
           ) : null}
           {sid && cases.data?.execution ? (
             <VerificationTestResults
-              key={sid}
+              key={`testcases:${sid}`}
               contestId={contestId}
               problemId={result!.problemId}
               submissionId={sid}
@@ -484,7 +484,7 @@ function VerificationCodeRow({
           ) : null}
           {result ? (
             <VerificationResultDetails
-              key={result.submission?.submission_id ?? result.id}
+              key={`details:${result.submission?.submission_id ?? result.id}`}
               result={result}
             />
           ) : null}

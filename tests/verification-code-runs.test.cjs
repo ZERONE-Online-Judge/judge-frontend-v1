@@ -1063,7 +1063,7 @@ test('restored legacy verdict remains visible and explains why AI requires a fre
   const entry = row('persisted.py');
   assert.match(entry.textContent, /기대 판정 불일치/);
   assert.match(entry.textContent, /old saved output/);
-  assert.match(entry.textContent, /이전 환경 · python313/);
+  assert.match(entry.textContent, /python313\(이전\)/);
   assert.match(
     entry.textContent,
     /새 검증 제출.*이전 제출 결과는 변경하지 않습니다/,
@@ -1577,7 +1577,7 @@ test('verification file options keep the saved disabled language until an explic
   );
   assert.equal(select.value, '');
   assert.equal(button(entry, '채점').disabled, true);
-  assert.match(entry.textContent, /이전 환경 · cpp17/);
+  assert.match(entry.textContent, /cpp17\(이전\)/);
   await act(() => {
     select.value = 'cpp23';
     select.dispatchEvent(new window.Event('change', { bubbles: true }));

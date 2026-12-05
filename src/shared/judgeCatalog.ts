@@ -783,7 +783,7 @@ export const LANGUAGE_PROFILES = Object.fromEntries(ACTIVE_LANGUAGES.map(item =>
 export const isActiveLanguage = (value: unknown): value is ActiveLanguage => typeof value === 'string' && (ACTIVE_LANGUAGE_IDS as readonly string[]).includes(value);
 export const canonicalLanguage = (value: string): string => (LANGUAGE_CATALOG.migration as Record<string,string>)[value] ?? value;
 export const languageProfile = (value: string) => isActiveLanguage(value) ? LANGUAGE_PROFILES[value] : undefined;
-export const languageLabel = (value: string, legacy = false) => legacy ? '이전 환경 · ' + value : languageProfile(value)?.label ?? value;
+export const languageLabel = (value: string, legacy = false) => legacy ? value + '(이전)' : languageProfile(value)?.label ?? value;
 export const sourceExtension = (value: string) => languageProfile(value)?.sourceExtension ?? '.txt';
 export function languagesForFilename(name: string) {
   const extension = '.' + name.toLowerCase().split('.').pop();

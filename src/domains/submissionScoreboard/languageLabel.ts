@@ -1,9 +1,9 @@
 import { languageProfile, languageLabel } from '../../shared/judgeCatalog.ts';
 
 const historicalLabels: Record<string, string> = {
-  c17: 'C17 (이전 환경)',
-  java17: 'Java 17 (이전 환경)',
-  python3: 'Python (이전 환경)',
+  c17: 'c17(이전)',
+  java17: 'java17(이전)',
+  python3: 'python3(이전)',
 };
 export function judgeLanguageLabel(language: string) {
   return (

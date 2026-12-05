@@ -1,3 +1,5 @@
+import { ResizableEditor } from '@zoj/problem-workspace-ui';
+import '@zoj/problem-workspace-ui/styles.css';
 import { languageProfile } from '../../../shared/judgeCatalog.ts';
 import Select from '@/shared/ui/Select';
 import { type ReactNode, useRef, useState } from 'react';
@@ -73,11 +75,6 @@ export default function ProblemSubmitPanel({
   submittingLabel = '제출 중',
   footer,
 }: ProblemSubmitPanelProps) {
-  const initialEditorHeight =
-    typeof editorHeight === 'number' ? editorHeight : 430;
-  const [resizedEditorHeight, setResizedEditorHeight] = useState<number | null>(
-    null,
-  );
   const [confirmation, setConfirmation] = useState<{
     language: JudgeLanguage;
     sourceCode: string;
@@ -240,43 +237,23 @@ export default function ProblemSubmitPanel({
         </p>
       ) : null}
 
-      <details className="mt-3 text-xs text-slate-500">
-        <summary className="cursor-pointer py-2">편집기 높이 조절</summary>
-        <label className="mt-2 grid gap-2">
-          <span className="flex items-center justify-between">
-            <span>편집기 높이</span>
-            <span>
-              {resizedEditorHeight === null
-                ? '자동'
-                : `${resizedEditorHeight}px`}
-            </span>
-          </span>
-          <input
-            className="accent-[#6d5dfc]"
-            disabled={isSubmitting}
-            max={760}
-            min={280}
-            onChange={(event) =>
-              setResizedEditorHeight(Number(event.target.value))
+      <ResizableEditor
+        className="mt-3 min-w-0"
+        disabled={isSubmitting}
+        initialHeight={editorHeight}
+      >
+        {(height) => (
+          <CodeEditor
+            disabled={isSubmitting || !languageAllowed}
+            height={height}
+            language={
+              editorLanguage ?? (languageAllowed ? language : 'plaintext')
             }
-            step={20}
-            type="range"
-            value={resizedEditorHeight ?? initialEditorHeight}
+            onChange={onSourceCodeChange}
+            value={sourceCode}
           />
-        </label>
-      </details>
-
-      <div className="mt-3 min-w-0">
-        <CodeEditor
-          disabled={isSubmitting || !languageAllowed}
-          height={resizedEditorHeight ?? editorHeight}
-          language={
-            editorLanguage ?? (languageAllowed ? language : 'plaintext')
-          }
-          onChange={onSourceCodeChange}
-          value={sourceCode}
-        />
-      </div>
+        )}
+      </ResizableEditor>
 
       <button
         className="mt-4 flex h-11 w-full items-center justify-center rounded bg-[#6d5dfc] px-5 text-sm font-black text-white transition hover:bg-[#5b4be6] disabled:bg-slate-300"

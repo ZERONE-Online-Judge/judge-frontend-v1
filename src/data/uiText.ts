@@ -59,8 +59,8 @@ export const contestCompactNavText = [
 
 export const problemDetailNavText = [
   { key: 'combined', label: '전체', path: '' },
-  { key: 'problem', label: '문제', path: 'statement' },
-  { key: 'submit', label: '제출', path: 'submit' },
+  { key: 'problem', label: '문제만', path: 'statement' },
+  { key: 'submit', label: '코드만', path: 'submit' },
   { key: 'editorial', label: '해설', path: 'editorial' },
 ] as const;
 

@@ -1,3 +1,5 @@
+import { ResizableProblemWorkspace } from '@zoj/problem-workspace-ui';
+import '@zoj/problem-workspace-ui/styles.css';
 import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionScoreDetails';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
@@ -932,67 +934,74 @@ function ContestProblemDetailContent({
             onClick={closeProblemList}
           />
           <div className="zoj-problem-layout__content">
-            {problem && effectiveView === 'combined' && canShowSubmit ? (
-              <section className="zoj-problem-workspace is-combined">
-                <ProblemStatementPanel
-                  assets={problemAssets}
-                  baseLimitsOnly
-                  problem={problem}
-                />
-                <ProblemSubmitPanel
-                  allowedLanguages={allowedLanguages}
-                  canSubmit={canSubmitActiveDraft}
-                  isSubmitting={
-                    submitMutation.isPending || mockSubmitMutation.isPending
-                  }
-                  language={activeLanguage}
-                  languageSelectionRequired={requiresLanguageSelection}
-                  editorLanguage={viewedSourceLanguage?.editorLanguage}
-                  message={submitFeedback.message}
-                  messageStatus={submitFeedback.status}
-                  onLanguageChange={handleLanguageChange}
-                  onSourceCodeChange={handleSourceCodeChange}
-                  onSubmit={submitActiveDraft}
-                  problemCode={problem.problem_code}
-                  problemTitle={problem.title}
-                  submissionContextKey={`${contestId}:${problem.problem_id}:${activeDraftKey}:${canMockJudge ? 'mock' : 'submit'}`}
-                  sourceCode={activeSourceCode}
-                  submitLabel={submitPanelButtonLabel}
-                  submittingLabel={canMockJudge ? '채점 중' : '제출 중'}
-                  title={submitPanelTitle}
-                  footer={
-                    <>
-                      {selectedSubmission && (
-                        <p className="mb-3 text-xs text-slate-500">
-                          원본 제출 언어:{' '}
-                          {submissionLanguageLabel(selectedSubmission)}.
-                          {selectedSubmission.legacy_language && (
-                            <>
-                              {' '}
-                              이전 실행 환경의 제출 코드입니다. 다시 제출하면
-                              현재 실행 환경의 새 제출로 처리되며 이전 결과는
-                              변경되지 않습니다.
-                            </>
+            {problem && effectiveView !== 'editorial' ? (
+              <ResizableProblemWorkspace
+                className={`zoj-problem-workspace ${effectiveView === 'combined' ? 'is-combined' : effectiveView === 'submit' ? 'is-submit-only' : ''}`}
+                mode={effectiveView}
+                statement={
+                  <ProblemStatementPanel
+                    assets={problemAssets}
+                    baseLimitsOnly
+                    problem={problem}
+                  />
+                }
+                editor={
+                  canShowSubmit ? (
+                    <ProblemSubmitPanel
+                      allowedLanguages={allowedLanguages}
+                      canSubmit={canSubmitActiveDraft}
+                      isSubmitting={
+                        submitMutation.isPending || mockSubmitMutation.isPending
+                      }
+                      language={activeLanguage}
+                      languageSelectionRequired={requiresLanguageSelection}
+                      editorLanguage={viewedSourceLanguage?.editorLanguage}
+                      layout={
+                        effectiveView === 'submit' ? 'standalone' : 'side'
+                      }
+                      message={
+                        effectiveView === 'submit'
+                          ? submitPanelMessage
+                          : submitFeedback.message
+                      }
+                      messageStatus={
+                        effectiveView === 'submit'
+                          ? submitPanelMessageStatus
+                          : submitFeedback.status
+                      }
+                      onLanguageChange={handleLanguageChange}
+                      onSourceCodeChange={handleSourceCodeChange}
+                      onSubmit={submitActiveDraft}
+                      problemCode={problem.problem_code}
+                      problemTitle={problem.title}
+                      submissionContextKey={`${contestId}:${problem.problem_id}:${activeDraftKey}:${canMockJudge ? 'mock' : 'submit'}`}
+                      sourceCode={activeSourceCode}
+                      submitLabel={submitPanelButtonLabel}
+                      submittingLabel={canMockJudge ? '채점 중' : '제출 중'}
+                      title={submitPanelTitle}
+                      footer={
+                        <>
+                          {selectedSubmission && (
+                            <p className="mb-3 text-xs text-slate-500">
+                              원본 제출 언어:{' '}
+                              {submissionLanguageLabel(selectedSubmission)}.
+                              {selectedSubmission.legacy_language && (
+                                <>
+                                  {' '}
+                                  이전 실행 환경의 제출 코드입니다. 다시
+                                  제출하면 현재 실행 환경의 새 제출로 처리되며
+                                  이전 결과는 변경되지 않습니다.
+                                </>
+                              )}
+                            </p>
                           )}
-                        </p>
-                      )}
-                      <MockJudgeResult result={mockResult} />
-                    </>
-                  }
-                />
-              </section>
-            ) : null}
-
-            {problem &&
-            (effectiveView === 'problem' ||
-              (effectiveView === 'combined' && !canShowSubmit)) ? (
-              <section className="zoj-problem-workspace">
-                <ProblemStatementPanel
-                  assets={problemAssets}
-                  baseLimitsOnly
-                  problem={problem}
-                />
-              </section>
+                          <MockJudgeResult result={mockResult} />
+                        </>
+                      }
+                    />
+                  ) : null
+                }
+              />
             ) : null}
 
             {problem && effectiveView === 'editorial' && canViewEditorial ? (
@@ -1000,54 +1009,6 @@ function ContestProblemDetailContent({
                 <ProblemEditorialPanel
                   assets={problemAssets}
                   problem={problem}
-                />
-              </section>
-            ) : null}
-
-            {problem && effectiveView === 'submit' && canShowSubmit ? (
-              <section className="zoj-problem-workspace is-submit-only">
-                <ProblemSubmitPanel
-                  allowedLanguages={allowedLanguages}
-                  canSubmit={canSubmitActiveDraft}
-                  editorHeight="clamp(280px, 55dvh, 640px)"
-                  isSubmitting={
-                    submitMutation.isPending || mockSubmitMutation.isPending
-                  }
-                  language={activeLanguage}
-                  languageSelectionRequired={requiresLanguageSelection}
-                  editorLanguage={viewedSourceLanguage?.editorLanguage}
-                  layout="standalone"
-                  message={submitPanelMessage}
-                  messageStatus={submitPanelMessageStatus}
-                  onLanguageChange={handleLanguageChange}
-                  onSourceCodeChange={handleSourceCodeChange}
-                  onSubmit={submitActiveDraft}
-                  problemCode={problem.problem_code}
-                  problemTitle={problem.title}
-                  submissionContextKey={`${contestId}:${problem.problem_id}:${activeDraftKey}:${canMockJudge ? 'mock' : 'submit'}`}
-                  sourceCode={activeSourceCode}
-                  submitLabel={submitPanelButtonLabel}
-                  submittingLabel={canMockJudge ? '채점 중' : '제출 중'}
-                  title={submitPanelTitle}
-                  footer={
-                    <>
-                      {selectedSubmission && (
-                        <p className="mb-3 text-xs text-slate-500">
-                          원본 제출 언어:{' '}
-                          {submissionLanguageLabel(selectedSubmission)}.
-                          {selectedSubmission.legacy_language && (
-                            <>
-                              {' '}
-                              이전 실행 환경의 제출 코드입니다. 다시 제출하면
-                              현재 실행 환경의 새 제출로 처리되며 이전 결과는
-                              변경되지 않습니다.
-                            </>
-                          )}
-                        </p>
-                      )}
-                      <MockJudgeResult result={mockResult} />
-                    </>
-                  }
                 />
               </section>
             ) : null}

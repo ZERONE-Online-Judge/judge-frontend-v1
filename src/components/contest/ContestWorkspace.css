@@ -552,3 +552,12 @@ main:has(.zoj-contest-shell) {
   tr:hover {
   background: #fafbfe;
 }
+
+/* The shared drag separator owns the boundary between both problem panes. */
+.zoj-participant .zoj-resizable-workspace .zoj-problem-submit {
+  border: 0;
+}
+.zoj-resizable-workspace[data-mode='problem'] .zoj-problem-document {
+  max-width: 72rem;
+  margin-inline: auto;
+}

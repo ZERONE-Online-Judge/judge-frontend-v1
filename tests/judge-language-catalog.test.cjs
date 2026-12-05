@@ -169,3 +169,14 @@ test('viewed source never silently switches to another permitted language', () =
     true,
   );
 });
+
+test('historical labels use the original option ID with a compact suffix', () => {
+  for (const language of catalog.ACTIVE_LANGUAGE_IDS) {
+    assert.equal(catalog.languageLabel(language, true), language + '(이전)');
+    assert.equal(
+      catalog.languageLabel(language),
+      catalog.languageProfile(language).label,
+    );
+  }
+  assert.equal(catalog.languageLabel('python3', true), 'python3(이전)');
+});

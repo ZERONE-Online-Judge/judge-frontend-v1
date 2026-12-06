@@ -1,5 +1,6 @@
 import {
   ResizableProblemWorkspace,
+  StatementFontSizeProvider,
   WorkspaceFontSizeControl,
 } from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
@@ -25,6 +26,7 @@ import ProblemSidebar, {
 } from '@/components/contest/problem/ProblemSidebar';
 import ProblemStatementPanel from '@/components/contest/problem/ProblemStatementPanel';
 import ProblemSubmitPanel from '@/components/contest/problem/ProblemSubmitPanel';
+import Select from '@/shared/ui/Select';
 import {
   canViewContestResource,
   contestAccessPhase,
@@ -863,7 +865,10 @@ function ContestProblemDetailContent({
             onToggle={() => setProblemListOpen((value) => !value)}
           />
           <div className="zoj-workspace-font-toolbar zoj-problem-view-controls">
-            <WorkspaceFontSizeControl target="statement" />
+            <WorkspaceFontSizeControl
+              target="statement"
+              SelectComponent={Select}
+            />
             <ProblemNavigationPills
               active={effectiveView}
               allowEditorial={canViewEditorial}
@@ -1032,13 +1037,15 @@ export default function ContestProblemDetailPage() {
   return (
     <ContestPageShell>
       {({ contest, divisions }) => (
-        <ContestProblemDetailContent
-          contest={contest}
-          contestId={contest.contest_id}
-          divisions={divisions}
-          problemId={problemId}
-          view={view}
-        />
+        <StatementFontSizeProvider>
+          <ContestProblemDetailContent
+            contest={contest}
+            contestId={contest.contest_id}
+            divisions={divisions}
+            problemId={problemId}
+            view={view}
+          />
+        </StatementFontSizeProvider>
       )}
     </ContestPageShell>
   );

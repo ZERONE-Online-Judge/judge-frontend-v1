@@ -182,7 +182,7 @@ export default function ProblemSubmitPanel({
           {title}
           {headingProblemLabel}
         </h2>
-        <WorkspaceFontSizeControl target="editor" />
+        <WorkspaceFontSizeControl target="editor" SelectComponent={Select} />
       </div>
 
       <label className="mt-6 grid gap-2">

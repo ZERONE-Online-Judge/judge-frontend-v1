@@ -24,6 +24,12 @@ function optionGroup(option: HTMLOptionElement) {
     : null;
 }
 
+function visibleOptions(select: HTMLSelectElement) {
+  return Array.from(select.options).filter(
+    (option) => !option.hidden && !optionGroup(option)?.hidden,
+  );
+}
+
 /** Keep native labels, form values and change events with a shared popup. */
 const Select = forwardRef<
   HTMLSelectElement,
@@ -56,7 +62,7 @@ const Select = forwardRef<
   function openMenu() {
     const select = control.current;
     if (!select || select.disabled || !custom) return;
-    const items = Array.from(select.options, (option) => ({
+    const items = visibleOptions(select).map((option) => ({
       value: option.value,
       label: option.label,
       disabled: option.disabled || Boolean(optionGroup(option)?.disabled),
@@ -64,10 +70,17 @@ const Select = forwardRef<
       selected: option.selected,
     }));
     setChoices(items);
+    const selected = items.findIndex((item) => item.selected && !item.disabled);
+    const displayed = items.findIndex(
+      (item) =>
+        item.label === select.selectedOptions[0]?.label && !item.disabled,
+    );
     setActive(
-      items.findIndex((item) => item.selected && !item.disabled) >= 0
-        ? items.findIndex((item) => item.selected && !item.disabled)
-        : items.findIndex((item) => !item.disabled),
+      selected >= 0
+        ? selected
+        : displayed >= 0
+          ? displayed
+          : items.findIndex((item) => !item.disabled),
     );
     setOpen(true);
   }
@@ -242,9 +255,10 @@ const Select = forwardRef<
             };
             const items = visible
               ? choices
-              : Array.from(control.current!.options, (option) => ({
+              : visibleOptions(control.current!).map((option) => ({
                   label: option.label,
-                  disabled: option.disabled,
+                  disabled:
+                    option.disabled || Boolean(optionGroup(option)?.disabled),
                 }));
             if (!visible) openMenu();
             const index = items.findIndex(

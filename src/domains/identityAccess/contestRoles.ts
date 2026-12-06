@@ -154,7 +154,10 @@ export function contestRoleTitleForScopes(
       (scope) =>
         authorScopes.includes(scope) ||
         authorScopeGroups.some(
-          (group) => scope === group || scope.startsWith(`${group}.`),
+          (group) =>
+            scope === group ||
+            scope === `${group}.*` ||
+            scope === `${group}.manage`,
         ),
     )
   )
@@ -185,9 +188,20 @@ export function contestRoleTitleForAccount(
 ): ContestRoleTitle | null {
   if (account.is_service_master) return '마스터';
   const configured = account.contest_roles?.[contestId];
+  // Only account-local roles/scopes belong to contest credits and staff.
+  // Global service grants are displayed separately in the operator context.
   return configured?.length
     ? contestRoleTitle(configured)
     : contestRoleTitleForScopes(account.contest_scopes[contestId] ?? []);
+}
+
+export function operatorContextRoleTitle(
+  account: StaffAccount,
+  contestId: string,
+) {
+  if (account.is_service_master) return '서비스 마스터';
+  if (account.service_permissions?.length) return '서비스 운영자';
+  return contestRoleTitleForAccount(account, contestId);
 }
 
 export function contestRolesForAccount(

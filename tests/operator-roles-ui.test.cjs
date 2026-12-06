@@ -1665,3 +1665,54 @@ test('prestart participation totals default visible and the hide option saves in
     hide_participation_counts_before_start: true,
   });
 });
+
+function setGlobalActor(grants) {
+  setActor([]);
+  session.operatorSession.staff.service_permissions = grants;
+  session.operatorSession.staff.contest_roles = {};
+}
+
+test('global read-only access reads staff without write controls', async () => {
+  setGlobalActor(['contest.admin.view']);
+  await render();
+  assert.ok(reads > 0);
+  assert.equal(button('운영자 추가'), undefined);
+  assert.equal(button('이름·이메일·권한 수정'), undefined);
+  assert.equal(button('제거'), undefined);
+  assert.deepEqual(creates, []);
+  assert.deepEqual(updates, []);
+  assert.deepEqual(removals, []);
+  assert.deepEqual(settingsChanges, []);
+});
+
+test('global editor operates staff without master promotion or delegating absent log access', async () => {
+  setGlobalActor(['contest.update']);
+  await render();
+  assert.ok(button('운영자 추가'));
+  assert.ok(
+    button('이름·이메일·권한 수정', operatorCard('reviewer@example.test')),
+  );
+  assert.equal(
+    operatorCard('master@example.test').querySelector('button'),
+    null,
+  );
+  assert.equal(
+    operatorCard('assigned@example.test').querySelector('button'),
+    null,
+  );
+  assert.equal(role('대회 마스터'), undefined);
+  assert.equal(role('대회 운영진 · 운영로그 보기').disabled, true);
+  assert.equal(role('대회 운영진 · 참가자 관리').disabled, true);
+  assert.equal(role('출제진').disabled, false);
+});
+
+for (const grant of ['contest.admin.view', 'contest.update']) {
+  test(`global ${grant} applies settings write access independently of local scopes`, async () => {
+    setGlobalActor([grant]);
+    await render(SettingsPage, 'settings');
+    assert.equal(Boolean(button('변경사항 저장')), grant === 'contest.update');
+    if (grant !== 'contest.update')
+      assert.ok(container.querySelector('fieldset[disabled]'));
+    assert.deepEqual(settingsChanges, []);
+  });
+}

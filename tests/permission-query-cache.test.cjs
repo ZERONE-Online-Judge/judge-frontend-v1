@@ -184,3 +184,51 @@ test('participant and anonymous identities retain existing behavior', () => {
   assert.equal(tokenQueryIdentity(null), 'anonymous');
   assert.equal(tokenQueryIdentity(), 'anonymous');
 });
+
+test('global permission changes invalidate caches even with no local contest assignments', () => {
+  generalSession.operatorContests = [];
+  generalSession.operatorSession.staff.contest_scopes = {};
+  generalSession.operatorSession.staff.service_permissions = [
+    'contest.update',
+    'audit_log.view',
+  ];
+  const tokens = [
+    generalSession.accessToken,
+    generalSession.operatorSession.accessToken,
+  ];
+  const privileged = tokens.map(tokenQueryIdentity);
+  generalSession.operatorSession.staff.service_permissions = [
+    'audit_log.view',
+    'contest.update',
+    'contest.update',
+  ];
+  assert.deepEqual(tokens.map(tokenQueryIdentity), privileged);
+  generalSession.operatorSession.staff.service_permissions = [
+    'contest.admin.view',
+  ];
+  const viewOnly = tokens.map(tokenQueryIdentity);
+  for (let i = 0; i < tokens.length; i++)
+    assert.notEqual(viewOnly[i], privileged[i]);
+  generalSession.operatorSession.staff.service_permissions = [];
+  for (let i = 0; i < tokens.length; i++)
+    assert.notEqual(tokenQueryIdentity(tokens[i]), viewOnly[i]);
+});
+
+test('removing local audit mail access invalidates cache even when global effective scopes are unchanged', () => {
+  generalSession.operatorSession.staff.service_permissions = [
+    'contest.update',
+    'audit_log.view',
+  ];
+  generalSession.operatorContests = [
+    {
+      contest: { contest_id: 'contest' },
+      scopes: ['contest.view', 'contest.audit.view'],
+    },
+  ];
+  generalSession.operatorSession.staff.contest_scopes = {
+    contest: ['contest.audit.view'],
+  };
+  const before = tokenQueryIdentity(generalSession.accessToken);
+  generalSession.operatorSession.staff.contest_scopes = {};
+  assert.notEqual(tokenQueryIdentity(generalSession.accessToken), before);
+});

@@ -157,6 +157,7 @@ export function mapStaffSession(data: StaffSessionApi): StaffSession {
       email: staff.email,
       display_name: staff.display_name,
       is_service_master: staff.is_service_master,
+      service_permissions: staff.service_permissions,
       contest_scopes: staff.contest_scopes ?? {},
       contest_roles: staff.contest_roles,
       protected_master_contests: staff.protected_master_contests,

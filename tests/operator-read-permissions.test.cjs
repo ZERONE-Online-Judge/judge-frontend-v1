@@ -806,7 +806,6 @@ test('audit viewers can browse only their contest mail with filters, pagination 
   assert.equal(requests('participants').length, 0);
 });
 
-
 test('submission kind filters reset pagination and persist the selected kind', async () => {
   submissionItems = [
     ...Array.from({ length: 21 }, (_, i) => ({
@@ -1111,4 +1110,47 @@ test('contest sharing is available inside the operator home and absent from othe
   await act(async () => root.render(null));
   await render(SubmissionsPage, '/submissions');
   assert.equal(container.querySelector('[aria-label="대회 링크 공유"]'), null);
+});
+
+function withGlobalGrants(grants, localScopes = []) {
+  const value = withScopes(localScopes);
+  value.operatorSession.staff.service_permissions = grants;
+  // Directory scopes include effective grants, unlike staff's local scopes.
+  value.operatorContests = [
+    {
+      contest: { contest_id: 'contest' },
+      scopes: ['contest.view', 'contest.audit.view'],
+    },
+  ];
+  return value;
+}
+
+test('global mail-only viewer opens email without fetching operation or access logs', async () => {
+  session = withGlobalGrants(['contest.admin.view', 'mail.logs.view']);
+  await render(AuditPage, '/audit-logs');
+  assert.ok(button('이메일 발송 로그'));
+  assert.equal(button('작업 로그'), undefined);
+  assert.equal(button('접속 로그'), undefined);
+  assert.equal(requests('mail').length, 1);
+  assert.equal(requests('operations').length, 0);
+  assert.equal(requests('access').length, 0);
+  assert.equal(requests('participants').length, 0);
+});
+
+test('global operation-only grant never exposes email even when effective directory scopes contain audit', async () => {
+  session = withGlobalGrants(['contest.update', 'audit_log.view']);
+  await render(AuditPage, '/audit-logs');
+  assert.ok(button('작업 로그'));
+  assert.equal(button('이메일 발송 로그'), undefined);
+  assert.equal(button('접속 로그'), undefined);
+  assert.equal(requests('mail').length, 0);
+  assert.equal(requests('access').length, 0);
+});
+
+test('global editing retains mail access from an independently assigned legacy local audit scope', async () => {
+  session = withGlobalGrants(['contest.update'], ['contest.audit.view']);
+  await render(AuditPage, '/audit-logs');
+  assert.ok(button('이메일 발송 로그'));
+  await click(button('이메일 발송 로그'));
+  assert.equal(requests('mail').length, 1);
 });

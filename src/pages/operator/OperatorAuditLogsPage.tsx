@@ -29,7 +29,11 @@ export default function OperatorAuditLogsPage() {
   return (
     <OperatorAccessGate
       contestId={contestId}
-      permission={['contest.audit.view', 'contest.access_log.view']}
+      permission={[
+        'contest.audit.view',
+        'contest.access_log.view',
+        'contest.mail.logs.view',
+      ]}
     >
       {(session) =>
         contestId ? (
@@ -45,6 +49,11 @@ export default function OperatorAuditLogsPage() {
               session,
               contestId,
               'contest.access_log.view',
+            )}
+            canViewMail={hasContestPermission(
+              session,
+              contestId,
+              'contest.mail.logs.view',
             )}
           />
         ) : (
@@ -65,22 +74,31 @@ function OperatorAuditLogsContent({
   token,
   canViewOperations,
   canViewAccess,
+  canViewMail,
 }: {
   contestId: string;
   token: string;
   canViewOperations: boolean;
   canViewAccess: boolean;
+  canViewMail: boolean;
 }) {
   const isVisible = useDocumentVisibility();
   const queryIdentity = tokenQueryIdentity(token);
   const [selectedLogType, setLogType] = useState<
     'operations' | 'access' | 'email'
   >('operations');
-  const logType = !canViewOperations
-    ? 'access'
-    : selectedLogType === 'access' && !canViewAccess
+  const allowedLogTypes = {
+    operations: canViewOperations,
+    access: canViewAccess,
+    email: canViewMail,
+  };
+  const logType = allowedLogTypes[selectedLogType]
+    ? selectedLogType
+    : canViewOperations
       ? 'operations'
-      : selectedLogType;
+      : canViewAccess
+        ? 'access'
+        : 'email';
   const [actorDraft, setActorDraft] = useState('');
   const [actorFilter, setActorFilter] = useState('');
   const [cursor, setCursor] = useState<string | undefined>();
@@ -160,11 +178,7 @@ function OperatorAuditLogsContent({
     <PageLayout
       navigation={<OperatorTabs contestId={contestId} />}
       variant="management"
-      description={
-        canViewOperations
-          ? '이 대회의 변경 작업, 접속 기록과 이메일 발송 기록을 확인합니다.'
-          : '이 대회 참가자와 운영자의 접속 기록을 확인합니다.'
-      }
+      description="권한이 있는 이 대회의 작업, 접속과 이메일 발송 기록을 확인합니다."
       eyebrow="Operator Audit"
       title="운영 로그"
       width="full"
@@ -206,8 +220,9 @@ function OperatorAuditLogsContent({
             ['access', '접속 로그'],
             ['email', '이메일 발송 로그'],
           ]
-            .filter(([value]) =>
-              value === 'access' ? canViewAccess : canViewOperations,
+            .filter(
+              ([value]) =>
+                allowedLogTypes[value as keyof typeof allowedLogTypes],
             )
             .map(([value, label]) => (
               <button

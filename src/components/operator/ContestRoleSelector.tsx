@@ -7,11 +7,13 @@ import {
 
 export default function ContestRoleSelector({
   canAssignMaster,
+  canAssignRole = () => true,
   disabled,
   onChange,
   value,
 }: {
   canAssignMaster: boolean;
+  canAssignRole?: (role: ContestRole) => boolean;
   disabled?: boolean;
   onChange: (roles: ContestRole[]) => void;
   value: ContestRole[];
@@ -58,6 +60,8 @@ export default function ContestRoleSelector({
             checked={selectedRoles.includes(role.value)}
             disabled={
               disabled ||
+              (!selectedRoles.includes(role.value) &&
+                !canAssignRole(role.value)) ||
               (role.value === 'problem_reviewer' && includesReview) ||
               (role.value === 'problems_viewer' && includesProblemView)
             }
@@ -65,7 +69,11 @@ export default function ContestRoleSelector({
             type="checkbox"
             value={role.value}
             title={role.label}
-            description={role.description}
+            description={
+              canAssignRole(role.value)
+                ? role.description
+                : `${role.description} 이 역할에 포함된 로그 조회 권한을 먼저 부여받아야 합니다.`
+            }
           />
         ))}
       </div>

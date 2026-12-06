@@ -210,6 +210,9 @@ const {
   isContestMaster,
   isServiceMaster,
   contestScopesFor,
+  serviceContestReadPermissions,
+  serviceContestOperationPermissions,
+  canDelegateContestRole,
 } = source('domains/identityAccess/permissions.ts');
 const {
   CONTEST_ROLES,
@@ -217,6 +220,7 @@ const {
   contestRoleTitleForScopes,
   contestRoleTitleForAccount,
   contestRolesForAccount,
+  operatorContextRoleTitle,
   isAssignedContestMaster,
 } = source('domains/identityAccess/contestRoles.ts');
 const ContestShareButton = source(
@@ -818,11 +822,8 @@ test('legacy partial scopes derive titles without requiring modern role assignme
     'contest.problem.update',
     'contest.problem.delete',
     'contest.problem.reorder',
-    'contest.problem.resource.view',
     'contest.problem.resource.manage',
-    'contest.testcase.view',
     'contest.testcase.manage',
-    'contest.generator.view',
     'contest.generator.manage',
   ])
     assert.equal(
@@ -917,6 +918,7 @@ test('session mapping and storage preserve explicit roles and assigned master pr
     default_redirect: '/operator',
     staff: {
       ...staffWith(['contest.*']),
+      service_permissions: ['contest.admin.view', 'contest.update'],
       contest_roles: {
         contest: ['master'],
         other: ['participants_manager', 'problem_reviewer'],
@@ -925,6 +927,10 @@ test('session mapping and storage preserve explicit roles and assigned master pr
     },
   };
   const mappedStaff = mapStaffSession(staffApi);
+  assert.deepEqual(
+    mappedStaff.staff.service_permissions,
+    staffApi.staff.service_permissions,
+  );
   assert.deepEqual(
     mappedStaff.staff.contest_roles,
     staffApi.staff.contest_roles,
@@ -1415,4 +1421,205 @@ test('normal-motion drawer closes after its exit animation and restores focus', 
   assert.equal(document.querySelector('dialog'), null);
   assert.equal(document.body.style.overflow, '');
   assert.equal(document.activeElement, menuTrigger());
+});
+
+function globalOperator(grants) {
+  const value = generalWith([]);
+  value.operatorSession.staff.contest_scopes = {};
+  value.operatorSession.staff.contest_roles = {};
+  value.operatorSession.staff.service_permissions = grants;
+  return value;
+}
+
+test('global contest viewing and editing apply to every contest without master promotion', () => {
+  for (const grant of ['contest.admin.view', 'contest.update']) {
+    session = globalOperator([grant]);
+    for (const representation of [session, session.operatorSession]) {
+      for (const contestId of ['contest', 'unassigned']) {
+        for (const permission of serviceContestReadPermissions)
+          assert.equal(
+            hasContestPermission(representation, contestId, permission),
+            true,
+            permission,
+          );
+        for (const permission of serviceContestOperationPermissions)
+          assert.equal(
+            hasContestPermission(representation, contestId, permission),
+            grant === 'contest.update',
+            permission,
+          );
+        for (const permission of [
+          'contest.audit.view',
+          'contest.access_log.view',
+          'contest.mail.logs.view',
+        ])
+          assert.equal(
+            hasContestPermission(representation, contestId, permission),
+            false,
+            permission,
+          );
+        assert.equal(isContestMaster(representation, contestId), false);
+      }
+      assert.equal(isServiceMaster(representation), false);
+    }
+  }
+  for (const grant of [
+    'contest.create',
+    'contest.delete',
+    'contest.owner.assign',
+    'audit_log.view',
+    '*',
+  ]) {
+    session = globalOperator([grant]);
+    assert.equal(hasContestAccess(session, 'unassigned'), false, grant);
+  }
+});
+
+test('global log grants remain independent and require contest viewing or editing', () => {
+  for (const access of ['contest.admin.view', 'contest.update']) {
+    for (const [grant, scope] of [
+      ['audit_log.view', 'contest.audit.view'],
+      ['access_log.view', 'contest.access_log.view'],
+      ['mail.logs.view', 'contest.mail.logs.view'],
+    ]) {
+      session = globalOperator([access, grant]);
+      for (const permission of [
+        'contest.audit.view',
+        'contest.access_log.view',
+        'contest.mail.logs.view',
+      ])
+        assert.equal(
+          hasContestPermission(session, 'unassigned', permission),
+          permission === scope,
+        );
+    }
+  }
+});
+
+test('global editors cannot redelegate absent logs through local roles', () => {
+  session = globalOperator(['contest.update']);
+  assert.equal(
+    canDelegateContestRole(session, 'other', 'problem_author'),
+    true,
+  );
+  assert.equal(canDelegateContestRole(session, 'other', 'master'), false);
+  assert.equal(canDelegateContestRole(session, 'other', 'owner'), false);
+  assert.equal(
+    canDelegateContestRole(session, 'other', 'participants_manager'),
+    false,
+  );
+  assert.equal(canDelegateContestRole(session, 'other', 'audit_viewer'), false);
+  session.operatorSession.staff.service_permissions.push(
+    'audit_log.view',
+    'access_log.view',
+  );
+  assert.equal(
+    canDelegateContestRole(session, 'other', 'participants_manager'),
+    true,
+  );
+  assert.equal(canDelegateContestRole(session, 'other', 'audit_viewer'), false);
+  session.operatorSession.staff.service_permissions.push('mail.logs.view');
+  assert.equal(canDelegateContestRole(session, 'other', 'audit_viewer'), true);
+});
+
+for (const desktop of [false, true]) {
+  test(`global contest operator navigation and role refresh correctly on ${desktop ? 'desktop' : 'mobile'}`, async () => {
+    mediaMatches.set('(min-width: 768px) and (min-height: 480px)', desktop);
+    session = globalOperator([
+      'contest.update',
+      'audit_log.view',
+      'access_log.view',
+      'mail.logs.view',
+    ]);
+    await render();
+    assert.deepEqual(tabs(), [
+      '',
+      'settings',
+      'operators',
+      'notices',
+      'board',
+      'participants',
+      'problems',
+      'problem-review',
+      'submissions',
+      'scoreboard',
+      'audit-logs',
+      'guide',
+    ]);
+    assert.equal(
+      container.querySelector('.operator-context__identity').textContent,
+      '운영진서비스 운영자',
+    );
+    await render(
+      h(
+        OperatorAccessGate,
+        { contestId: 'unassigned', permission: 'contest.problem.manage' },
+        () => h('p', { 'data-protected': true }, '전체 운영 권한'),
+      ),
+    );
+    assert.ok(container.querySelector('[data-protected]'));
+    session = globalOperator(['contest.admin.view']);
+    await render();
+    assert.deepEqual(tabs(), [
+      '',
+      'settings',
+      'operators',
+      'notices',
+      'board',
+      'participants',
+      'problem-review',
+      'submissions',
+      'scoreboard',
+      'guide',
+    ]);
+    await render(
+      h(
+        OperatorAccessGate,
+        { contestId: 'unassigned', permission: 'contest.problem.manage' },
+        () => h('p', { 'data-protected': true }, '철회된 수정 권한'),
+      ),
+    );
+    assert.equal(container.querySelector('[data-protected]'), null);
+    session = globalOperator([]);
+    await render(
+      h(
+        OperatorAccessGate,
+        { contestId: 'unassigned', permission: 'contest.view' },
+        () => h('p', { 'data-protected': true }, '철회된 조회 권한'),
+      ),
+    );
+    assert.equal(container.querySelector('[data-protected]'), null);
+  });
+}
+
+test('service context titles never turn global grants into contest assignments', () => {
+  const account = {
+    ...staffWith([]),
+    service_permissions: ['contest.update'],
+  };
+  assert.equal(operatorContextRoleTitle(account, 'contest'), '서비스 운영자');
+  assert.equal(contestRoleTitleForAccount(account, 'contest'), null);
+  assert.deepEqual(contestRolesForAccount(account, 'contest'), []);
+  account.contest_roles = { contest: ['problem_reviewer'] };
+  assert.equal(contestRoleTitleForAccount(account, 'contest'), '검수진');
+  assert.deepEqual(contestRolesForAccount(account, 'contest'), [
+    'problem_reviewer',
+    'problems_viewer',
+  ]);
+  assert.equal(operatorContextRoleTitle(account, 'contest'), '서비스 운영자');
+  assert.equal(
+    operatorContextRoleTitle(
+      { ...account, is_service_master: true },
+      'contest',
+    ),
+    '서비스 마스터',
+  );
+  assert.equal(
+    contestRoleTitleForScopes([
+      'contest.problem.resource.view',
+      'contest.testcase.view',
+      'contest.generator.view',
+    ]),
+    '운영진',
+  );
 });

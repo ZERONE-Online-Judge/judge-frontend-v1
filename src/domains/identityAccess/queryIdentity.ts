@@ -4,7 +4,9 @@ import {
 } from '@/domains/identityAccess/sessionStorage';
 import {
   contestScopesFor,
+  hasContestPermission,
   isServiceMaster,
+  servicePermissionsFor,
 } from '@/domains/identityAccess/permissions';
 import type {
   GeneralSession,
@@ -21,11 +23,13 @@ function permissionIdentity(session: GeneralSession | StaffSession) {
         ];
   return JSON.stringify([
     isServiceMaster(session),
+    servicePermissionsFor(session),
     [...new Set(contestIds)]
       .sort()
       .map((contestId) => [
         contestId,
         contestScopesFor(session, contestId).sort(),
+        hasContestPermission(session, contestId, 'contest.mail.logs.view'),
       ]),
   ]);
 }

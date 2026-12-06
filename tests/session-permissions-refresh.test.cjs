@@ -327,3 +327,35 @@ test('initial errors clear the loading flag and later focus retries with the lat
   await resolve(requests[1], updated);
   assert.equal(applied.at(-1), updated);
 });
+
+test('focus refresh discovers and revokes global contest editing without a local assignment', async () => {
+  const globalOnly = staffSession('token', 'staff@test', []);
+  globalOnly.operatorContests = [];
+  globalOnly.operatorSession.staff.contest_scopes = {};
+  globalOnly.operatorSession.staff.service_permissions = ['contest.update'];
+  useSessionStore.setState({ generalSession: globalOnly });
+  await render();
+  await resolve(requests[0], globalOnly);
+  assert.equal(container.querySelector('output').dataset.canManage, 'true');
+  await focus();
+  const readOnly = {
+    ...globalOnly,
+    operatorSession: {
+      ...globalOnly.operatorSession,
+      staff: {
+        ...globalOnly.operatorSession.staff,
+        service_permissions: ['contest.admin.view'],
+      },
+    },
+  };
+  await resolve(requests[1], readOnly);
+  assert.equal(container.querySelector('output').dataset.canManage, 'false');
+  assert.equal(
+    hasContestPermission(
+      useSessionStore.getState().generalSession,
+      'other',
+      'contest.problem.view',
+    ),
+    true,
+  );
+});

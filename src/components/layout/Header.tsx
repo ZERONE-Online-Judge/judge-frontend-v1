@@ -58,7 +58,10 @@ export default function Header() {
   const identity = tokenQueryIdentity(publicToken);
   const contestQuery = useQuery<{ contest: Contest }, Error, Contest>({
     queryKey: operatorContestId
-      ? contestQueryKeys.operatorTabDashboard(operatorContestId, operatorToken)
+      ? contestQueryKeys.operatorTabDashboard(
+          operatorContestId,
+          tokenQueryIdentity(operatorToken),
+        )
       : preview
         ? contestQueryKeys.participantPreview(contestId, identity)
         : [...contestQueryKeys.publicContest(contestId), identity],

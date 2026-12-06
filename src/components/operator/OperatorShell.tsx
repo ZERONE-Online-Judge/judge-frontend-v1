@@ -12,7 +12,8 @@ import { useQuery } from '@tanstack/react-query';
 import PageLayout from '@/components/common/PageLayout';
 import { ManagementPanel } from '@/components/common/ManagementCards';
 import { accessText, operatorNavText } from '@/data/uiText';
-import { contestRoleTitleForAccount } from '@/domains/identityAccess/contestRoles';
+import { operatorContextRoleTitle } from '@/domains/identityAccess/contestRoles';
+import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import {
   hasContestPermission,
   hasContestAccess,
@@ -134,7 +135,11 @@ const operatorTabs = [
     label: operatorNavText.auditLogs,
     path: 'audit-logs',
     icon: NoticeIcon,
-    permission: ['contest.audit.view', 'contest.access_log.view'],
+    permission: [
+      'contest.audit.view',
+      'contest.access_log.view',
+      'contest.mail.logs.view',
+    ],
   },
   {
     label: '운영 가이드',
@@ -312,11 +317,12 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
   const generalSession = useSessionStore((state) => state.generalSession);
   const staffSession = staffSessionFromGeneralSession(generalSession);
   const token = staffSession?.accessToken;
+  const queryIdentity = tokenQueryIdentity(token);
   const dashboardQuery = useQuery({
     enabled: Boolean(
       contestId && token && hasContestAccess(generalSession, contestId),
     ),
-    queryKey: contestQueryKeys.operatorTabDashboard(contestId, token),
+    queryKey: contestQueryKeys.operatorTabDashboard(contestId, queryIdentity),
     queryFn: () => getOperatorContestDashboard(contestId!, token!),
     refetchInterval: 15_000,
   });
@@ -326,7 +332,13 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
       token &&
       hasContestPermission(generalSession, contestId, 'contest.notice.view'),
     ),
-    queryKey: ['operator', 'notices', contestId ?? null, 'tab-count', token],
+    queryKey: [
+      'operator',
+      'notices',
+      contestId ?? null,
+      'tab-count',
+      queryIdentity,
+    ],
     queryFn: () => listOperatorContestNotices(contestId!, token!),
     refetchInterval: 15_000,
   });
@@ -340,7 +352,13 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
         'contest.board.question.view',
       ),
     ),
-    queryKey: ['operator', 'boards', contestId ?? null, 'tab-count', token],
+    queryKey: [
+      'operator',
+      'boards',
+      contestId ?? null,
+      'tab-count',
+      queryIdentity,
+    ],
     queryFn: () => listOperatorContestQuestions(contestId!, token!),
     refetchInterval: 15_000,
   });
@@ -350,14 +368,20 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
       token &&
       hasContestPermission(generalSession, contestId, 'contest.problem.view'),
     ),
-    queryKey: ['operator', 'problems', contestId ?? null, 'tab-count', token],
+    queryKey: [
+      'operator',
+      'problems',
+      contestId ?? null,
+      'tab-count',
+      queryIdentity,
+    ],
     queryFn: () => getOperatorProblems(contestId!, token!),
     refetchInterval: 15_000,
   });
 
   if (!contestId) return null;
   const roleTitle = staffSession
-    ? contestRoleTitleForAccount(staffSession.staff, contestId)
+    ? operatorContextRoleTitle(staffSession.staff, contestId)
     : null;
   const basePath = `/operator/contests/${contestId}`;
   const questions = questionsQuery.data ?? [];

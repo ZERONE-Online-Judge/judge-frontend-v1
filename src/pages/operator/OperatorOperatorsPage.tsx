@@ -33,6 +33,7 @@ import {
 import {
   hasContestPermission,
   isContestMaster,
+  canDelegateContestRole,
 } from '@/domains/identityAccess/permissions';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import { useSessionStore } from '@/domains/identityAccess/sessionStore';
@@ -302,6 +303,16 @@ function OperatorOperatorsContent({
       setOperatorFormError('담당할 권한을 하나 이상 선택하세요.');
       return;
     }
+    if (
+      operatorForm.roles.some(
+        (role) => !canDelegateContestRole(session, contestId, role),
+      )
+    ) {
+      setOperatorFormError(
+        '본인에게 없는 로그 조회 권한이나 대회 마스터 권한은 부여할 수 없습니다.',
+      );
+      return;
+    }
     setOperatorFormError('');
     setSavedMessage('');
     if (
@@ -424,6 +435,9 @@ function OperatorOperatorsContent({
               ) : (
                 <ContestRoleSelector
                   canAssignMaster={canAssignMaster}
+                  canAssignRole={(role) =>
+                    canDelegateContestRole(session, contestId, role)
+                  }
                   disabled={
                     saveOperatorMutation.isPending || transferMutation.isPending
                   }

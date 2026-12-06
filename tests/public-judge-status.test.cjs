@@ -97,11 +97,11 @@ test('the public language table shows current time and memory adjustment formula
     require('@zoj/judge-guide-ui').ACTIVE_LANGUAGES.map((profile) => [
       profile.label,
       profile.timeMultiplier === 1 && profile.timeBonusMs === 0
-        ? '기본 시간 그대로'
+        ? '기본 시간'
         : `기본 시간 × ${profile.timeMultiplier} + ${profile.timeBonusMs / 1000}초`,
       `기본 1초 → ${profile.timeMultiplier + profile.timeBonusMs / 1000}초`,
       profile.memoryMultiplier === 1 && profile.memoryBonusMb === 0
-        ? '기본 메모리 그대로'
+        ? '기본 메모리'
         : `기본 메모리 × ${profile.memoryMultiplier} + ${profile.memoryBonusMb} MiB`,
       `기본 256 MiB → ${256 * profile.memoryMultiplier + profile.memoryBonusMb} MiB`,
     ]),

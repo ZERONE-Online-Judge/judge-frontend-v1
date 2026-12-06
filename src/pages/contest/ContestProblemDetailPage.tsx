@@ -51,8 +51,9 @@ import {
   createMockSubmission,
   createSubmission,
   getSubmission,
-  waitMockSubmissionStatus,
 } from '@/domains/submissionScoreboard/api';
+import { isSubmissionPending } from '@/domains/submissionScoreboard/status';
+import { useMockSubmission } from '@/domains/submissionScoreboard/useMockSubmission';
 import {
   effectiveJudgeLanguages,
   submissionSourceLanguage,
@@ -111,8 +112,6 @@ type MockResult = Pick<
 
 const emptySubmitFeedback: SubmitFeedback = { message: '', status: 'idle' };
 
-const judgingStatuses = new Set(['waiting', 'preparing', 'judging']);
-
 const statusLabels: Record<string, string> = {
   waiting: '채점 대기중',
   preparing: '채점 준비중',
@@ -135,7 +134,7 @@ function MockJudgeResult({
 }) {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   useEffect(() => {
-    if (!result || !judgingStatuses.has(result.status)) return;
+    if (!result || !isSubmissionPending(result.status)) return;
 
     const updateElapsed = () => {
       const elapsed = Math.floor(
@@ -156,7 +155,7 @@ function MockJudgeResult({
     result.status === 'waiting' && typeof result.queue_position === 'number'
       ? `큐 ${result.queue_position}번째`
       : '';
-  const done = !judgingStatuses.has(result.status);
+  const done = !isSubmissionPending(result.status);
   const pendingLabel =
     result.status === 'judging' && result.progress_phase === 'tle_confirmation'
       ? '시간 초과 재확인 중'
@@ -301,9 +300,6 @@ function ContestProblemDetailContent({
   useFrontendUpdateBlocker(Object.values(draftSourceCodes).some(Boolean));
   const [submitFeedbackByKey, setSubmitFeedbackByKey] = useState<
     Record<string, SubmitFeedback>
-  >({});
-  const [mockResultByKey, setMockResultByKey] = useState<
-    Record<string, MockResult>
   >({});
   const hydratedSubmissionDraftRef = useRef<string | null>(null);
 
@@ -546,9 +542,45 @@ function ContestProblemDetailContent({
     viewedSourceLanguage?.requiresSelection ?? false;
   const activeSourceCode =
     draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
-  const submitFeedback =
-    submitFeedbackByKey[activeDraftKey] ?? emptySubmitFeedback;
-  const mockResult = mockResultByKey[activeDraftKey] ?? null;
+  const mockJudge = useMockSubmission({
+    contestId,
+    scope: JSON.stringify([
+      contestId,
+      problemId,
+      activeDraftKey,
+      generalQueryIdentity ?? participantQueryIdentity ?? 'anonymous',
+    ]),
+    enabled:
+      canMockJudge &&
+      !problemViewDenied &&
+      (effectiveView === 'combined' || effectiveView === 'submit'),
+    createSubmission: async (body) => {
+      if (!problem) throw new Error('문제 정보를 불러오는 중입니다.');
+      let token =
+        activeParticipantSession?.accessToken ?? generalSession?.accessToken;
+      if (shouldUseParticipantAuth || problemAccess === 'participants') {
+        const session = await ensureParticipantSession();
+        if (!session && problemAccess === 'participants') {
+          throw new Error('모의채점하려면 대회 참가 로그인이 필요합니다.');
+        }
+        token = session?.accessToken ?? token;
+      }
+      return {
+        submission: await createMockSubmission(
+          contestId,
+          problem.problem_id,
+          token,
+          body,
+        ),
+        token,
+      };
+    },
+    onCreateError: refreshProblemPolicy,
+  });
+  const submitFeedback = canMockJudge
+    ? mockJudge.feedback
+    : (submitFeedbackByKey[activeDraftKey] ?? emptySubmitFeedback);
+  const mockResult = mockJudge.result;
   const isViewingSubmissionCode = Boolean(selectedSubmissionId);
   const submitPanelMessage = selectedSubmissionQuery.isError
     ? '선택한 제출 코드를 불러오지 못했습니다.'
@@ -760,69 +792,6 @@ function ContestProblemDetailContent({
     },
   });
 
-  const mockSubmitMutation = useMutation({
-    mutationFn: async ({ draftKey, language, sourceCode }: SubmitVariables) => {
-      if (!problem) throw new Error('문제 정보를 불러오는 중입니다.');
-      let token =
-        activeParticipantSession?.accessToken ?? generalSession?.accessToken;
-      if (shouldUseParticipantAuth || problemAccess === 'participants') {
-        const session = await ensureParticipantSession();
-        if (!session && problemAccess === 'participants') {
-          throw new Error('모의채점하려면 대회 참가 로그인이 필요합니다.');
-        }
-        token = session?.accessToken ?? token;
-      }
-      const created = await createMockSubmission(
-        contestId,
-        problem.problem_id,
-        token,
-        { language, source_code: sourceCode },
-      );
-      setMockResultByKey((previous) => ({ ...previous, [draftKey]: created }));
-      let latest = created;
-      for (let index = 0; index < 60; index += 1) {
-        if (!judgingStatuses.has(latest.status)) {
-          return latest;
-        }
-        latest = await waitMockSubmissionStatus(
-          contestId,
-          created.submission_id,
-          token,
-          { waitSeconds: 1, pollIntervalSeconds: 0.15 },
-        );
-        setMockResultByKey((previous) => ({
-          ...previous,
-          [draftKey]: latest,
-        }));
-      }
-      return latest;
-    },
-    onMutate: ({ draftKey }: SubmitVariables) => {
-      setSubmitFeedback(draftKey, {
-        message: '모의채점을 실행하고 있습니다.',
-        status: 'loading',
-      });
-      setMockResultByKey((previous) => ({ ...previous, [draftKey]: null }));
-    },
-    onSuccess: (submission, { draftKey }: SubmitVariables) => {
-      setSubmitFeedback(draftKey, {
-        message: '모의채점이 완료되었습니다.',
-        status: 'ready',
-      });
-      setMockResultByKey((previous) => ({
-        ...previous,
-        [draftKey]: submission,
-      }));
-    },
-    onError: (error, { draftKey }: SubmitVariables) => {
-      refreshProblemPolicy(error);
-      setSubmitFeedback(draftKey, {
-        message: formatUserApiError(error, '모의채점을 처리하지 못했습니다.'),
-        status: 'error',
-      });
-    },
-  });
-
   function submitActiveDraft() {
     if (!canSubmitActiveDraft) {
       setSubmitFeedback(activeDraftKey, {
@@ -838,7 +807,10 @@ function ContestProblemDetailContent({
       sourceCode: activeSourceCode,
     };
     if (canMockJudge) {
-      mockSubmitMutation.mutate(variables);
+      mockJudge.submit({
+        language: activeLanguage,
+        source_code: activeSourceCode,
+      });
       return;
     }
     submitMutation.mutate(variables);
@@ -962,7 +934,7 @@ function ContestProblemDetailContent({
                       allowedLanguages={allowedLanguages}
                       canSubmit={canSubmitActiveDraft}
                       isSubmitting={
-                        submitMutation.isPending || mockSubmitMutation.isPending
+                        submitMutation.isPending || mockJudge.isPending
                       }
                       language={activeLanguage}
                       languageSelectionRequired={requiresLanguageSelection}

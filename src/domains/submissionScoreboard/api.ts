@@ -179,7 +179,11 @@ export function waitMockSubmissionStatus(
   contestId: string,
   submissionId: string,
   token: string | undefined,
-  options: { waitSeconds?: number; pollIntervalSeconds?: number } = {},
+  options: {
+    waitSeconds?: number;
+    pollIntervalSeconds?: number;
+    signal?: AbortSignal;
+  } = {},
 ) {
   const search = new URLSearchParams({
     wait_seconds: String(options.waitSeconds ?? 1),
@@ -189,6 +193,7 @@ export function waitMockSubmissionStatus(
   return apiRequest<Submission>(
     `/contests/${contestId}/mock-submissions/${submissionId}/status:wait?${search}`,
     token,
+    { signal: options.signal },
   );
 }
 

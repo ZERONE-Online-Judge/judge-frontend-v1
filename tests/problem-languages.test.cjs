@@ -324,7 +324,7 @@ test('submission language choices follow each problem policy', async () => {
       onSubmit: () => {},
     }),
   );
-  const picker = container.querySelector('select');
+  const picker = container.querySelector('select[aria-label="제출 언어"]');
   assert.deepEqual(
     [...picker.options].map((option) => option.value),
     ['pypy3', 'kotlin'],

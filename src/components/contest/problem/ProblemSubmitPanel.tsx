@@ -1,4 +1,7 @@
-import { ResizableEditor } from '@zoj/problem-workspace-ui';
+import {
+  ResizableEditor,
+  WorkspaceFontSizeControl,
+} from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
 import { languageProfile } from '../../../shared/judgeCatalog.ts';
 import Select from '@/shared/ui/Select';
@@ -174,15 +177,19 @@ export default function ProblemSubmitPanel({
 
   return (
     <aside className={`zoj-problem-submit min-w-0 ${panelClassName}`}>
-      <h2 className="text-lg font-semibold tracking-tight break-words text-slate-900">
-        {title}
-        {headingProblemLabel}
-      </h2>
+      <div className="zoj-editor-heading">
+        <h2 className="text-lg font-semibold tracking-tight break-words text-slate-900">
+          {title}
+          {headingProblemLabel}
+        </h2>
+        <WorkspaceFontSizeControl target="editor" />
+      </div>
 
       <label className="mt-6 grid gap-2">
         <span className="text-xs font-medium text-slate-500">제출 언어</span>
         <span className="relative block">
           <Select
+            aria-label="제출 언어"
             className="h-11 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-white px-5 pr-11 text-sm font-bold text-slate-700 transition outline-none focus:border-[#6d5dfc] focus:ring-2 focus:ring-[#6d5dfc]/15 disabled:bg-slate-100"
             disabled={isSubmitting || !hasLanguageOptions}
             onChange={(event) =>

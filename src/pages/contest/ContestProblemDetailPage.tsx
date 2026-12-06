@@ -1,4 +1,7 @@
-import { ResizableProblemWorkspace } from '@zoj/problem-workspace-ui';
+import {
+  ResizableProblemWorkspace,
+  WorkspaceFontSizeControl,
+} from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
 import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionScoreDetails';
@@ -859,14 +862,17 @@ function ContestProblemDetailContent({
             disabled={problems.length === 0 && !showDivisionSelectInSidebar}
             onToggle={() => setProblemListOpen((value) => !value)}
           />
-          <ProblemNavigationPills
-            active={effectiveView}
-            allowEditorial={canViewEditorial}
-            allowSubmit={canShowSubmit}
-            contestId={contestId}
-            problemId={problemId}
-            search={location.search}
-          />
+          <div className="zoj-workspace-font-toolbar zoj-problem-view-controls">
+            <WorkspaceFontSizeControl target="statement" />
+            <ProblemNavigationPills
+              active={effectiveView}
+              allowEditorial={canViewEditorial}
+              allowSubmit={canShowSubmit}
+              contestId={contestId}
+              problemId={problemId}
+              search={location.search}
+            />
+          </div>
         </section>
       ) : null}
 

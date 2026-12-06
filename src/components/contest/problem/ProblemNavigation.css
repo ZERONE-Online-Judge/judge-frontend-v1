@@ -5,6 +5,17 @@
   gap: 0.75rem;
   margin-block: 1.25rem;
 }
+.zoj-problem-view-controls {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+.zoj-problem-view-controls > .zoj-problem-view-tabs {
+  flex: 0 0 auto;
+}
+.zoj-problem-view-toolbar > .zoj-problem-menu-trigger {
+  align-self: flex-start;
+}
 .zoj-problem-menu-trigger {
   display: inline-flex;
   align-items: center;

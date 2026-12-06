@@ -1,3 +1,4 @@
+import { useWorkspaceFontSize } from '@zoj/problem-workspace-ui';
 import { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import { editorLanguageForJudgeLanguage } from '@/domains/problemManagement/document';
 import {
@@ -22,6 +23,8 @@ export default function CodeEditor({
   disabled = false,
   height = 320,
 }: CodeEditorProps) {
+  const { fontSize } = useWorkspaceFontSize('editor');
+  const editorFontSize = fontSize ?? 14;
   const oversized = useMemo(
     () => Boolean(checkSubmissionSource(value)),
     [value],
@@ -43,7 +46,11 @@ export default function CodeEditor({
           aria-label="제출 소스 코드"
           className="w-full resize-y p-4 font-mono text-xs text-slate-100"
           disabled={disabled}
-          style={{ height: editorHeight }}
+          style={{
+            height: editorHeight,
+            fontSize: editorFontSize,
+            lineHeight: `${Math.round((editorFontSize * 22) / 14)}px`,
+          }}
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -82,7 +89,7 @@ export default function CodeEditor({
               bracketPairColorization: { enabled: true },
               cursorBlinking: 'smooth',
               detectIndentation: false,
-              fontSize: 14,
+              fontSize: editorFontSize,
               fontFamily:
                 'JetBrains Mono, Fira Code, Consolas, Menlo, Monaco, monospace',
               guides: {
@@ -90,7 +97,7 @@ export default function CodeEditor({
                 indentation: true,
               },
               insertSpaces: true,
-              lineHeight: 22,
+              lineHeight: Math.round((editorFontSize * 22) / 14),
               minimap: { enabled: false },
               overviewRulerBorder: false,
               padding: { top: 14, bottom: 14 },

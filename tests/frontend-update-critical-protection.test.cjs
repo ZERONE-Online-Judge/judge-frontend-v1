@@ -376,7 +376,12 @@ test('verification stays protected through upload, problem change, POST and fina
   await render(h(Workspace));
   await settle(() =>
     api.upload('accepted', [
-      { name: 'main.cpp', size: 13, text: async () => 'int main() {}' },
+      {
+        name: 'main.cpp',
+        size: 13,
+        arrayBuffer: async () =>
+          new TextEncoder().encode('int main() {}').buffer,
+      },
     ]),
   );
   assert.equal(protectedBy('operation'), true);

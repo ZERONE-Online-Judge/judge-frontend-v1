@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv } from 'vite';
-import type { Plugin } from 'vite';
+import { frontendVersionPlugin } from '@zoj/frontend-update-ui/vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { execFileSync } from 'node:child_process';
@@ -19,48 +19,6 @@ function revision(): string | null {
   } catch {
     return null;
   }
-}
-
-function frontendVersion(version: string, commit: string | null): Plugin {
-  const builtAt = new Date().toISOString();
-  return {
-    name: 'zoj-frontend-version',
-    apply: 'build',
-    transformIndexHtml() {
-      return [
-        {
-          tag: 'meta',
-          attrs: { name: 'zoj-frontend-version', content: version },
-          injectTo: 'head',
-        },
-      ];
-    },
-    generateBundle: {
-      order: 'post',
-      handler(_options, bundle) {
-        const entries = Object.values(bundle).filter(
-          (output) => output.type === 'chunk' && output.isEntry,
-        );
-        if (entries.length !== 1 || !bundle['index.html']) {
-          throw new Error(
-            'Frontend version requires one HTML application entry',
-          );
-        }
-        this.emitFile({
-          type: 'asset',
-          fileName: 'version.json',
-          source:
-            JSON.stringify({
-              schemaVersion: 1,
-              version,
-              revision: commit,
-              builtAt,
-              entry: '/' + entries[0].fileName,
-            }) + '\n',
-        });
-      },
-    },
-  };
 }
 
 export default defineConfig(({ command, mode }) => {
@@ -104,6 +62,10 @@ export default defineConfig(({ command, mode }) => {
         '/api': 'https://contest.zoj.kr',
       },
     },
-    plugins: [react(), tailwindcss(), frontendVersion(version ?? '', commit)],
+    plugins: [
+      react(),
+      tailwindcss(),
+      frontendVersionPlugin(version ?? '', commit),
+    ],
   };
 });

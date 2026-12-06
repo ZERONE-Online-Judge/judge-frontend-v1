@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../node_modules/@zoj/frontend-update-ui/src';
 @import './styles/design-tokens.css';
 @import './components/common/ManagementCards.css';
 @import './components/common/OperatorWorkspace.css';

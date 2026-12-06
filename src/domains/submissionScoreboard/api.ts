@@ -197,6 +197,41 @@ export function waitMockSubmissionStatus(
   );
 }
 
+export function listMockSubmissionsPage(
+  contestId: string,
+  token: string | undefined,
+  options: {
+    problemId: string;
+    cursor?: string;
+    limit?: number;
+    signal?: AbortSignal;
+  },
+) {
+  const search = new URLSearchParams({
+    problem_id: options.problemId,
+    limit: String(options.limit ?? 10),
+  });
+  if (options.cursor) search.set('cursor', options.cursor);
+  return apiPageRequest<Submission[]>(
+    `/contests/${contestId}/mock-submissions?${search}`,
+    token,
+    { signal: options.signal },
+  );
+}
+
+export function getMockSubmission(
+  contestId: string,
+  submissionId: string,
+  token: string | undefined,
+  signal?: AbortSignal,
+) {
+  return apiRequest<Submission>(
+    `/contests/${contestId}/mock-submissions/${submissionId}`,
+    token,
+    { signal },
+  );
+}
+
 export function getScoreboard(contestId: string, token?: string) {
   return apiRequest<ScoreboardResponse>(
     `/contests/${contestId}/scoreboard`,

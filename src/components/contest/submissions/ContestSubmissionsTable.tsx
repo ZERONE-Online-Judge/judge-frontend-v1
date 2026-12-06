@@ -379,7 +379,7 @@ function LazySubmissionCode({
   );
 }
 
-function SubmissionCodeAccordion({
+export function SubmissionCodeAccordion({
   sourceCode,
   submission,
 }: {

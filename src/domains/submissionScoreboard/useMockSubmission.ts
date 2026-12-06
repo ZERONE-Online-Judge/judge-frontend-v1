@@ -33,19 +33,23 @@ export function useMockSubmission({
   enabled,
   createSubmission,
   onCreateError,
+  restoredSubmission,
+  getToken,
 }: {
   contestId: string;
   scope: string;
   enabled: boolean;
   createSubmission: CreateMockSubmission;
   onCreateError: (error: unknown) => void;
+  restoredSubmission?: Submission;
+  getToken?: () => Promise<string | undefined>;
 }) {
   const queryClient = useQueryClient();
   const nextAttempt = useRef(0);
   const latestAttempts = useRef(new Map<string, number>());
   const [runs, setRuns] = useState<Record<string, MockRun>>({});
   const run = runs[scope];
-  const initial = run?.created?.submission;
+  const initial = run ? run.created?.submission : restoredSubmission;
   const queryKey = useMemo(
     () => [
       'mock-submission-status',
@@ -65,12 +69,13 @@ export function useMockSubmission({
     queryFn: async ({ signal }) => {
       const latest = queryClient.getQueryData<Submission>(queryKey) ?? initial!;
       if (isSubmissionTerminal(latest.status)) return latest;
-      return waitMockSubmissionStatus(
-        contestId,
-        latest.submission_id,
-        run?.created?.token,
-        { waitSeconds: 1, pollIntervalSeconds: 0.15, signal },
-      );
+      const token = run?.created?.token ?? (await getToken?.());
+      signal.throwIfAborted();
+      return waitMockSubmissionStatus(contestId, latest.submission_id, token, {
+        waitSeconds: 1,
+        pollIntervalSeconds: 0.15,
+        signal,
+      });
     },
     retry: false,
     staleTime: 0,
@@ -101,6 +106,9 @@ export function useMockSubmission({
       create: CreateMockSubmission;
     }) => create(body),
     onSuccess: (created, variables) => {
+      void queryClient.invalidateQueries({
+        queryKey: ['contest-mock-submissions', contestId],
+      });
       if (latestAttempts.current.get(variables.scope) !== variables.attempt)
         return;
       setRuns((previous) => ({
@@ -119,11 +127,28 @@ export function useMockSubmission({
     },
   });
 
-  const result = statusQuery.data ?? initial ?? null;
+  const result = isSubmissionTerminal(initial?.status)
+    ? initial!
+    : (statusQuery.data ?? initial ?? null);
+  const terminalNotified = useRef(new Set<string>());
+  useEffect(() => {
+    if (
+      result &&
+      isSubmissionTerminal(result.status) &&
+      initial &&
+      isSubmissionPending(initial.status) &&
+      !terminalNotified.current.has(result.submission_id)
+    ) {
+      terminalNotified.current.add(result.submission_id);
+      void queryClient.invalidateQueries({
+        queryKey: ['contest-mock-submissions', contestId],
+      });
+    }
+  }, [contestId, initial, queryClient, result]);
   const error = run?.error ?? statusQuery.error;
   let feedback: MockFeedback = { message: '', status: 'idle' };
-  if (run) {
-    if (run.error || cannotReadSubmission(error)) {
+  if (run || initial) {
+    if (run?.error || cannotReadSubmission(error)) {
       feedback = {
         message: formatUserApiError(error, '모의채점을 처리하지 못했습니다.'),
         status: 'error',

@@ -26,6 +26,7 @@ import ProblemSidebar, {
 } from '@/components/contest/problem/ProblemSidebar';
 import ProblemStatementPanel from '@/components/contest/problem/ProblemStatementPanel';
 import ProblemSubmitPanel from '@/components/contest/problem/ProblemSubmitPanel';
+import MockSubmissionHistory from '@/components/contest/problem/MockSubmissionHistory';
 import Select from '@/shared/ui/Select';
 import {
   canViewContestResource,
@@ -54,6 +55,11 @@ import {
 } from '@/domains/submissionScoreboard/api';
 import { isSubmissionPending } from '@/domains/submissionScoreboard/status';
 import { useMockSubmission } from '@/domains/submissionScoreboard/useMockSubmission';
+import {
+  mockSubmissionPrincipal,
+  useMockSubmissionHistory,
+} from '@/domains/submissionScoreboard/useMockSubmissionHistory';
+import { contestLoginPath } from '@/shared/lib/loginRedirect';
 import {
   effectiveJudgeLanguages,
   submissionSourceLanguage,
@@ -273,6 +279,8 @@ function ContestProblemDetailContent({
     Boolean(contest.mock_judging_enabled) &&
     problemAccess !== 'private' &&
     canViewProblem;
+  const canViewMockHistory =
+    accessPhase === 'ended' && canViewProblem && !isPreview;
   const canShowSubmit =
     canViewProblem &&
     !submissionRestricted &&
@@ -297,6 +305,16 @@ function ContestProblemDetailContent({
   const [draftSourceCodes, setDraftSourceCodes] = useState<
     Record<string, string>
   >({});
+  const [reusedMockSources, setReusedMockSources] = useState<
+    Record<
+      string,
+      {
+        language: string;
+        legacy_language?: boolean;
+        selectedLanguage?: JudgeLanguage;
+      }
+    >
+  >({});
   useFrontendUpdateBlocker(Object.values(draftSourceCodes).some(Boolean));
   const [submitFeedbackByKey, setSubmitFeedbackByKey] = useState<
     Record<string, SubmitFeedback>
@@ -305,6 +323,7 @@ function ContestProblemDetailContent({
 
   const problemQuery = useQuery({
     enabled: canViewProblem && Boolean(problemId),
+    placeholderData: undefined,
     queryKey: contestQueryKeys.problemDetail(
       contestId,
       problemId,
@@ -525,14 +544,34 @@ function ContestProblemDetailContent({
     contest.allowed_languages,
     problem?.allowed_languages,
   );
-  const viewedSourceLanguage = selectedSubmission
+  const reusedMockSource =
+    reusedMockSources[activeDraftKey] ?? persistedDraft?.reusedSource;
+  const reusedSourceLanguage = reusedMockSource
     ? submissionSourceLanguage(
-        selectedSubmission.language,
-        draftLanguages[activeDraftKey],
+        reusedMockSource.language,
+        reusedMockSource.selectedLanguage,
         allowedLanguages,
         lastJudgeLanguage,
       )
     : undefined;
+  const viewedSourceLanguage = reusedSourceLanguage
+    ? {
+        ...reusedSourceLanguage,
+        requiresSelection:
+          reusedSourceLanguage.requiresSelection ||
+          Boolean(
+            reusedMockSource?.legacy_language &&
+            !reusedMockSource.selectedLanguage,
+          ),
+      }
+    : selectedSubmission
+      ? submissionSourceLanguage(
+          selectedSubmission.language,
+          draftLanguages[activeDraftKey],
+          allowedLanguages,
+          lastJudgeLanguage,
+        )
+      : undefined;
   const activeLanguage =
     viewedSourceLanguage?.language ??
     (allowedLanguages.includes(preferredLanguage)
@@ -542,29 +581,50 @@ function ContestProblemDetailContent({
     viewedSourceLanguage?.requiresSelection ?? false;
   const activeSourceCode =
     draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
+  const mockPrincipal = mockSubmissionPrincipal(
+    generalSession?.account,
+    generalSession?.accessToken ?? activeParticipantSession?.accessToken,
+  );
+  const mockHistoryEnabled =
+    canViewMockHistory &&
+    !problemViewDenied &&
+    (effectiveView === 'combined' ||
+      effectiveView === 'submit' ||
+      !canShowSubmit);
+  async function getMockToken() {
+    // A leftover OTP contest credential must not hide the signed-in account's
+    // stable ownership. These endpoints also accept its verified SSO token.
+    if (generalSession?.accessToken) return generalSession.accessToken;
+    let token = activeParticipantSession?.accessToken;
+    if (shouldUseParticipantAuth || problemAccess === 'participants') {
+      const session = await ensureParticipantSession();
+      if (!session && problemAccess === 'participants')
+        throw new Error('모의채점하려면 대회 참가 로그인이 필요합니다.');
+      token = session?.accessToken ?? token;
+    }
+    return token;
+  }
+  const mockHistory = useMockSubmissionHistory({
+    contestId,
+    problemId,
+    principal: mockPrincipal,
+    enabled: mockHistoryEnabled,
+    getToken: getMockToken,
+  });
   const mockJudge = useMockSubmission({
     contestId,
     scope: JSON.stringify([
       contestId,
       problemId,
       activeDraftKey,
-      generalQueryIdentity ?? participantQueryIdentity ?? 'anonymous',
+      mockPrincipal ?? 'anonymous',
     ]),
-    enabled:
-      canMockJudge &&
-      !problemViewDenied &&
-      (effectiveView === 'combined' || effectiveView === 'submit'),
+    enabled: mockHistoryEnabled,
+    restoredSubmission: mockHistory.latest,
+    getToken: getMockToken,
     createSubmission: async (body) => {
       if (!problem) throw new Error('문제 정보를 불러오는 중입니다.');
-      let token =
-        activeParticipantSession?.accessToken ?? generalSession?.accessToken;
-      if (shouldUseParticipantAuth || problemAccess === 'participants') {
-        const session = await ensureParticipantSession();
-        if (!session && problemAccess === 'participants') {
-          throw new Error('모의채점하려면 대회 참가 로그인이 필요합니다.');
-        }
-        token = session?.accessToken ?? token;
-      }
+      const token = await getMockToken();
       return {
         submission: await createMockSubmission(
           contestId,
@@ -678,11 +738,67 @@ function ContestProblemDetailContent({
     if (!allowedLanguages.includes(nextLanguage)) return;
     setLastJudgeLanguage(nextLanguage);
     saveLastJudgeLanguage(nextLanguage);
-    saveCodeDraft(activeDraftScope, activeDraftKey, { language: nextLanguage });
+    saveCodeDraft(activeDraftScope, activeDraftKey, {
+      language: nextLanguage,
+      ...(reusedMockSource
+        ? {
+            reusedSource: {
+              ...reusedMockSource,
+              selectedLanguage: nextLanguage,
+            },
+          }
+        : {}),
+    });
     setDraftLanguages((previous) => ({
       ...previous,
       [activeDraftKey]: nextLanguage,
     }));
+    setReusedMockSources((previous) =>
+      previous[activeDraftKey]
+        ? {
+            ...previous,
+            [activeDraftKey]: {
+              ...previous[activeDraftKey],
+              selectedLanguage: nextLanguage,
+            },
+          }
+        : previous,
+    );
+  }
+
+  function reuseMockSource(submission: Submission) {
+    if (
+      mockJudge.isPending ||
+      submission.problem_id !== problemId ||
+      typeof submission.source_code !== 'string'
+    )
+      return;
+    handleSourceCodeChange(submission.source_code);
+    setReusedMockSources((previous) => ({
+      ...previous,
+      [activeDraftKey]: {
+        language: submission.language,
+        legacy_language: submission.legacy_language,
+      },
+    }));
+    saveCodeDraft(activeDraftScope, activeDraftKey, {
+      reusedSource: {
+        language: submission.language,
+        legacy_language: submission.legacy_language,
+      },
+    });
+    if (
+      isJudgeLanguage(submission.language) &&
+      allowedLanguages.includes(submission.language)
+    ) {
+      saveCodeDraft(activeDraftScope, activeDraftKey, {
+        language: submission.language,
+      });
+      setDraftLanguages((previous) => ({
+        ...previous,
+        [activeDraftKey]: submission.language as JudgeLanguage,
+      }));
+    }
   }
 
   function handleSourceCodeChange(nextSourceCode: string) {
@@ -964,7 +1080,7 @@ function ContestProblemDetailContent({
                       title={submitPanelTitle}
                       footer={
                         <>
-                          {selectedSubmission && (
+                          {selectedSubmission && !reusedMockSource && (
                             <p className="mb-3 text-xs text-slate-500">
                               원본 제출 언어:{' '}
                               {submissionLanguageLabel(selectedSubmission)}.
@@ -978,7 +1094,26 @@ function ContestProblemDetailContent({
                               )}
                             </p>
                           )}
+                          {reusedMockSource && (
+                            <p className="mb-3 text-xs text-slate-500">
+                              불러온 모의채점 언어:{' '}
+                              {submissionLanguageLabel(reusedMockSource)}.
+                              {reusedMockSource.legacy_language &&
+                                ' 현재 언어를 직접 선택하면 새 실행 환경에서 다시 채점합니다.'}
+                            </p>
+                          )}
                           <MockJudgeResult result={mockResult} />
+                          {canViewMockHistory && (
+                            <MockSubmissionHistory
+                              history={mockHistory}
+                              loginPath={contestLoginPath(
+                                contestId,
+                                location.pathname + location.search,
+                              )}
+                              isSubmitting={mockJudge.isPending}
+                              onReuse={reuseMockSource}
+                            />
+                          )}
                         </>
                       }
                     />
@@ -986,6 +1121,21 @@ function ContestProblemDetailContent({
                 }
               />
             ) : null}
+
+            {canViewMockHistory &&
+              !canShowSubmit &&
+              effectiveView !== 'editorial' && (
+                <MockSubmissionHistory
+                  history={mockHistory}
+                  loginPath={contestLoginPath(
+                    contestId,
+                    location.pathname + location.search,
+                  )}
+                  isSubmitting={false}
+                  canReuse={false}
+                  onReuse={reuseMockSource}
+                />
+              )}
 
             {problem && effectiveView === 'editorial' && canViewEditorial ? (
               <section className="zoj-problem-workspace">

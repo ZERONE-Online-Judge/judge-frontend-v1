@@ -32,6 +32,7 @@ export type GeneralOperatorContest = {
 };
 
 type GeneralAccount = {
+  account_id?: string | null;
   email: string;
   display_name: string;
   handle?: string | null;

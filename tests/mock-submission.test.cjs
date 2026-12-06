@@ -15,7 +15,12 @@ global.IS_REACT_ACT_ENVIRONMENT = true;
 const React = require('react');
 const { act, createElement: h } = React;
 const { createRoot } = require('react-dom/client');
-const { MemoryRouter, Routes, Route } = require('react-router-dom');
+const {
+  MemoryRouter,
+  Routes,
+  Route,
+  useNavigate,
+} = require('react-router-dom');
 const {
   QueryClient,
   QueryClientProvider,
@@ -61,6 +66,10 @@ function source(relative) {
     if (pageMocks[id]) return pageMocks[id];
     if (id === '@/shared/api/client')
       return {
+        apiPageRequest: async () => ({
+          data: [],
+          page: { limit: 10, next_cursor: null },
+        }),
         apiRequest: (url, token, init) => {
           const response = deferred();
           // Leave aborted responses unresolved so tests also cover a transport
@@ -412,6 +421,12 @@ test('the contest page keeps its active mock job when an account obtains its par
   };
   let activeParticipantSession = null;
   let panel;
+  let navigatePage;
+  const nextProblem = deferred();
+  function RouteControl() {
+    navigatePage = useNavigate();
+    return null;
+  }
   Object.assign(pageMocks, {
     '@zoj/problem-workspace-ui': {
       StatementFontSizeProvider: passChildren,
@@ -419,6 +434,7 @@ test('the contest page keeps its active mock job when an account obtains its par
       ResizableProblemWorkspace: ({ editor }) => editor,
     },
     '@/components/common/PageLayout': { PageHeading: nothing },
+    '@/utils/Icons': { SvgIcon: nothing },
     '@/components/contest/ContestPageShell': defaultMock(({ children }) =>
       children({ contest, divisions: [division] }),
     ),
@@ -435,7 +451,12 @@ test('the contest page keeps its active mock job when an account obtains its par
       defaultMock(nothing),
     '@/components/contest/problem/ProblemSubmitPanel': defaultMock((props) => {
       panel = props;
-      return h('section', null, h('p', null, props.message), props.footer);
+      return h(
+        'section',
+        { 'data-mock-submit': true },
+        h('p', null, props.message),
+        props.footer,
+      );
     }),
     '@/domains/contestAdministration/logic': {
       contestAccessPhase: () => 'ended',
@@ -458,7 +479,8 @@ test('the contest page keeps its active mock job when an account obtains its par
       }),
     },
     '@/domains/problemManagement/api': {
-      getContestProblem: async () => problem,
+      getContestProblem: async (_contestId, id) =>
+        id === 'problem-b' ? nextProblem.promise : problem,
       getContestProblemAssets: async () => [],
       getContestProblems: async () => [problem],
       getDivisionProblems: async () => [problem],
@@ -492,6 +514,7 @@ test('the contest page keeps its active mock job when an account obtains its par
           h(
             MemoryRouter,
             { initialEntries: ['/contests/contest/problems/problem-a/submit'] },
+            h(RouteControl),
             h(
               Routes,
               null,
@@ -528,4 +551,39 @@ test('the contest page keeps its active mock job when an account obtains its par
   assert.equal(panel.messageStatus, 'ready');
   assert.equal(panel.message, '모의채점이 완료되었습니다.');
   assert.match(host.textContent, /맞았습니다/);
+
+  // The app keeps previous query data globally. A delayed B fetch must not
+  // expose A's editor/submit action under B's route while its data is loading.
+  const postsBeforeSwitch = calls.filter(
+    (call) => call.method === 'POST',
+  ).length;
+  await act(async () =>
+    navigatePage('/contests/contest/problems/problem-b/submit'),
+  );
+  await flush();
+  assert.equal(host.querySelector('[data-mock-submit]'), null);
+  assert.match(host.textContent, /문제를 불러오는 중/);
+  assert.equal(
+    calls.filter((call) => call.method === 'POST').length,
+    postsBeforeSwitch,
+  );
+  await settle(nextProblem, {
+    ...problem,
+    problem_id: 'problem-b',
+    problem_code: 'B',
+    title: '문제 B',
+  });
+  assert.equal(panel.problemCode, 'B');
+  await act(async () => panel.onSourceCodeChange('int main(){return 1;}'));
+  await act(async () => panel.onSubmit());
+  await flush();
+  const newCreation = calls.filter((call) => call.method === 'POST').at(-1);
+  assert.equal(
+    newCreation.url,
+    '/contests/contest/problems/problem-b/mock-submissions',
+  );
+  await settle(newCreation, {
+    ...row('problem-b-result', 'accepted', 100),
+    problem_id: 'problem-b',
+  });
 });

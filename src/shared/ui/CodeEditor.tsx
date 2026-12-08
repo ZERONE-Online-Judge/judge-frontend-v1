@@ -5,6 +5,7 @@ import {
   LanguageServiceStatus,
   useLanguageService,
   useEditorActivation,
+  useEditorOverflowWidgets,
   type LanguageServiceBinding,
 } from '@zoj/code-editor';
 import { editorLanguageForJudgeLanguage } from '@/domains/problemManagement/document';
@@ -34,6 +35,7 @@ export default function CodeEditor({
 }: CodeEditorProps) {
   const editorId = useId();
   const { setElement, active: editorActive } = useEditorActivation();
+  const overflowWidgetsDomNode = useEditorOverflowWidgets();
   const { fontSize } = useWorkspaceFontSize('editor');
   const editorFontSize = fontSize ?? 14;
   const oversized = useMemo(
@@ -74,7 +76,7 @@ export default function CodeEditor({
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
-      ) : !editorActive ? (
+      ) : !editorActive || !overflowWidgetsDomNode ? (
         <div style={{ height: editorHeight }} aria-label="코드 편집기 준비" />
       ) : (
         <EditorFallbackBoundary
@@ -128,6 +130,10 @@ export default function CodeEditor({
               }}
               options={{
                 automaticLayout: true,
+                fixedOverflowWidgets: true,
+                overflowWidgetsDomNode,
+                snippetSuggestions: 'none',
+                suggest: { showSnippets: false },
                 bracketPairColorization: { enabled: true },
                 cursorBlinking: 'smooth',
                 detectIndentation: false,

@@ -1,4 +1,7 @@
-import type { LanguageServiceBinding } from '@zoj/code-editor';
+import {
+  SubmissionTemplateControl,
+  type LanguageServiceBinding,
+} from '@zoj/code-editor';
 import {
   ResizableEditor,
   WorkspaceFontSizeControl,
@@ -246,6 +249,16 @@ export default function ProblemSubmitPanel({
           )}
         </p>
       ) : null}
+
+      <SubmissionTemplateControl
+        profileId={language}
+        value={sourceCode}
+        disabled={isSubmitting || !languageAllowed}
+        contextKey={context}
+        identityKey={languageService?.identity}
+        SelectComponent={Select}
+        onChange={onSourceCodeChange}
+      />
 
       <ResizableEditor
         className="mt-3 min-w-0"

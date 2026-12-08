@@ -20,6 +20,7 @@ function FakeMonaco(props) {
   React.useEffect(
     () =>
       props.onMount({
+        updateOptions() {},
         setValue: (value) => {
           restores.push(value);
           props.onChange(value);

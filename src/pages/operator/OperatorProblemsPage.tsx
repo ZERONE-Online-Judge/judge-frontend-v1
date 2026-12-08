@@ -1,3 +1,4 @@
+import type { ContestEditorTools } from '@/domains/contestAdministration/editorTools';
 import { ACTIVE_LANGUAGES } from '../../shared/judgeCatalog.ts';
 import ProblemCodeInput from '@/components/operator/ProblemCodeInput';
 import {
@@ -3138,6 +3139,7 @@ function OperatorProblemsContent({
 
       {isPreviewOpen ? (
         <ProblemPreviewModal
+          editorTools={dashboardQuery.data?.contest}
           allowedLanguages={previewAllowedLanguages}
           assets={assetsQuery.data ?? []}
           canSubmit={canSubmitPreview}
@@ -3626,6 +3628,7 @@ function PreviewJudgeLog({ label, value }: { label: string; value: string }) {
 
 function ProblemPreviewModal({
   allowedLanguages,
+  editorTools,
   assets,
   canSubmit,
   isSubmitting,
@@ -3641,6 +3644,7 @@ function ProblemPreviewModal({
   testLanguage,
 }: {
   allowedLanguages: JudgeLanguage[];
+  editorTools?: ContestEditorTools;
   assets: ProblemAsset[];
   canSubmit: boolean;
   isSubmitting: boolean;
@@ -3680,6 +3684,7 @@ function ProblemPreviewModal({
         </div>
         <div className="min-w-0 border-t border-slate-200 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <ProblemSubmitPanel
+            editorTools={editorTools}
             allowedLanguages={allowedLanguages}
             canSubmit={canSubmit}
             editorHeight={360}

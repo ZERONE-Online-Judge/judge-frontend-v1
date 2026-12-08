@@ -1,4 +1,8 @@
 import {
+  contestEditorTools,
+  type ContestEditorTools,
+} from '@/domains/contestAdministration/editorTools';
+import {
   SubmissionTemplateControl,
   type LanguageServiceBinding,
 } from '@zoj/code-editor';
@@ -9,6 +13,7 @@ import {
 import '@zoj/problem-workspace-ui/styles.css';
 import { languageProfile } from '../../../shared/judgeCatalog.ts';
 import Select from '@/shared/ui/Select';
+import ModalDialog, { ModalButton } from '@/shared/ui/ModalDialog';
 import { type ReactNode, useRef, useState } from 'react';
 import CodeEditor from '@/shared/ui/CodeEditor';
 import PageNotice from '@/shared/ui/PageNotice';
@@ -37,6 +42,7 @@ type SubmissionCheck =
 
 type ProblemSubmitPanelProps = {
   allowedLanguages?: JudgeLanguage[];
+  editorTools?: ContestEditorTools;
   languageService?: LanguageServiceBinding;
   problemCode?: string;
   problemTitle?: string;
@@ -62,6 +68,7 @@ type ProblemSubmitPanelProps = {
 
 export default function ProblemSubmitPanel({
   allowedLanguages,
+  editorTools,
   languageService,
   problemCode,
   problemTitle,
@@ -84,6 +91,7 @@ export default function ProblemSubmitPanel({
   submittingLabel = '제출 중',
   footer,
 }: ProblemSubmitPanelProps) {
+  const tools = contestEditorTools(editorTools);
   const [confirmation, setConfirmation] = useState<{
     language: JudgeLanguage;
     sourceCode: string;
@@ -251,12 +259,15 @@ export default function ProblemSubmitPanel({
       ) : null}
 
       <SubmissionTemplateControl
+        allowedKinds={tools.templateKinds}
         profileId={language}
         value={sourceCode}
         disabled={isSubmitting || !languageAllowed}
         contextKey={context}
         identityKey={languageService?.identity}
         SelectComponent={Select}
+        ModalComponent={ModalDialog}
+        ButtonComponent={ModalButton}
         onChange={onSourceCodeChange}
       />
 
@@ -267,7 +278,7 @@ export default function ProblemSubmitPanel({
       >
         {(height) => (
           <CodeEditor
-            languageService={languageService}
+            languageService={tools.lspEnabled ? languageService : undefined}
             disabled={isSubmitting || !languageAllowed}
             height={height}
             language={

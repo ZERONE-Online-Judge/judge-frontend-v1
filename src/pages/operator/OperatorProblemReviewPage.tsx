@@ -1,3 +1,4 @@
+import type { ContestEditorTools } from '@/domains/contestAdministration/editorTools';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
 import Select from '@/shared/ui/Select';
 import useNavigationViewport from '@/shared/hooks/useNavigationViewport';
@@ -297,6 +298,7 @@ function ProblemReviewContent({
               </div>
             </div>
             <ReviewWorkspace
+              editorTools={dashboard.data?.contest}
               key={selected.problem_id}
               contestId={contestId}
               token={token}
@@ -353,6 +355,7 @@ function ReviewWorkspace({
   canSubmit,
   canViewEditorial,
   allowedLanguages,
+  editorTools,
 }: {
   contestId: string;
   token: string;
@@ -364,6 +367,7 @@ function ReviewWorkspace({
   canSubmit: boolean;
   canViewEditorial: boolean;
   allowedLanguages: JudgeLanguage[];
+  editorTools?: ContestEditorTools;
 }) {
   const draftScope = `operator-review:${reviewer}:${contestId}`;
   const [draft, setDraft] = useState(() => {
@@ -455,6 +459,7 @@ function ReviewWorkspace({
         <div className="grid min-w-0 gap-4">
           <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 [&_h2]:text-base">
             <ProblemSubmitPanel
+              editorTools={editorTools}
               submissionContextKey={`${contestId}:${problem.problem_id}:review`}
               title="검수 코드 제출"
               layout="standalone"

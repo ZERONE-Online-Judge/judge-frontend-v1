@@ -36,10 +36,23 @@ function load(enabled, modules) {
 }
 const profile = { id: 'cpp17', sourceName: 'Main.cc', monacoLanguage: 'cpp' };
 
+const policySource = fs.readFileSync(
+  path.join(root, 'src/domains/contestAdministration/editorTools.ts'),
+  'utf8',
+);
+const policyModule = { exports: {} };
+vm.runInNewContext(
+  ts.transpileModule(policySource, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS },
+  }).outputText,
+  { module: policyModule, exports: policyModule.exports },
+);
+const { contestEditorTools } = policyModule.exports;
 function setup(enabled = true) {
   const requests = [];
   const api = load(enabled, {
     '@zoj/code-editor': { languageServicePrincipal },
+    '@/domains/contestAdministration/editorTools': { contestEditorTools },
     '@/shared/api/client': {
       apiRequest: async (...args) => {
         requests.push(args);
@@ -115,4 +128,33 @@ test('legacy participant identities are opaque and separate exact credentials', 
   });
   assert.notEqual(first.identity, second.identity);
   assert.equal(first.identity.includes('secret'), false);
+});
+
+test('contest assistance flags are independent for every combination', () => {
+  const { api, input, requests } = setup();
+  for (const lsp_enabled of [false, true])
+    for (const basic_io_template_enabled of [false, true])
+      for (const fast_io_template_enabled of [false, true]) {
+        const editorTools = {
+          lsp_enabled,
+          basic_io_template_enabled,
+          fast_io_template_enabled,
+        };
+        const policy = contestEditorTools(editorTools);
+        assert.equal(policy.lspEnabled, lsp_enabled);
+        assert.deepEqual(Array.from(policy.templateKinds), [
+          ...(basic_io_template_enabled ? ['basic'] : []),
+          ...(fast_io_template_enabled ? ['fast'] : []),
+        ]);
+        assert.equal(
+          Boolean(api.contestLanguageService({ ...input, editorTools })),
+          lsp_enabled,
+        );
+      }
+  assert.deepEqual(Array.from(contestEditorTools().templateKinds), [
+    'basic',
+    'fast',
+  ]);
+  assert.equal(contestEditorTools().lspEnabled, true);
+  assert.equal(requests.length, 0);
 });

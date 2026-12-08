@@ -676,6 +676,7 @@ function ContestProblemDetailContent({
       ? (activeParticipantSession?.accessToken ?? generalSession?.accessToken)
       : generalSession?.accessToken;
   const languageService = contestLanguageService({
+    editorTools: contest,
     contestId,
     problemId: activeProblemId,
     draftKey: activeDraftKey,
@@ -1071,6 +1072,7 @@ function ContestProblemDetailContent({
                 editor={
                   canShowSubmit ? (
                     <ProblemSubmitPanel
+                      editorTools={contest}
                       languageService={languageService}
                       allowedLanguages={allowedLanguages}
                       canSubmit={canSubmitActiveDraft}

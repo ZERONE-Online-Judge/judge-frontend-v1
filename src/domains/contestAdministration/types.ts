@@ -56,6 +56,9 @@ export type Contest = {
   format_type?: ContestFormatType | null;
   problem_access_after_end?: ContestResourceAccess;
   allowed_languages?: JudgeLanguage[] | null;
+  lsp_enabled?: boolean;
+  basic_io_template_enabled?: boolean;
+  fast_io_template_enabled?: boolean;
   scoring_mode?: ContestScoringMode;
   scoring_mode_locked?: boolean;
   scoring_type?: ContestFormatType | null;
@@ -165,6 +168,9 @@ export type ContestSettingsPatch = Partial<
     | 'freeze_at'
     | 'problem_access_after_end'
     | 'allowed_languages'
+    | 'lsp_enabled'
+    | 'basic_io_template_enabled'
+    | 'fast_io_template_enabled'
     | 'scoreboard_public_during_contest'
     | 'hide_participation_counts_before_start'
     | 'show_staff_credits_before_end'

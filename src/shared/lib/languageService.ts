@@ -1,4 +1,8 @@
 import {
+  contestEditorTools,
+  type ContestEditorTools,
+} from '@/domains/contestAdministration/editorTools';
+import {
   languageServicePrincipal,
   type LanguageServiceBinding,
   type LanguageServiceSession,
@@ -15,6 +19,7 @@ export function contestLanguageService({
   credential,
   getToken,
   enabled,
+  editorTools,
 }: {
   contestId: string;
   problemId: string;
@@ -24,8 +29,14 @@ export function contestLanguageService({
   credential?: string;
   getToken: () => Promise<string | undefined>;
   enabled: boolean;
+  editorTools?: ContestEditorTools;
 }): LanguageServiceBinding | undefined {
-  if (import.meta.env.VITE_LSP_ENABLED !== 'true' || !enabled) return undefined;
+  if (
+    import.meta.env.VITE_LSP_ENABLED !== 'true' ||
+    !enabled ||
+    !contestEditorTools(editorTools).lspEnabled
+  )
+    return undefined;
   const profile = languageProfile(profileId);
   const identity = languageServicePrincipal(accountId, credential);
   if (!profile || !identity) return undefined;

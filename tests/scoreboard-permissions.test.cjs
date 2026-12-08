@@ -344,6 +344,16 @@ async function render() {
     ),
   );
   await flush();
+  // Dashboard data enables dependent scoreboard/release queries. Wait for
+  // their notifications too, rather than assuming one timer renders them all.
+  let settled = false;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const idle = client.isFetching() === 0;
+    if (settled && idle) return;
+    settled = idle;
+    await flush();
+  }
+  assert.fail('Initial scoreboard queries did not settle');
 }
 async function flush() {
   await act(

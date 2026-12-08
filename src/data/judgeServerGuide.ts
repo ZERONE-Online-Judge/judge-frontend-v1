@@ -43,7 +43,7 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '대회 운영자가 관리하는 범위',
       steps: [
         '채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.',
-        `AMD EPYC 7452의 전체 64물리 코어 중 24개를 채점에 전용으로 배정합니다. 채점 전용 CPU는 2.0GHz 고정·부스트 비활성화 정책입니다. 채점 VM은 12대이며 각 VM에 2물리 코어·${infrastructure.vm.vcpus_per_agent} vCPU와 14GiB 메모리를 할당합니다.`,
+        `AMD EPYC 7452의 전체 64물리 코어 중 48개를 채점에 전용으로 배정합니다. 채점 전용 CPU는 2.0GHz 고정·부스트 비활성화 정책입니다. 채점 VM은 12대이며 각 VM에 4물리 코어·${infrastructure.vm.vcpus_per_agent} vCPU와 14GiB 메모리를 할당합니다.`,
         `12대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
         `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 단일 실행 측정은 현재 카탈로그의 22언어로 측정한 자료입니다. 이전 환경의 자료는 과거 측정으로 구분합니다.`,
         `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 이번 연산별 TLE 기준은 제출당 테스트 1개를 전체 큐에서 단독으로 실행한 자료입니다.`,
@@ -56,7 +56,7 @@ export const judgeServerGuide: GuideCategory = {
         rows: [
           [
             '채점 에이전트',
-            `12대 · 각 2물리 코어 / ${infrastructure.vm.vcpus_per_agent} vCPU / 14GiB`,
+            `12대 · 각 4물리 코어 / ${infrastructure.vm.vcpus_per_agent} vCPU / 14GiB`,
             '운영 구성 · 실제 연결 상태는 실시간 조회',
           ],
           [
@@ -66,7 +66,7 @@ export const judgeServerGuide: GuideCategory = {
           ],
           [
             '채점 전용 CPU',
-            'AMD EPYC 7452 · 64물리 코어 중 24개',
+            'AMD EPYC 7452 · 64물리 코어 중 48개',
             '2.0GHz 고정 · 부스트 비활성화',
           ],
           [
@@ -272,7 +272,7 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '공간 복잡도를 실제 제한과 연결하기',
       effect:
         '4바이트 정수 배열은 원소 수 × 4바이트가 데이터 크기입니다. 1000×1000은 약 3.81MiB, 10000×10000은 약 381.47MiB입니다. 실행 환경·복사본·컨테이너 용량은 별도이며 Python 리스트에 이 공식을 그대로 적용하지 않습니다. 최대 입력의 실제 채점 결과로 확인하세요.',
-      note: 'VM의14GiB는 제출 하나의 메모리 허용량이 아닙니다. 제출 요약은 실행한 테스트의 메모리 최댓값이며 병렬 테스트 2개의 메모리를 합산하지 않습니다.',
+      note: 'VM의14GiB는 제출 하나의 메모리 허용량이 아닙니다. 제출 요약은 실행한 테스트의 메모리 최댓값이며 병렬 테스트 3개의 메모리를 합산하지 않습니다.',
       references: [
         {
           label: '22개 언어 소스·264회 단일 측정 원본',

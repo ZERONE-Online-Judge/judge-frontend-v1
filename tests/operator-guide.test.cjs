@@ -590,7 +590,7 @@ test('original execution example controls use current single-only values', async
   await render('?section=judge-servers');
   assert.match(
     host.querySelector('[data-zoj-judge-section=hardware]').textContent,
-    /64코어 중 채점 전용 24코어.*2\.0GHz.*12대.*4vCPU.*14GiB/,
+    /64코어 중 채점 전용 48코어.*2\.0GHz.*12대.*4vCPU.*14GiB/,
   );
   assert.equal(
     host.querySelector('.og-benchmark-select select').options.length,
@@ -703,7 +703,7 @@ test('current hardware download is the same verified configuration shown in the 
     fs.readFileSync(
       path.resolve(
         __dirname,
-        '../public/guides/judge-environment-2026-12-05.json',
+        '../public/guides/judge-environment-2026-12-08.json',
       ),
       'utf8',
     ),
@@ -712,7 +712,7 @@ test('current hardware download is the same verified configuration shown in the 
   assert.equal(config.vm.planned_count, 12);
   assert.equal(config.vm.vcpus_per_agent, 4);
   assert.equal(config.vm.memory_gib_per_agent, 14);
-  assert.equal(config.runtime_verification.agent_version, '0.4.0');
+  assert.equal(config.runtime_verification.agent_version, '0.4.2');
   assert.equal(config.host.clock_policy.target_mhz, 2000);
   assert.equal(config.agent_configuration.output_limit_bytes, 128 * 1024 ** 2);
 });

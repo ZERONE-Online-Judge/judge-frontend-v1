@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const process = require('node:process');
 const { spawnSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 
 const repository = path.resolve(__dirname, '..');
 const roots = [];
@@ -13,7 +14,7 @@ afterEach(() => {
     fs.rmSync(root, { recursive: true, force: true });
 });
 
-function build(version) {
+function build(version, { lspEnabled = false, ssoOrigin } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zoj-version-build-'));
   roots.push(root);
   fs.writeFileSync(
@@ -26,6 +27,9 @@ function build(version) {
   );
   const env = { ...process.env };
   delete env.ZOJ_FRONTEND_VERSION;
+  delete env.VITE_ZOJ_SSO_ORIGIN;
+  env.VITE_LSP_ENABLED = lspEnabled ? 'true' : 'false';
+  if (ssoOrigin) env.VITE_ZOJ_SSO_ORIGIN = ssoOrigin;
   if (version !== undefined) env.ZOJ_FRONTEND_VERSION = version;
   const result = spawnSync(
     process.execPath,
@@ -91,6 +95,30 @@ test('an explicit release ID overrides version without losing the source revisio
   const { manifest } = output(root);
   assert.equal(manifest.version, 'configuration-release-2');
   assert.match(manifest.revision, /^[a-f0-9]{40,64}$/);
+});
+
+test('enabled analysis preserves explicit release and SSO configuration identities', () => {
+  const explicit = build('configuration-release-2', { lspEnabled: true });
+  assert.equal(explicit.result.status, 0, explicit.result.stderr);
+  assert.equal(
+    output(explicit.root).manifest.version,
+    'configuration-release-2-lsp',
+  );
+  const manifests = [];
+  for (const ssoOrigin of ['https://first.invalid', 'https://second.invalid']) {
+    const result = build(undefined, { lspEnabled: true, ssoOrigin });
+    assert.equal(result.result.status, 0, result.result.stderr);
+    const { manifest } = output(result.root);
+    const digest = createHash('sha256')
+      .update(ssoOrigin)
+      .digest('hex')
+      .slice(0, 12);
+    assert.equal(manifest.version, `${manifest.revision}-sso-${digest}-lsp`);
+    manifests.push(manifest);
+  }
+  assert.equal(manifests[0].revision, manifests[1].revision);
+  assert.notEqual(manifests[0].version, manifests[1].version);
+  assert.notEqual(manifests[0].entry, manifests[1].entry);
 });
 
 test('invalid release identifiers fail before a version manifest is emitted', () => {

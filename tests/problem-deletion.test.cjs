@@ -34,6 +34,9 @@ test('problem deletion only requests rejudging cancellation after explicit opt-i
     },
     '@/shared/lib/files': {},
     '@/shared/lib/largeText': {},
+    '@/domains/submissionScoreboard/sourceLimits': source(
+      'domains/submissionScoreboard/sourceLimits.ts',
+    ),
     '@/domains/problemManagement/problemCodeOrder': source(
       'domains/problemManagement/problemCodeOrder.ts',
     ),

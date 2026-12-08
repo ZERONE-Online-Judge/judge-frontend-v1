@@ -14,6 +14,9 @@ on:
       - "tsconfig.json"
       - "tsconfig.node.json"
       - "deploy/deploy-static.sh"
+      - "tests/frontend-lsp-workflow.test.cjs"
+      - "tests/frontend-static-deploy.test.cjs"
+      - "tests/frontend-version-build.test.cjs"
       - ".github/workflows/frontend-ci-cd.yml"
   pull_request:
     paths:
@@ -26,6 +29,9 @@ on:
       - "tsconfig.json"
       - "tsconfig.node.json"
       - "deploy/deploy-static.sh"
+      - "tests/frontend-lsp-workflow.test.cjs"
+      - "tests/frontend-static-deploy.test.cjs"
+      - "tests/frontend-version-build.test.cjs"
       - ".github/workflows/frontend-ci-cd.yml"
   workflow_dispatch:
     inputs:
@@ -42,6 +48,8 @@ jobs:
   build:
     name: Frontend Build
     runs-on: ubuntu-latest
+    outputs:
+      frontend_lsp_enabled: ${{ steps.frontend_lsp.outputs.enabled }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,7 +64,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Resolve language service build mode
+        id: frontend_lsp
+        env:
+          FRONTEND_LSP_ENABLED: ${{ vars.VITE_LSP_ENABLED || 'true' }}
+        run: |
+          case "$FRONTEND_LSP_ENABLED" in
+            true|false) ;;
+            *) echo 'Frontend LSP mode must be true or false' >&2; exit 2 ;;
+          esac
+          printf 'enabled=%s\n' "$FRONTEND_LSP_ENABLED" >> "$GITHUB_OUTPUT"
+
+      - name: Verify deployment modes
+        run: |
+          node --test tests/frontend-lsp-workflow.test.cjs \
+            tests/frontend-static-deploy.test.cjs \
+            tests/frontend-version-build.test.cjs
+
       - name: Build
+        env:
+          VITE_LSP_ENABLED: ${{ steps.frontend_lsp.outputs.enabled }}
         run: npm run build
 
   deploy:
@@ -72,6 +99,7 @@ jobs:
       - name: Deploy on server
         env:
           VITE_ZOJ_SSO_ORIGIN: ${{ vars.VITE_ZOJ_SSO_ORIGIN }}
+          VITE_LSP_ENABLED: ${{ needs.build.outputs.frontend_lsp_enabled }}
         run: |
           cd ~/zerone-online-judge/frontend
           exec 9>../service-backup-deploy.lock
@@ -86,4 +114,4 @@ jobs:
           node --version
           npm --version
           npm ci
-          bash deploy/deploy-static.sh
+          bash deploy/deploy-static.sh --frontend-lsp-enabled "$VITE_LSP_ENABLED"

@@ -443,7 +443,8 @@ test('review uses the intersection of contest and problem languages and preserve
   saveCodeDraft(scope, 'b1', { language: 'java8', sourceCode: 'draft B' });
   await render();
 
-  const language = () => container.querySelector('.zoj-problem-submit select');
+  const language = () =>
+    container.querySelector('select[aria-label="제출 언어"]');
   const options = () =>
     Array.from(language().options, (option) => option.value);
   assert.deepEqual(options(), ['python311', 'kotlin']);
@@ -498,7 +499,7 @@ test('problem drafts and concurrent submissions stay isolated when switching pro
   await flush();
   await click(problemButton('경로 찾기'));
   assert.equal(editor().value, '');
-  const language = container.querySelectorAll('select')[1];
+  const language = container.querySelector('select[aria-label="제출 언어"]');
   await input(language, 'python311');
   await input(editor(), 'print(6)');
   await click(button('테스트 제출'));
@@ -518,7 +519,10 @@ test('problem drafts and concurrent submissions stay isolated when switching pro
   assert.doesNotMatch(result().textContent, /틀렸습니다/);
   await click(problemButton('두 수의 합'));
   assert.equal(editor().value, 'int main(){return 0;}');
-  assert.equal(container.querySelectorAll('select')[1].value, 'cpp17');
+  assert.equal(
+    container.querySelector('select[aria-label="제출 언어"]').value,
+    'cpp17',
+  );
   assert.match(result().textContent, /틀렸습니다/);
   await click(problemButton('경로 찾기'));
   assert.equal(editor().value, 'print(6)');

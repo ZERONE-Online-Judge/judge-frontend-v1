@@ -233,9 +233,21 @@ function source(relative) {
   loaded.filename = filename;
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
-  loaded.require = (id) =>
-    (id.endsWith('.css') ? {} : mocks[id]) ??
-    (id.startsWith('@/')
+  loaded.require = (id) => {
+    if (id.endsWith('.css')) return {};
+    if (mocks[id]) return mocks[id];
+    if (id.startsWith('.')) {
+      const dependency = ['.ts', '.tsx']
+        .map((extension) =>
+          path.resolve(path.dirname(filename), id + extension),
+        )
+        .find((file) => fs.existsSync(file));
+      if (dependency)
+        return source(
+          path.relative(path.resolve(__dirname, '../src'), dependency),
+        );
+    }
+    return id.startsWith('@/')
       ? source(
           ['.ts', '.tsx']
             .map((ext) => id.slice(2) + ext)
@@ -243,16 +255,22 @@ function source(relative) {
               fs.existsSync(path.resolve(__dirname, '../src', file)),
             ),
         )
-      : native(id));
+      : native(id);
+  };
   cache.set(filename, loaded);
   loaded._compile(
-    ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        jsx: ts.JsxEmit.ReactJSX,
-        target: ts.ScriptTarget.ES2022,
+    ts.transpileModule(
+      fs
+        .readFileSync(filename, 'utf8')
+        .replaceAll('import.meta.env.VITE_LSP_ENABLED', "'false'"),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          jsx: ts.JsxEmit.ReactJSX,
+          target: ts.ScriptTarget.ES2022,
+        },
       },
-    }).outputText,
+    ).outputText,
     filename,
   );
   return loaded.exports;
@@ -375,6 +393,25 @@ async function render(
     ),
   );
   await flush();
+  // Preview/public data enables the detail queries in a later render.
+  let settled = false;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const idle =
+      client.isFetching({
+        predicate: (query) =>
+          [
+            'public-contest',
+            'participant-preview',
+            'contest-problem',
+            'contest-problems',
+            'contest-problem-assets',
+          ].includes(query.queryKey[0]),
+      }) === 0;
+    if (settled && idle) return;
+    settled = idle;
+    await flush();
+  }
+  assert.fail('Initial participant queries did not settle');
 }
 function button(text) {
   return [...container.querySelectorAll('button')].find(
@@ -635,7 +672,7 @@ test('an archived contest keeps its private problem policy after restrictions ex
   );
 });
 
-test('ended contests use the existing practice judging policy for participants', async () => {
+test('ended contests retain practice judging and prefer the signed-in account token', async () => {
   publicContest = {
     ...contest,
     status: 'ended',
@@ -654,7 +691,7 @@ test('ended contests use the existing practice judging policy for participants',
     calls.some(
       ({ url, token, body }) =>
         url.endsWith('/mock-submissions') &&
-        token === 'participant-token' &&
+        token === 'general-token' &&
         body?.source_code === 'int main() {}',
     ),
   );
@@ -718,6 +755,10 @@ test('selected preview can submit code before start using the ordinary participa
   serverDivision = 'a';
   await render('/contests/contest/problems/problem/submit?preview=1');
   await input(
+    await waitForElement('select[aria-label="제출 언어"]'),
+    'python311',
+  );
+  await input(
     await waitForElement('textarea[aria-label="제출 코드"]'),
     'print(3)',
   );
@@ -742,21 +783,18 @@ test('an unsaved code draft stays protected after hiding the submit panel when s
   };
   try {
     await render('/contests/contest/problems/problem/submit?preview=1');
-    await input(
-      await waitForElement('textarea[aria-label="제출 코드"]'),
-      'print("keep this draft")',
-    );
+    const editor = await waitForElement('textarea[aria-label="제출 코드"]');
+    await input(editor, 'print("keep this draft")');
     assert.ok(getFrontendUpdateSafety().drafts > 0);
     await click(container.querySelector('a[href*="/statement"]'));
-    assert.equal(
-      container.querySelector('textarea[aria-label="제출 코드"]'),
-      null,
-    );
+    assert.equal(editor.closest('.zoj-workspace-code')?.hidden, true);
+    assert.equal(editor.value, 'print("keep this draft")');
     assert.ok(
       getFrontendUpdateSafety().drafts > 0,
-      'The parent retains protection while the submit panel is unmounted',
+      'The draft stays protected while its mounted editor is hidden',
     );
     await click(container.querySelector('a[href*="/submit"]'));
+    assert.equal(editor.closest('.zoj-workspace-code')?.hidden, false);
     assert.equal(
       (await waitForElement('textarea[aria-label="제출 코드"]')).value,
       'print("keep this draft")',

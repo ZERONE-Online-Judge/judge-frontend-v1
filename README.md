@@ -188,3 +188,45 @@ Vite 환경 변수는 `VITE_` prefix를 사용합니다.
 | Blue / Dark hover    | `#4a3a99` | `rgb(74, 58, 153)`   |
 | Blue / Dark active   | `#372c73` | `rgb(55, 44, 115)`   |
 | Blue / Darker        | `#2b2259` | `rgb(43, 34, 89)`    |
+
+
+## Optional language service
+
+`VITE_LSP_ENABLED` defaults to `false`. The existing editor, source drafts,
+submission checks and judging work without a language-service connection.
+Provision the separate, qualified LSP gateway and configure this application's
+scoped ticket issuer before setting the frontend flag to `true` at build time.
+The API returns the approved full WebSocket URL ending in `/lsp/ws`; production
+uses WSS. Browser messages carry a short-lived ticket, not an account token.
+The dedicated gateway ingress must remove ambient Cookie/Authorization headers.
+
+The first prepared engines are C/C++ and Python. The gateway decides which
+exact catalog profiles are qualified. Other profiles show an unavailable notice
+and remain editable/submittable. Monaco's bundled TypeScript 5.9 service is not
+enabled for the judged TypeScript 4.2 environment.
+
+Local development can set `ZOJ_LSP_DEV_PROXY=http://127.0.0.1:8766` to forward
+only `/lsp/ws` directly to the gateway, with WebSocket support. Add the actual
+local/VPN application origin to the development issuer/gateway allowlists and
+run the development server with `--host 0.0.0.0`. This does not relay analysis
+through application API workers. The common client is vendored from
+`core-services-v1/packages/code-editor`; both clients must use the same tarball.
+
+Enabled builds append `-lsp` to the existing release identifier while retaining
+the source revision and SSO-origin fingerprint. Explicit release identifiers
+are preserved as well. Disabled builds retain their existing release identity.
+The static deployment wrapper uses the same explicit mode name as Problems:
+`bash deploy/deploy-static.sh --frontend-lsp-enabled true` enables the build and
+`--frontend-lsp-enabled false` publishes the disabled variant. Without the option,
+it uses `VITE_LSP_ENABLED`, defaulting to `false`. Only literal `true` or `false`
+are accepted. The generated version must match the selected mode and existing
+release/SSO identity before any live files are published.
+
+CI checks both variants and publication failures, resolves the repository
+variable `VITE_LSP_ENABLED` once, defaults it to `false`, and passes that same
+value to its build and deployment. Keep this
+variable disabled until the separate gateway and real platform connection
+checks pass. Revert it to `false` for later disabled builds, or explicitly deploy
+the disabled variant when rolling back. Existing static publication ordering,
+frontend update detection and old lazy chunks remain available. These source
+changes do not enable or deploy the service.

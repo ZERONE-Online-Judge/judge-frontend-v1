@@ -202,6 +202,17 @@ function source(relative) {
   loaded.require = (id) => {
     if (id.endsWith('.css')) return {};
     if (mocks[id]) return mocks[id];
+    if (id.startsWith('.')) {
+      const dependency = ['.ts', '.tsx']
+        .map((extension) =>
+          path.resolve(path.dirname(filename), id + extension),
+        )
+        .find((file) => fs.existsSync(file));
+      if (dependency)
+        return source(
+          path.relative(path.resolve(__dirname, '../src'), dependency),
+        );
+    }
     if (!id.startsWith('@/')) return native(id);
     const relativePath = ['.ts', '.tsx']
       .map((extension) => id.slice(2) + extension)
@@ -631,6 +642,13 @@ test('public overview includes the real participant totals, duration, host, desc
   assert.ok(introduction.textContent.includes(division.name));
   const schedule = introduction.querySelector('.contest-public-schedule');
   assert.ok(schedule);
+  // The clock starts after the asynchronously loaded overview mounts.
+  for (
+    let attempt = 0;
+    attempt < 100 && schedule.textContent.includes('시간 확인 중');
+    attempt += 1
+  )
+    await flush();
   assert.match(schedule.textContent, /한국 시간 \(KST\)/);
   assert.match(schedule.textContent, /10:00.*2024년 1월 1일/);
   assert.match(schedule.textContent, /14:00.*2024년 1월 1일/);

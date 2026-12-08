@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const process = require('node:process');
 const { spawnSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 
 const oldHtml =
   '<html><head><meta name="zoj-frontend-version" content="old-release"><script type="module" src="/assets/old.js"></script></head><body>old entry</body></html>';
@@ -29,22 +30,46 @@ afterEach(() => {
     fs.rmSync(root, { recursive: true, force: true });
 });
 
-function deploy(failure = '') {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zoj-static-test-'));
-  roots.push(root);
+function deploy(
+  failure = '',
+  {
+    args = [],
+    enabledEnv,
+    baseVersion = 'new-release',
+    ssoOrigin,
+    dotenvSsoOrigin,
+    reuseRoot,
+  } = {},
+) {
+  const root =
+    reuseRoot ?? fs.mkdtempSync(path.join(os.tmpdir(), 'zoj-static-test-'));
+  if (!reuseRoot) roots.push(root);
+  if (!reuseRoot)
+    fs.symlinkSync(
+      path.resolve(__dirname, '../node_modules'),
+      path.join(root, 'node_modules'),
+      'dir',
+    );
+  if (dotenvSsoOrigin)
+    fs.writeFileSync(
+      path.join(root, '.env.production'),
+      'VITE_ZOJ_SSO_ORIGIN=' + dotenvSsoOrigin + '\n',
+    );
   for (const name of ['deploy', 'dist/assets', 'bin', 'tmp'])
     fs.mkdirSync(path.join(root, name), { recursive: true });
   fs.copyFileSync(
     path.join(__dirname, '../deploy/deploy-static.sh'),
     path.join(root, 'deploy/deploy-static.sh'),
   );
-  fs.writeFileSync(path.join(root, 'dist/index.html'), oldHtml);
-  fs.writeFileSync(
-    path.join(root, 'dist/version.json'),
-    JSON.stringify(oldVersion),
-  );
-  fs.writeFileSync(path.join(root, 'dist/assets/old.js'), 'old lazy chunk');
-  fs.utimesSync(path.join(root, 'dist/index.html'), 1000000000, 1000000000);
+  if (!reuseRoot) {
+    fs.writeFileSync(path.join(root, 'dist/index.html'), oldHtml);
+    fs.writeFileSync(
+      path.join(root, 'dist/version.json'),
+      JSON.stringify(oldVersion),
+    );
+    fs.writeFileSync(path.join(root, 'dist/assets/old.js'), 'old lazy chunk');
+    fs.utimesSync(path.join(root, 'dist/index.html'), 1000000000, 1000000000);
+  }
   const before = fs.statSync(path.join(root, 'dist')).ino;
   fs.writeFileSync(
     path.join(root, 'bin/npm'),
@@ -62,6 +87,25 @@ ${JSON.stringify(newVersion)}
 JSON
 printf 'new lazy chunk' > "$output/assets/new.js"
 printf 'public file' > "$output/robots.txt"
+node - "$output" <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const { createHash } = require('node:crypto');
+const output = process.argv[2];
+const selected = process.env.VITE_LSP_ENABLED;
+fs.writeFileSync(process.env.FAKE_BUILD_ENV, JSON.stringify({ enabled: selected }));
+const enabled = process.env.FAKE_FAILURE === 'wrong-lsp-variant' ? selected !== 'true' : selected === 'true';
+const revision = ${JSON.stringify(newVersion.revision)};
+const origin = process.env.VITE_ZOJ_SSO_ORIGIN ?? process.env.FAKE_DOTENV_SSO;
+const derived = origin ? revision + '-sso-' + createHash('sha256').update(new URL(origin).origin).digest('hex').slice(0, 12) : revision;
+const base = process.env.ZOJ_FRONTEND_VERSION ?? derived;
+const version = base + (enabled ? '-lsp' : '');
+const entry = enabled ? '/assets/new-lsp.js' : '/assets/new.js';
+const html = ${JSON.stringify(newHtml)}.replaceAll('new-release', version).replaceAll('/assets/new.js', entry);
+fs.writeFileSync(path.join(output, 'index.html'), html);
+fs.writeFileSync(path.join(output, 'version.json'), JSON.stringify({ ...${JSON.stringify(newVersion)}, version, entry }));
+fs.writeFileSync(path.join(output, entry), 'new lazy chunk');
+NODE
 touch -t 200001010000 "$output/index.html"
 if [[ "$FAKE_FAILURE" == invalid ]]; then
   cat > "$output/version.json" <<'JSON'
@@ -92,7 +136,7 @@ const live = path.dirname(destination);
 const snapshot = () => ({
   html: fs.readFileSync(path.join(live, 'index.html'), 'utf8').trim(),
   version: JSON.parse(fs.readFileSync(path.join(live, 'version.json'), 'utf8')).version,
-  assetsReady: fs.existsSync(path.join(live, 'assets/new.js')),
+  assetsReady: fs.existsSync(path.join(live, 'assets/new.js')) || fs.existsSync(path.join(live, 'assets/new-lsp.js')),
 });
 if ((process.env.FAKE_FAILURE === 'entry-publish' && name === 'index.html') ||
     (process.env.FAKE_FAILURE === 'version-publish' && name === 'version.json')) process.exit(19);
@@ -103,14 +147,26 @@ fs.appendFileSync(path.join(live, 'publication.jsonl'), JSON.stringify({ name, b
 `,
     { mode: 0o755 },
   );
-  const result = spawnSync('bash', ['deploy/deploy-static.sh'], {
+  const env = {
+    ...process.env,
+    PATH: path.join(root, 'bin') + path.delimiter + process.env.PATH,
+    TMPDIR: path.join(root, 'tmp'),
+    FAKE_FAILURE: failure,
+    FAKE_BUILD_ENV: path.join(root, 'build-env.json'),
+    FAKE_DOTENV_SSO: dotenvSsoOrigin ?? '',
+  };
+  for (const key of [
+    'VITE_LSP_ENABLED',
+    'ZOJ_FRONTEND_VERSION',
+    'VITE_ZOJ_SSO_ORIGIN',
+  ])
+    delete env[key];
+  if (enabledEnv !== undefined) env.VITE_LSP_ENABLED = enabledEnv;
+  if (baseVersion !== null) env.ZOJ_FRONTEND_VERSION = baseVersion;
+  if (ssoOrigin !== undefined) env.VITE_ZOJ_SSO_ORIGIN = ssoOrigin;
+  const result = spawnSync('bash', ['deploy/deploy-static.sh', ...args], {
     cwd: root,
-    env: {
-      ...process.env,
-      PATH: path.join(root, 'bin') + path.delimiter + process.env.PATH,
-      TMPDIR: path.join(root, 'tmp'),
-      FAKE_FAILURE: failure,
-    },
+    env,
     encoding: 'utf8',
     timeout: 10000,
   });
@@ -212,3 +268,133 @@ test('failed version publication leaves the older manifest until the new entry i
     oldVersion,
   );
 });
+
+test('deployment defaults analysis off and accepts an explicit environment mode', () => {
+  const off = deploy();
+  assert.equal(off.result.status, 0, off.result.stderr);
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(path.join(off.root, 'build-env.json'))),
+    { enabled: 'false' },
+  );
+  const on = deploy('', { enabledEnv: 'true' });
+  assert.equal(on.result.status, 0, on.result.stderr);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(on.root, 'dist/version.json')))
+      .version,
+    'new-release-lsp',
+  );
+});
+
+test('the explicit Problems-compatible mode wins and false restores the disabled release without deleting chunks', () => {
+  const on = deploy('', {
+    enabledEnv: 'false',
+    args: ['--frontend-lsp-enabled', 'true'],
+  });
+  assert.equal(on.result.status, 0, on.result.stderr);
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(path.join(on.root, 'build-env.json'))),
+    { enabled: 'true' },
+  );
+  const off = deploy('', {
+    enabledEnv: 'true',
+    args: ['--frontend-lsp-enabled', 'false'],
+    reuseRoot: on.root,
+  });
+  assert.equal(off.result.status, 0, off.result.stderr);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(off.root, 'dist/version.json')))
+      .version,
+    'new-release',
+  );
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(path.join(off.root, 'build-env.json'))),
+    { enabled: 'false' },
+  );
+  assert.ok(fs.existsSync(path.join(off.root, 'dist/assets/new-lsp.js')));
+  assert.ok(fs.existsSync(path.join(off.root, 'dist/assets/old.js')));
+});
+
+test('selected variants preserve Git/SSO identity and explicit release IDs ending in lsp', () => {
+  const origin = 'https://identity.example.test';
+  const derived = deploy('', {
+    baseVersion: null,
+    ssoOrigin: origin,
+    args: ['--frontend-lsp-enabled', 'true'],
+  });
+  assert.equal(derived.result.status, 0, derived.result.stderr);
+  const expected =
+    newVersion.revision +
+    '-sso-' +
+    createHash('sha256').update(origin).digest('hex').slice(0, 12) +
+    '-lsp';
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(derived.root, 'dist/version.json')))
+      .version,
+    expected,
+  );
+  const explicit = deploy('', {
+    baseVersion: 'manual-release-lsp',
+    args: ['--frontend-lsp-enabled', 'false'],
+  });
+  assert.equal(explicit.result.status, 0, explicit.result.stderr);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(explicit.root, 'dist/version.json')))
+      .version,
+    'manual-release-lsp',
+  );
+});
+
+test('deployment validates the same production dotenv SSO origin as Vite', () => {
+  const origin = 'https://dotenv-identity.example.test';
+  const { root, result } = deploy('', {
+    baseVersion: null,
+    dotenvSsoOrigin: origin,
+    enabledEnv: 'true',
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const digest = createHash('sha256').update(origin).digest('hex').slice(0, 12);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(root, 'dist/version.json'))).version,
+    `${newVersion.revision}-sso-${digest}-lsp`,
+  );
+});
+
+for (const args of [
+  ['--frontend-lsp-enabled'],
+  ['--frontend-lsp-enabled', 'yes'],
+  ['--unknown', 'true'],
+  ['--frontend-lsp-enabled', 'true', '--frontend-lsp-enabled', 'false'],
+]) {
+  test(`invalid deployment mode arguments fail before building: ${JSON.stringify(args)}`, () => {
+    const { root, result } = deploy('', { args });
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(path.join(root, 'build-env.json')), false);
+    assert.equal(
+      fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8'),
+      oldHtml,
+    );
+  });
+}
+
+test('an invalid environment mode fails before building', () => {
+  const { root, result } = deploy('', { enabledEnv: 'TRUE' });
+  assert.notEqual(result.status, 0);
+  assert.equal(fs.existsSync(path.join(root, 'build-env.json')), false);
+});
+
+for (const mode of ['true', 'false']) {
+  test(`a mismatched built variant cannot publish with requested mode ${mode}`, () => {
+    const { root, result } = deploy('wrong-lsp-variant', {
+      args: ['--frontend-lsp-enabled', mode],
+    });
+    assert.notEqual(result.status, 0);
+    assert.equal(
+      fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8'),
+      oldHtml,
+    );
+    assert.deepEqual(
+      JSON.parse(fs.readFileSync(path.join(root, 'dist/version.json'))),
+      oldVersion,
+    );
+  });
+}

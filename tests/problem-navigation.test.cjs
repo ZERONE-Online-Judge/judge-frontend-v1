@@ -245,7 +245,7 @@ test('view switch preserves permissions and highlights exactly one current view'
   let nav = host.querySelector('nav[aria-label="문제 상세 메뉴"]');
   assert.equal(nav.querySelectorAll('a').length, 4);
   assert.equal(nav.querySelectorAll('[aria-current="page"]').length, 1);
-  assert.equal(nav.querySelector('[aria-current="page"]').textContent, '제출');
+  assert.equal(nav.querySelector('[aria-current="page"]').textContent, '코드만');
   assert.match(
     nav.querySelector('[aria-current="page"]').getAttribute('href'),
     /\/submit\?divisionId=general$/,
@@ -256,5 +256,5 @@ test('view switch preserves permissions and highlights exactly one current view'
   );
   nav = host.querySelector('nav[aria-label="문제 상세 메뉴"]');
   assert.equal(nav.querySelectorAll('a').length, 1);
-  assert.equal(nav.textContent, '문제');
+  assert.equal(nav.textContent, '문제만');
 });

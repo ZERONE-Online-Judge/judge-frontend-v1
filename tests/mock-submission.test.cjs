@@ -98,7 +98,7 @@ function source(relative) {
   };
   cache.set(filename, loaded);
   loaded._compile(
-    ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    ts.transpileModule(fs.readFileSync(filename, 'utf8').replaceAll('import.meta.env.VITE_LSP_ENABLED', "'false'"), {
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
         jsx: ts.JsxEmit.ReactJSX,

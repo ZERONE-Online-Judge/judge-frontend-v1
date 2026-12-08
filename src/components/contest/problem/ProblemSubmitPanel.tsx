@@ -1,3 +1,4 @@
+import type { LanguageServiceBinding } from '@zoj/code-editor';
 import {
   ResizableEditor,
   WorkspaceFontSizeControl,
@@ -33,6 +34,7 @@ type SubmissionCheck =
 
 type ProblemSubmitPanelProps = {
   allowedLanguages?: JudgeLanguage[];
+  languageService?: LanguageServiceBinding;
   problemCode?: string;
   problemTitle?: string;
   submissionContextKey?: string;
@@ -57,6 +59,7 @@ type ProblemSubmitPanelProps = {
 
 export default function ProblemSubmitPanel({
   allowedLanguages,
+  languageService,
   problemCode,
   problemTitle,
   submissionContextKey,
@@ -251,6 +254,7 @@ export default function ProblemSubmitPanel({
       >
         {(height) => (
           <CodeEditor
+            languageService={languageService}
             disabled={isSubmitting || !languageAllowed}
             height={height}
             language={

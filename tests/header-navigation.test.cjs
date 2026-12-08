@@ -347,15 +347,6 @@ test('operator header shows the authorized dashboard contest and returns to the 
     defaultOptions: { queries: { gcTime: Infinity } },
   });
   const operatorHome = '/operator/contests/sample';
-  const key = ['operator', 'dashboard', 'sample', 'tab-count', 'staff-token'];
-  client.setQueryData(key, {
-    contest: {
-      title: '운영 중인 대회',
-      start_at: new Date(Date.now() - 600_000).toISOString(),
-      end_at: new Date(Date.now() + 600_000).toISOString(),
-      status: 'running',
-    },
-  });
   useSessionStore.setState({
     generalSession: {
       accessToken: 'general-token',
@@ -368,6 +359,24 @@ test('operator header shows the authorized dashboard contest and returns to the 
       },
     },
   });
+  const { tokenQueryIdentity } = source(
+    'domains/identityAccess/queryIdentity.ts',
+  );
+  const { contestQueryKeys } = source('domains/contestRuntime/queryKeys.ts');
+  client.setQueryData(
+    contestQueryKeys.operatorTabDashboard(
+      'sample',
+      tokenQueryIdentity('staff-token'),
+    ),
+    {
+      contest: {
+        title: '운영 중인 대회',
+        start_at: new Date(Date.now() - 600_000).toISOString(),
+        end_at: new Date(Date.now() + 600_000).toISOString(),
+        status: 'running',
+      },
+    },
+  );
   try {
     await act(() =>
       root.render(

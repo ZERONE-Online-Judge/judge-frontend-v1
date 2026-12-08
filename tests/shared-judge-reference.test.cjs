@@ -47,7 +47,7 @@ test('the execution reference includes verified host, VM and testcase scopes', (
   const time = doc.querySelector('#judge-performance');
   const specs = time.querySelector('[data-zoj-judge-section="hardware"]');
   assert.ok(specs, 'hardware stays beside the original execution controls');
-  assert.match(specs.textContent, /AMD EPYC 7452.*64코어 중 채점 전용 24코어/);
+  assert.match(specs.textContent, /AMD EPYC 7452.*64코어 중 채점 전용 48코어/);
   assert.match(specs.textContent, /채점 전용 CPU.*2\.0GHz.*부스트 해제/);
   assert.match(specs.textContent, /12대.*4vCPU.*14GiB/);
   assert.equal(specs.querySelectorAll('dl > div').length, 2);

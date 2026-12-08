@@ -1,3 +1,4 @@
+import { contestLanguageService } from '@/shared/lib/languageService';
 import {
   ResizableProblemWorkspace,
   StatementFontSizeProvider,
@@ -670,6 +671,29 @@ function ContestProblemDetailContent({
     !requiresLanguageSelection &&
     !selectedSubmissionQuery.isError &&
     !selectedSubmissionProblemMismatch;
+  const languageServiceToken =
+    shouldUseParticipantScope || shouldUseParticipantAuth
+      ? (activeParticipantSession?.accessToken ?? generalSession?.accessToken)
+      : generalSession?.accessToken;
+  const languageService = contestLanguageService({
+    contestId,
+    problemId: activeProblemId,
+    draftKey: activeDraftKey,
+    profileId: activeLanguage,
+    accountId:
+      languageServiceToken === generalSession?.accessToken
+        ? generalSession?.account.account_id
+        : undefined,
+    credential: languageServiceToken,
+    enabled: canSubmitActiveDraft && !isPreview,
+    getToken: async () => {
+      if (shouldUseParticipantScope || shouldUseParticipantAuth) {
+        const session = await ensureParticipantSession();
+        if (session) return session.accessToken;
+      }
+      return generalSession?.accessToken;
+    },
+  });
   const submitPanelTitle = canMockJudge ? '모의채점' : '코드 제출';
   const submitPanelButtonLabel = canMockJudge ? '모의채점 실행' : '제출하기';
 
@@ -1047,6 +1071,7 @@ function ContestProblemDetailContent({
                 editor={
                   canShowSubmit ? (
                     <ProblemSubmitPanel
+                      languageService={languageService}
                       allowedLanguages={allowedLanguages}
                       canSubmit={canSubmitActiveDraft}
                       isSubmitting={

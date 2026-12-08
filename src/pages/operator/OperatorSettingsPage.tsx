@@ -719,58 +719,62 @@ function OperatorSettingsContent({
                       </a>
                     </p>
                   </SettingsSection>
-                  <SettingsSection
-                    title="코드 편집기 지원"
-                    summary={[
-                      settingsForm.lsp_enabled ? 'LSP 사용' : 'LSP 사용 안 함',
-                      settingsForm.basic_io_template_enabled
-                        ? '기본 입출력 사용'
-                        : '기본 입출력 사용 안 함',
-                      settingsForm.fast_io_template_enabled
-                        ? '빠른 입출력 사용'
-                        : '빠른 입출력 사용 안 함',
-                    ].join(' · ')}
-                    description="이 대회의 문제 풀이 화면에서 제공할 기능을 각각 선택합니다. 종료 후 모의채점에도 동일하게 적용됩니다."
-                  >
-                    <div className="grid gap-3">
-                      {(
-                        [
-                          {
-                            field: 'lsp_enabled',
-                            title: '코드 도우미 (LSP)',
-                            description:
-                              '선택한 언어의 자동완성, 오류 진단, 코드 설명을 제공합니다.',
-                          },
-                          {
-                            field: 'basic_io_template_enabled',
-                            title: '기본 입출력 템플릿',
-                            description:
-                              '선택한 언어의 기본 코드 템플릿을 제공합니다.',
-                          },
-                          {
-                            field: 'fast_io_template_enabled',
-                            title: '빠른 입출력 템플릿',
-                            description:
-                              '선택한 언어의 빠른 입출력 코드 템플릿을 제공합니다.',
-                          },
-                        ] as const
-                      ).map(({ field, title, description }) => (
-                        <ChoiceCard
-                          key={field}
-                          type="checkbox"
-                          name={field}
-                          title={title}
-                          description={description}
-                          checked={settingsForm[field]}
-                          onChange={(checked) =>
-                            setSettingsForm((prev) =>
-                              prev ? { ...prev, [field]: checked } : prev,
-                            )
-                          }
-                        />
-                      ))}
-                    </div>
-                  </SettingsSection>
+                  {contest?.lsp_enabled !== undefined ? (
+                    <SettingsSection
+                      title="코드 편집기 지원"
+                      summary={[
+                        settingsForm.lsp_enabled
+                          ? 'LSP 사용'
+                          : 'LSP 사용 안 함',
+                        settingsForm.basic_io_template_enabled
+                          ? '기본 입출력 사용'
+                          : '기본 입출력 사용 안 함',
+                        settingsForm.fast_io_template_enabled
+                          ? '빠른 입출력 사용'
+                          : '빠른 입출력 사용 안 함',
+                      ].join(' · ')}
+                      description="이 대회의 문제 풀이 화면에서 제공할 기능을 각각 선택합니다. 종료 후 모의채점에도 동일하게 적용됩니다."
+                    >
+                      <div className="grid gap-3">
+                        {(
+                          [
+                            {
+                              field: 'lsp_enabled',
+                              title: '코드 도우미 (LSP)',
+                              description:
+                                '선택한 언어의 자동완성, 오류 진단, 코드 설명을 제공합니다.',
+                            },
+                            {
+                              field: 'basic_io_template_enabled',
+                              title: '기본 입출력 템플릿',
+                              description:
+                                '선택한 언어의 기본 코드 템플릿을 제공합니다.',
+                            },
+                            {
+                              field: 'fast_io_template_enabled',
+                              title: '빠른 입출력 템플릿',
+                              description:
+                                '선택한 언어의 빠른 입출력 코드 템플릿을 제공합니다.',
+                            },
+                          ] as const
+                        ).map(({ field, title, description }) => (
+                          <ChoiceCard
+                            key={field}
+                            type="checkbox"
+                            name={field}
+                            title={title}
+                            description={description}
+                            checked={settingsForm[field]}
+                            onChange={(checked) =>
+                              setSettingsForm((prev) =>
+                                prev ? { ...prev, [field]: checked } : prev,
+                              )
+                            }
+                          />
+                        ))}
+                      </div>
+                    </SettingsSection>
+                  ) : null}
                   <ContestSubmissionLanguageSettings
                     value={allowedLanguages}
                     error={languageError}

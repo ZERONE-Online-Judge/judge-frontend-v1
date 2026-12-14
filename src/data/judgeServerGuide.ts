@@ -43,10 +43,10 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '대회 운영자가 관리하는 범위',
       steps: [
         '채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.',
-        `AMD EPYC 7452의 전체 64물리 코어 중 48개를 채점에 전용으로 배정합니다. 채점 전용 CPU는 2.0GHz 고정·부스트 비활성화 정책입니다. 채점 VM은 12대이며 각 VM에 4물리 코어·${infrastructure.vm.vcpus_per_agent} vCPU와 14GiB 메모리를 할당합니다.`,
-        `12대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
-        `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 단일 실행 측정은 현재 카탈로그의 22언어로 측정한 자료입니다. 이전 환경의 자료는 과거 측정으로 구분합니다.`,
-        `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 이번 연산별 TLE 기준은 제출당 테스트 1개를 전체 큐에서 단독으로 실행한 자료입니다.`,
+        `${infrastructure.host.cpu_model} ${infrastructure.host.cpu_sockets}개의 물리 코어 총 ${infrastructure.host.physical_cores}개 중 ${infrastructure.vm.allocated_physical_cores}개를 채점 전용으로 사용합니다. 채점 전용 코어는 ${infrastructure.host.clock_policy.target_mhz / 1000}GHz로 고정하고 부스트를 끕니다. VM마다 물리 코어 ${infrastructure.vm.physical_host_cores_per_agent}개와 그 코어의 하드웨어 스레드 ${infrastructure.vm.vcpus_per_agent}개를 배정합니다.`,
+        `채점 VM ${infrastructure.vm.planned_count}대의 제출 슬롯은 각 ${infrastructure.vm.submission_slots_per_agent}개, 합계 ${infrastructure.vm.planned_submission_slots}개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.`,
+        `현재 지원 언어 ${ACTIVE_LANGUAGES.length}종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 연산·메모리 표는 현재 지원 언어의 실측값입니다. 이전 환경의 자료는 과거 측정으로 구분합니다.`,
+        `각 에이전트는 제출당 테스트를 최대 ${infrastructure.agent_configuration.testcases_parallel_per_submission}개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 ${infrastructure.agent_configuration.max_parallel_testcases_per_agent}개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 연산별 시간은 VM ${timeBenchmark.method.measuredNodes}대에서 각 VM당 한 번에 테스트 하나씩 실행해 측정했습니다.`,
         '같은 코드도 서버 성능과 실행 환경에 따라 시간이 달라집니다. 출제자 PC의 측정값을 그대로 시간 제한으로 옮기기보다 아래 실측 예제를 참고하고, 본인의 문제는 ZOJ 검증 코드 채점으로 확인하세요.',
       ],
       effect:
@@ -56,7 +56,7 @@ export const judgeServerGuide: GuideCategory = {
         rows: [
           [
             '채점 에이전트',
-            `12대 · 각 4물리 코어 / ${infrastructure.vm.vcpus_per_agent} vCPU / 14GiB`,
+            `${infrastructure.vm.planned_count}대 · 각 물리 코어 ${infrastructure.vm.physical_host_cores_per_agent}개 / ${infrastructure.vm.vcpus_per_agent} vCPU / ${infrastructure.vm.memory_gib_per_agent}GiB`,
             '운영 구성 · 실제 연결 상태는 실시간 조회',
           ],
           [
@@ -66,8 +66,8 @@ export const judgeServerGuide: GuideCategory = {
           ],
           [
             '채점 전용 CPU',
-            'AMD EPYC 7452 · 64물리 코어 중 48개',
-            '2.0GHz 고정 · 부스트 비활성화',
+            `${infrastructure.host.cpu_model} × ${infrastructure.host.cpu_sockets} · 물리 코어 ${infrastructure.host.physical_cores}개 중 ${infrastructure.vm.allocated_physical_cores}개`,
+            `${infrastructure.host.clock_policy.target_mhz / 1000}GHz 고정 · 부스트 비활성화`,
           ],
           [
             'VM별 자원',
@@ -106,7 +106,7 @@ export const judgeServerGuide: GuideCategory = {
           ],
         ],
       },
-      note: `위 구성은 서비스 운영자가 제공한 ${infrastructure.as_of} 운영 기준입니다. 실제 가동 대수는 채점 현황에서 확인합니다. 아래 예제와 연산·메모리 표는 같은 장비의 2026-12-04 이전 언어 환경에서 단독 실행한 기록입니다. 현재 카탈로그의 성능으로 해석하지 않습니다.`,
+      note: `${infrastructure.as_of} 기준입니다. 실제 가동 대수는 채점 현황에서 확인하세요. 연산·메모리 표는 현재 장비의 실측값이고, 단독 실행 예제 8종은 2026-12-04에 이전 장비에서 측정한 기록입니다.`,
       references: [
         { label: '현재 채점 현황', url: '/judge-status' },
         {
@@ -173,13 +173,13 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '시간 결과를 읽는 방법',
       steps: [
         '채점 대기, 자료 다운로드, 제출 코드 컴파일, checker의 출력 검사는 제출 요약의 실행 시간에 합산하지 않습니다. 결과가 나올 때까지 10초를 기다렸다고 풀이 실행 시간이 10초인 것은 아닙니다.',
-        '현재 v0.3.5은 isolate 메타데이터의 time을 밀리초로 바꿔 표시합니다. 프로그램 초기화·배열 생성·JVM/JIT가 사용한 CPU 시간은 포함하지만, sleep·스케줄러 대기·isolate 준비 시간은 CPU 시간에 더하지 않습니다.',
+        '현재 채점기는 isolate 메타데이터의 time을 밀리초로 바꿔 표시합니다. 프로그램 초기화·배열 생성·JVM/JIT가 사용한 CPU 시간은 포함하지만, sleep·스케줄러 대기·isolate 준비 시간은 CPU 시간에 더하지 않습니다.',
         '한 제출의 요약 시간은 결과에 집계된 테스트 시간 중 최댓값입니다. 모든 테스트의 합계도, 평균도 아닙니다. 예를 들어 세 테스트가 80ms·120ms·90ms이면 요약은 120ms입니다.',
         'TLE의 기본 제한은 유효 CPU 시간입니다. 별도로 wall time은 max(CPU 제한 × 3, CPU 제한 + 2초)로 두어 정지·장시간 대기를 막습니다. 예를 들어 CPU 제한이 1초이면 wall 제한은 3초입니다. wall 시간만으로 CPU 사용량을 대신 해석하지 않습니다.',
         'CPU 시간을 사용해도 캐시·메모리 대역폭·공유 자원 경합에 따른 실제 연산 지연은 남습니다. 아주 짧은 작업에는 밀리초 반올림과 실행 편차가 있으므로 최대 입력을 여러 번 실행하여 확인합니다.',
       ],
       effect:
-        '아래 예제와 연산별 표는 2026-12-04의 2.0GHz 고정·이전 언어 환경에서 측정한 Isolate CPU 시간입니다. 현재 프로필의 성능을 나타내지는 않습니다. 문제의 시간 제한은 현재 환경에서 정답 풀이를 반복 검증한 결과에 여유를 두어 정합니다.',
+        '연산별 표는 현재 채점 전용 코어에서 측정한 Isolate CPU 시간입니다. 단독 실행 예제 8종은 이전 장비의 기록입니다. 시간 제한은 현재 환경에서 정답 풀이를 반복 검증한 결과에 여유를 두어 정합니다.',
       table: {
         headers: ['값', '포함하는 범위'],
         rows: [
@@ -238,12 +238,12 @@ export const judgeServerGuide: GuideCategory = {
       id: 'judge-memory-reference',
       title: '22개 언어의 정수 배열 메모리 단일 실측',
       summary:
-        '현재22개 언어에서 같은 수를 저장하고 합산한 결과입니다. 조건별3회, 정상198회 모두 정답이며 메모리 압박66회는 판정을 가정하지 않고 관측했습니다.',
+        '22개 언어로 같은 수를 저장하고 합산한 결과입니다. 조건별로 3회씩 실행했습니다. 정상 측정 198회는 모두 정답이었고, 제한을 낮춘 66회는 실제 판정을 기록했습니다.',
       stepsTitle: '측정 방법과 숫자 읽기',
       steps: [
         '동일 코드에 N=0, 1,000,000, 10,000,000을 넣어 각각 3회 실행했습니다. C는 int32_t 배열, C++은 vector<int32_t>, Python은 list(range(N)), Java는 int[]를 사용합니다. 모든 원소를 채운 뒤 합계를 출력해 실제 저장과 접근을 확인했습니다.',
-        '모든 정상 측정의 제한은10초·512MiB입니다. 명시적인 언어별 제한을 사용하여 기본 언어 보정을 적용하지 않았습니다. native Isolate에서 한 번에 한 제출씩 새 프로세스로 실행했으며 다른 작업은 관측되지 않았습니다.',
-        '표의 단위는 MiB입니다. 채점기의 KiB 보고값을 1024로 나누었습니다. 1MiB=1,048,576바이트이며, 문제 설정의 MB는 실행 시 이 이진 단위로 변환합니다. 평균·최소·최대와 소스는 다운로드 기록에 보관합니다.',
+        '일반 측정에서는 모든 언어의 제한을 10초·512MiB로 직접 설정하고 언어별 보정은 적용하지 않았습니다. 각 VM에서 한 번에 테스트 하나를 새 프로세스로 실행했습니다.',
+        '표의 단위는 MiB입니다. 프로세스 최대 RSS(KiB)를 1024로 나누었습니다. 1MiB=1,048,576바이트이며, 문제 설정의 MB는 실행 시 이 이진 단위로 변환합니다. 평균·최소·최대와 소스는 다운로드 기록에 보관합니다.',
         '표에는 해당 프로그램의 실행 환경 비용이 포함됩니다. 빈 배열 수치를 모든 프로그램의 고정 시작 비용으로 빼지 마세요. 같은 원소 수라도 Python의 객체·참조, Java의 JVM·힙, 자료구조의 여유 공간 때문에 차이가 납니다.',
       ],
       table: {
@@ -284,7 +284,7 @@ export const judgeServerGuide: GuideCategory = {
       id: 'judge-mle-investigation',
       title: 'MLE를 실제로 재현하고 원인 찾기',
       summary:
-        '낮은 메모리 제한에서66회를 관측해 AC6회·MLE60회를 확인했습니다. 표시 메모리와 제한 숫자만으로 원인을 단정하지 않습니다.',
+        '낮은 메모리 제한에서 66회 실행해 AC 6회·MLE 60회를 확인했습니다. 표시 메모리와 제한 숫자만으로 원인을 단정하지 않습니다.',
       stepsTitle: '문제 관리에서 확인할 순서',
       steps: [
         '실패 테스트의 입력 크기와 유효 메모리 제한을 확인합니다. 테스트별 지정, 언어별 지정, 문제 기본값·언어 보정 순서입니다. 전체 VM 메모리나 예제용 512MiB와 혼동하지 않습니다.',
@@ -294,14 +294,18 @@ export const judgeServerGuide: GuideCategory = {
         '최대 입력과 실패 입력에서 원본·수정 후보를 같은 제한으로 재채점합니다. 메모리를 줄인 대신 시간이 늘어날 수 있으므로 TLE도 함께 확인합니다. 스택 초과·할당 실패는 언어와 종료 경로에 따라 런타임 에러일 수 있어 상세 메시지도 읽습니다.',
       ],
       table: {
-        headers: ['실제 실패 사례', '원소 수', '적용 제한', '결과'],
+        headers: ['메모리 압박 실험', '원소 수', '적용 제한', '결과'],
         rows: memoryBenchmark.cases
           .filter((c) => c.group === 'limit-probe')
           .map((c) => [
             c.label,
             c.elements.toLocaleString('en-US'),
             `${c.memory_limit_mb}MiB`,
-            '3회 모두 MLE',
+            Object.entries(c.actualStatusCounts)
+              .map(([status, count]) =>
+                `${status === 'accepted' ? 'AC' : 'MLE'} ${count}회`,
+              )
+              .join(' · '),
           ]),
       },
       effectTitle: '판정을 구분하세요',
@@ -324,16 +328,16 @@ export const judgeServerGuide: GuideCategory = {
     },
     {
       id: 'judge-hundred-million',
-      title: '현재22개 언어·6종 작업 CPU 단일 실측',
+      title: '현재 22개 언어·6종 작업 CPU 단일 실측',
       summary:
-        '현재 카탈로그22개 언어에서 단순 계산·의존 산술·연속 및 무작위 메모리 접근·이진 탐색·분기 연산을 각각3회, 총396회 측정했습니다. 표에는 평균과 관측 최댓값을 표시합니다.',
+        '현재 지원하는 22개 언어로 단순 계산·의존 산술·연속 및 무작위 메모리 접근·이진 탐색·분기 연산을 각각 3회, 총 396회 측정했습니다. 표에는 평균과 관측 최댓값을 표시합니다.',
       stepsTitle: '실측 조건과 단위',
       effectTitle: '최악 입력의 시간 예산 계산',
       steps: [
         timeBenchmark.method.cpu,
         timeBenchmark.calibrationNote,
         '연속 접근과 의존 무작위 접근은 4,194,304개 32비트 정수 배열(16MiB), 이진 탐색은 1,048,576개 정수 배열(4MiB)을 사용합니다. 반복 횟수와 시드 123456789를 입력으로 받고 기대 출력과 비교했습니다.',
-        '에이전트0.4.0의 현재22언어 카탈로그를 사용합니다. 현재 채점 VM은14GiB이며 단일 실측의 각 프로그램은 논리CPU 하나에서 실행됩니다. 실험 제한은10초·512MiB 직접 설정으로 문제 제한과 별개입니다. 표시값은 isolate CPU 시간이며 각 실행은 새 프로세스입니다.',
+        `에이전트 ${timeBenchmark.agentVersion}에서 각 프로그램을 논리 CPU 하나에 배정하고 매번 새 프로세스로 실행했습니다. 실험 제한은 10초·512MiB로 직접 설정했습니다. 실제 문제의 제한은 문제별로 다릅니다.`,
       ],
       table: {
         headers: ['언어 · 작업', '측정 작업 수', '평균 CPU 시간', '관측 최대'],
@@ -349,7 +353,7 @@ export const judgeServerGuide: GuideCategory = {
       note: `${timeBenchmark.displayDate} 실측입니다. 메모리 크기·캐시 경계·입력 분포가 달라지면 비례 추정도 벗어날 수 있습니다. 평균은 언어 간 속도 순위가 아닙니다.`,
       references: [
         {
-          label: '6개 언어 소스·입력·기대 출력·108회 단독 실행 기록',
+          label: '22개 언어 소스·입력·기대 출력·396회 단독 실행 기록',
           url: timeBenchmark.snapshotPath,
         },
         {
@@ -372,7 +376,7 @@ export const judgeServerGuide: GuideCategory = {
         '작업 종류가 일치하는 실측 최댓값에 작업 수 비율과 여유 계수를 곱합니다. 검색 벤치마크의 단위는 탐색 전체 1회이므로 log N을 다시 곱하지 않습니다. 배열 크기나 자료구조가 다른 경우 실제 코드로 다시 측정합니다.',
       ],
       effect:
-        '문제의 실제 언어별 제한을 확인하고 최대 입력·편향된 입력·반복 실행 결과와 비교합니다. vCPU 수 또는 VM 12대라는 이유로 단일 스레드 시간을 나누지 않습니다. 계산된 예산은 설계 참고값이며 채점 결과를 대체하지 않습니다.',
+        '문제의 실제 언어별 제한을 확인하고 최대 입력·편향된 입력·반복 실행 결과와 비교합니다. 단일 스레드 실행 시간을 vCPU 수나 VM 대수로 나누지 않습니다. 계산된 예산은 설계 참고값이며 채점 결과를 대체하지 않습니다.',
       note: '실측 최대는 관측한 표본의 최대입니다. 무한 루프, 긴 문자열, 해시 충돌, 할당·GC, 입출력 등은 벤치마크보다 비쌀 수 있습니다. 일반 코드 전체를 보장하는 “1초당 최소 연산 수”는 제공하지 않습니다.',
     },
     {
@@ -384,7 +388,7 @@ export const judgeServerGuide: GuideCategory = {
       effectTitle: '결과에서 확인할 내용',
       steps: [
         '문제와 검증 코드를 선택하고 “최대 입력에서 TLE가 타당한지, 더 빠른 풀이가 필요한지 검증해줘”처럼 요청합니다. AI 분석하기를 누르거나 자유 검증 요청을 제출해야 시작됩니다.',
-        'inspect_judge는 물리 CPU·VM 할당, 12대 운영 계획과 실제 활성 대수, 언어·연산별 실측 최댓값, 문제·언어·테스트별 제한을 알려줍니다. 상세 원문은 파일 목록의 judge-performance에서 필요한 범위만 읽습니다.',
+        'inspect_judge는 물리 CPU·VM 할당, 운영 계획과 실제 활성 대수, 언어·연산별 실측 최댓값, 문제·언어·테스트별 제한을 알려줍니다. 상세 원문은 파일 목록의 judge-performance에서 필요한 범위만 읽습니다.',
         'estimate_runtime은 언어·연산 profile·최대 입력·반복 구조·단계당 작업 수·한 실행의 입력 묶음 수·여유 계수를 받아 관측 최댓값 기반 시간 예산을 계산합니다. 실제 작업과 맞는 profile을 선택하고, 탐색 전체 비용에 log N을 중복 적용하지 않습니다. 결과는 시간 보장이나 판정이 아닙니다.',
         '에이전트는 원본과 수정 후보를 기존 채점기의 run_code로 실패 테스트·최대 입력에서 검증합니다. 제한에 가까우면 반복 실행의 편차도 확인하고, 실행 범위와 실제 시간·판정에 근거해 결론을 작성합니다.',
       ],
@@ -394,9 +398,9 @@ export const judgeServerGuide: GuideCategory = {
     },
     {
       id: 'judge-measured-examples',
-      title: '단독 실행 예제 · 현재 채점 환경',
+      title: '단독 실행 예제 · 이전 채점 환경',
       summary:
-        '현재 2.0GHz·Isolate CPU 시간 기준으로 원본 출력·500만 회 연산·배열·sleep 예제를 각각 3회 단독 실행한 결과입니다.',
+        '2026-12-04에 이전 장비(2.0GHz)에서 원본 출력·500만 회 연산·배열·sleep 예제를 각각 3회 단독 실행하고 Isolate CPU 시간을 기록했습니다.',
       stepsTitle: '예제의 측정 조건',
       effectTitle: '결과를 활용하는 방법',
       steps: [

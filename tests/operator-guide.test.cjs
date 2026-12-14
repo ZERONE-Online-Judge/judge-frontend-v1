@@ -590,7 +590,7 @@ test('original execution example controls use current single-only values', async
   await render('?section=judge-servers');
   assert.match(
     host.querySelector('[data-zoj-judge-section=hardware]').textContent,
-    /64코어 중 채점 전용 48코어.*2\.0GHz.*12대.*4vCPU.*14GiB/,
+    /40코어 중 채점 전용 32코어.*2\.2GHz.*8대.*8vCPU.*14GiB/,
   );
   assert.equal(
     host.querySelector('.og-benchmark-select select').options.length,
@@ -677,13 +677,13 @@ test('operator guide evaluates every current data lookup with the original sixty
   );
   assert.equal(source('data/judgeBenchmark.ts').judgeBenchmark.cases.length, 8);
   const text = JSON.stringify(judgeServerGuide);
-  assert.match(text, /12대/);
-  assert.match(text, /4 vCPU/);
+  assert.match(text, /8대/);
+  assert.match(text, /8 vCPU/);
   assert.match(text, /14GiB/);
-  assert.match(text, /AMD EPYC/);
+  assert.match(text, /Intel Xeon E5-2698 v4/);
   assert.doesNotMatch(
     text,
-    /Intel Xeon|2\.2GHz|26GiB|단独8回|288회|7대·14슬롯|동시 100건/,
+    /AMD EPYC|26GiB|단独8回|288회|7대·14슬롯|동시 100건/,
   );
   assert.ok(
     searchOperatorGuide('경과 시간').some(
@@ -703,16 +703,16 @@ test('current hardware download is the same verified configuration shown in the 
     fs.readFileSync(
       path.resolve(
         __dirname,
-        '../public/guides/judge-environment-2026-12-08.json',
+        '../public/guides/judge-environment-2026-12-15.json',
       ),
       'utf8',
     ),
   );
   assert.deepEqual(config, downloaded);
-  assert.equal(config.vm.planned_count, 12);
-  assert.equal(config.vm.vcpus_per_agent, 4);
+  assert.equal(config.vm.planned_count, 8);
+  assert.equal(config.vm.vcpus_per_agent, 8);
   assert.equal(config.vm.memory_gib_per_agent, 14);
-  assert.equal(config.runtime_verification.agent_version, '0.4.2');
-  assert.equal(config.host.clock_policy.target_mhz, 2000);
+  assert.equal(config.runtime_verification.agent_version, '0.4.5');
+  assert.equal(config.host.clock_policy.target_mhz, 2200);
   assert.equal(config.agent_configuration.output_limit_bytes, 128 * 1024 ** 2);
 });

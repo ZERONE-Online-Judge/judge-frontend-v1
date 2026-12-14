@@ -5,16 +5,16 @@
   "measured": true,
   "publishable": true,
   "synthetic": false,
-  "measuredAt": "2026-12-15T01:30:33.278024+09:00",
-  "finishedAt": "2026-12-15T01:34:41.402078+09:00",
+  "measuredAt": "2026-12-15T01:41:44.229314+09:00",
+  "finishedAt": "2026-12-15T01:45:39.052497+09:00",
   "displayDate": "2026. 12. 15.",
   "runtimeMetric": "isolate_cpu_time_ms",
   "samplesPerCondition": 3,
-  "nativeRuntimeFingerprint": "52bd3dc0da5c28d84e2166d2873c264e619322ac0cdb84901a3b1f5c92bc53cd",
+  "nativeRuntimeFingerprint": "6ff323bb99b5cf11ad8409241a5f7dd9ac7577956de845b34b202d792e1bc6f8",
   "agentVersion": "0.4.5",
-  "sourceResultsSha256": "71e67cc3027a9c9a7f98015cc5b1cc4b2f06a4b0467e8e3a2b7e0a94e0d050d8",
+  "sourceResultsSha256": "dfb79e3c9c801ed36ad8e4206d3f779a476e699872e4941158e9f799142d82f1",
   "executorSha256": "28dbe5fede0c8dedfbc7ca91f4b8ee29d5f6eafc2334cbb5df98140420bd93cf",
-  "harnessSha256": "d33a054c2dee13fa6ea81e1844ab38d3350cd78a4ea8597f185a8b604ec859b2",
+  "harnessSha256": "d0a70cc66f7c5b41dd1f596edc176a713e77ab3303737ae760e5ecb29a60f642",
   "fixtureManifestSha256": "e0abcf98a2af9ad61d4f50c1fc7825d6b6e0286bc370e6728a2ee15da6813a76",
   "hardwareProofSha256": "9b103dc8cdd3194282daac0c3afbdb1c16f6c3371be5daafe772c0a25a9e6e25",
   "clockPolicy": {
@@ -104,8 +104,8 @@
         "count": 3,
         "samples": [
           1,
-          1,
-          2
+          2,
+          1
         ],
         "min": 1,
         "max": 2,
@@ -118,13 +118,13 @@
         "samples": [
           1416,
           1416,
-          1416
+          1544
         ],
         "min": 1416,
-        "max": 1416,
-        "mean": 1416,
+        "max": 1544,
+        "mean": 1458.6666666666667,
         "median": 1416,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -152,13 +152,13 @@
         "samples": [
           1416,
           1416,
-          1416
+          1544
         ],
         "min": 1416,
-        "max": 1416,
-        "mean": 1416,
+        "max": 1544,
+        "mean": 1458.6666666666667,
         "median": 1416,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -197,15 +197,15 @@
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          5,
+          6,
           6,
           6
         ],
-        "min": 5,
+        "min": 6,
         "max": 6,
-        "mean": 5.666666666666667,
+        "mean": 6,
         "median": 6,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -225,13 +225,13 @@
         "samples": [
           4164,
           4332,
-          4164
+          4144
         ],
-        "min": 4164,
+        "min": 4144,
         "max": 4332,
-        "mean": 4220,
+        "mean": 4213.333333333333,
         "median": 4164,
-        "sampleSd": 96.99484522385713
+        "sampleSd": 103.25373278159648
       },
       "id": "c99-1m",
       "elements": 1000000,
@@ -278,21 +278,21 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          44,
           45,
-          46
+          44,
+          45
         ],
         "min": 44,
-        "max": 46,
-        "mean": 45,
+        "max": 45,
+        "mean": 44.666666666666664,
         "median": 45,
-        "sampleSd": 1.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          44,
           45,
+          44,
           46
         ],
         "min": 44,
@@ -317,15 +317,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39400,
-          39484,
-          39500
+          39372,
+          39328,
+          39452
         ],
-        "min": 39400,
-        "max": 39500,
-        "mean": 39461.333333333336,
-        "median": 39484,
-        "sampleSd": 53.7152988759565
+        "min": 39328,
+        "max": 39452,
+        "mean": 39384,
+        "median": 39372,
+        "sampleSd": 62.864934582006846
       },
       "id": "c99-10m",
       "elements": 10000000,
@@ -386,14 +386,14 @@
         "count": 3,
         "samples": [
           32,
-          31,
+          32,
           32
         ],
-        "min": 31,
+        "min": 32,
         "max": 32,
-        "mean": 31.666666666666668,
+        "mean": 32,
         "median": 32,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -466,41 +466,41 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          1,
+          2,
           1,
           1
         ],
         "min": 1,
-        "max": 1,
-        "mean": 1,
+        "max": 2,
+        "mean": 1.3333333333333333,
         "median": 1,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          1,
+          2,
           1,
           1
         ],
         "min": 1,
-        "max": 1,
-        "mean": 1,
+        "max": 2,
+        "mean": 1.3333333333333333,
         "median": 1,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          1416,
           1544,
-          1544,
-          1548
+          1416
         ],
-        "min": 1544,
-        "max": 1548,
-        "mean": 1545.3333333333333,
-        "median": 1544,
-        "sampleSd": 2.309401076758503
+        "min": 1416,
+        "max": 1544,
+        "mean": 1458.6666666666667,
+        "median": 1416,
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -526,15 +526,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          1416,
           1544,
-          1544,
-          1548
+          1416
         ],
-        "min": 1544,
-        "max": 1548,
-        "mean": 1545.3333333333333,
-        "median": 1544,
-        "sampleSd": 2.309401076758503
+        "min": 1416,
+        "max": 1544,
+        "mean": 1458.6666666666667,
+        "median": 1416,
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -560,54 +560,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          6,
+          5,
           5,
           5
         ],
         "min": 5,
-        "max": 6,
-        "mean": 5.333333333333333,
+        "max": 5,
+        "mean": 5,
         "median": 5,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           6,
           6,
-          5
+          6
         ],
-        "min": 5,
+        "min": 6,
         "max": 6,
-        "mean": 5.666666666666667,
+        "mean": 6,
         "median": 6,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           4480,
           4480,
-          4608
+          4480
         ],
         "min": 4480,
-        "max": 4608,
-        "mean": 4522.666666666667,
+        "max": 4480,
+        "mean": 4480,
         "median": 4480,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4168,
-          4332,
+          4192,
+          4164,
           4164
         ],
         "min": 4164,
-        "max": 4332,
-        "mean": 4221.333333333333,
-        "median": 4168,
-        "sampleSd": 95.86101049609968
+        "max": 4192,
+        "mean": 4173.333333333333,
+        "median": 4164,
+        "sampleSd": 16.165807537309522
       },
       "id": "c11-1m",
       "elements": 1000000,
@@ -622,13 +622,13 @@
         "samples": [
           4480,
           4480,
-          4608
+          4480
         ],
         "min": 4480,
-        "max": 4608,
-        "mean": 4522.666666666667,
+        "max": 4480,
+        "mean": 4480,
         "median": 4480,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -654,22 +654,22 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          45,
           46,
+          47,
           45
         ],
         "min": 45,
-        "max": 46,
-        "mean": 45.333333333333336,
-        "median": 45,
-        "sampleSd": 0.5773502691896257
+        "max": 47,
+        "mean": 46,
+        "median": 46,
+        "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          45,
+          46,
           47,
-          46
+          45
         ],
         "min": 45,
         "max": 47,
@@ -693,15 +693,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39356,
           39484,
-          39320
+          39484,
+          39540
         ],
-        "min": 39320,
-        "max": 39484,
-        "mean": 39386.666666666664,
-        "median": 39356,
-        "sampleSd": 86.19358058076793
+        "min": 39484,
+        "max": 39540,
+        "mean": 39502.666666666664,
+        "median": 39484,
+        "sampleSd": 32.331615074619044
       },
       "id": "c11-10m",
       "elements": 10000000,
@@ -748,19 +748,6 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          31,
-          31,
-          31
-        ],
-        "min": 31,
-        "max": 31,
-        "mean": 31,
-        "median": 31,
-        "sampleSd": 0.0
-      },
-      "wallRuntimeMs": {
-        "count": 3,
-        "samples": [
           32,
           32,
           32
@@ -769,6 +756,19 @@
         "max": 32,
         "mean": 32,
         "median": 32,
+        "sampleSd": 0.0
+      },
+      "wallRuntimeMs": {
+        "count": 3,
+        "samples": [
+          33,
+          33,
+          33
+        ],
+        "min": 33,
+        "max": 33,
+        "mean": 33,
+        "median": 33,
         "sampleSd": 0.0
       },
       "processMaxRssKiB": {
@@ -868,15 +868,15 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          1544,
-          1544,
-          1544
+          1416,
+          1416,
+          1420
         ],
-        "min": 1544,
-        "max": 1544,
-        "mean": 1544,
-        "median": 1544,
-        "sampleSd": 0.0
+        "min": 1416,
+        "max": 1420,
+        "mean": 1417.3333333333333,
+        "median": 1416,
+        "sampleSd": 2.309401076758503
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -902,15 +902,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          1544,
-          1544,
-          1544
+          1416,
+          1416,
+          1420
         ],
-        "min": 1544,
-        "max": 1544,
-        "mean": 1544,
-        "median": 1544,
-        "sampleSd": 0.0
+        "min": 1416,
+        "max": 1420,
+        "mean": 1417.3333333333333,
+        "median": 1416,
+        "sampleSd": 2.309401076758503
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -975,15 +975,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4164,
-          4164,
-          4164
+          4328,
+          4136,
+          4332
         ],
-        "min": 4164,
-        "max": 4164,
-        "mean": 4164,
-        "median": 4164,
-        "sampleSd": 0.0
+        "min": 4136,
+        "max": 4332,
+        "mean": 4265.333333333333,
+        "median": 4328,
+        "sampleSd": 112.02380699357317
       },
       "id": "c17-1m",
       "elements": 1000000,
@@ -1030,28 +1030,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          43,
+          46,
           44,
           45
         ],
-        "min": 43,
-        "max": 45,
-        "mean": 44,
-        "median": 44,
+        "min": 44,
+        "max": 46,
+        "mean": 45,
+        "median": 45,
         "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          44,
-          44,
-          46
+          46,
+          45,
+          45
         ],
-        "min": 44,
+        "min": 45,
         "max": 46,
-        "mean": 44.666666666666664,
-        "median": 44,
-        "sampleSd": 1.1547005383792515
+        "mean": 45.333333333333336,
+        "median": 45,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -1069,15 +1069,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39360,
-          39404,
-          39436
+          39540,
+          39508,
+          39384
         ],
-        "min": 39360,
-        "max": 39436,
-        "mean": 39400,
-        "median": 39404,
-        "sampleSd": 38.157568056677825
+        "min": 39384,
+        "max": 39540,
+        "mean": 39477.333333333336,
+        "median": 39508,
+        "sampleSd": 82.397410962562
       },
       "id": "c17-10m",
       "elements": 10000000,
@@ -1124,15 +1124,15 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          32,
+          31,
           31,
           31
         ],
         "min": 31,
-        "max": 32,
-        "mean": 31.333333333333332,
+        "max": 31,
+        "mean": 31,
         "median": 31,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
@@ -1232,27 +1232,27 @@
         "count": 3,
         "samples": [
           1,
-          1,
+          2,
           1
         ],
         "min": 1,
-        "max": 1,
-        "mean": 1,
+        "max": 2,
+        "mean": 1.3333333333333333,
         "median": 1,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          1544,
-          1416,
-          1544
+          1420,
+          1420,
+          1416
         ],
         "min": 1416,
-        "max": 1544,
-        "mean": 1501.3333333333333,
-        "median": 1544,
-        "sampleSd": 73.9008344562721
+        "max": 1420,
+        "mean": 1418.6666666666667,
+        "median": 1420,
+        "sampleSd": 2.309401076758503
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -1278,15 +1278,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          1544,
-          1416,
-          1544
+          1420,
+          1420,
+          1416
         ],
         "min": 1416,
-        "max": 1544,
-        "mean": 1501.3333333333333,
-        "median": 1544,
-        "sampleSd": 73.9008344562721
+        "max": 1420,
+        "mean": 1418.6666666666667,
+        "median": 1420,
+        "sampleSd": 2.309401076758503
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -1351,15 +1351,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4300,
-          4164,
-          4164
+          4344,
+          4208,
+          4092
         ],
-        "min": 4164,
-        "max": 4300,
-        "mean": 4209.333333333333,
-        "median": 4164,
-        "sampleSd": 78.5196366097891
+        "min": 4092,
+        "max": 4344,
+        "mean": 4214.666666666667,
+        "median": 4208,
+        "sampleSd": 126.13220577367754
       },
       "id": "cpp14-1m",
       "elements": 1000000,
@@ -1406,27 +1406,27 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          52,
-          52,
-          52
+          53,
+          54,
+          53
         ],
-        "min": 52,
-        "max": 52,
-        "mean": 52,
-        "median": 52,
-        "sampleSd": 0.0
+        "min": 53,
+        "max": 54,
+        "mean": 53.333333333333336,
+        "median": 53,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          53,
-          53,
-          53
+          54,
+          54,
+          54
         ],
-        "min": 53,
-        "max": 53,
-        "mean": 53,
-        "median": 53,
+        "min": 54,
+        "max": 54,
+        "mean": 54,
+        "median": 54,
         "sampleSd": 0.0
       },
       "processMaxRssKiB": {
@@ -1445,15 +1445,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39372,
+          39488,
           39484,
-          39372
+          39452
         ],
-        "min": 39372,
-        "max": 39484,
-        "mean": 39409.333333333336,
-        "median": 39372,
-        "sampleSd": 64.66323014923809
+        "min": 39452,
+        "max": 39488,
+        "mean": 39474.666666666664,
+        "median": 39484,
+        "sampleSd": 19.73153144926499
       },
       "id": "cpp14-10m",
       "elements": 10000000,
@@ -1621,14 +1621,14 @@
         "count": 3,
         "samples": [
           1416,
-          1544,
-          1544
+          1416,
+          1540
         ],
         "min": 1416,
-        "max": 1544,
-        "mean": 1501.3333333333333,
-        "median": 1544,
-        "sampleSd": 73.9008344562721
+        "max": 1540,
+        "mean": 1457.3333333333333,
+        "median": 1416,
+        "sampleSd": 71.59143337951359
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -1655,14 +1655,14 @@
         "count": 3,
         "samples": [
           1416,
-          1544,
-          1544
+          1416,
+          1540
         ],
         "min": 1416,
-        "max": 1544,
-        "mean": 1501.3333333333333,
-        "median": 1544,
-        "sampleSd": 73.9008344562721
+        "max": 1540,
+        "mean": 1457.3333333333333,
+        "median": 1416,
+        "sampleSd": 71.59143337951359
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -1688,28 +1688,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          6,
+          7,
           6,
           6
         ],
         "min": 6,
-        "max": 6,
-        "mean": 6,
+        "max": 7,
+        "mean": 6.333333333333333,
         "median": 6,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
+          7,
           6,
-          6,
-          6
+          7
         ],
         "min": 6,
-        "max": 6,
-        "mean": 6,
-        "median": 6,
-        "sampleSd": 0.0
+        "max": 7,
+        "mean": 6.666666666666667,
+        "median": 7,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -1727,15 +1727,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
+          4220,
           4164,
-          4164,
-          4348
+          4328
         ],
         "min": 4164,
-        "max": 4348,
-        "mean": 4225.333333333333,
-        "median": 4164,
-        "sampleSd": 106.23244953089115
+        "max": 4328,
+        "mean": 4237.333333333333,
+        "median": 4220,
+        "sampleSd": 83.36266150581646
       },
       "id": "cpp17-1m",
       "elements": 1000000,
@@ -1783,27 +1783,27 @@
         "count": 3,
         "samples": [
           52,
-          52,
-          54
+          53,
+          53
         ],
         "min": 52,
-        "max": 54,
+        "max": 53,
         "mean": 52.666666666666664,
-        "median": 52,
-        "sampleSd": 1.1547005383792515
+        "median": 53,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           53,
-          52,
-          54
+          53,
+          53
         ],
-        "min": 52,
-        "max": 54,
+        "min": 53,
+        "max": 53,
         "mean": 53,
         "median": 53,
-        "sampleSd": 1.0
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -1821,15 +1821,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39488,
-          39408,
-          39504
+          39328,
+          39344,
+          39448
         ],
-        "min": 39408,
-        "max": 39504,
-        "mean": 39466.666666666664,
-        "median": 39488,
-        "sampleSd": 51.432804058629095
+        "min": 39328,
+        "max": 39448,
+        "mean": 39373.333333333336,
+        "median": 39344,
+        "sampleSd": 65.15622252197662
       },
       "id": "cpp17-10m",
       "elements": 10000000,
@@ -1878,19 +1878,6 @@
         "samples": [
           33,
           33,
-          32
-        ],
-        "min": 32,
-        "max": 33,
-        "mean": 32.666666666666664,
-        "median": 33,
-        "sampleSd": 0.5773502691896257
-      },
-      "wallRuntimeMs": {
-        "count": 3,
-        "samples": [
-          33,
-          33,
           33
         ],
         "min": 33,
@@ -1898,6 +1885,19 @@
         "mean": 33,
         "median": 33,
         "sampleSd": 0.0
+      },
+      "wallRuntimeMs": {
+        "count": 3,
+        "samples": [
+          34,
+          33,
+          33
+        ],
+        "min": 33,
+        "max": 34,
+        "mean": 33.333333333333336,
+        "median": 33,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -1984,8 +1984,8 @@
         "count": 3,
         "samples": [
           1,
-          2,
-          1
+          1,
+          2
         ],
         "min": 1,
         "max": 2,
@@ -1996,15 +1996,15 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          1548,
-          1544,
-          1420
+          1416,
+          1416,
+          1548
         ],
-        "min": 1420,
+        "min": 1416,
         "max": 1548,
-        "mean": 1504,
-        "median": 1544,
-        "sampleSd": 72.77362159464101
+        "mean": 1460,
+        "median": 1416,
+        "sampleSd": 76.2102355330306
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -2030,15 +2030,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          1548,
-          1544,
-          1420
+          1416,
+          1416,
+          1548
         ],
-        "min": 1420,
+        "min": 1416,
         "max": 1548,
-        "mean": 1504,
-        "median": 1544,
-        "sampleSd": 72.77362159464101
+        "mean": 1460,
+        "median": 1416,
+        "sampleSd": 76.2102355330306
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -2065,27 +2065,27 @@
         "count": 3,
         "samples": [
           6,
-          13,
+          6,
           6
         ],
         "min": 6,
-        "max": 13,
-        "mean": 8.333333333333334,
+        "max": 6,
+        "mean": 6,
         "median": 6,
-        "sampleSd": 4.041451884327381
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
+          7,
           6,
-          13,
           6
         ],
         "min": 6,
-        "max": 13,
-        "mean": 8.333333333333334,
+        "max": 7,
+        "mean": 6.333333333333333,
         "median": 6,
-        "sampleSd": 4.041451884327381
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2103,15 +2103,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4108,
-          4100,
+          4356,
+          4348,
           4164
         ],
-        "min": 4100,
-        "max": 4164,
-        "mean": 4124,
-        "median": 4108,
-        "sampleSd": 34.87119154832539
+        "min": 4164,
+        "max": 4356,
+        "mean": 4289.333333333333,
+        "median": 4348,
+        "sampleSd": 108.61552989022027
       },
       "id": "cpp20-1m",
       "elements": 1000000,
@@ -2159,27 +2159,27 @@
         "count": 3,
         "samples": [
           54,
-          55,
-          52
+          54,
+          53
         ],
-        "min": 52,
-        "max": 55,
+        "min": 53,
+        "max": 54,
         "mean": 53.666666666666664,
         "median": 54,
-        "sampleSd": 1.5275252316519468
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          55,
-          55,
+          54,
+          54,
           53
         ],
         "min": 53,
-        "max": 55,
-        "mean": 54.333333333333336,
-        "median": 55,
-        "sampleSd": 1.1547005383792515
+        "max": 54,
+        "mean": 53.666666666666664,
+        "median": 54,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2198,14 +2198,14 @@
         "count": 3,
         "samples": [
           39484,
-          39308,
-          39364
+          39408,
+          39480
         ],
-        "min": 39308,
+        "min": 39408,
         "max": 39484,
-        "mean": 39385.333333333336,
-        "median": 39364,
-        "sampleSd": 89.91848160046595
+        "mean": 39457.333333333336,
+        "median": 39480,
+        "sampleSd": 42.770706486254504
       },
       "id": "cpp20-10m",
       "elements": 10000000,
@@ -2252,28 +2252,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          35,
-          34,
-          34
+          33,
+          33,
+          33
         ],
-        "min": 34,
-        "max": 35,
-        "mean": 34.333333333333336,
-        "median": 34,
-        "sampleSd": 0.5773502691896257
+        "min": 33,
+        "max": 33,
+        "mean": 33,
+        "median": 33,
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          36,
-          34,
-          35
+          33,
+          33,
+          33
         ],
-        "min": 34,
-        "max": 36,
-        "mean": 35,
-        "median": 35,
-        "sampleSd": 1.0
+        "min": 33,
+        "max": 33,
+        "mean": 33,
+        "median": 33,
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2347,14 +2347,14 @@
         "count": 3,
         "samples": [
           1,
-          1,
+          2,
           1
         ],
         "min": 1,
-        "max": 1,
-        "mean": 1,
+        "max": 2,
+        "mean": 1.3333333333333333,
         "median": 1,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
@@ -2373,27 +2373,27 @@
         "count": 3,
         "samples": [
           1536,
-          1544,
-          1544
+          1536,
+          1536
         ],
         "min": 1536,
-        "max": 1544,
-        "mean": 1541.3333333333333,
-        "median": 1544,
-        "sampleSd": 4.618802153517006
+        "max": 1536,
+        "mean": 1536,
+        "median": 1536,
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
+          328,
           324,
-          324,
-          324
+          412
         ],
         "min": 324,
-        "max": 324,
-        "mean": 324,
-        "median": 324,
-        "sampleSd": 0.0
+        "max": 412,
+        "mean": 354.6666666666667,
+        "median": 328,
+        "sampleSd": 49.6923870762246
       },
       "id": "cpp23-empty",
       "elements": 0,
@@ -2407,14 +2407,14 @@
         "count": 3,
         "samples": [
           1536,
-          1544,
-          1544
+          1536,
+          1536
         ],
         "min": 1536,
-        "max": 1544,
-        "mean": 1541.3333333333333,
-        "median": 1544,
-        "sampleSd": 4.618802153517006
+        "max": 1536,
+        "mean": 1536,
+        "median": 1536,
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -2441,27 +2441,27 @@
         "count": 3,
         "samples": [
           6,
-          6,
+          7,
           6
         ],
         "min": 6,
-        "max": 6,
-        "mean": 6,
+        "max": 7,
+        "mean": 6.333333333333333,
         "median": 6,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           6,
-          6,
+          7,
           6
         ],
         "min": 6,
-        "max": 6,
-        "mean": 6,
+        "max": 7,
+        "mean": 6.333333333333333,
         "median": 6,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2479,15 +2479,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4108,
-          4348,
-          4172
+          4164,
+          4164,
+          4344
         ],
-        "min": 4108,
-        "max": 4348,
-        "mean": 4209.333333333333,
-        "median": 4172,
-        "sampleSd": 124.27925544246446
+        "min": 4164,
+        "max": 4344,
+        "mean": 4224,
+        "median": 4164,
+        "sampleSd": 103.92304845413264
       },
       "id": "cpp23-1m",
       "elements": 1000000,
@@ -2534,28 +2534,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
+          54,
           53,
-          53,
-          54
+          52
         ],
-        "min": 53,
+        "min": 52,
         "max": 54,
-        "mean": 53.333333333333336,
+        "mean": 53,
         "median": 53,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           54,
-          53,
-          54
+          54,
+          52
         ],
-        "min": 53,
+        "min": 52,
         "max": 54,
-        "mean": 53.666666666666664,
+        "mean": 53.333333333333336,
         "median": 54,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 1.1547005383792515
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2573,15 +2573,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39408,
-          39532,
-          39356
+          39548,
+          39500,
+          39424
         ],
-        "min": 39356,
-        "max": 39532,
-        "mean": 39432,
-        "median": 39408,
-        "sampleSd": 90.42123644365851
+        "min": 39424,
+        "max": 39548,
+        "mean": 39490.666666666664,
+        "median": 39500,
+        "sampleSd": 62.52466180103123
       },
       "id": "cpp23-10m",
       "elements": 10000000,
@@ -2629,12 +2629,12 @@
         "count": 3,
         "samples": [
           33,
-          32,
-          33
+          33,
+          34
         ],
-        "min": 32,
-        "max": 33,
-        "mean": 32.666666666666664,
+        "min": 33,
+        "max": 34,
+        "mean": 33.333333333333336,
         "median": 33,
         "sampleSd": 0.5773502691896257
       },
@@ -2642,14 +2642,14 @@
         "count": 3,
         "samples": [
           34,
-          33,
-          33
+          34,
+          34
         ],
-        "min": 33,
+        "min": 34,
         "max": 34,
-        "mean": 33.333333333333336,
-        "median": 33,
-        "sampleSd": 0.5773502691896257
+        "mean": 34,
+        "median": 34,
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2748,28 +2748,28 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          9472,
+          9344,
           9472,
           9472
         ],
-        "min": 9472,
+        "min": 9344,
         "max": 9472,
-        "mean": 9472,
+        "mean": 9429.333333333334,
         "median": 9472,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4452,
-          4424,
-          4472
+          4568,
+          4472,
+          4508
         ],
-        "min": 4424,
-        "max": 4472,
-        "mean": 4449.333333333333,
-        "median": 4452,
-        "sampleSd": 24.110855093366833
+        "min": 4472,
+        "max": 4568,
+        "mean": 4516,
+        "median": 4508,
+        "sampleSd": 48.49742261192856
       },
       "id": "python311-empty",
       "elements": 0,
@@ -2782,15 +2782,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          9472,
+          9344,
           9472,
           9472
         ],
-        "min": 9472,
+        "min": 9344,
         "max": 9472,
-        "mean": 9472,
+        "mean": 9429.333333333334,
         "median": 9472,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -2816,28 +2816,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          93,
+          97,
           96,
-          98
+          96
         ],
-        "min": 93,
-        "max": 98,
-        "mean": 95.66666666666667,
+        "min": 96,
+        "max": 97,
+        "mean": 96.33333333333333,
         "median": 96,
-        "sampleSd": 2.516611478423583
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          94,
+          97,
           96,
-          99
+          97
         ],
-        "min": 94,
-        "max": 99,
-        "mean": 96.33333333333333,
-        "median": 96,
-        "sampleSd": 2.516611478423583
+        "min": 96,
+        "max": 97,
+        "mean": 96.66666666666667,
+        "median": 97,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -2855,15 +2855,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          43568,
-          43612,
-          43580
+          43652,
+          43616,
+          43584
         ],
-        "min": 43568,
-        "max": 43612,
-        "mean": 43586.666666666664,
-        "median": 43580,
-        "sampleSd": 22.744962812309307
+        "min": 43584,
+        "max": 43652,
+        "mean": 43617.333333333336,
+        "median": 43616,
+        "sampleSd": 34.01960219246153
       },
       "id": "python311-1m",
       "elements": 1000000,
@@ -2910,54 +2910,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          732,
-          767,
-          737
+          748,
+          736,
+          749
         ],
-        "min": 732,
-        "max": 767,
-        "mean": 745.3333333333334,
-        "median": 737,
-        "sampleSd": 18.929694486000912
+        "min": 736,
+        "max": 749,
+        "mean": 744.3333333333334,
+        "median": 748,
+        "sampleSd": 7.234178138070235
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          733,
-          767,
-          737
+          748,
+          737,
+          750
         ],
-        "min": 733,
-        "max": 767,
-        "mean": 745.6666666666666,
-        "median": 737,
-        "sampleSd": 18.58314648635514
+        "min": 737,
+        "max": 750,
+        "mean": 745,
+        "median": 748,
+        "sampleSd": 7.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          401024,
           401152,
-          401152,
-          401280
+          401152
         ],
-        "min": 401152,
-        "max": 401280,
-        "mean": 401194.6666666667,
+        "min": 401024,
+        "max": 401152,
+        "mean": 401109.3333333333,
         "median": 401152,
         "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          397020,
-          397140,
-          397088
+          397164,
+          397112,
+          397156
         ],
-        "min": 397020,
-        "max": 397140,
-        "mean": 397082.6666666667,
-        "median": 397088,
-        "sampleSd": 60.177515180782706
+        "min": 397112,
+        "max": 397164,
+        "mean": 397144,
+        "median": 397156,
+        "sampleSd": 28.0
       },
       "id": "python311-10m",
       "elements": 10000000,
@@ -2970,13 +2970,13 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          401024,
           401152,
-          401152,
-          401280
+          401152
         ],
-        "min": 401152,
-        "max": 401280,
-        "mean": 401194.6666666667,
+        "min": 401024,
+        "max": 401152,
+        "mean": 401109.3333333333,
         "median": 401152,
         "sampleSd": 73.9008344562721
       },
@@ -3004,41 +3004,41 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          170,
-          169,
-          169
+          172,
+          171,
+          170
         ],
-        "min": 169,
-        "max": 170,
-        "mean": 169.33333333333334,
-        "median": 169,
-        "sampleSd": 0.5773502691896257
+        "min": 170,
+        "max": 172,
+        "mean": 171,
+        "median": 171,
+        "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          170,
-          170,
-          170
+          173,
+          172,
+          171
         ],
-        "min": 170,
-        "max": 170,
-        "mean": 170,
-        "median": 170,
-        "sampleSd": 0.0
+        "min": 171,
+        "max": 173,
+        "mean": 172,
+        "median": 172,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           135808,
-          135680,
+          135808,
           135808
         ],
-        "min": 135680,
+        "min": 135808,
         "max": 135808,
-        "mean": 135765.33333333334,
+        "mean": 135808,
         "median": 135808,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -3065,14 +3065,14 @@
         "count": 3,
         "samples": [
           135808,
-          135680,
+          135808,
           135808
         ],
-        "min": 135680,
+        "min": 135808,
         "max": 135808,
-        "mean": 135765.33333333334,
+        "mean": 135808,
         "median": 135808,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3098,8 +3098,21 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          22,
           21,
+          21,
+          21
+        ],
+        "min": 21,
+        "max": 21,
+        "mean": 21,
+        "median": 21,
+        "sampleSd": 0.0
+      },
+      "wallRuntimeMs": {
+        "count": 3,
+        "samples": [
+          21,
+          22,
           21
         ],
         "min": 21,
@@ -3108,44 +3121,31 @@
         "median": 21,
         "sampleSd": 0.5773502691896257
       },
-      "wallRuntimeMs": {
-        "count": 3,
-        "samples": [
-          22,
-          22,
-          21
-        ],
-        "min": 21,
-        "max": 22,
-        "mean": 21.666666666666668,
-        "median": 22,
-        "sampleSd": 0.5773502691896257
-      },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          8832,
+          8576,
           8704,
-          8576
+          8704
         ],
         "min": 8576,
-        "max": 8832,
-        "mean": 8704,
+        "max": 8704,
+        "mean": 8661.333333333334,
         "median": 8704,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          3356,
-          3268,
-          3276
+          3140,
+          3192,
+          3228
         ],
-        "min": 3268,
-        "max": 3356,
-        "mean": 3300,
-        "median": 3276,
-        "sampleSd": 48.662100242385755
+        "min": 3140,
+        "max": 3228,
+        "mean": 3186.6666666666665,
+        "median": 3192,
+        "sampleSd": 44.24176006143215
       },
       "id": "python313-empty",
       "elements": 0,
@@ -3158,15 +3158,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          8832,
+          8576,
           8704,
-          8576
+          8704
         ],
         "min": 8576,
-        "max": 8832,
-        "mean": 8704,
+        "max": 8704,
+        "mean": 8661.333333333334,
         "median": 8704,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3192,54 +3192,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          102,
-          102,
-          98
+          100,
+          100,
+          101
         ],
-        "min": 98,
-        "max": 102,
-        "mean": 100.66666666666667,
-        "median": 102,
-        "sampleSd": 2.309401076758503
+        "min": 100,
+        "max": 101,
+        "mean": 100.33333333333333,
+        "median": 100,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          103,
-          103,
-          98
+          100,
+          100,
+          101
         ],
-        "min": 98,
-        "max": 103,
-        "mean": 101.33333333333333,
-        "median": 103,
-        "sampleSd": 2.8867513459481287
+        "min": 100,
+        "max": 101,
+        "mean": 100.33333333333333,
+        "median": 100,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          48000,
           47744,
-          47872,
           47744
         ],
         "min": 47744,
-        "max": 47872,
-        "mean": 47786.666666666664,
+        "max": 48000,
+        "mean": 47829.333333333336,
         "median": 47744,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 147.8016689125442
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          42384,
-          42560,
-          42564
+          42604,
+          42600,
+          42560
         ],
-        "min": 42384,
-        "max": 42564,
-        "mean": 42502.666666666664,
-        "median": 42560,
-        "sampleSd": 102.78780731844284
+        "min": 42560,
+        "max": 42604,
+        "mean": 42588,
+        "median": 42600,
+        "sampleSd": 24.331050121192877
       },
       "id": "python313-1m",
       "elements": 1000000,
@@ -3252,15 +3252,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          48000,
           47744,
-          47872,
           47744
         ],
         "min": 47744,
-        "max": 47872,
-        "mean": 47786.666666666664,
+        "max": 48000,
+        "mean": 47829.333333333336,
         "median": 47744,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 147.8016689125442
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3286,54 +3286,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          818,
-          831,
-          821
+          861,
+          834,
+          814
         ],
-        "min": 818,
-        "max": 831,
-        "mean": 823.3333333333334,
-        "median": 821,
-        "sampleSd": 6.8068592855540455
+        "min": 814,
+        "max": 861,
+        "mean": 836.3333333333334,
+        "median": 834,
+        "sampleSd": 23.58671942711265
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          818,
-          832,
-          822
+          861,
+          835,
+          815
         ],
-        "min": 818,
-        "max": 832,
-        "mean": 824,
-        "median": 822,
-        "sampleSd": 7.211102550927978
+        "min": 815,
+        "max": 861,
+        "mean": 837,
+        "median": 835,
+        "sampleSd": 23.065125189341593
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          400384,
           400512,
-          400384
+          400384,
+          400512
         ],
         "min": 400384,
         "max": 400512,
-        "mean": 400426.6666666667,
-        "median": 400384,
+        "mean": 400469.3333333333,
+        "median": 400512,
         "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          395804,
-          395900,
-          395888
+          395912,
+          395792,
+          396024
         ],
-        "min": 395804,
-        "max": 395900,
-        "mean": 395864,
-        "median": 395888,
-        "sampleSd": 52.306787322488084
+        "min": 395792,
+        "max": 396024,
+        "mean": 395909.3333333333,
+        "median": 395912,
+        "sampleSd": 116.02298622830449
       },
       "id": "python313-10m",
       "elements": 10000000,
@@ -3346,14 +3346,14 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          400384,
           400512,
-          400384
+          400384,
+          400512
         ],
         "min": 400384,
         "max": 400512,
-        "mean": 400426.6666666667,
-        "median": 400384,
+        "mean": 400469.3333333333,
+        "median": 400512,
         "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
@@ -3380,9 +3380,22 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          177,
           176,
-          177
+          177,
+          175
+        ],
+        "min": 175,
+        "max": 177,
+        "mean": 176,
+        "median": 176,
+        "sampleSd": 1.0
+      },
+      "wallRuntimeMs": {
+        "count": 3,
+        "samples": [
+          177,
+          177,
+          176
         ],
         "min": 176,
         "max": 177,
@@ -3390,30 +3403,17 @@
         "median": 177,
         "sampleSd": 0.5773502691896257
       },
-      "wallRuntimeMs": {
-        "count": 3,
-        "samples": [
-          177,
-          177,
-          178
-        ],
-        "min": 177,
-        "max": 178,
-        "mean": 177.33333333333334,
-        "median": 177,
-        "sampleSd": 0.5773502691896257
-      },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           136320,
-          136320,
-          136448
+          136192,
+          136192
         ],
-        "min": 136320,
-        "max": 136448,
-        "mean": 136362.66666666666,
-        "median": 136320,
+        "min": 136192,
+        "max": 136320,
+        "mean": 136234.66666666666,
+        "median": 136192,
         "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
@@ -3441,13 +3441,13 @@
         "count": 3,
         "samples": [
           136320,
-          136320,
-          136448
+          136192,
+          136192
         ],
-        "min": 136320,
-        "max": 136448,
-        "mean": 136362.66666666666,
-        "median": 136320,
+        "min": 136192,
+        "max": 136320,
+        "mean": 136234.66666666666,
+        "median": 136192,
         "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
@@ -3488,40 +3488,40 @@
         "count": 3,
         "samples": [
           23,
-          23,
-          23
+          22,
+          22
         ],
-        "min": 23,
+        "min": 22,
         "max": 23,
-        "mean": 23,
-        "median": 23,
-        "sampleSd": 0.0
+        "mean": 22.333333333333332,
+        "median": 22,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          8704,
           8832,
-          8704
+          8832,
+          8832
         ],
-        "min": 8704,
+        "min": 8832,
         "max": 8832,
-        "mean": 8746.666666666666,
-        "median": 8704,
-        "sampleSd": 73.9008344562721
+        "mean": 8832,
+        "median": 8832,
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          3520,
-          3340,
-          3388
+          3392,
+          3428,
+          3324
         ],
-        "min": 3340,
-        "max": 3520,
-        "mean": 3416,
-        "median": 3388,
-        "sampleSd": 93.20944158184835
+        "min": 3324,
+        "max": 3428,
+        "mean": 3381.3333333333335,
+        "median": 3392,
+        "sampleSd": 52.814139520902295
       },
       "id": "python314-empty",
       "elements": 0,
@@ -3534,15 +3534,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          8704,
           8832,
-          8704
+          8832,
+          8832
         ],
-        "min": 8704,
+        "min": 8832,
         "max": 8832,
-        "mean": 8746.666666666666,
-        "median": 8704,
-        "sampleSd": 73.9008344562721
+        "mean": 8832,
+        "median": 8832,
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3568,54 +3568,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          111,
-          112,
-          117
+          116,
+          117,
+          112
         ],
-        "min": 111,
+        "min": 112,
         "max": 117,
-        "mean": 113.33333333333333,
-        "median": 112,
-        "sampleSd": 3.2145502536643185
+        "mean": 115,
+        "median": 116,
+        "sampleSd": 2.6457513110645907
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          112,
-          112,
-          118
+          116,
+          118,
+          113
         ],
-        "min": 112,
+        "min": 113,
         "max": 118,
-        "mean": 114,
-        "median": 112,
-        "sampleSd": 3.4641016151377544
+        "mean": 115.66666666666667,
+        "median": 116,
+        "sampleSd": 2.516611478423583
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           48000,
-          47872,
+          48000,
           48000
         ],
-        "min": 47872,
+        "min": 48000,
         "max": 48000,
-        "mean": 47957.333333333336,
+        "mean": 48000,
         "median": 48000,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          42568,
-          42664,
-          42668
+          42812,
+          42696,
+          42692
         ],
-        "min": 42568,
-        "max": 42668,
-        "mean": 42633.333333333336,
-        "median": 42664,
-        "sampleSd": 56.615663321499056
+        "min": 42692,
+        "max": 42812,
+        "mean": 42733.333333333336,
+        "median": 42696,
+        "sampleSd": 68.15668223537098
       },
       "id": "python314-1m",
       "elements": 1000000,
@@ -3629,14 +3629,14 @@
         "count": 3,
         "samples": [
           48000,
-          47872,
+          48000,
           48000
         ],
-        "min": 47872,
+        "min": 48000,
         "max": 48000,
-        "mean": 47957.333333333336,
+        "mean": 48000,
         "median": 48000,
-        "sampleSd": 73.9008344562721
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3662,28 +3662,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          924,
-          929,
-          929
+          934,
+          986,
+          932
         ],
-        "min": 924,
-        "max": 929,
-        "mean": 927.3333333333334,
-        "median": 929,
-        "sampleSd": 2.8867513459481287
+        "min": 932,
+        "max": 986,
+        "mean": 950.6666666666666,
+        "median": 934,
+        "sampleSd": 30.615900008546756
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          925,
-          929,
-          929
+          935,
+          986,
+          933
         ],
-        "min": 925,
-        "max": 929,
-        "mean": 927.6666666666666,
-        "median": 929,
-        "sampleSd": 2.309401076758503
+        "min": 933,
+        "max": 986,
+        "mean": 951.3333333333334,
+        "median": 935,
+        "sampleSd": 30.03886371574886
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -3702,14 +3702,14 @@
         "count": 3,
         "samples": [
           395948,
-          396152,
-          395992
+          396000,
+          396004
         ],
         "min": 395948,
-        "max": 396152,
-        "mean": 396030.6666666667,
-        "median": 395992,
-        "sampleSd": 107.35610524480353
+        "max": 396004,
+        "mean": 395984,
+        "median": 396000,
+        "sampleSd": 31.240998703626616
       },
       "id": "python314-10m",
       "elements": 10000000,
@@ -3756,41 +3756,41 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          201,
-          197,
-          200
+          200,
+          199,
+          199
         ],
-        "min": 197,
-        "max": 201,
+        "min": 199,
+        "max": 200,
         "mean": 199.33333333333334,
-        "median": 200,
-        "sampleSd": 2.0816659994661326
+        "median": 199,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          202,
+          201,
           199,
-          201
+          200
         ],
         "min": 199,
-        "max": 202,
-        "mean": 200.66666666666666,
-        "median": 201,
-        "sampleSd": 1.5275252316519468
+        "max": 201,
+        "mean": 200,
+        "median": 200,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           136320,
-          136448,
-          136192
+          136192,
+          136320
         ],
         "min": 136192,
-        "max": 136448,
-        "mean": 136320,
+        "max": 136320,
+        "mean": 136277.33333333334,
         "median": 136320,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -3817,14 +3817,14 @@
         "count": 3,
         "samples": [
           136320,
-          136448,
-          136192
+          136192,
+          136320
         ],
         "min": 136192,
-        "max": 136448,
-        "mean": 136320,
+        "max": 136320,
+        "mean": 136277.33333333334,
         "median": 136320,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3850,22 +3850,22 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          55,
+          54,
           53,
-          54
+          53
         ],
         "min": 53,
-        "max": 55,
-        "mean": 54,
-        "median": 54,
-        "sampleSd": 1.0
+        "max": 54,
+        "mean": 53.333333333333336,
+        "median": 53,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           55,
-          53,
-          54
+          54,
+          53
         ],
         "min": 53,
         "max": 55,
@@ -3876,28 +3876,28 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          54912,
-          54912,
+          55168,
+          54784,
           54784
         ],
         "min": 54784,
-        "max": 54912,
-        "mean": 54869.333333333336,
-        "median": 54912,
-        "sampleSd": 73.9008344562721
+        "max": 55168,
+        "mean": 54912,
+        "median": 54784,
+        "sampleSd": 221.70250336881628
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          22048,
-          21996,
-          22044
+          21988,
+          22036,
+          22048
         ],
-        "min": 21996,
+        "min": 21988,
         "max": 22048,
-        "mean": 22029.333333333332,
-        "median": 22044,
-        "sampleSd": 28.93671255228094
+        "mean": 22024,
+        "median": 22036,
+        "sampleSd": 31.74901573277509
       },
       "id": "pypy3-empty",
       "elements": 0,
@@ -3910,15 +3910,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          54912,
-          54912,
+          55168,
+          54784,
           54784
         ],
         "min": 54784,
-        "max": 54912,
-        "mean": 54869.333333333336,
-        "median": 54912,
-        "sampleSd": 73.9008344562721
+        "max": 55168,
+        "mean": 54912,
+        "median": 54784,
+        "sampleSd": 221.70250336881628
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -3946,52 +3946,52 @@
         "samples": [
           70,
           69,
-          69
+          70
         ],
         "min": 69,
         "max": 70,
-        "mean": 69.33333333333333,
-        "median": 69,
+        "mean": 69.66666666666667,
+        "median": 70,
         "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          71,
-          69,
-          69
+          70,
+          70,
+          70
         ],
-        "min": 69,
-        "max": 71,
-        "mean": 69.66666666666667,
-        "median": 69,
-        "sampleSd": 1.1547005383792515
+        "min": 70,
+        "max": 70,
+        "mean": 70,
+        "median": 70,
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          68736,
           68352,
-          68352
+          68480,
+          68480
         ],
         "min": 68352,
-        "max": 68736,
-        "mean": 68480,
-        "median": 68352,
-        "sampleSd": 221.70250336881628
+        "max": 68480,
+        "mean": 68437.33333333333,
+        "median": 68480,
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          31584,
-          31572,
-          31648
+          31612,
+          31604,
+          31532
         ],
-        "min": 31572,
-        "max": 31648,
-        "mean": 31601.333333333332,
-        "median": 31584,
-        "sampleSd": 40.85747585611883
+        "min": 31532,
+        "max": 31612,
+        "mean": 31582.666666666668,
+        "median": 31604,
+        "sampleSd": 44.06056437828882
       },
       "id": "pypy3-1m",
       "elements": 1000000,
@@ -4004,15 +4004,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          68736,
           68352,
-          68352
+          68480,
+          68480
         ],
         "min": 68352,
-        "max": 68736,
-        "mean": 68480,
-        "median": 68352,
-        "sampleSd": 221.70250336881628
+        "max": 68480,
+        "mean": 68437.33333333333,
+        "median": 68480,
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4038,54 +4038,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          164,
+          159,
           158,
-          164
+          158
         ],
         "min": 158,
-        "max": 164,
-        "mean": 162,
-        "median": 164,
-        "sampleSd": 3.4641016151377544
+        "max": 159,
+        "mean": 158.33333333333334,
+        "median": 158,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          164,
-          158,
-          164
+          160,
+          159,
+          158
         ],
         "min": 158,
-        "max": 164,
-        "mean": 162,
-        "median": 164,
-        "sampleSd": 3.4641016151377544
+        "max": 160,
+        "mean": 159,
+        "median": 159,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          138368,
-          138752,
-          138496
+          138496,
+          138496,
+          138752
         ],
-        "min": 138368,
+        "min": 138496,
         "max": 138752,
-        "mean": 138538.66666666666,
+        "mean": 138581.33333333334,
         "median": 138496,
-        "sampleSd": 195.52322965144918
+        "sampleSd": 147.8016689125442
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          101796,
-          101976,
-          101904
+          101792,
+          101852,
+          101964
         ],
-        "min": 101796,
-        "max": 101976,
-        "mean": 101892,
-        "median": 101904,
-        "sampleSd": 90.598013223249
+        "min": 101792,
+        "max": 101964,
+        "mean": 101869.33333333333,
+        "median": 101852,
+        "sampleSd": 87.30024818597788
       },
       "id": "pypy3-10m",
       "elements": 10000000,
@@ -4098,15 +4098,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          138368,
-          138752,
-          138496
+          138496,
+          138496,
+          138752
         ],
-        "min": 138368,
+        "min": 138496,
         "max": 138752,
-        "mean": 138538.66666666666,
+        "mean": 138581.33333333334,
         "median": 138496,
-        "sampleSd": 195.52322965144918
+        "sampleSd": 147.8016689125442
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4132,54 +4132,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          158,
-          158,
+          159,
+          164,
           159
         ],
-        "min": 158,
-        "max": 159,
-        "mean": 158.33333333333334,
-        "median": 158,
-        "sampleSd": 0.5773502691896257
+        "min": 159,
+        "max": 164,
+        "mean": 160.66666666666666,
+        "median": 159,
+        "sampleSd": 2.8867513459481287
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          159,
-          158,
+          160,
+          164,
           160
         ],
-        "min": 158,
-        "max": 160,
-        "mean": 159,
-        "median": 159,
-        "sampleSd": 1.0
+        "min": 160,
+        "max": 164,
+        "mean": 161.33333333333334,
+        "median": 160,
+        "sampleSd": 2.309401076758503
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           138752,
-          138624,
-          138496
+          138496,
+          139008
         ],
         "min": 138496,
-        "max": 138752,
-        "mean": 138624,
-        "median": 138624,
-        "sampleSd": 128.0
+        "max": 139008,
+        "mean": 138752,
+        "median": 138752,
+        "sampleSd": 256.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          101948,
-          101916,
-          101864
+          101816,
+          101972,
+          101916
         ],
-        "min": 101864,
-        "max": 101948,
-        "mean": 101909.33333333333,
+        "min": 101816,
+        "max": 101972,
+        "mean": 101901.33333333333,
         "median": 101916,
-        "sampleSd": 42.39496825489239
+        "sampleSd": 79.02742140126637
       },
       "id": "pypy3-pressure",
       "elements": 10000000,
@@ -4193,14 +4193,14 @@
         "count": 3,
         "samples": [
           138752,
-          138624,
-          138496
+          138496,
+          139008
         ],
         "min": 138496,
-        "max": 138752,
-        "mean": 138624,
-        "median": 138624,
-        "sampleSd": 128.0
+        "max": 139008,
+        "mean": 138752,
+        "median": 138752,
+        "sampleSd": 256.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4226,54 +4226,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          70,
-          69,
-          72
+          71,
+          71,
+          69
         ],
         "min": 69,
-        "max": 72,
+        "max": 71,
         "mean": 70.33333333333333,
-        "median": 70,
-        "sampleSd": 1.5275252316519468
+        "median": 71,
+        "sampleSd": 1.1547005383792515
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           75,
-          74,
-          76
+          75,
+          74
         ],
         "min": 74,
-        "max": 76,
-        "mean": 75,
+        "max": 75,
+        "mean": 74.66666666666667,
         "median": 75,
-        "sampleSd": 1.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          32640,
           32896,
+          32768,
           33024
         ],
-        "min": 32640,
+        "min": 32768,
         "max": 33024,
-        "mean": 32853.333333333336,
+        "mean": 32896,
         "median": 32896,
-        "sampleSd": 195.52322965144918
+        "sampleSd": 128.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
           8512,
-          8492,
-          8504
+          8448,
+          8512
         ],
-        "min": 8492,
+        "min": 8448,
         "max": 8512,
-        "mean": 8502.666666666666,
-        "median": 8504,
-        "sampleSd": 10.066445913694333
+        "mean": 8490.666666666666,
+        "median": 8512,
+        "sampleSd": 36.95041722813605
       },
       "id": "java8-empty",
       "elements": 0,
@@ -4286,15 +4286,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          32640,
           32896,
+          32768,
           33024
         ],
-        "min": 32640,
+        "min": 32768,
         "max": 33024,
-        "mean": 32853.333333333336,
+        "mean": 32896,
         "median": 32896,
-        "sampleSd": 195.52322965144918
+        "sampleSd": 128.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4320,54 +4320,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
+          87,
           89,
-          90,
           89
         ],
-        "min": 89,
-        "max": 90,
-        "mean": 89.33333333333333,
+        "min": 87,
+        "max": 89,
+        "mean": 88.33333333333333,
         "median": 89,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 1.1547005383792515
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          94,
+          92,
           94,
           104
         ],
-        "min": 94,
+        "min": 92,
         "max": 104,
-        "mean": 97.33333333333333,
+        "mean": 96.66666666666667,
         "median": 94,
-        "sampleSd": 5.773502691896257
+        "sampleSd": 6.429100507328637
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          37120,
           36992,
-          36608
+          36736,
+          36992
         ],
-        "min": 36608,
-        "max": 37120,
+        "min": 36736,
+        "max": 36992,
         "mean": 36906.666666666664,
         "median": 36992,
-        "sampleSd": 266.453247931665
+        "sampleSd": 147.8016689125442
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          12596,
-          12396,
-          12456
+          12444,
+          12416,
+          12548
         ],
-        "min": 12396,
-        "max": 12596,
-        "mean": 12482.666666666666,
-        "median": 12456,
-        "sampleSd": 102.63202878893769
+        "min": 12416,
+        "max": 12548,
+        "mean": 12469.333333333334,
+        "median": 12444,
+        "sampleSd": 69.5509405639732
       },
       "id": "java8-1m",
       "elements": 1000000,
@@ -4380,15 +4380,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          37120,
           36992,
-          36608
+          36736,
+          36992
         ],
-        "min": 36608,
-        "max": 37120,
+        "min": 36736,
+        "max": 36992,
         "mean": 36906.666666666664,
         "median": 36992,
-        "sampleSd": 266.453247931665
+        "sampleSd": 147.8016689125442
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4414,54 +4414,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          139,
-          141,
+          135,
+          136,
           137
         ],
-        "min": 137,
-        "max": 141,
-        "mean": 139,
-        "median": 139,
-        "sampleSd": 2.0
+        "min": 135,
+        "max": 137,
+        "mean": 136,
+        "median": 136,
+        "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          144,
-          146,
-          142
+          139,
+          140,
+          141
         ],
-        "min": 142,
-        "max": 146,
-        "mean": 144,
-        "median": 144,
-        "sampleSd": 2.0
+        "min": 139,
+        "max": 141,
+        "mean": 140,
+        "median": 140,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          73472,
+          73216,
           73344,
-          73472
+          73344
         ],
-        "min": 73344,
-        "max": 73472,
-        "mean": 73429.33333333333,
-        "median": 73472,
+        "min": 73216,
+        "max": 73344,
+        "mean": 73301.33333333333,
+        "median": 73344,
         "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
           48700,
-          48900,
-          48696
+          48784,
+          48744
         ],
-        "min": 48696,
-        "max": 48900,
-        "mean": 48765.333333333336,
-        "median": 48700,
-        "sampleSd": 116.6419021335529
+        "min": 48700,
+        "max": 48784,
+        "mean": 48742.666666666664,
+        "median": 48744,
+        "sampleSd": 42.015870017569945
       },
       "id": "java8-10m",
       "elements": 10000000,
@@ -4474,14 +4474,14 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          73472,
+          73216,
           73344,
-          73472
+          73344
         ],
-        "min": 73344,
-        "max": 73472,
-        "mean": 73429.33333333333,
-        "median": 73472,
+        "min": 73216,
+        "max": 73344,
+        "mean": 73301.33333333333,
+        "median": 73344,
         "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
@@ -4509,53 +4509,53 @@
         "count": 3,
         "samples": [
           75,
-          75,
-          76
+          77,
+          75
         ],
         "min": 75,
-        "max": 76,
-        "mean": 75.33333333333333,
+        "max": 77,
+        "mean": 75.66666666666667,
         "median": 75,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 1.1547005383792515
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
+          79,
           82,
-          80,
           80
         ],
-        "min": 80,
+        "min": 79,
         "max": 82,
-        "mean": 80.66666666666667,
+        "mean": 80.33333333333333,
         "median": 80,
-        "sampleSd": 1.1547005383792515
+        "sampleSd": 1.5275252316519468
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          33920,
-          33920,
-          34176
+          33792,
+          34176,
+          34048
         ],
-        "min": 33920,
+        "min": 33792,
         "max": 34176,
         "mean": 34005.333333333336,
-        "median": 33920,
-        "sampleSd": 147.8016689125442
+        "median": 34048,
+        "sampleSd": 195.52322965144918
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          9400,
-          9380,
-          9536
+          9568,
+          9536,
+          9476
         ],
-        "min": 9380,
-        "max": 9536,
-        "mean": 9438.666666666666,
-        "median": 9400,
-        "sampleSd": 84.88423489278402
+        "min": 9476,
+        "max": 9568,
+        "mean": 9526.666666666666,
+        "median": 9536,
+        "sampleSd": 46.70474636836532
       },
       "id": "java8-pressure",
       "elements": 20000000,
@@ -4568,15 +4568,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          33920,
-          33920,
-          34176
+          33792,
+          34176,
+          34048
         ],
-        "min": 33920,
+        "min": 33792,
         "max": 34176,
         "mean": 34005.333333333336,
-        "median": 33920,
-        "sampleSd": 147.8016689125442
+        "median": 34048,
+        "sampleSd": 195.52322965144918
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4602,54 +4602,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          78,
-          78,
+          76,
+          77,
           76
         ],
         "min": 76,
-        "max": 78,
-        "mean": 77.33333333333333,
-        "median": 78,
-        "sampleSd": 1.1547005383792515
+        "max": 77,
+        "mean": 76.33333333333333,
+        "median": 76,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          83,
-          83,
-          80
+          81,
+          82,
+          81
         ],
-        "min": 80,
-        "max": 83,
-        "mean": 82,
-        "median": 83,
-        "sampleSd": 1.7320508075688772
+        "min": 81,
+        "max": 82,
+        "mean": 81.33333333333333,
+        "median": 81,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          35200,
           35072,
-          34944
+          34944,
+          35072
         ],
         "min": 34944,
-        "max": 35200,
-        "mean": 35072,
+        "max": 35072,
+        "mean": 35029.333333333336,
         "median": 35072,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          16508,
+          16700,
           16516,
           16704
         ],
-        "min": 16508,
+        "min": 16516,
         "max": 16704,
-        "mean": 16576,
-        "median": 16516,
-        "sampleSd": 110.92339699089638
+        "mean": 16640,
+        "median": 16700,
+        "sampleSd": 107.40577265678041
       },
       "id": "java17-empty",
       "elements": 0,
@@ -4662,15 +4662,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          35200,
           35072,
-          34944
+          34944,
+          35072
         ],
         "min": 34944,
-        "max": 35200,
-        "mean": 35072,
+        "max": 35072,
+        "mean": 35029.333333333336,
         "median": 35072,
-        "sampleSd": 128.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4697,53 +4697,53 @@
         "count": 3,
         "samples": [
           98,
-          99,
-          99
+          98,
+          98
         ],
         "min": 98,
-        "max": 99,
-        "mean": 98.66666666666667,
-        "median": 99,
-        "sampleSd": 0.5773502691896257
+        "max": 98,
+        "mean": 98,
+        "median": 98,
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          103,
+          102,
           103,
           103
         ],
-        "min": 103,
+        "min": 102,
         "max": 103,
-        "mean": 103,
+        "mean": 102.66666666666667,
         "median": 103,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          39036,
-          39232,
-          39216
+          39212,
+          39132,
+          39108
         ],
-        "min": 39036,
-        "max": 39232,
-        "mean": 39161.333333333336,
-        "median": 39216,
-        "sampleSd": 108.8362684647601
+        "min": 39108,
+        "max": 39212,
+        "mean": 39150.666666666664,
+        "median": 39132,
+        "sampleSd": 54.454874284432364
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          20736,
-          20576,
-          20544
+          20544,
+          20504,
+          20676
         ],
-        "min": 20544,
-        "max": 20736,
-        "mean": 20618.666666666668,
-        "median": 20576,
-        "sampleSd": 102.86560811725819
+        "min": 20504,
+        "max": 20676,
+        "mean": 20574.666666666668,
+        "median": 20544,
+        "sampleSd": 90.00740710260091
       },
       "id": "java17-1m",
       "elements": 1000000,
@@ -4756,15 +4756,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          39036,
-          39232,
-          39216
+          39212,
+          39132,
+          39108
         ],
-        "min": 39036,
-        "max": 39232,
-        "mean": 39161.333333333336,
-        "median": 39216,
-        "sampleSd": 108.8362684647601
+        "min": 39108,
+        "max": 39212,
+        "mean": 39150.666666666664,
+        "median": 39132,
+        "sampleSd": 54.454874284432364
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4790,54 +4790,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          149,
-          151,
-          144
+          152,
+          162,
+          148
         ],
-        "min": 144,
-        "max": 151,
-        "mean": 148,
-        "median": 149,
-        "sampleSd": 3.605551275463989
+        "min": 148,
+        "max": 162,
+        "mean": 154,
+        "median": 152,
+        "sampleSd": 7.211102550927978
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          153,
           156,
-          149
+          167,
+          153
         ],
-        "min": 149,
-        "max": 156,
-        "mean": 152.66666666666666,
-        "median": 153,
-        "sampleSd": 3.511884584284246
+        "min": 153,
+        "max": 167,
+        "mean": 158.66666666666666,
+        "median": 156,
+        "sampleSd": 7.371114795831994
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          75436,
-          75436,
-          75488
+          75480,
+          75976,
+          75392
         ],
-        "min": 75436,
-        "max": 75488,
-        "mean": 75453.33333333333,
-        "median": 75436,
-        "sampleSd": 30.02221399786054
+        "min": 75392,
+        "max": 75976,
+        "mean": 75616,
+        "median": 75480,
+        "sampleSd": 314.85869846647086
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          56840,
-          56916,
-          56992
+          56852,
+          57528,
+          56880
         ],
-        "min": 56840,
-        "max": 56992,
-        "mean": 56916,
-        "median": 56916,
-        "sampleSd": 76.0
+        "min": 56852,
+        "max": 57528,
+        "mean": 57086.666666666664,
+        "median": 56880,
+        "sampleSd": 382.46219856782363
       },
       "id": "java17-10m",
       "elements": 10000000,
@@ -4850,15 +4850,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          75436,
-          75436,
-          75488
+          75480,
+          75976,
+          75392
         ],
-        "min": 75436,
-        "max": 75488,
-        "mean": 75453.33333333333,
-        "median": 75436,
-        "sampleSd": 30.02221399786054
+        "min": 75392,
+        "max": 75976,
+        "mean": 75616,
+        "median": 75480,
+        "sampleSd": 314.85869846647086
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4884,54 +4884,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          83,
-          82,
-          83
+          81,
+          81,
+          84
         ],
-        "min": 82,
-        "max": 83,
-        "mean": 82.66666666666667,
-        "median": 83,
-        "sampleSd": 0.5773502691896257
+        "min": 81,
+        "max": 84,
+        "mean": 82,
+        "median": 81,
+        "sampleSd": 1.7320508075688772
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          88,
-          87,
+          86,
+          86,
           88
         ],
-        "min": 87,
+        "min": 86,
         "max": 88,
-        "mean": 87.66666666666667,
-        "median": 88,
-        "sampleSd": 0.5773502691896257
+        "mean": 86.66666666666667,
+        "median": 86,
+        "sampleSd": 1.1547005383792515
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          36096,
-          36088,
+          36144,
+          36168,
           36088
         ],
         "min": 36088,
-        "max": 36096,
-        "mean": 36090.666666666664,
-        "median": 36088,
-        "sampleSd": 4.618802153517006
+        "max": 36168,
+        "mean": 36133.333333333336,
+        "median": 36144,
+        "sampleSd": 41.05281151557507
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          17732,
-          17504,
-          17728
+          17584,
+          17560,
+          17600
         ],
-        "min": 17504,
-        "max": 17732,
-        "mean": 17654.666666666668,
-        "median": 17728,
-        "sampleSd": 130.49648781991542
+        "min": 17560,
+        "max": 17600,
+        "mean": 17581.333333333332,
+        "median": 17584,
+        "sampleSd": 20.132891827388665
       },
       "id": "java17-pressure",
       "elements": 20000000,
@@ -4944,15 +4944,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          36096,
-          36088,
+          36144,
+          36168,
           36088
         ],
         "min": 36088,
-        "max": 36096,
-        "mean": 36090.666666666664,
-        "median": 36088,
-        "sampleSd": 4.618802153517006
+        "max": 36168,
+        "mean": 36133.333333333336,
+        "median": 36144,
+        "sampleSd": 41.05281151557507
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -4991,41 +4991,41 @@
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          53,
-          53,
+          54,
+          54,
           54
         ],
-        "min": 53,
+        "min": 54,
         "max": 54,
-        "mean": 53.333333333333336,
-        "median": 53,
-        "sampleSd": 0.5773502691896257
+        "mean": 54,
+        "median": 54,
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          36644,
-          36628,
-          36524
+          36440,
+          36524,
+          36712
         ],
-        "min": 36524,
-        "max": 36644,
-        "mean": 36598.666666666664,
-        "median": 36628,
-        "sampleSd": 65.15622252197662
+        "min": 36440,
+        "max": 36712,
+        "mean": 36558.666666666664,
+        "median": 36524,
+        "sampleSd": 139.274309667409
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          17256,
-          17176,
-          17380
+          17472,
+          17364,
+          17420
         ],
-        "min": 17176,
-        "max": 17380,
-        "mean": 17270.666666666668,
-        "median": 17256,
-        "sampleSd": 102.78780731844284
+        "min": 17364,
+        "max": 17472,
+        "mean": 17418.666666666668,
+        "median": 17420,
+        "sampleSd": 54.012344268077584
       },
       "id": "java21-empty",
       "elements": 0,
@@ -5038,15 +5038,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          36644,
-          36628,
-          36524
+          36440,
+          36524,
+          36712
         ],
-        "min": 36524,
-        "max": 36644,
-        "mean": 36598.666666666664,
-        "median": 36628,
-        "sampleSd": 65.15622252197662
+        "min": 36440,
+        "max": 36712,
+        "mean": 36558.666666666664,
+        "median": 36524,
+        "sampleSd": 139.274309667409
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5072,54 +5072,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          69,
+          70,
           70,
           69
         ],
         "min": 69,
         "max": 70,
-        "mean": 69.33333333333333,
-        "median": 69,
+        "mean": 69.66666666666667,
+        "median": 70,
         "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          72,
-          73,
+          74,
+          74,
           73
         ],
-        "min": 72,
-        "max": 73,
-        "mean": 72.66666666666667,
-        "median": 73,
+        "min": 73,
+        "max": 74,
+        "mean": 73.66666666666667,
+        "median": 74,
         "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          41676,
-          41984,
-          41780
+          41856,
+          41836,
+          41736
         ],
-        "min": 41676,
-        "max": 41984,
-        "mean": 41813.333333333336,
-        "median": 41780,
-        "sampleSd": 156.6822687266601
+        "min": 41736,
+        "max": 41856,
+        "mean": 41809.333333333336,
+        "median": 41836,
+        "sampleSd": 64.29100507328637
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          21768,
-          21792,
-          21824
+          21972,
+          21920,
+          21816
         ],
-        "min": 21768,
-        "max": 21824,
-        "mean": 21794.666666666668,
-        "median": 21792,
-        "sampleSd": 28.09507667427397
+        "min": 21816,
+        "max": 21972,
+        "mean": 21902.666666666668,
+        "median": 21920,
+        "sampleSd": 79.43131204590122
       },
       "id": "java21-1m",
       "elements": 1000000,
@@ -5132,15 +5132,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          41676,
-          41984,
-          41780
+          41856,
+          41836,
+          41736
         ],
-        "min": 41676,
-        "max": 41984,
-        "mean": 41813.333333333336,
-        "median": 41780,
-        "sampleSd": 156.6822687266601
+        "min": 41736,
+        "max": 41856,
+        "mean": 41809.333333333336,
+        "median": 41836,
+        "sampleSd": 64.29100507328637
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5166,54 +5166,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
+          125,
           124,
-          123,
-          123
+          121
         ],
-        "min": 123,
-        "max": 124,
+        "min": 121,
+        "max": 125,
         "mean": 123.33333333333333,
-        "median": 123,
-        "sampleSd": 0.5773502691896257
+        "median": 124,
+        "sampleSd": 2.0816659994661326
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
+          129,
           128,
-          126,
-          127
+          124
         ],
-        "min": 126,
-        "max": 128,
+        "min": 124,
+        "max": 129,
         "mean": 127,
-        "median": 127,
-        "sampleSd": 1.0
+        "median": 128,
+        "sampleSd": 2.6457513110645907
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          77880,
-          77788,
-          77572
+          77884,
+          77668,
+          77560
         ],
-        "min": 77572,
-        "max": 77880,
-        "mean": 77746.66666666667,
-        "median": 77788,
-        "sampleSd": 158.10545004310677
+        "min": 77560,
+        "max": 77884,
+        "mean": 77704,
+        "median": 77668,
+        "sampleSd": 164.97272501841024
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          57664,
-          57652,
-          57472
+          57640,
+          57376,
+          57392
         ],
-        "min": 57472,
-        "max": 57664,
-        "mean": 57596,
-        "median": 57652,
-        "sampleSd": 107.55463727799001
+        "min": 57376,
+        "max": 57640,
+        "mean": 57469.333333333336,
+        "median": 57392,
+        "sampleSd": 148.01801692136445
       },
       "id": "java21-10m",
       "elements": 10000000,
@@ -5226,15 +5226,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          77880,
-          77788,
-          77572
+          77884,
+          77668,
+          77560
         ],
-        "min": 77572,
-        "max": 77880,
-        "mean": 77746.66666666667,
-        "median": 77788,
-        "sampleSd": 158.10545004310677
+        "min": 77560,
+        "max": 77884,
+        "mean": 77704,
+        "median": 77668,
+        "sampleSd": 164.97272501841024
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5260,54 +5260,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          56,
+          55,
           56,
           56
         ],
-        "min": 56,
+        "min": 55,
         "max": 56,
-        "mean": 56,
+        "mean": 55.666666666666664,
         "median": 56,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           59,
-          60,
+          59,
           60
         ],
         "min": 59,
         "max": 60,
-        "mean": 59.666666666666664,
-        "median": 60,
+        "mean": 59.333333333333336,
+        "median": 59,
         "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          37096,
-          36996,
-          37012
+          37092,
+          36856,
+          37312
         ],
-        "min": 36996,
-        "max": 37096,
-        "mean": 37034.666666666664,
-        "median": 37012,
-        "sampleSd": 53.7152988759565
+        "min": 36856,
+        "max": 37312,
+        "mean": 37086.666666666664,
+        "median": 37092,
+        "sampleSd": 228.04677882691817
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          17728,
-          17764,
-          17688
+          17628,
+          17712,
+          17712
         ],
-        "min": 17688,
-        "max": 17764,
-        "mean": 17726.666666666668,
-        "median": 17728,
-        "sampleSd": 38.01753981168867
+        "min": 17628,
+        "max": 17712,
+        "mean": 17684,
+        "median": 17712,
+        "sampleSd": 48.49742261192856
       },
       "id": "java21-pressure",
       "elements": 20000000,
@@ -5320,15 +5320,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          37096,
-          36996,
-          37012
+          37092,
+          36856,
+          37312
         ],
-        "min": 36996,
-        "max": 37096,
-        "mean": 37034.666666666664,
-        "median": 37012,
-        "sampleSd": 53.7152988759565
+        "min": 36856,
+        "max": 37312,
+        "mean": 37086.666666666664,
+        "median": 37092,
+        "sampleSd": 228.04677882691817
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5356,12 +5356,12 @@
         "samples": [
           51,
           52,
-          51
+          52
         ],
         "min": 51,
         "max": 52,
-        "mean": 51.333333333333336,
-        "median": 51,
+        "mean": 51.666666666666664,
+        "median": 52,
         "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
@@ -5380,28 +5380,28 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          39040,
-          39040,
-          39040
+          38772,
+          38912,
+          38912
         ],
-        "min": 39040,
-        "max": 39040,
-        "mean": 39040,
-        "median": 39040,
-        "sampleSd": 0.0
+        "min": 38772,
+        "max": 38912,
+        "mean": 38865.333333333336,
+        "median": 38912,
+        "sampleSd": 80.82903768654761
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          17472,
-          17312,
-          17140
+          17316,
+          17212,
+          17216
         ],
-        "min": 17140,
-        "max": 17472,
-        "mean": 17308,
-        "median": 17312,
-        "sampleSd": 166.03614064413807
+        "min": 17212,
+        "max": 17316,
+        "mean": 17248,
+        "median": 17216,
+        "sampleSd": 58.92367945062494
       },
       "id": "java25-empty",
       "elements": 0,
@@ -5414,15 +5414,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          39040,
-          39040,
-          39040
+          38772,
+          38912,
+          38912
         ],
-        "min": 39040,
-        "max": 39040,
-        "mean": 39040,
-        "median": 39040,
-        "sampleSd": 0.0
+        "min": 38772,
+        "max": 38912,
+        "mean": 38865.333333333336,
+        "median": 38912,
+        "sampleSd": 80.82903768654761
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5449,53 +5449,53 @@
         "count": 3,
         "samples": [
           76,
-          75,
-          74
+          72,
+          78
         ],
-        "min": 74,
-        "max": 76,
-        "mean": 75,
-        "median": 75,
-        "sampleSd": 1.0
+        "min": 72,
+        "max": 78,
+        "mean": 75.33333333333333,
+        "median": 76,
+        "sampleSd": 3.0550504633038935
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           80,
-          79,
-          77
+          76,
+          81
         ],
-        "min": 77,
-        "max": 80,
-        "mean": 78.66666666666667,
-        "median": 79,
-        "sampleSd": 1.5275252316519468
+        "min": 76,
+        "max": 81,
+        "mean": 79,
+        "median": 80,
+        "sampleSd": 2.6457513110645907
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          44544,
-          44516,
-          44288
+          44720,
+          44276,
+          44408
         ],
-        "min": 44288,
-        "max": 44544,
-        "mean": 44449.333333333336,
-        "median": 44516,
-        "sampleSd": 140.41842234312895
+        "min": 44276,
+        "max": 44720,
+        "mean": 44468,
+        "median": 44408,
+        "sampleSd": 228.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          21772,
-          21824,
-          21772
+          21840,
+          21820,
+          22080
         ],
-        "min": 21772,
-        "max": 21824,
-        "mean": 21789.333333333332,
-        "median": 21772,
-        "sampleSd": 30.02221399786054
+        "min": 21820,
+        "max": 22080,
+        "mean": 21913.333333333332,
+        "median": 21840,
+        "sampleSd": 144.68356276140472
       },
       "id": "java25-1m",
       "elements": 1000000,
@@ -5508,15 +5508,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          44544,
-          44516,
-          44288
+          44720,
+          44276,
+          44408
         ],
-        "min": 44288,
-        "max": 44544,
-        "mean": 44449.333333333336,
-        "median": 44516,
-        "sampleSd": 140.41842234312895
+        "min": 44276,
+        "max": 44720,
+        "mean": 44468,
+        "median": 44408,
+        "sampleSd": 228.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5542,54 +5542,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          123,
-          127,
-          125
+          120,
+          125,
+          129
         ],
-        "min": 123,
-        "max": 127,
-        "mean": 125,
+        "min": 120,
+        "max": 129,
+        "mean": 124.66666666666667,
         "median": 125,
-        "sampleSd": 2.0
+        "sampleSd": 4.509249752822894
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          126,
-          130,
-          129
+          124,
+          128,
+          133
         ],
-        "min": 126,
-        "max": 130,
+        "min": 124,
+        "max": 133,
         "mean": 128.33333333333334,
-        "median": 129,
-        "sampleSd": 2.0816659994661326
+        "median": 128,
+        "sampleSd": 4.509249752822894
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          80208,
+          80256,
           80304,
-          80228
+          80304
         ],
-        "min": 80208,
+        "min": 80256,
         "max": 80304,
-        "mean": 80246.66666666667,
-        "median": 80228,
-        "sampleSd": 50.64911976859354
+        "mean": 80288,
+        "median": 80304,
+        "sampleSd": 27.712812921102035
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          57368,
-          57396,
-          57496
+          57408,
+          57572,
+          57372
         ],
-        "min": 57368,
-        "max": 57496,
-        "mean": 57420,
-        "median": 57396,
-        "sampleSd": 67.29041536504289
+        "min": 57372,
+        "max": 57572,
+        "mean": 57450.666666666664,
+        "median": 57408,
+        "sampleSd": 106.6083173740836
       },
       "id": "java25-10m",
       "elements": 10000000,
@@ -5602,15 +5602,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          80208,
+          80256,
           80304,
-          80228
+          80304
         ],
-        "min": 80208,
+        "min": 80256,
         "max": 80304,
-        "mean": 80246.66666666667,
-        "median": 80228,
-        "sampleSd": 50.64911976859354
+        "mean": 80288,
+        "median": 80304,
+        "sampleSd": 27.712812921102035
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5637,53 +5637,53 @@
         "count": 3,
         "samples": [
           55,
-          56,
+          55,
           55
         ],
         "min": 55,
-        "max": 56,
-        "mean": 55.333333333333336,
+        "max": 55,
+        "mean": 55,
         "median": 55,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          59,
+          58,
           59,
           59
         ],
-        "min": 59,
+        "min": 58,
         "max": 59,
-        "mean": 59,
+        "mean": 58.666666666666664,
         "median": 59,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          39672,
           39552,
-          39284,
-          39540
+          39764
         ],
-        "min": 39284,
-        "max": 39552,
-        "mean": 39458.666666666664,
-        "median": 39540,
-        "sampleSd": 151.38471961639104
+        "min": 39552,
+        "max": 39764,
+        "mean": 39662.666666666664,
+        "median": 39672,
+        "sampleSd": 106.3077294148141
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          17740,
-          17600,
-          17636
+          17728,
+          17812,
+          17464
         ],
-        "min": 17600,
-        "max": 17740,
-        "mean": 17658.666666666668,
-        "median": 17636,
-        "sampleSd": 72.70029802781646
+        "min": 17464,
+        "max": 17812,
+        "mean": 17668,
+        "median": 17728,
+        "sampleSd": 181.59295140505867
       },
       "id": "java25-pressure",
       "elements": 20000000,
@@ -5696,15 +5696,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          39672,
           39552,
-          39284,
-          39540
+          39764
         ],
-        "min": 39284,
-        "max": 39552,
-        "mean": 39458.666666666664,
-        "median": 39540,
-        "sampleSd": 151.38471961639104
+        "min": 39552,
+        "max": 39764,
+        "mean": 39662.666666666664,
+        "median": 39672,
+        "sampleSd": 106.3077294148141
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5730,54 +5730,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          116,
-          117,
-          117
+          120,
+          112,
+          119
         ],
-        "min": 116,
-        "max": 117,
-        "mean": 116.66666666666667,
-        "median": 117,
-        "sampleSd": 0.5773502691896257
+        "min": 112,
+        "max": 120,
+        "mean": 117,
+        "median": 119,
+        "sampleSd": 4.358898943540674
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          127,
-          128,
-          129
+          133,
+          115,
+          122
         ],
-        "min": 127,
-        "max": 129,
-        "mean": 128,
-        "median": 128,
-        "sampleSd": 1.0
+        "min": 115,
+        "max": 133,
+        "mean": 123.33333333333333,
+        "median": 122,
+        "sampleSd": 9.073771725877465
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          27676,
-          27672,
-          27676
+          27800,
+          26268,
+          26140
         ],
-        "min": 27672,
-        "max": 27676,
-        "mean": 27674.666666666668,
-        "median": 27676,
-        "sampleSd": 2.309401076758503
+        "min": 26140,
+        "max": 27800,
+        "mean": 26736,
+        "median": 26268,
+        "sampleSd": 923.6709370766193
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          12256,
-          12232,
-          12180
+          12172,
+          10664,
+          10812
         ],
-        "min": 12180,
-        "max": 12256,
-        "mean": 12222.666666666666,
-        "median": 12232,
-        "sampleSd": 38.85013942488924
+        "min": 10664,
+        "max": 12172,
+        "mean": 11216,
+        "median": 10812,
+        "sampleSd": 831.2207889604301
       },
       "id": "kotlin-empty",
       "elements": 0,
@@ -5790,15 +5790,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          27676,
-          27672,
-          27676
+          27800,
+          26268,
+          26140
         ],
-        "min": 27672,
-        "max": 27676,
-        "mean": 27674.666666666668,
-        "median": 27676,
-        "sampleSd": 2.309401076758503
+        "min": 26140,
+        "max": 27800,
+        "mean": 26736,
+        "median": 26268,
+        "sampleSd": 923.6709370766193
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5824,54 +5824,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          136,
-          128,
-          130
+          139,
+          139,
+          129
         ],
-        "min": 128,
-        "max": 136,
-        "mean": 131.33333333333334,
-        "median": 130,
-        "sampleSd": 4.163331998932265
+        "min": 129,
+        "max": 139,
+        "mean": 135.66666666666666,
+        "median": 139,
+        "sampleSd": 5.773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          140,
-          132,
-          134
+          143,
+          143,
+          132
         ],
         "min": 132,
-        "max": 140,
-        "mean": 135.33333333333334,
-        "median": 134,
-        "sampleSd": 4.163331998932265
+        "max": 143,
+        "mean": 139.33333333333334,
+        "median": 143,
+        "sampleSd": 6.3508529610858835
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          32152,
-          30748,
-          30740
+          32028,
+          32028,
+          30680
         ],
-        "min": 30740,
-        "max": 32152,
-        "mean": 31213.333333333332,
-        "median": 30748,
-        "sampleSd": 812.9190201571946
+        "min": 30680,
+        "max": 32028,
+        "mean": 31578.666666666668,
+        "median": 32028,
+        "sampleSd": 778.2681628676155
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          16376,
-          14912,
-          14908
+          16368,
+          16352,
+          14984
         ],
-        "min": 14908,
-        "max": 16376,
-        "mean": 15398.666666666666,
-        "median": 14912,
-        "sampleSd": 846.3978575902312
+        "min": 14984,
+        "max": 16368,
+        "mean": 15901.333333333334,
+        "median": 16352,
+        "sampleSd": 794.4742496351491
       },
       "id": "kotlin-1m",
       "elements": 1000000,
@@ -5884,15 +5884,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          32152,
-          30748,
-          30740
+          32028,
+          32028,
+          30680
         ],
-        "min": 30740,
-        "max": 32152,
-        "mean": 31213.333333333332,
-        "median": 30748,
-        "sampleSd": 812.9190201571946
+        "min": 30680,
+        "max": 32028,
+        "mean": 31578.666666666668,
+        "median": 32028,
+        "sampleSd": 778.2681628676155
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -5918,54 +5918,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          185,
+          189,
           186,
-          185
+          190
         ],
-        "min": 185,
-        "max": 186,
-        "mean": 185.33333333333334,
-        "median": 185,
-        "sampleSd": 0.5773502691896257
+        "min": 186,
+        "max": 190,
+        "mean": 188.33333333333334,
+        "median": 189,
+        "sampleSd": 2.0816659994661326
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          188,
+          193,
           189,
-          189
+          193
         ],
-        "min": 188,
-        "max": 189,
-        "mean": 188.66666666666666,
-        "median": 189,
-        "sampleSd": 0.5773502691896257
+        "min": 189,
+        "max": 193,
+        "mean": 191.66666666666666,
+        "median": 193,
+        "sampleSd": 2.309401076758503
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          68372,
-          68508,
+          68376,
+          68376,
           68380
         ],
-        "min": 68372,
-        "max": 68508,
-        "mean": 68420,
-        "median": 68380,
-        "sampleSd": 76.31513611335565
+        "min": 68376,
+        "max": 68380,
+        "mean": 68377.33333333333,
+        "median": 68376,
+        "sampleSd": 2.309401076758503
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          52796,
-          52756,
-          52812
+          52764,
+          52636,
+          52796
         ],
-        "min": 52756,
-        "max": 52812,
-        "mean": 52788,
-        "median": 52796,
-        "sampleSd": 28.844410203711913
+        "min": 52636,
+        "max": 52796,
+        "mean": 52732,
+        "median": 52764,
+        "sampleSd": 84.6640419540669
       },
       "id": "kotlin-10m",
       "elements": 10000000,
@@ -5978,15 +5978,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          68372,
-          68508,
+          68376,
+          68376,
           68380
         ],
-        "min": 68372,
-        "max": 68508,
-        "mean": 68420,
-        "median": 68380,
-        "sampleSd": 76.31513611335565
+        "min": 68376,
+        "max": 68380,
+        "mean": 68377.33333333333,
+        "median": 68376,
+        "sampleSd": 2.309401076758503
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6012,54 +6012,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          117,
+          125,
           124,
-          124
+          117
         ],
         "min": 117,
-        "max": 124,
-        "mean": 121.66666666666667,
+        "max": 125,
+        "mean": 122,
         "median": 124,
-        "sampleSd": 4.041451884327381
+        "sampleSd": 4.358898943540674
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          121,
-          128,
-          127
+          129,
+          127,
+          121
         ],
         "min": 121,
-        "max": 128,
-        "mean": 125.33333333333333,
+        "max": 129,
+        "mean": 125.66666666666667,
         "median": 127,
-        "sampleSd": 3.7859388972001824
+        "sampleSd": 4.163331998932265
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          27224,
           28956,
-          28952
+          28956,
+          27420
         ],
-        "min": 27224,
+        "min": 27420,
         "max": 28956,
-        "mean": 28377.333333333332,
-        "median": 28952,
-        "sampleSd": 998.8179680669213
+        "mean": 28444,
+        "median": 28956,
+        "sampleSd": 886.8100134752651
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          11928,
-          13424,
-          13448
+          13432,
+          13364,
+          11796
         ],
-        "min": 11928,
-        "max": 13448,
-        "mean": 12933.333333333334,
-        "median": 13424,
-        "sampleSd": 870.7268993968967
+        "min": 11796,
+        "max": 13432,
+        "mean": 12864,
+        "median": 13364,
+        "sampleSd": 925.5398424703283
       },
       "id": "kotlin-pressure",
       "elements": 20000000,
@@ -6072,15 +6072,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          27224,
           28956,
-          28952
+          28956,
+          27420
         ],
-        "min": 27224,
+        "min": 27420,
         "max": 28956,
-        "mean": 28377.333333333332,
-        "median": 28952,
-        "sampleSd": 998.8179680669213
+        "mean": 28444,
+        "median": 28956,
+        "sampleSd": 886.8100134752651
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6106,54 +6106,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          101,
+          106,
           105,
-          105
+          117
         ],
-        "min": 101,
-        "max": 105,
-        "mean": 103.66666666666667,
-        "median": 105,
-        "sampleSd": 2.309401076758503
+        "min": 105,
+        "max": 117,
+        "mean": 109.33333333333333,
+        "median": 106,
+        "sampleSd": 6.6583281184793925
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          104,
+          109,
           108,
-          108
+          120
         ],
-        "min": 104,
-        "max": 108,
-        "mean": 106.66666666666667,
-        "median": 108,
-        "sampleSd": 2.309401076758503
+        "min": 108,
+        "max": 120,
+        "mean": 112.33333333333333,
+        "median": 109,
+        "sampleSd": 6.6583281184793925
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          40628,
-          41184,
-          41196
+          41216,
+          40664,
+          41508
         ],
-        "min": 40628,
-        "max": 41196,
-        "mean": 41002.666666666664,
-        "median": 41184,
-        "sampleSd": 324.52632147998924
+        "min": 40664,
+        "max": 41508,
+        "mean": 41129.333333333336,
+        "median": 41216,
+        "sampleSd": 428.6226001196546
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          20520,
-          21020,
-          21064
+          20992,
+          20828,
+          21304
         ],
-        "min": 20520,
-        "max": 21064,
-        "mean": 20868,
-        "median": 21020,
-        "sampleSd": 302.17875504409636
+        "min": 20828,
+        "max": 21304,
+        "mean": 21041.333333333332,
+        "median": 20992,
+        "sampleSd": 241.80432860751964
       },
       "id": "kotlin24-empty",
       "elements": 0,
@@ -6166,15 +6166,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          40628,
-          41184,
-          41196
+          41216,
+          40664,
+          41508
         ],
-        "min": 40628,
-        "max": 41196,
-        "mean": 41002.666666666664,
-        "median": 41184,
-        "sampleSd": 324.52632147998924
+        "min": 40664,
+        "max": 41508,
+        "mean": 41129.333333333336,
+        "median": 41216,
+        "sampleSd": 428.6226001196546
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6200,54 +6200,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          127,
           129,
-          127
+          128,
+          128
         ],
-        "min": 127,
+        "min": 128,
         "max": 129,
-        "mean": 127.66666666666667,
-        "median": 127,
-        "sampleSd": 1.1547005383792515
+        "mean": 128.33333333333334,
+        "median": 128,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          131,
-          133,
-          130
+          143,
+          141,
+          141
         ],
-        "min": 130,
-        "max": 133,
-        "mean": 131.33333333333334,
-        "median": 131,
-        "sampleSd": 1.5275252316519468
+        "min": 141,
+        "max": 143,
+        "mean": 141.66666666666666,
+        "median": 141,
+        "sampleSd": 1.1547005383792515
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          45368,
-          45364,
-          45160
+          45504,
+          45092,
+          45288
         ],
-        "min": 45160,
-        "max": 45368,
-        "mean": 45297.333333333336,
-        "median": 45364,
-        "sampleSd": 118.95097029168502
+        "min": 45092,
+        "max": 45504,
+        "mean": 45294.666666666664,
+        "median": 45288,
+        "sampleSd": 206.08089026722817
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          24888,
           25156,
-          24888
+          24956,
+          24892
         ],
-        "min": 24888,
+        "min": 24892,
         "max": 25156,
-        "mean": 24977.333333333332,
-        "median": 24888,
-        "sampleSd": 154.72987214281972
+        "mean": 25001.333333333332,
+        "median": 24956,
+        "sampleSd": 137.71468089253713
       },
       "id": "kotlin24-1m",
       "elements": 1000000,
@@ -6260,15 +6260,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          45368,
-          45364,
-          45160
+          45504,
+          45092,
+          45288
         ],
-        "min": 45160,
-        "max": 45368,
-        "mean": 45297.333333333336,
-        "median": 45364,
-        "sampleSd": 118.95097029168502
+        "min": 45092,
+        "max": 45504,
+        "mean": 45294.666666666664,
+        "median": 45288,
+        "sampleSd": 206.08089026722817
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6294,54 +6294,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          173,
-          177,
-          175
+          178,
+          176,
+          180
         ],
-        "min": 173,
-        "max": 177,
-        "mean": 175,
-        "median": 175,
+        "min": 176,
+        "max": 180,
+        "mean": 178,
+        "median": 178,
         "sampleSd": 2.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          176,
           181,
-          178
+          180,
+          184
         ],
-        "min": 176,
-        "max": 181,
-        "mean": 178.33333333333334,
-        "median": 178,
-        "sampleSd": 2.516611478423583
+        "min": 180,
+        "max": 184,
+        "mean": 181.66666666666666,
+        "median": 181,
+        "sampleSd": 2.0816659994661326
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          82196,
-          81928,
-          81768
+          82096,
+          81768,
+          82132
         ],
         "min": 81768,
-        "max": 82196,
-        "mean": 81964,
-        "median": 81928,
-        "sampleSd": 216.25910385461233
+        "max": 82132,
+        "mean": 81998.66666666667,
+        "median": 82096,
+        "sampleSd": 200.57251390291077
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          61576,
-          61284,
-          61372
+          61764,
+          61356,
+          61608
         ],
-        "min": 61284,
-        "max": 61576,
-        "mean": 61410.666666666664,
-        "median": 61372,
-        "sampleSd": 149.79096545964757
+        "min": 61356,
+        "max": 61764,
+        "mean": 61576,
+        "median": 61608,
+        "sampleSd": 205.87374771932434
       },
       "id": "kotlin24-10m",
       "elements": 10000000,
@@ -6354,15 +6354,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          82196,
-          81928,
-          81768
+          82096,
+          81768,
+          82132
         ],
         "min": 81768,
-        "max": 82196,
-        "mean": 81964,
-        "median": 81928,
-        "sampleSd": 216.25910385461233
+        "max": 82132,
+        "mean": 81998.66666666667,
+        "median": 82096,
+        "sampleSd": 200.57251390291077
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6388,54 +6388,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          120,
-          111,
+          115,
+          115,
           113
         ],
-        "min": 111,
-        "max": 120,
-        "mean": 114.66666666666667,
-        "median": 113,
-        "sampleSd": 4.725815626252609
+        "min": 113,
+        "max": 115,
+        "mean": 114.33333333333333,
+        "median": 115,
+        "sampleSd": 1.1547005383792515
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          124,
-          114,
-          116
+          118,
+          118,
+          117
         ],
-        "min": 114,
-        "max": 124,
-        "mean": 118,
-        "median": 116,
-        "sampleSd": 5.291502622129181
+        "min": 117,
+        "max": 118,
+        "mean": 117.66666666666667,
+        "median": 118,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          43164,
-          42660,
-          42364
+          42720,
+          42668,
+          42404
         ],
-        "min": 42364,
-        "max": 43164,
-        "mean": 42729.333333333336,
-        "median": 42660,
-        "sampleSd": 404.48156117842177
+        "min": 42404,
+        "max": 42720,
+        "mean": 42597.333333333336,
+        "median": 42668,
+        "sampleSd": 169.43828768413982
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          22584,
-          22256,
-          22308
+          22328,
+          22328,
+          22424
         ],
-        "min": 22256,
-        "max": 22584,
-        "mean": 22382.666666666668,
-        "median": 22308,
-        "sampleSd": 176.2876437341351
+        "min": 22328,
+        "max": 22424,
+        "mean": 22360,
+        "median": 22328,
+        "sampleSd": 55.42562584220407
       },
       "id": "kotlin24-pressure",
       "elements": 20000000,
@@ -6448,15 +6448,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          43164,
-          42660,
-          42364
+          42720,
+          42668,
+          42404
         ],
-        "min": 42364,
-        "max": 43164,
-        "mean": 42729.333333333336,
-        "median": 42660,
-        "sampleSd": 404.48156117842177
+        "min": 42404,
+        "max": 42720,
+        "mean": 42597.333333333336,
+        "median": 42668,
+        "sampleSd": 169.43828768413982
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6497,39 +6497,39 @@
         "samples": [
           57,
           57,
-          57
+          58
         ],
         "min": 57,
-        "max": 57,
-        "mean": 57,
+        "max": 58,
+        "mean": 57.333333333333336,
         "median": 57,
-        "sampleSd": 0.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           31812,
-          31812,
-          31812
+          31940,
+          31940
         ],
         "min": 31812,
-        "max": 31812,
-        "mean": 31812,
-        "median": 31812,
-        "sampleSd": 0.0
+        "max": 31940,
+        "mean": 31897.333333333332,
+        "median": 31940,
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          6540,
-          6604,
-          6540
+          6520,
+          6536,
+          6536
         ],
-        "min": 6540,
-        "max": 6604,
-        "mean": 6561.333333333333,
-        "median": 6540,
-        "sampleSd": 36.95041722813605
+        "min": 6520,
+        "max": 6536,
+        "mean": 6530.666666666667,
+        "median": 6536,
+        "sampleSd": 9.237604307034012
       },
       "id": "javascript-empty",
       "elements": 0,
@@ -6543,14 +6543,14 @@
         "count": 3,
         "samples": [
           31812,
-          31812,
-          31812
+          31940,
+          31940
         ],
         "min": 31812,
-        "max": 31812,
-        "mean": 31812,
-        "median": 31812,
-        "sampleSd": 0.0
+        "max": 31940,
+        "mean": 31897.333333333332,
+        "median": 31940,
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6576,54 +6576,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          69,
-          71,
-          69
+          70,
+          70,
+          70
         ],
-        "min": 69,
-        "max": 71,
-        "mean": 69.66666666666667,
-        "median": 69,
-        "sampleSd": 1.1547005383792515
+        "min": 70,
+        "max": 70,
+        "mean": 70,
+        "median": 70,
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          69,
           71,
+          70,
           70
         ],
-        "min": 69,
+        "min": 70,
         "max": 71,
-        "mean": 70,
+        "mean": 70.33333333333333,
         "median": 70,
-        "sampleSd": 1.0
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          39236,
-          38980,
-          39108
+          39104,
+          39104,
+          38980
         ],
         "min": 38980,
-        "max": 39236,
-        "mean": 39108,
-        "median": 39108,
-        "sampleSd": 128.0
+        "max": 39104,
+        "mean": 39062.666666666664,
+        "median": 39104,
+        "sampleSd": 71.59143337951359
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          10932,
-          10936,
-          10844
+          10956,
+          10888,
+          10912
         ],
-        "min": 10844,
-        "max": 10936,
-        "mean": 10904,
-        "median": 10932,
-        "sampleSd": 52.0
+        "min": 10888,
+        "max": 10956,
+        "mean": 10918.666666666666,
+        "median": 10912,
+        "sampleSd": 34.486712417006835
       },
       "id": "javascript-1m",
       "elements": 1000000,
@@ -6636,15 +6636,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          39236,
-          38980,
-          39108
+          39104,
+          39104,
+          38980
         ],
         "min": 38980,
-        "max": 39236,
-        "mean": 39108,
-        "median": 39108,
-        "sampleSd": 128.0
+        "max": 39104,
+        "mean": 39062.666666666664,
+        "median": 39104,
+        "sampleSd": 71.59143337951359
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6670,54 +6670,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          124,
+          129,
           126,
-          127
+          126
         ],
-        "min": 124,
-        "max": 127,
-        "mean": 125.66666666666667,
+        "min": 126,
+        "max": 129,
+        "mean": 127,
         "median": 126,
-        "sampleSd": 1.5275252316519468
+        "sampleSd": 1.7320508075688772
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          124,
-          127,
-          127
+          129,
+          126,
+          126
         ],
-        "min": 124,
-        "max": 127,
-        "mean": 126,
-        "median": 127,
+        "min": 126,
+        "max": 129,
+        "mean": 127,
+        "median": 126,
         "sampleSd": 1.7320508075688772
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          74304,
+          74308,
           74304,
           74304
         ],
         "min": 74304,
-        "max": 74304,
-        "mean": 74304,
+        "max": 74308,
+        "mean": 74305.33333333333,
         "median": 74304,
-        "sampleSd": 0.0
+        "sampleSd": 2.309401076758503
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          46160,
-          46072,
-          46220
+          46196,
+          46116,
+          46140
         ],
-        "min": 46072,
-        "max": 46220,
+        "min": 46116,
+        "max": 46196,
         "mean": 46150.666666666664,
-        "median": 46160,
-        "sampleSd": 74.44013254510858
+        "median": 46140,
+        "sampleSd": 41.05281151557507
       },
       "id": "javascript-10m",
       "elements": 10000000,
@@ -6730,15 +6730,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          74304,
+          74308,
           74304,
           74304
         ],
         "min": 74304,
-        "max": 74304,
-        "mean": 74304,
+        "max": 74308,
+        "mean": 74305.33333333333,
         "median": 74304,
-        "sampleSd": 0.0
+        "sampleSd": 2.309401076758503
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6764,35 +6764,35 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          199,
           195,
-          195
+          194,
+          199
         ],
-        "min": 195,
+        "min": 194,
         "max": 199,
-        "mean": 196.33333333333334,
+        "mean": 196,
         "median": 195,
-        "sampleSd": 2.309401076758503
+        "sampleSd": 2.6457513110645907
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          200,
           196,
-          196
+          195,
+          200
         ],
-        "min": 196,
+        "min": 195,
         "max": 200,
-        "mean": 197.33333333333334,
+        "mean": 197,
         "median": 196,
-        "sampleSd": 2.309401076758503
+        "sampleSd": 2.6457513110645907
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          159172,
           159044,
-          159168,
-          159172
+          159168
         ],
         "min": 159044,
         "max": 159172,
@@ -6824,9 +6824,9 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          159172,
           159044,
-          159168,
-          159172
+          159168
         ],
         "min": 159044,
         "max": 159172,
@@ -6858,54 +6858,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          60,
           57,
-          57
+          57,
+          56
         ],
-        "min": 57,
-        "max": 60,
-        "mean": 58,
+        "min": 56,
+        "max": 57,
+        "mean": 56.666666666666664,
         "median": 57,
-        "sampleSd": 1.7320508075688772
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          60,
           57,
+          58,
           57
         ],
         "min": 57,
-        "max": 60,
-        "mean": 58,
+        "max": 58,
+        "mean": 57.333333333333336,
         "median": 57,
-        "sampleSd": 1.7320508075688772
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          31928,
           31936,
-          31940,
-          31940
+          31812
         ],
-        "min": 31936,
-        "max": 31940,
-        "mean": 31938.666666666668,
-        "median": 31940,
-        "sampleSd": 2.309401076758503
+        "min": 31812,
+        "max": 31936,
+        "mean": 31892,
+        "median": 31928,
+        "sampleSd": 69.39740629158989
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          6660,
-          6588,
-          6728
+          6620,
+          6516,
+          6696
         ],
-        "min": 6588,
-        "max": 6728,
-        "mean": 6658.666666666667,
-        "median": 6660,
-        "sampleSd": 70.00952316173374
+        "min": 6516,
+        "max": 6696,
+        "mean": 6610.666666666667,
+        "median": 6620,
+        "sampleSd": 90.3622339992396
       },
       "id": "typescript-empty",
       "elements": 0,
@@ -6918,15 +6918,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          31928,
           31936,
-          31940,
-          31940
+          31812
         ],
-        "min": 31936,
-        "max": 31940,
-        "mean": 31938.666666666668,
-        "median": 31940,
-        "sampleSd": 2.309401076758503
+        "min": 31812,
+        "max": 31936,
+        "mean": 31892,
+        "median": 31928,
+        "sampleSd": 69.39740629158989
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -6952,54 +6952,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          70,
+          69,
           70,
           69
         ],
         "min": 69,
         "max": 70,
-        "mean": 69.66666666666667,
-        "median": 70,
+        "mean": 69.33333333333333,
+        "median": 69,
         "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
+          69,
           70,
-          70,
-          70
+          69
         ],
-        "min": 70,
+        "min": 69,
         "max": 70,
-        "mean": 70,
-        "median": 70,
-        "sampleSd": 0.0
+        "mean": 69.33333333333333,
+        "median": 69,
+        "sampleSd": 0.5773502691896257
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          39232,
           39104,
-          39108
+          39104,
+          39104
         ],
         "min": 39104,
-        "max": 39232,
-        "mean": 39148,
-        "median": 39108,
-        "sampleSd": 72.77362159464101
+        "max": 39104,
+        "mean": 39104,
+        "median": 39104,
+        "sampleSd": 0.0
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          10868,
-          10936,
-          10880
+          10824,
+          10924,
+          10864
         ],
-        "min": 10868,
-        "max": 10936,
-        "mean": 10894.666666666666,
-        "median": 10880,
-        "sampleSd": 36.29508690350986
+        "min": 10824,
+        "max": 10924,
+        "mean": 10870.666666666666,
+        "median": 10864,
+        "sampleSd": 50.33222956847167
       },
       "id": "typescript-1m",
       "elements": 1000000,
@@ -7012,15 +7012,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          39232,
           39104,
-          39108
+          39104,
+          39104
         ],
         "min": 39104,
-        "max": 39232,
-        "mean": 39148,
-        "median": 39108,
-        "sampleSd": 72.77362159464101
+        "max": 39104,
+        "mean": 39104,
+        "median": 39104,
+        "sampleSd": 0.0
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7046,54 +7046,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          127,
-          126,
+          124,
+          125,
           124
         ],
         "min": 124,
-        "max": 127,
-        "mean": 125.66666666666667,
-        "median": 126,
-        "sampleSd": 1.5275252316519468
+        "max": 125,
+        "mean": 124.33333333333333,
+        "median": 124,
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          127,
-          127,
+          124,
+          126,
           125
         ],
-        "min": 125,
-        "max": 127,
-        "mean": 126.33333333333333,
-        "median": 127,
-        "sampleSd": 1.1547005383792515
+        "min": 124,
+        "max": 126,
+        "mean": 125,
+        "median": 125,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
           74308,
-          74432,
+          74308,
           74436
         ],
         "min": 74308,
         "max": 74436,
-        "mean": 74392,
-        "median": 74432,
-        "sampleSd": 72.77362159464101
+        "mean": 74350.66666666667,
+        "median": 74308,
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          46216,
-          46032,
-          46196
+          46260,
+          46012,
+          46012
         ],
-        "min": 46032,
-        "max": 46216,
-        "mean": 46148,
-        "median": 46196,
-        "sampleSd": 100.9554357129917
+        "min": 46012,
+        "max": 46260,
+        "mean": 46094.666666666664,
+        "median": 46012,
+        "sampleSd": 143.18286675902718
       },
       "id": "typescript-10m",
       "elements": 10000000,
@@ -7107,14 +7107,14 @@
         "count": 3,
         "samples": [
           74308,
-          74432,
+          74308,
           74436
         ],
         "min": 74308,
         "max": 74436,
-        "mean": 74392,
-        "median": 74432,
-        "sampleSd": 72.77362159464101
+        "mean": 74350.66666666667,
+        "median": 74308,
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7140,35 +7140,35 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
+          194,
           193,
-          193,
-          193
+          196
         ],
         "min": 193,
-        "max": 193,
-        "mean": 193,
-        "median": 193,
-        "sampleSd": 0.0
+        "max": 196,
+        "mean": 194.33333333333334,
+        "median": 194,
+        "sampleSd": 1.5275252316519468
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           194,
           194,
-          193
+          198
         ],
-        "min": 193,
-        "max": 194,
-        "mean": 193.66666666666666,
+        "min": 194,
+        "max": 198,
+        "mean": 195.33333333333334,
         "median": 194,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 2.309401076758503
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          159168,
           159172,
-          159172,
-          159168
+          159172
         ],
         "min": 159168,
         "max": 159172,
@@ -7200,9 +7200,9 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          159168,
           159172,
-          159172,
-          159168
+          159172
         ],
         "min": 159168,
         "max": 159172,
@@ -7234,8 +7234,8 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          52,
           51,
+          52,
           51
         ],
         "min": 51,
@@ -7247,41 +7247,41 @@
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          61,
-          61,
-          61
+          60,
+          63,
+          62
         ],
-        "min": 61,
-        "max": 61,
-        "mean": 61,
-        "median": 61,
-        "sampleSd": 0.0
+        "min": 60,
+        "max": 63,
+        "mean": 61.666666666666664,
+        "median": 62,
+        "sampleSd": 1.5275252316519468
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          25356,
-          25472,
+          25456,
+          25776,
           25472
         ],
-        "min": 25356,
-        "max": 25472,
-        "mean": 25433.333333333332,
+        "min": 25456,
+        "max": 25776,
+        "mean": 25568,
         "median": 25472,
-        "sampleSd": 66.9726312259966
+        "sampleSd": 180.3108427133543
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4396,
-          4256,
-          4464
+          4484,
+          4308,
+          4368
         ],
-        "min": 4256,
-        "max": 4464,
-        "mean": 4372,
-        "median": 4396,
-        "sampleSd": 106.05658866850281
+        "min": 4308,
+        "max": 4484,
+        "mean": 4386.666666666667,
+        "median": 4368,
+        "sampleSd": 89.4725283723073
       },
       "id": "csharp-empty",
       "elements": 0,
@@ -7294,15 +7294,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          25356,
-          25472,
+          25456,
+          25776,
           25472
         ],
-        "min": 25356,
-        "max": 25472,
-        "mean": 25433.333333333332,
+        "min": 25456,
+        "max": 25776,
+        "mean": 25568,
         "median": 25472,
-        "sampleSd": 66.9726312259966
+        "sampleSd": 180.3108427133543
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7341,41 +7341,41 @@
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          67,
-          70,
+          66,
+          63,
           65
         ],
-        "min": 65,
-        "max": 70,
-        "mean": 67.33333333333333,
-        "median": 67,
-        "sampleSd": 2.516611478423583
+        "min": 63,
+        "max": 66,
+        "mean": 64.66666666666667,
+        "median": 65,
+        "sampleSd": 1.5275252316519468
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          29808,
-          29460,
-          29568
+          29740,
+          29312,
+          29312
         ],
-        "min": 29460,
-        "max": 29808,
-        "mean": 29612,
-        "median": 29568,
-        "sampleSd": 178.12355262569855
+        "min": 29312,
+        "max": 29740,
+        "mean": 29454.666666666668,
+        "median": 29312,
+        "sampleSd": 247.10591521315982
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          8372,
-          8320,
-          8328
+          8232,
+          8228,
+          8240
         ],
-        "min": 8320,
-        "max": 8372,
-        "mean": 8340,
-        "median": 8328,
-        "sampleSd": 28.0
+        "min": 8228,
+        "max": 8240,
+        "mean": 8233.333333333334,
+        "median": 8232,
+        "sampleSd": 6.110100926607787
       },
       "id": "csharp-1m",
       "elements": 1000000,
@@ -7388,15 +7388,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          29808,
-          29460,
-          29568
+          29740,
+          29312,
+          29312
         ],
-        "min": 29460,
-        "max": 29808,
-        "mean": 29612,
-        "median": 29568,
-        "sampleSd": 178.12355262569855
+        "min": 29312,
+        "max": 29740,
+        "mean": 29454.666666666668,
+        "median": 29312,
+        "sampleSd": 247.10591521315982
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7423,53 +7423,53 @@
         "count": 3,
         "samples": [
           99,
-          98,
-          99
+          126,
+          100
         ],
-        "min": 98,
-        "max": 99,
-        "mean": 98.66666666666667,
-        "median": 99,
-        "sampleSd": 0.5773502691896257
+        "min": 99,
+        "max": 126,
+        "mean": 108.33333333333333,
+        "median": 100,
+        "sampleSd": 15.307950004273378
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          109,
           108,
-          107
+          136,
+          115
         ],
-        "min": 107,
-        "max": 109,
-        "mean": 108,
-        "median": 108,
-        "sampleSd": 1.0
+        "min": 108,
+        "max": 136,
+        "mean": 119.66666666666667,
+        "median": 115,
+        "sampleSd": 14.571661996262929
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          64640,
-          64788,
-          64528
+          64624,
+          64540,
+          64640
         ],
-        "min": 64528,
-        "max": 64788,
-        "mean": 64652,
-        "median": 64640,
-        "sampleSd": 130.41472309520884
+        "min": 64540,
+        "max": 64640,
+        "mean": 64601.333333333336,
+        "median": 64624,
+        "sampleSd": 53.7152988759565
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          43560,
-          43392,
-          43564
+          43396,
+          43404,
+          43392
         ],
         "min": 43392,
-        "max": 43564,
-        "mean": 43505.333333333336,
-        "median": 43560,
-        "sampleSd": 98.16992071573316
+        "max": 43404,
+        "mean": 43397.333333333336,
+        "median": 43396,
+        "sampleSd": 6.110100926607787
       },
       "id": "csharp-10m",
       "elements": 10000000,
@@ -7482,15 +7482,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          64640,
-          64788,
-          64528
+          64624,
+          64540,
+          64640
         ],
-        "min": 64528,
-        "max": 64788,
-        "mean": 64652,
-        "median": 64640,
-        "sampleSd": 130.41472309520884
+        "min": 64540,
+        "max": 64640,
+        "mean": 64601.333333333336,
+        "median": 64624,
+        "sampleSd": 53.7152988759565
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7516,54 +7516,54 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          145,
-          145,
-          146
+          147,
+          153,
+          149
         ],
-        "min": 145,
-        "max": 146,
-        "mean": 145.33333333333334,
-        "median": 145,
-        "sampleSd": 0.5773502691896257
+        "min": 147,
+        "max": 153,
+        "mean": 149.66666666666666,
+        "median": 149,
+        "sampleSd": 3.0550504633038935
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          155,
           157,
-          156
+          161,
+          158
         ],
-        "min": 155,
-        "max": 157,
-        "mean": 156,
-        "median": 156,
-        "sampleSd": 1.0
+        "min": 157,
+        "max": 161,
+        "mean": 158.66666666666666,
+        "median": 158,
+        "sampleSd": 2.0816659994661326
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
+          103664,
           103472,
-          103600,
-          103552
+          103808
         ],
         "min": 103472,
-        "max": 103600,
-        "mean": 103541.33333333333,
-        "median": 103552,
-        "sampleSd": 64.66323014923809
+        "max": 103808,
+        "mean": 103648,
+        "median": 103664,
+        "sampleSd": 168.5704600456438
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          82704,
           82732,
-          82608
+          82476,
+          82568
         ],
-        "min": 82608,
+        "min": 82476,
         "max": 82732,
-        "mean": 82681.33333333333,
-        "median": 82704,
-        "sampleSd": 65.03332479070507
+        "mean": 82592,
+        "median": 82568,
+        "sampleSd": 129.6765206195786
       },
       "id": "csharp-pressure",
       "elements": 20000000,
@@ -7576,15 +7576,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
+          103664,
           103472,
-          103600,
-          103552
+          103808
         ],
         "min": 103472,
-        "max": 103600,
-        "mean": 103541.33333333333,
-        "median": 103552,
-        "sampleSd": 64.66323014923809
+        "max": 103808,
+        "mean": 103648,
+        "median": 103664,
+        "sampleSd": 168.5704600456438
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -7610,15 +7610,15 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          2,
           3,
-          2
+          3,
+          3
         ],
-        "min": 2,
+        "min": 3,
         "max": 3,
-        "mean": 2.3333333333333335,
-        "median": 2,
-        "sampleSd": 0.5773502691896257
+        "mean": 3,
+        "median": 3,
+        "sampleSd": 0.0
       },
       "wallRuntimeMs": {
         "count": 3,
@@ -7705,8 +7705,8 @@
         "count": 3,
         "samples": [
           8,
-          8,
-          7
+          7,
+          8
         ],
         "min": 7,
         "max": 8,
@@ -7718,8 +7718,8 @@
         "count": 3,
         "samples": [
           8,
-          8,
-          7
+          7,
+          8
         ],
         "min": 7,
         "max": 8,
@@ -7744,14 +7744,14 @@
         "count": 3,
         "samples": [
           4676,
-          4824,
+          4744,
           4676
         ],
         "min": 4676,
-        "max": 4824,
-        "mean": 4725.333333333333,
+        "max": 4744,
+        "mean": 4698.666666666667,
         "median": 4676,
-        "sampleSd": 85.44783984006462
+        "sampleSd": 39.25981830489455
       },
       "id": "go-1m",
       "elements": 1000000,
@@ -7798,28 +7798,28 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
+          50,
           49,
-          49,
-          47
+          48
         ],
-        "min": 47,
-        "max": 49,
-        "mean": 48.333333333333336,
+        "min": 48,
+        "max": 50,
+        "mean": 49,
         "median": 49,
-        "sampleSd": 1.1547005383792515
+        "sampleSd": 1.0
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
           50,
-          50,
-          47
+          49,
+          48
         ],
-        "min": 47,
+        "min": 48,
         "max": 50,
         "mean": 49,
-        "median": 50,
-        "sampleSd": 1.7320508075688772
+        "median": 49,
+        "sampleSd": 1.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -7837,15 +7837,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          40252,
-          40084,
-          40136
+          40116,
+          40104,
+          40252
         ],
-        "min": 40084,
+        "min": 40104,
         "max": 40252,
         "mean": 40157.333333333336,
-        "median": 40136,
-        "sampleSd": 86.00775158864074
+        "median": 40116,
+        "sampleSd": 82.20300075625788
       },
       "id": "go-10m",
       "elements": 10000000,
@@ -7892,8 +7892,8 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          33,
           34,
+          33,
           33
         ],
         "min": 33,
@@ -7906,14 +7906,14 @@
         "count": 3,
         "samples": [
           34,
-          35,
+          34,
           34
         ],
         "min": 34,
-        "max": 35,
-        "mean": 34.333333333333336,
+        "max": 34,
+        "mean": 34,
         "median": 34,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -8013,14 +8013,14 @@
         "count": 3,
         "samples": [
           2048,
-          2048,
+          1920,
           2048
         ],
-        "min": 2048,
+        "min": 1920,
         "max": 2048,
-        "mean": 2048,
+        "mean": 2005.3333333333333,
         "median": 2048,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
@@ -8047,14 +8047,14 @@
         "count": 3,
         "samples": [
           2048,
-          2048,
+          1920,
           2048
         ],
-        "min": 2048,
+        "min": 1920,
         "max": 2048,
-        "mean": 2048,
+        "mean": 2005.3333333333333,
         "median": 2048,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -8095,13 +8095,13 @@
         "samples": [
           5,
           5,
-          6
+          5
         ],
         "min": 5,
-        "max": 6,
-        "mean": 5.333333333333333,
+        "max": 5,
+        "mean": 5,
         "median": 5,
-        "sampleSd": 0.5773502691896257
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
@@ -8119,15 +8119,15 @@
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          4240,
-          4424,
-          4424
+          4168,
+          4308,
+          4228
         ],
-        "min": 4240,
-        "max": 4424,
-        "mean": 4362.666666666667,
-        "median": 4424,
-        "sampleSd": 106.23244953089115
+        "min": 4168,
+        "max": 4308,
+        "mean": 4234.666666666667,
+        "median": 4228,
+        "sampleSd": 70.23769168568492
       },
       "id": "rust2024-1m",
       "elements": 1000000,
@@ -8174,22 +8174,22 @@
       "runtimeMs": {
         "count": 3,
         "samples": [
-          40,
           38,
-          38
+          38,
+          39
         ],
         "min": 38,
-        "max": 40,
-        "mean": 38.666666666666664,
+        "max": 39,
+        "mean": 38.333333333333336,
         "median": 38,
-        "sampleSd": 1.1547005383792515
+        "sampleSd": 0.5773502691896257
       },
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          40,
+          38,
           39,
-          38
+          40
         ],
         "min": 38,
         "max": 40,
@@ -8200,28 +8200,28 @@
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          40960,
+          40832,
           40960,
           40960
         ],
-        "min": 40960,
+        "min": 40832,
         "max": 40960,
-        "mean": 40960,
+        "mean": 40917.333333333336,
         "median": 40960,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "cgroupMemoryKiB": {
         "count": 3,
         "samples": [
-          39536,
-          39488,
-          39608
+          39608,
+          39628,
+          39412
         ],
-        "min": 39488,
-        "max": 39608,
-        "mean": 39544,
-        "median": 39536,
-        "sampleSd": 60.398675482166
+        "min": 39412,
+        "max": 39628,
+        "mean": 39549.333333333336,
+        "median": 39608,
+        "sampleSd": 119.35381574685131
       },
       "id": "rust2024-10m",
       "elements": 10000000,
@@ -8234,15 +8234,15 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          40960,
+          40832,
           40960,
           40960
         ],
-        "min": 40960,
+        "min": 40832,
         "max": 40960,
-        "mean": 40960,
+        "mean": 40917.333333333336,
         "median": 40960,
-        "sampleSd": 0.0
+        "sampleSd": 73.9008344562721
       },
       "memoryMetric": "process_max_rss_kib"
     },
@@ -8281,22 +8281,22 @@
       "wallRuntimeMs": {
         "count": 3,
         "samples": [
-          30,
           29,
-          30
+          29,
+          29
         ],
         "min": 29,
-        "max": 30,
-        "mean": 29.666666666666668,
-        "median": 30,
-        "sampleSd": 0.5773502691896257
+        "max": 29,
+        "mean": 29,
+        "median": 29,
+        "sampleSd": 0.0
       },
       "processMaxRssKiB": {
         "count": 3,
         "samples": [
-          34432,
           34304,
-          34304
+          34304,
+          34432
         ],
         "min": 34304,
         "max": 34432,
@@ -8328,9 +8328,9 @@
       "memoryKiB": {
         "count": 3,
         "samples": [
-          34432,
           34304,
-          34304
+          34304,
+          34432
         ],
         "min": 34304,
         "max": 34432,
@@ -8366,7 +8366,7 @@
       "processMaxRssKiB": [
         1416,
         1416,
-        1416
+        1544
       ],
       "cgroupMemoryKiB": [
         324,
@@ -8406,7 +8406,7 @@
       "cgroupMemoryKiB": [
         4164,
         4332,
-        4164
+        4144
       ],
       "actualStatuses": [
         "accepted",
@@ -8429,9 +8429,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        44,
         45,
-        46
+        44,
+        45
       ],
       "processMaxRssKiB": [
         39680,
@@ -8439,9 +8439,9 @@
         39680
       ],
       "cgroupMemoryKiB": [
-        39400,
-        39484,
-        39500
+        39372,
+        39328,
+        39452
       ],
       "actualStatuses": [
         "accepted",
@@ -8499,14 +8499,14 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        1,
+        2,
         1,
         1
       ],
       "processMaxRssKiB": [
+        1416,
         1544,
-        1544,
-        1548
+        1416
       ],
       "cgroupMemoryKiB": [
         324,
@@ -8534,18 +8534,18 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        6,
+        5,
         5,
         5
       ],
       "processMaxRssKiB": [
         4480,
         4480,
-        4608
+        4480
       ],
       "cgroupMemoryKiB": [
-        4168,
-        4332,
+        4192,
+        4164,
         4164
       ],
       "actualStatuses": [
@@ -8569,8 +8569,8 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        45,
         46,
+        47,
         45
       ],
       "processMaxRssKiB": [
@@ -8579,9 +8579,9 @@
         39680
       ],
       "cgroupMemoryKiB": [
-        39356,
         39484,
-        39320
+        39484,
+        39540
       ],
       "actualStatuses": [
         "accepted",
@@ -8604,9 +8604,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        31,
-        31,
-        31
+        32,
+        32,
+        32
       ],
       "processMaxRssKiB": [
         33152,
@@ -8644,9 +8644,9 @@
         1
       ],
       "processMaxRssKiB": [
-        1544,
-        1544,
-        1544
+        1416,
+        1416,
+        1420
       ],
       "cgroupMemoryKiB": [
         324,
@@ -8684,9 +8684,9 @@
         4480
       ],
       "cgroupMemoryKiB": [
-        4164,
-        4164,
-        4164
+        4328,
+        4136,
+        4332
       ],
       "actualStatuses": [
         "accepted",
@@ -8709,7 +8709,7 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        43,
+        46,
         44,
         45
       ],
@@ -8719,9 +8719,9 @@
         39680
       ],
       "cgroupMemoryKiB": [
-        39360,
-        39404,
-        39436
+        39540,
+        39508,
+        39384
       ],
       "actualStatuses": [
         "accepted",
@@ -8744,7 +8744,7 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        32,
+        31,
         31,
         31
       ],
@@ -8784,9 +8784,9 @@
         1
       ],
       "processMaxRssKiB": [
-        1544,
-        1416,
-        1544
+        1420,
+        1420,
+        1416
       ],
       "cgroupMemoryKiB": [
         324,
@@ -8824,9 +8824,9 @@
         5248
       ],
       "cgroupMemoryKiB": [
-        4300,
-        4164,
-        4164
+        4344,
+        4208,
+        4092
       ],
       "actualStatuses": [
         "accepted",
@@ -8849,9 +8849,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        52,
-        52,
-        52
+        53,
+        54,
+        53
       ],
       "processMaxRssKiB": [
         40320,
@@ -8859,9 +8859,9 @@
         40320
       ],
       "cgroupMemoryKiB": [
-        39372,
+        39488,
         39484,
-        39372
+        39452
       ],
       "actualStatuses": [
         "accepted",
@@ -8925,8 +8925,8 @@
       ],
       "processMaxRssKiB": [
         1416,
-        1544,
-        1544
+        1416,
+        1540
       ],
       "cgroupMemoryKiB": [
         324,
@@ -8954,7 +8954,7 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        6,
+        7,
         6,
         6
       ],
@@ -8964,9 +8964,9 @@
         5248
       ],
       "cgroupMemoryKiB": [
+        4220,
         4164,
-        4164,
-        4348
+        4328
       ],
       "actualStatuses": [
         "accepted",
@@ -8990,8 +8990,8 @@
       "output": "49999995000000\n",
       "serialMs": [
         52,
-        52,
-        54
+        53,
+        53
       ],
       "processMaxRssKiB": [
         40320,
@@ -8999,9 +8999,9 @@
         40320
       ],
       "cgroupMemoryKiB": [
-        39488,
-        39408,
-        39504
+        39328,
+        39344,
+        39448
       ],
       "actualStatuses": [
         "accepted",
@@ -9026,7 +9026,7 @@
       "serialMs": [
         33,
         33,
-        32
+        33
       ],
       "processMaxRssKiB": [
         33792,
@@ -9064,9 +9064,9 @@
         1
       ],
       "processMaxRssKiB": [
-        1548,
-        1544,
-        1420
+        1416,
+        1416,
+        1548
       ],
       "cgroupMemoryKiB": [
         324,
@@ -9095,7 +9095,7 @@
       "output": "499999500000\n",
       "serialMs": [
         6,
-        13,
+        6,
         6
       ],
       "processMaxRssKiB": [
@@ -9104,8 +9104,8 @@
         5248
       ],
       "cgroupMemoryKiB": [
-        4108,
-        4100,
+        4356,
+        4348,
         4164
       ],
       "actualStatuses": [
@@ -9130,8 +9130,8 @@
       "output": "49999995000000\n",
       "serialMs": [
         54,
-        55,
-        52
+        54,
+        53
       ],
       "processMaxRssKiB": [
         40320,
@@ -9140,8 +9140,8 @@
       ],
       "cgroupMemoryKiB": [
         39484,
-        39308,
-        39364
+        39408,
+        39480
       ],
       "actualStatuses": [
         "accepted",
@@ -9164,9 +9164,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        35,
-        34,
-        34
+        33,
+        33,
+        33
       ],
       "processMaxRssKiB": [
         33792,
@@ -9200,18 +9200,18 @@
       "output": "0\n",
       "serialMs": [
         1,
-        1,
+        2,
         1
       ],
       "processMaxRssKiB": [
         1536,
-        1544,
-        1544
+        1536,
+        1536
       ],
       "cgroupMemoryKiB": [
+        328,
         324,
-        324,
-        324
+        412
       ],
       "actualStatuses": [
         "accepted",
@@ -9235,7 +9235,7 @@
       "output": "499999500000\n",
       "serialMs": [
         6,
-        6,
+        7,
         6
       ],
       "processMaxRssKiB": [
@@ -9244,9 +9244,9 @@
         5504
       ],
       "cgroupMemoryKiB": [
-        4108,
-        4348,
-        4172
+        4164,
+        4164,
+        4344
       ],
       "actualStatuses": [
         "accepted",
@@ -9269,9 +9269,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
+        54,
         53,
-        53,
-        54
+        52
       ],
       "processMaxRssKiB": [
         40576,
@@ -9279,9 +9279,9 @@
         40576
       ],
       "cgroupMemoryKiB": [
-        39408,
-        39532,
-        39356
+        39548,
+        39500,
+        39424
       ],
       "actualStatuses": [
         "accepted",
@@ -9305,8 +9305,8 @@
       "output": "49999995000000\n",
       "serialMs": [
         33,
-        32,
-        33
+        33,
+        34
       ],
       "processMaxRssKiB": [
         34048,
@@ -9344,14 +9344,14 @@
         27
       ],
       "processMaxRssKiB": [
-        9472,
+        9344,
         9472,
         9472
       ],
       "cgroupMemoryKiB": [
-        4452,
-        4424,
-        4472
+        4568,
+        4472,
+        4508
       ],
       "actualStatuses": [
         "accepted",
@@ -9374,9 +9374,9 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        93,
+        97,
         96,
-        98
+        96
       ],
       "processMaxRssKiB": [
         48512,
@@ -9384,9 +9384,9 @@
         48512
       ],
       "cgroupMemoryKiB": [
-        43568,
-        43612,
-        43580
+        43652,
+        43616,
+        43584
       ],
       "actualStatuses": [
         "accepted",
@@ -9409,19 +9409,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        732,
-        767,
-        737
+        748,
+        736,
+        749
       ],
       "processMaxRssKiB": [
+        401024,
         401152,
-        401152,
-        401280
+        401152
       ],
       "cgroupMemoryKiB": [
-        397020,
-        397140,
-        397088
+        397164,
+        397112,
+        397156
       ],
       "actualStatuses": [
         "accepted",
@@ -9444,13 +9444,13 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        170,
-        169,
-        169
+        172,
+        171,
+        170
       ],
       "processMaxRssKiB": [
         135808,
-        135680,
+        135808,
         135808
       ],
       "cgroupMemoryKiB": [
@@ -9479,19 +9479,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        22,
+        21,
         21,
         21
       ],
       "processMaxRssKiB": [
-        8832,
+        8576,
         8704,
-        8576
+        8704
       ],
       "cgroupMemoryKiB": [
-        3356,
-        3268,
-        3276
+        3140,
+        3192,
+        3228
       ],
       "actualStatuses": [
         "accepted",
@@ -9514,19 +9514,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        102,
-        102,
-        98
+        100,
+        100,
+        101
       ],
       "processMaxRssKiB": [
+        48000,
         47744,
-        47872,
         47744
       ],
       "cgroupMemoryKiB": [
-        42384,
-        42560,
-        42564
+        42604,
+        42600,
+        42560
       ],
       "actualStatuses": [
         "accepted",
@@ -9549,19 +9549,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        818,
-        831,
-        821
+        861,
+        834,
+        814
       ],
       "processMaxRssKiB": [
-        400384,
         400512,
-        400384
+        400384,
+        400512
       ],
       "cgroupMemoryKiB": [
-        395804,
-        395900,
-        395888
+        395912,
+        395792,
+        396024
       ],
       "actualStatuses": [
         "accepted",
@@ -9584,14 +9584,14 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        177,
         176,
-        177
+        177,
+        175
       ],
       "processMaxRssKiB": [
         136320,
-        136320,
-        136448
+        136192,
+        136192
       ],
       "cgroupMemoryKiB": [
         131072,
@@ -9624,14 +9624,14 @@
         22
       ],
       "processMaxRssKiB": [
-        8704,
         8832,
-        8704
+        8832,
+        8832
       ],
       "cgroupMemoryKiB": [
-        3520,
-        3340,
-        3388
+        3392,
+        3428,
+        3324
       ],
       "actualStatuses": [
         "accepted",
@@ -9654,19 +9654,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        111,
-        112,
-        117
+        116,
+        117,
+        112
       ],
       "processMaxRssKiB": [
         48000,
-        47872,
+        48000,
         48000
       ],
       "cgroupMemoryKiB": [
-        42568,
-        42664,
-        42668
+        42812,
+        42696,
+        42692
       ],
       "actualStatuses": [
         "accepted",
@@ -9689,9 +9689,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        924,
-        929,
-        929
+        934,
+        986,
+        932
       ],
       "processMaxRssKiB": [
         400768,
@@ -9700,8 +9700,8 @@
       ],
       "cgroupMemoryKiB": [
         395948,
-        396152,
-        395992
+        396000,
+        396004
       ],
       "actualStatuses": [
         "accepted",
@@ -9724,14 +9724,14 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        201,
-        197,
-        200
+        200,
+        199,
+        199
       ],
       "processMaxRssKiB": [
         136320,
-        136448,
-        136192
+        136192,
+        136320
       ],
       "cgroupMemoryKiB": [
         131072,
@@ -9759,19 +9759,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        55,
+        54,
         53,
-        54
+        53
       ],
       "processMaxRssKiB": [
-        54912,
-        54912,
+        55168,
+        54784,
         54784
       ],
       "cgroupMemoryKiB": [
-        22048,
-        21996,
-        22044
+        21988,
+        22036,
+        22048
       ],
       "actualStatuses": [
         "accepted",
@@ -9796,17 +9796,17 @@
       "serialMs": [
         70,
         69,
-        69
+        70
       ],
       "processMaxRssKiB": [
-        68736,
         68352,
-        68352
+        68480,
+        68480
       ],
       "cgroupMemoryKiB": [
-        31584,
-        31572,
-        31648
+        31612,
+        31604,
+        31532
       ],
       "actualStatuses": [
         "accepted",
@@ -9829,19 +9829,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        164,
+        159,
         158,
-        164
+        158
       ],
       "processMaxRssKiB": [
-        138368,
-        138752,
-        138496
+        138496,
+        138496,
+        138752
       ],
       "cgroupMemoryKiB": [
-        101796,
-        101976,
-        101904
+        101792,
+        101852,
+        101964
       ],
       "actualStatuses": [
         "accepted",
@@ -9864,19 +9864,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        158,
-        158,
+        159,
+        164,
         159
       ],
       "processMaxRssKiB": [
         138752,
-        138624,
-        138496
+        138496,
+        139008
       ],
       "cgroupMemoryKiB": [
-        101948,
-        101916,
-        101864
+        101816,
+        101972,
+        101916
       ],
       "actualStatuses": [
         "accepted",
@@ -9899,19 +9899,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        70,
-        69,
-        72
+        71,
+        71,
+        69
       ],
       "processMaxRssKiB": [
-        32640,
         32896,
+        32768,
         33024
       ],
       "cgroupMemoryKiB": [
         8512,
-        8492,
-        8504
+        8448,
+        8512
       ],
       "actualStatuses": [
         "accepted",
@@ -9934,19 +9934,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
+        87,
         89,
-        90,
         89
       ],
       "processMaxRssKiB": [
-        37120,
         36992,
-        36608
+        36736,
+        36992
       ],
       "cgroupMemoryKiB": [
-        12596,
-        12396,
-        12456
+        12444,
+        12416,
+        12548
       ],
       "actualStatuses": [
         "accepted",
@@ -9969,19 +9969,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        139,
-        141,
+        135,
+        136,
         137
       ],
       "processMaxRssKiB": [
-        73472,
+        73216,
         73344,
-        73472
+        73344
       ],
       "cgroupMemoryKiB": [
         48700,
-        48900,
-        48696
+        48784,
+        48744
       ],
       "actualStatuses": [
         "accepted",
@@ -10005,18 +10005,18 @@
       "output": "199999990000000\n",
       "serialMs": [
         75,
-        75,
-        76
+        77,
+        75
       ],
       "processMaxRssKiB": [
-        33920,
-        33920,
-        34176
+        33792,
+        34176,
+        34048
       ],
       "cgroupMemoryKiB": [
-        9400,
-        9380,
-        9536
+        9568,
+        9536,
+        9476
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10039,17 +10039,17 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        78,
-        78,
+        76,
+        77,
         76
       ],
       "processMaxRssKiB": [
-        35200,
         35072,
-        34944
+        34944,
+        35072
       ],
       "cgroupMemoryKiB": [
-        16508,
+        16700,
         16516,
         16704
       ],
@@ -10075,18 +10075,18 @@
       "output": "499999500000\n",
       "serialMs": [
         98,
-        99,
-        99
+        98,
+        98
       ],
       "processMaxRssKiB": [
-        39036,
-        39232,
-        39216
+        39212,
+        39132,
+        39108
       ],
       "cgroupMemoryKiB": [
-        20736,
-        20576,
-        20544
+        20544,
+        20504,
+        20676
       ],
       "actualStatuses": [
         "accepted",
@@ -10109,19 +10109,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        149,
-        151,
-        144
+        152,
+        162,
+        148
       ],
       "processMaxRssKiB": [
-        75436,
-        75436,
-        75488
+        75480,
+        75976,
+        75392
       ],
       "cgroupMemoryKiB": [
-        56840,
-        56916,
-        56992
+        56852,
+        57528,
+        56880
       ],
       "actualStatuses": [
         "accepted",
@@ -10144,19 +10144,19 @@
       "input": "20000000\n",
       "output": "199999990000000\n",
       "serialMs": [
-        83,
-        82,
-        83
+        81,
+        81,
+        84
       ],
       "processMaxRssKiB": [
-        36096,
-        36088,
+        36144,
+        36168,
         36088
       ],
       "cgroupMemoryKiB": [
-        17732,
-        17504,
-        17728
+        17584,
+        17560,
+        17600
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10184,14 +10184,14 @@
         50
       ],
       "processMaxRssKiB": [
-        36644,
-        36628,
-        36524
+        36440,
+        36524,
+        36712
       ],
       "cgroupMemoryKiB": [
-        17256,
-        17176,
-        17380
+        17472,
+        17364,
+        17420
       ],
       "actualStatuses": [
         "accepted",
@@ -10214,19 +10214,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        69,
+        70,
         70,
         69
       ],
       "processMaxRssKiB": [
-        41676,
-        41984,
-        41780
+        41856,
+        41836,
+        41736
       ],
       "cgroupMemoryKiB": [
-        21768,
-        21792,
-        21824
+        21972,
+        21920,
+        21816
       ],
       "actualStatuses": [
         "accepted",
@@ -10249,19 +10249,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
+        125,
         124,
-        123,
-        123
+        121
       ],
       "processMaxRssKiB": [
-        77880,
-        77788,
-        77572
+        77884,
+        77668,
+        77560
       ],
       "cgroupMemoryKiB": [
-        57664,
-        57652,
-        57472
+        57640,
+        57376,
+        57392
       ],
       "actualStatuses": [
         "accepted",
@@ -10284,19 +10284,19 @@
       "input": "20000000\n",
       "output": "199999990000000\n",
       "serialMs": [
-        56,
+        55,
         56,
         56
       ],
       "processMaxRssKiB": [
-        37096,
-        36996,
-        37012
+        37092,
+        36856,
+        37312
       ],
       "cgroupMemoryKiB": [
-        17728,
-        17764,
-        17688
+        17628,
+        17712,
+        17712
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10321,17 +10321,17 @@
       "serialMs": [
         51,
         52,
-        51
+        52
       ],
       "processMaxRssKiB": [
-        39040,
-        39040,
-        39040
+        38772,
+        38912,
+        38912
       ],
       "cgroupMemoryKiB": [
-        17472,
-        17312,
-        17140
+        17316,
+        17212,
+        17216
       ],
       "actualStatuses": [
         "accepted",
@@ -10355,18 +10355,18 @@
       "output": "499999500000\n",
       "serialMs": [
         76,
-        75,
-        74
+        72,
+        78
       ],
       "processMaxRssKiB": [
-        44544,
-        44516,
-        44288
+        44720,
+        44276,
+        44408
       ],
       "cgroupMemoryKiB": [
-        21772,
-        21824,
-        21772
+        21840,
+        21820,
+        22080
       ],
       "actualStatuses": [
         "accepted",
@@ -10389,19 +10389,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        123,
-        127,
-        125
+        120,
+        125,
+        129
       ],
       "processMaxRssKiB": [
-        80208,
+        80256,
         80304,
-        80228
+        80304
       ],
       "cgroupMemoryKiB": [
-        57368,
-        57396,
-        57496
+        57408,
+        57572,
+        57372
       ],
       "actualStatuses": [
         "accepted",
@@ -10425,18 +10425,18 @@
       "output": "199999990000000\n",
       "serialMs": [
         55,
-        56,
+        55,
         55
       ],
       "processMaxRssKiB": [
+        39672,
         39552,
-        39284,
-        39540
+        39764
       ],
       "cgroupMemoryKiB": [
-        17740,
-        17600,
-        17636
+        17728,
+        17812,
+        17464
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10459,19 +10459,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        116,
-        117,
-        117
+        120,
+        112,
+        119
       ],
       "processMaxRssKiB": [
-        27676,
-        27672,
-        27676
+        27800,
+        26268,
+        26140
       ],
       "cgroupMemoryKiB": [
-        12256,
-        12232,
-        12180
+        12172,
+        10664,
+        10812
       ],
       "actualStatuses": [
         "accepted",
@@ -10494,19 +10494,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        136,
-        128,
-        130
+        139,
+        139,
+        129
       ],
       "processMaxRssKiB": [
-        32152,
-        30748,
-        30740
+        32028,
+        32028,
+        30680
       ],
       "cgroupMemoryKiB": [
-        16376,
-        14912,
-        14908
+        16368,
+        16352,
+        14984
       ],
       "actualStatuses": [
         "accepted",
@@ -10529,19 +10529,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        185,
+        189,
         186,
-        185
+        190
       ],
       "processMaxRssKiB": [
-        68372,
-        68508,
+        68376,
+        68376,
         68380
       ],
       "cgroupMemoryKiB": [
-        52796,
-        52756,
-        52812
+        52764,
+        52636,
+        52796
       ],
       "actualStatuses": [
         "accepted",
@@ -10564,19 +10564,19 @@
       "input": "20000000\n",
       "output": "199999990000000\n",
       "serialMs": [
-        117,
+        125,
         124,
-        124
+        117
       ],
       "processMaxRssKiB": [
-        27224,
         28956,
-        28952
+        28956,
+        27420
       ],
       "cgroupMemoryKiB": [
-        11928,
-        13424,
-        13448
+        13432,
+        13364,
+        11796
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10599,19 +10599,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        101,
+        106,
         105,
-        105
+        117
       ],
       "processMaxRssKiB": [
-        40628,
-        41184,
-        41196
+        41216,
+        40664,
+        41508
       ],
       "cgroupMemoryKiB": [
-        20520,
-        21020,
-        21064
+        20992,
+        20828,
+        21304
       ],
       "actualStatuses": [
         "accepted",
@@ -10634,19 +10634,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        127,
         129,
-        127
+        128,
+        128
       ],
       "processMaxRssKiB": [
-        45368,
-        45364,
-        45160
+        45504,
+        45092,
+        45288
       ],
       "cgroupMemoryKiB": [
-        24888,
         25156,
-        24888
+        24956,
+        24892
       ],
       "actualStatuses": [
         "accepted",
@@ -10669,19 +10669,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        173,
-        177,
-        175
+        178,
+        176,
+        180
       ],
       "processMaxRssKiB": [
-        82196,
-        81928,
-        81768
+        82096,
+        81768,
+        82132
       ],
       "cgroupMemoryKiB": [
-        61576,
-        61284,
-        61372
+        61764,
+        61356,
+        61608
       ],
       "actualStatuses": [
         "accepted",
@@ -10704,19 +10704,19 @@
       "input": "20000000\n",
       "output": "199999990000000\n",
       "serialMs": [
-        120,
-        111,
+        115,
+        115,
         113
       ],
       "processMaxRssKiB": [
-        43164,
-        42660,
-        42364
+        42720,
+        42668,
+        42404
       ],
       "cgroupMemoryKiB": [
-        22584,
-        22256,
-        22308
+        22328,
+        22328,
+        22424
       ],
       "actualStatuses": [
         "memory_limit_exceeded",
@@ -10745,13 +10745,13 @@
       ],
       "processMaxRssKiB": [
         31812,
-        31812,
-        31812
+        31940,
+        31940
       ],
       "cgroupMemoryKiB": [
-        6540,
-        6604,
-        6540
+        6520,
+        6536,
+        6536
       ],
       "actualStatuses": [
         "accepted",
@@ -10774,19 +10774,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        69,
-        71,
-        69
+        70,
+        70,
+        70
       ],
       "processMaxRssKiB": [
-        39236,
-        38980,
-        39108
+        39104,
+        39104,
+        38980
       ],
       "cgroupMemoryKiB": [
-        10932,
-        10936,
-        10844
+        10956,
+        10888,
+        10912
       ],
       "actualStatuses": [
         "accepted",
@@ -10809,19 +10809,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        124,
+        129,
         126,
-        127
+        126
       ],
       "processMaxRssKiB": [
-        74304,
+        74308,
         74304,
         74304
       ],
       "cgroupMemoryKiB": [
-        46160,
-        46072,
-        46220
+        46196,
+        46116,
+        46140
       ],
       "actualStatuses": [
         "accepted",
@@ -10844,14 +10844,14 @@
       "input": "40000000\n",
       "output": "799999980000000\n",
       "serialMs": [
-        199,
         195,
-        195
+        194,
+        199
       ],
       "processMaxRssKiB": [
+        159172,
         159044,
-        159168,
-        159172
+        159168
       ],
       "cgroupMemoryKiB": [
         131072,
@@ -10879,19 +10879,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        60,
         57,
-        57
+        57,
+        56
       ],
       "processMaxRssKiB": [
+        31928,
         31936,
-        31940,
-        31940
+        31812
       ],
       "cgroupMemoryKiB": [
-        6660,
-        6588,
-        6728
+        6620,
+        6516,
+        6696
       ],
       "actualStatuses": [
         "accepted",
@@ -10914,19 +10914,19 @@
       "input": "1000000\n",
       "output": "499999500000\n",
       "serialMs": [
-        70,
+        69,
         70,
         69
       ],
       "processMaxRssKiB": [
-        39232,
         39104,
-        39108
+        39104,
+        39104
       ],
       "cgroupMemoryKiB": [
-        10868,
-        10936,
-        10880
+        10824,
+        10924,
+        10864
       ],
       "actualStatuses": [
         "accepted",
@@ -10949,19 +10949,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        127,
-        126,
+        124,
+        125,
         124
       ],
       "processMaxRssKiB": [
         74308,
-        74432,
+        74308,
         74436
       ],
       "cgroupMemoryKiB": [
-        46216,
-        46032,
-        46196
+        46260,
+        46012,
+        46012
       ],
       "actualStatuses": [
         "accepted",
@@ -10984,14 +10984,14 @@
       "input": "40000000\n",
       "output": "799999980000000\n",
       "serialMs": [
+        194,
         193,
-        193,
-        193
+        196
       ],
       "processMaxRssKiB": [
+        159168,
         159172,
-        159172,
-        159168
+        159172
       ],
       "cgroupMemoryKiB": [
         131072,
@@ -11019,19 +11019,19 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        52,
         51,
+        52,
         51
       ],
       "processMaxRssKiB": [
-        25356,
-        25472,
+        25456,
+        25776,
         25472
       ],
       "cgroupMemoryKiB": [
-        4396,
-        4256,
-        4464
+        4484,
+        4308,
+        4368
       ],
       "actualStatuses": [
         "accepted",
@@ -11059,14 +11059,14 @@
         56
       ],
       "processMaxRssKiB": [
-        29808,
-        29460,
-        29568
+        29740,
+        29312,
+        29312
       ],
       "cgroupMemoryKiB": [
-        8372,
-        8320,
-        8328
+        8232,
+        8228,
+        8240
       ],
       "actualStatuses": [
         "accepted",
@@ -11090,18 +11090,18 @@
       "output": "49999995000000\n",
       "serialMs": [
         99,
-        98,
-        99
+        126,
+        100
       ],
       "processMaxRssKiB": [
-        64640,
-        64788,
-        64528
+        64624,
+        64540,
+        64640
       ],
       "cgroupMemoryKiB": [
-        43560,
-        43392,
-        43564
+        43396,
+        43404,
+        43392
       ],
       "actualStatuses": [
         "accepted",
@@ -11124,19 +11124,19 @@
       "input": "20000000\n",
       "output": "199999990000000\n",
       "serialMs": [
-        145,
-        145,
-        146
+        147,
+        153,
+        149
       ],
       "processMaxRssKiB": [
+        103664,
         103472,
-        103600,
-        103552
+        103808
       ],
       "cgroupMemoryKiB": [
-        82704,
         82732,
-        82608
+        82476,
+        82568
       ],
       "actualStatuses": [
         "accepted",
@@ -11159,9 +11159,9 @@
       "input": "0\n",
       "output": "0\n",
       "serialMs": [
-        2,
         3,
-        2
+        3,
+        3
       ],
       "processMaxRssKiB": [
         1792,
@@ -11195,8 +11195,8 @@
       "output": "499999500000\n",
       "serialMs": [
         8,
-        8,
-        7
+        7,
+        8
       ],
       "processMaxRssKiB": [
         5760,
@@ -11205,7 +11205,7 @@
       ],
       "cgroupMemoryKiB": [
         4676,
-        4824,
+        4744,
         4676
       ],
       "actualStatuses": [
@@ -11229,9 +11229,9 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
+        50,
         49,
-        49,
-        47
+        48
       ],
       "processMaxRssKiB": [
         41088,
@@ -11239,9 +11239,9 @@
         41088
       ],
       "cgroupMemoryKiB": [
-        40252,
-        40084,
-        40136
+        40116,
+        40104,
+        40252
       ],
       "actualStatuses": [
         "accepted",
@@ -11264,8 +11264,8 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        33,
         34,
+        33,
         33
       ],
       "processMaxRssKiB": [
@@ -11305,7 +11305,7 @@
       ],
       "processMaxRssKiB": [
         2048,
-        2048,
+        1920,
         2048
       ],
       "cgroupMemoryKiB": [
@@ -11344,9 +11344,9 @@
         5888
       ],
       "cgroupMemoryKiB": [
-        4240,
-        4424,
-        4424
+        4168,
+        4308,
+        4228
       ],
       "actualStatuses": [
         "accepted",
@@ -11369,19 +11369,19 @@
       "input": "10000000\n",
       "output": "49999995000000\n",
       "serialMs": [
-        40,
         38,
-        38
+        38,
+        39
       ],
       "processMaxRssKiB": [
-        40960,
+        40832,
         40960,
         40960
       ],
       "cgroupMemoryKiB": [
-        39536,
-        39488,
-        39608
+        39608,
+        39628,
+        39412
       ],
       "actualStatuses": [
         "accepted",
@@ -11409,9 +11409,9 @@
         29
       ],
       "processMaxRssKiB": [
-        34432,
         34304,
-        34304
+        34304,
+        34432
       ],
       "cgroupMemoryKiB": [
         32768,
@@ -11432,16 +11432,16 @@
     "measured": true,
     "publishable": true,
     "synthetic": false,
-    "measuredAt": "2026-12-15T01:30:33.278024+09:00",
-    "finishedAt": "2026-12-15T01:34:41.402078+09:00",
+    "measuredAt": "2026-12-15T01:41:44.229314+09:00",
+    "finishedAt": "2026-12-15T01:45:39.052497+09:00",
     "displayDate": "2026. 12. 15.",
     "runtimeMetric": "isolate_cpu_time_ms",
     "samplesPerCondition": 3,
-    "nativeRuntimeFingerprint": "52bd3dc0da5c28d84e2166d2873c264e619322ac0cdb84901a3b1f5c92bc53cd",
+    "nativeRuntimeFingerprint": "6ff323bb99b5cf11ad8409241a5f7dd9ac7577956de845b34b202d792e1bc6f8",
     "agentVersion": "0.4.5",
-    "sourceResultsSha256": "71e67cc3027a9c9a7f98015cc5b1cc4b2f06a4b0467e8e3a2b7e0a94e0d050d8",
+    "sourceResultsSha256": "dfb79e3c9c801ed36ad8e4206d3f779a476e699872e4941158e9f799142d82f1",
     "executorSha256": "28dbe5fede0c8dedfbc7ca91f4b8ee29d5f6eafc2334cbb5df98140420bd93cf",
-    "harnessSha256": "d33a054c2dee13fa6ea81e1844ab38d3350cd78a4ea8597f185a8b604ec859b2",
+    "harnessSha256": "d0a70cc66f7c5b41dd1f596edc176a713e77ab3303737ae760e5ecb29a60f642",
     "fixtureManifestSha256": "e0abcf98a2af9ad61d4f50c1fc7825d6b6e0286bc370e6728a2ee15da6813a76",
     "hardwareProofSha256": "9b103dc8cdd3194282daac0c3afbdb1c16f6c3371be5daafe772c0a25a9e6e25",
     "clockPolicy": {

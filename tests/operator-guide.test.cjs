@@ -681,6 +681,11 @@ test('operator guide evaluates every current data lookup with the original sixty
   assert.match(text, /8 vCPU/);
   assert.match(text, /14GiB/);
   assert.match(text, /Intel Xeon E5-2698 v4/);
+  const pressure = judgeServerGuide.articles.find(
+    (article) => article.id === 'judge-mle-investigation',
+  ).table.rows;
+  assert.equal(pressure.filter((row) => row[3] === 'AC 3회').length, 2);
+  assert.equal(pressure.filter((row) => row[3] === 'MLE 3회').length, 20);
   assert.doesNotMatch(
     text,
     /AMD EPYC|26GiB|단独8回|288회|7대·14슬롯|동시 100건/,

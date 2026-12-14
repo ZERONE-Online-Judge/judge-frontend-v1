@@ -59,8 +59,8 @@
   },
   "runtime_verification": {
     "agent_version": "0.4.5",
-    "runtime_probe_nodes": 4,
-    "scope": "Native runtime on four measured agents. All eight active agents report version 0.4.5.",
+    "runtime_probe_nodes": 8,
+    "scope": "All eight active agents report version 0.4.5 and share the measured runtime fingerprint. Four VMs were used for solo measurements.",
     "active_languages": [
       "c99",
       "c11",
@@ -88,9 +88,9 @@
     "legacy_languages": [],
     "catalog_id": "boj-2026-12-v1",
     "catalog_digest": "f9b6de58b8caffa279232ab5c5f485f193a40a188fbd73a7c9112a072991d7af",
-    "native_runtime_fingerprint": "52bd3dc0da5c28d84e2166d2873c264e619322ac0cdb84901a3b1f5c92bc53cd",
+    "native_runtime_fingerprint": "6ff323bb99b5cf11ad8409241a5f7dd9ac7577956de845b34b202d792e1bc6f8",
     "isolate": "2.7",
-    "registered_nodes": 8,
+    "registered_nodes": 12,
     "compiler_probe_evidence": "All 22 language profiles completed the standard measurements successfully",
     "versions": {
       "c99": "GCC 11.1.0",
@@ -115,7 +115,8 @@
       "csharp": "C# 10 / .NET SDK 6.0.101",
       "go": "1.25.1",
       "rust2024": "rustc 1.90.0"
-    }
+    },
+    "active_nodes": 8
   },
   "measurement_configuration": {
     "measured_nodes": 4,
@@ -125,7 +126,7 @@
     "requests_at_once": 4,
     "memory_reservation_budget_mib": 10816,
     "agent_version": "0.4.5",
-    "native_runtime_fingerprint": "52bd3dc0da5c28d84e2166d2873c264e619322ac0cdb84901a3b1f5c92bc53cd",
+    "native_runtime_fingerprint": "6ff323bb99b5cf11ad8409241a5f7dd9ac7577956de845b34b202d792e1bc6f8",
     "requests_per_node": 1
   }
 }

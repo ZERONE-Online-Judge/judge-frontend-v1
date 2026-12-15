@@ -1,3 +1,4 @@
+import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { formatScore } from '@/domains/submissionScoreboard/scoring';
 import type { ContestScoringMode } from '@/domains/contestAdministration/types';
 import useConfirmation from '@/shared/ui/useConfirmation';
@@ -134,7 +135,10 @@ export default function ScoreboardReleaseView({
               : '선택한 팀의 최종 순위를 확정해 공개합니다.'}
           </p>
           <details className="scoreboard-release__guide">
-            <summary>시작 전 확인사항</summary>
+            <summary>
+              시작 전 확인사항
+              <InterfaceIcon name="chevronDown" size={14} />
+            </summary>
             <p>
               공개 시작 시 이 유형의 성적을 고정합니다. 재채점과 검수를 마친 뒤
               시작하세요. 발표를 시작해도 팀명과 프리즈 기록은 유지됩니다.

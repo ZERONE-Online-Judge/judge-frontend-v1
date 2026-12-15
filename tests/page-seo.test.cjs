@@ -336,6 +336,7 @@ test('portal aliases preserve selector, query and fragment without redirecting C
     '/support/rules',
     '/support/help',
     '/support/contact',
+    '/support/host',
     '/editor/return',
     '/editor/account',
     '/operator/contests/example/notices',
@@ -419,4 +420,11 @@ test('short sharing URLs show a generic non-indexed title without a contest meta
     document.head.querySelector('meta[name="robots"]').content,
     /noindex/,
   );
+});
+
+test('hosting inquiry keeps the public server title on the client', () => {
+  const { fallbackMetadata, isPublicSeoPath } = source('shared/seo/metadata.ts');
+  const path = '/support/host';
+  assert.equal(isPublicSeoPath(path), true);
+  assert.equal(fallbackMetadata(path).title, 'ZOJ Contest | 대회 개최 문의');
 });

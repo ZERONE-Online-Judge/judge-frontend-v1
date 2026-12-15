@@ -57,7 +57,6 @@
     ></script>
     <style id="zoj-startup-style">
       #zoj-startup {
-        display: none;
         box-sizing: border-box;
         max-width: 56rem;
         margin: 0 auto;
@@ -66,9 +65,6 @@
       }
       html.zoj-starting #zoj-public-summary {
         display: none;
-      }
-      html.zoj-starting #zoj-startup {
-        display: block;
       }
       #zoj-startup-notice {
         display: flex;
@@ -107,10 +103,12 @@
         }, 15000);
 
         function offerRetry(message) {
+          var notice = document.getElementById('zoj-startup');
           var text = document.getElementById('zoj-startup-message');
           var retry = document.getElementById('zoj-startup-retry');
           if (text) text.textContent = message;
           if (retry) retry.hidden = false;
+          if (notice) notice.hidden = false;
         }
 
         function resourceFailed(event) {
@@ -179,9 +177,9 @@
   </head>
   <body>
     <div id="root"></div>
-    <section id="zoj-startup" aria-label="페이지 로딩">
+    <section id="zoj-startup" hidden>
       <div id="zoj-startup-notice" role="status" aria-live="polite">
-        <span id="zoj-startup-message">페이지를 불러오는 중입니다.</span>
+        <span id="zoj-startup-message"></span>
         <button id="zoj-startup-retry" type="button" hidden>새로고침</button>
       </div>
     </section>

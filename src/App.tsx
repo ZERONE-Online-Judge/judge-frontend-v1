@@ -9,7 +9,7 @@ import FrontendUpdateNotice from '@/app/providers/FrontendUpdateNotice';
 
 export default function App() {
   useLayoutEffect(() => {
-    // The HTML loading notice stays until React has committed its first frame.
+    // Stop startup recovery once React has committed the first frame.
     document.dispatchEvent(new Event('zoj:app-ready'));
   }, []);
 

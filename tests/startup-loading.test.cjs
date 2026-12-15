@@ -96,7 +96,7 @@ test('the template keeps the backend empty-root and metadata contract', () => {
   assert.equal(
     page.document.querySelector('#zoj-startup').parentElement,
     page.document.body,
-    'the loading notice must survive React replacing the SEO root contents',
+    'the recovery notice must survive React replacing the SEO root contents',
   );
   const earlyScript = [...page.document.head.querySelectorAll('script')].find(
     (script) => script.textContent.includes('zoj-starting'),
@@ -145,7 +145,7 @@ test('without JavaScript the public summary and navigation stay visible', () => 
   assert.deepEqual(page.errors, []);
 });
 
-test('the head guard hides the fallback before body parsing and shows loading status', () => {
+test('normal startup hides the SEO summary and keeps the recovery UI out of view', () => {
   const page = boot();
   assert.deepEqual(page.earlyState, [{ body: null, starting: true }]);
   assert.equal(
@@ -157,9 +157,9 @@ test('the head guard hides the fallback before body parsing and shows loading st
   assert.equal(
     page.window.getComputedStyle(page.document.getElementById('zoj-startup'))
       .display,
-    'block',
+    'none',
   );
-  assert.equal(page.message(), '페이지를 불러오는 중입니다.');
+  assert.equal(page.message(), '');
   assert.equal(page.retry().hidden, true);
   assert.equal(
     page.document.getElementById('zoj-startup-notice').getAttribute('role'),
@@ -177,10 +177,12 @@ test('the head guard hides the fallback before body parsing and shows loading st
 test('a slow startup offers a retry after 15 seconds without exposing SEO text', () => {
   const page = boot();
   page.advance(14999);
-  assert.equal(page.message(), '페이지를 불러오는 중입니다.');
+  assert.equal(page.document.getElementById('zoj-startup').hidden, true);
+  assert.equal(page.message(), '');
   assert.equal(page.retry().hidden, true);
   page.advance(1);
   assert.equal(page.message(), '페이지를 불러오는 데 시간이 걸리고 있습니다.');
+  assert.equal(page.document.getElementById('zoj-startup').hidden, false);
   assert.equal(page.retry().hidden, false);
   assert.equal(
     page.document.documentElement.classList.contains('zoj-starting'),
@@ -196,6 +198,7 @@ test('an application module load failure immediately offers retry and cancels th
     page.message(),
     '페이지를 불러오지 못했습니다. 다시 시도해 주세요.',
   );
+  assert.equal(page.document.getElementById('zoj-startup').hidden, false);
   assert.equal(page.retry().hidden, false);
   assert.equal(page.timers.size, 0);
   page.advance(30000);
@@ -224,7 +227,7 @@ test('extension runtime errors and unrelated resources do not fail app startup',
     page.document.head.append(resource);
     resource.dispatchEvent(new page.window.Event('error'));
   }
-  assert.equal(page.message(), '페이지를 불러오는 중입니다.');
+  assert.equal(page.message(), '');
   assert.equal(page.retry().hidden, true);
   assert.equal(page.timers.size, 1);
   page.advance(15000);
@@ -309,7 +312,7 @@ function appWithStubbedChildren() {
   return loaded.exports.default;
 }
 
-test('the real App dismisses loading only after its first React commit, including StrictMode', async () => {
+test('the real App stops recovery only after its first React commit, including StrictMode', async () => {
   const page = boot();
   const globals = ['window', 'document', 'Event', 'IS_REACT_ACT_ENVIRONMENT'];
   const previous = new Map(

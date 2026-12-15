@@ -11,7 +11,6 @@ import type { GeneralSession } from '@/domains/identityAccess/types';
 import type { ParticipantSession } from '@/domains/teamParticipation/types';
 import { appRoutes } from '@/routes/routeConfig';
 import RouteErrorBoundary from '@/routes/RouteErrorBoundary';
-import PageNotice from '@/shared/ui/PageNotice';
 
 function operatorContestRoute(pathname: string) {
   const match = pathname.match(/^\/operator\/contests\/([^/]+)(?:\/([^/]+))?/);
@@ -124,16 +123,7 @@ export default function AppRoutes() {
 
   return (
     <RouteErrorBoundary resetKey={routeResetKey}>
-      <Suspense
-        fallback={
-          <section className="mx-auto w-full max-w-4xl px-6 py-14">
-            <PageNotice
-              message="페이지를 불러오는 중입니다."
-              status="loading"
-            />
-          </section>
-        }
-      >
+      <Suspense fallback={null}>
         <Routes>
           {appRoutes.map(({ access, path, Component }) => (
             <Route

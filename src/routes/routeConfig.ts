@@ -184,6 +184,7 @@ export const appRoutes: readonly AppRoute[] = [
     { name: '대회 참가 방법', path: '/support/guide', showInNavigation: false },
     { name: '대회 규칙', path: '/support/rules' },
     { name: '대회 도움말', path: '/support/help' },
+    { name: '대회 개최 문의', path: '/support/host', showInNavigation: false },
     { name: '대회 문의', path: '/support/contact' },
   ].map((route) => ({ ...route, Component: SupportGuidePage })),
   ...legacyPortalRoutes.map((path) => ({

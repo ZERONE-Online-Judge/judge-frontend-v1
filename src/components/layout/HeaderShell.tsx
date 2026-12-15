@@ -183,6 +183,7 @@ export default function HeaderShell({
             </nav>
           )}
         </div>
+        {!inContest && createElement('zoj-site-nav', { product: 'contest' })}
         <div className="site-header-actions zoj-header__actions">
           {createElement('zoj-service-links', { product: 'contest' })}
           {actions}

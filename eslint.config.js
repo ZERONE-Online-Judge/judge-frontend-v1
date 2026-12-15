@@ -10,9 +10,24 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['public/assets/zoj-shared/**/*.js'],
+    languageOptions: {
+      globals: {
+        AbortController: 'readonly',
+        HTMLElement: 'readonly',
+        URL: 'readonly',
+        customElements: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        window: 'readonly',
+      },
+    },
+  },
+  {
     files: ['tests/**/*.cjs'],
     languageOptions: {
       globals: {
+        URL: 'readonly',
         require: 'readonly',
         module: 'readonly',
         __dirname: 'readonly',

@@ -1,5 +1,4 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import PublicHero from '@/components/common/PublicHero';
 import { ContestRankingGuide } from '@/components/public/JudgeParticipantExperience';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
 import { createElement, useEffect, useState } from 'react';
@@ -59,7 +58,8 @@ export default function SupportGuidePage() {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const pathTab = location.pathname.split('/')[2];
-  const requestedTab = pathTab || searchParams.get('tab');
+  const hosting = pathTab === 'host';
+  const requestedTab = hosting ? 'contact' : pathTab || searchParams.get('tab');
   const activeTab = supportSections.some(
     (section) => section.id === requestedTab,
   )
@@ -106,50 +106,25 @@ export default function SupportGuidePage() {
 
   return (
     <div className="public-experience judge-experience support-experience">
-      <PublicHero className="support-hero">
-        <div className="experience-hero-grid">
-          <div className="experience-hero-copy">
-            <p className="experience-eyebrow">ZOJ</p>
-            <h1>{hero.title}</h1>
-            <p className="experience-lead">{activeSection.description}</p>
-            <a className="experience-button is-lime" href="#support-content">
-              {hero.action} <ExperienceArrow />
-            </a>
-          </div>
-          <div className="support-art" aria-hidden="true">
-            <div className="support-art-orbit" />
-            <div className="support-art-card back">
-              <span>ZOJ CONTEST</span>
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="support-art-card front">
-              <span className="support-art-mark">
-                {hero.icon ? <InterfaceIcon name={hero.icon} /> : '?'}
-              </span>
-              <strong>{activeSection.label}</strong>
-              <p>{hero.detail}</p>
-              <div>
-                {hero.topics.map((topic) => (
-                  <span key={topic}>{topic}</span>
-                ))}
-              </div>
-            </div>
-            <div className="support-art-ticket">
-              <span>
-                <InterfaceIcon name="check" />
-              </span>
-              <div>{hero.caption}</div>
-              <InterfaceIcon name="arrowUpRight" />
-            </div>
-            <i className="support-spark">
-              <InterfaceIcon name="asterisk" />
-            </i>
-          </div>
-        </div>
-      </PublicHero>
-
+      <header className="zs-guide-heading">
+        <h1>{hosting ? '대회 개최 문의' : hero.title}</h1>
+        {hosting && (
+          <ol className="zs-steps">
+            <li>
+              <strong>일정 정하기</strong>대회명과 주최 기관, 희망 일정, 예상
+              참가 인원을 알려 주세요.
+            </li>
+            <li>
+              <strong>운영 방식 협의</strong>개인전과 팀전, 순위 산정 방식과
+              문제 준비 일정을 정합니다.
+            </li>
+            <li>
+              <strong>리허설과 개최</strong>운영 권한을 받은 뒤 문제와 참가팀을
+              등록하고 모의 제출로 확인하세요.
+            </li>
+          </ol>
+        )}
+      </header>
       <article
         className="experience-container experience-section support-content"
         id="support-content"
@@ -169,11 +144,16 @@ export default function SupportGuidePage() {
                     : activeSection.title}
                 </h2>
               </div>
-              <p>{activeSection.description}</p>
+              <p>
+                {hosting
+                  ? '회신받을 이메일과 대회 계획을 남겨 주세요.'
+                  : activeSection.description}
+              </p>
             </div>
 
             {activeTab === 'contact' ? (
               createElement('zoj-contact-form', {
+                key: hosting ? 'host' : 'contact',
                 'heading-hidden': '',
                 style: { '--zoj-contact-padding': '0' },
                 'onzoj:contact-state': (

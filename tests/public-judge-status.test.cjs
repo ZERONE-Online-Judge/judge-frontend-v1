@@ -152,10 +152,10 @@ test('the public ranking guide explains both scoring modes and their tie rules',
   dom.window.close();
 });
 
-test('unloaded judge status shows unknown counts instead of fabricated zeros or a connected state', () => {
+test('unloaded judge status hides counts instead of fabricated zeros or a connected state', () => {
   const html = render(undefined, { isFetching: true });
   assert.match(html, /채점 서버 연결 확인 중/);
-  assert.equal((html.match(/<strong>—<\/strong>/g) || []).length, 1);
+  assert.equal((html.match(/<strong>—<\/strong>/g) || []).length, 0);
   assert.doesNotMatch(html, /서버 연결됨/);
 });
 
@@ -171,8 +171,8 @@ test('public judge status only presents server connectivity, even with cached wo
     allocation_policy: 'internal claim FIFO',
   });
   assert.match(html, /채점 서버 연결됨/);
-  assert.match(html, /<strong>5<\/strong>/);
-  assert.equal((html.match(/class="judge-metric"/g) || []).length, 1);
+  assert.doesNotMatch(html, /<strong>5<\/strong>/);
+  assert.equal((html.match(/class="judge-metric"/g) || []).length, 0);
   assert.doesNotMatch(
     html,
     /지금 채점 중|차례를 기다리는 코드|<strong>[27]<\/strong>|internal claim FIFO|할당 정책|is-busy/,
@@ -185,7 +185,7 @@ test('zero connected servers and stale data never claim a live connection', () =
   assert.match(offline, /연결된 채점 서버 없음/);
   assert.doesNotMatch(offline, /서버 연결됨/);
   const stale = render(status, { isError: true });
-  assert.match(stale, /아래 수치는 마지막으로 확인한 상태/);
+  assert.match(stale, /연결 상태를 확인하지 못했습니다/);
   assert.match(stale, /다시 확인하기/);
   assert.doesNotMatch(stale, /서버 연결됨/);
 });
@@ -449,7 +449,9 @@ test('time reference publishes all six languages and verified solo CPU samples',
       'utf8',
     ),
   );
-  const { historicalJudgeTimeSources: sources } = require('@zoj/judge-guide-ui');
+  const {
+    historicalJudgeTimeSources: sources,
+  } = require('@zoj/judge-guide-ui');
   assert.equal(raw.cases.length, 36);
   assert.equal(raw.cases.flatMap((c) => c.runs).length, 108);
   assert.deepEqual(
@@ -513,12 +515,11 @@ test('time reference publishes all six languages and verified solo CPU samples',
   assert.match(html, /PyPy 3.11/);
   assert.match(html, /Kotlin/);
   assert.match(html, /보수적 시간 예산/);
-  assert.doesNotMatch(
-    html,
-    /동시 요청 최대|단독.*병렬.*차이|같은 1억 번도/,
-  );
+  assert.doesNotMatch(html, /동시 요청 최대|단독.*병렬.*차이|같은 1억 번도/);
   assert.match(html, /isolate가 기록한 CPU 시간/);
-  const selected = source('data/judgeTimeBenchmark.ts').judgeTimeBenchmark.cases.find(
+  const selected = source(
+    'data/judgeTimeBenchmark.ts',
+  ).judgeTimeBenchmark.cases.find(
     (c) => c.profile === 'pointer' && c.language === 'cpp17',
   );
   assert.ok(
@@ -576,16 +577,31 @@ test('judging information links to the rules without duplicating ranking content
 
 test('current catalog raw downloads preserve132CPU and88memory conditions', () => {
   const current = require('@zoj/judge-guide-ui');
-  for (const [data,count] of [[current.judgeTimeBenchmark,132],[current.judgeMemoryBenchmark,88]]) {
-    const raw = JSON.parse(fs.readFileSync(path.resolve(__dirname,'../public'+new URL(data.snapshotPath).pathname),'utf8'));
-    assert.equal(raw.cases.length,count);
-    assert.equal(raw.catalog_digest,current.CATALOG_DIGEST);
-    assert.equal(data.cases.reduce((n,c)=>n+c.sampleCount,0),count*3);
+  for (const [data, count] of [
+    [current.judgeTimeBenchmark, 132],
+    [current.judgeMemoryBenchmark, 88],
+  ]) {
+    const raw = JSON.parse(
+      fs.readFileSync(
+        path.resolve(
+          __dirname,
+          '../public' + new URL(data.snapshotPath).pathname,
+        ),
+        'utf8',
+      ),
+    );
+    assert.equal(raw.cases.length, count);
+    assert.equal(raw.catalog_digest, current.CATALOG_DIGEST);
+    assert.equal(
+      data.cases.reduce((n, c) => n + c.sampleCount, 0),
+      count * 3,
+    );
     for (const item of data.cases) {
-      const evidence=raw.sources[item.id];
+      const evidence = raw.sources[item.id];
       assert.ok(evidence.source && evidence.input);
-      assert.equal(item.sampleCount,3);
-      if (item.group === 'measurement' || item.profile) assert.deepEqual(item.actualStatusCounts,{accepted:3});
+      assert.equal(item.sampleCount, 3);
+      if (item.group === 'measurement' || item.profile)
+        assert.deepEqual(item.actualStatusCounts, { accepted: 3 });
     }
   }
 });

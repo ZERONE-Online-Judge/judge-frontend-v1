@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340">
+ <defs>
+  <linearGradient id="rim" x2="1" y2=".15"><stop stop-color="#8261ec"/><stop offset=".17" stop-color="#eee9ff"/><stop offset=".51" stop-color="#b7a3ff"/><stop offset=".88" stop-color="#7551dc"/><stop offset="1" stop-color="#ccbcff"/></linearGradient>
+  <linearGradient id="cup" x2=".9" y2=".37"><stop stop-color="#7f5ae7"/><stop offset=".17" stop-color="#c5b4ff"/><stop offset=".32" stop-color="#b09aff"/><stop offset=".8" stop-color="#7753e1"/><stop offset="1" stop-color="#5a3ab6"/></linearGradient>
+  <linearGradient id="metal"><stop stop-color="#45329a"/><stop offset=".25" stop-color="#a38dea"/><stop offset=".57" stop-color="#6044b3"/><stop offset=".85" stop-color="#382385"/><stop offset="1" stop-color="#6350bb"/></linearGradient>
+  <linearGradient id="pearl" x2=".35" y2="1"><stop stop-color="white"/><stop offset=".56" stop-color="#fffdf5"/><stop offset="1" stop-color="#e1d7ff"/></linearGradient>
+  <radialGradient id="shade"><stop stop-color="#5e42be" stop-opacity=".3"/><stop offset="1" stop-color="#7253cb" stop-opacity="0"/></radialGradient>
+  <path id="star" d="M196 103q4-7 8 0l10 21 24 4q7 1 2 7l-17 16 4 24q1 7-6 4l-21-11-21 11q-7 3-6-4l4-24-17-16q-5-6 2-7l24-4Z"/>
+ </defs>
+ <ellipse cx="204" cy="304" rx="143" ry="27" fill="url(#shade)"/>
+ <path d="M131 275Q131 259 200 259T269 275V293C269 317 131 317 131 293Z" fill="url(#metal)"/>
+ <ellipse cx="200" cy="275" rx="69" ry="17" fill="url(#rim)" stroke="#e9e3ff" stroke-width="2"/>
+ <path d="M183 207C190 255 176 260 154 267Q149 277 200 278T246 267C224 260 210 255 217 207Z" fill="url(#rim)"/>
+ <rect x="176" y="213" width="48" height="12" rx="6" fill="url(#metal)"/>
+ <g fill="none" stroke-linecap="round">
+  <path id="handles" d="M124 80H72C45 80 83 178 150 170M276 80H328C355 80 317 178 250 170" stroke="url(#rim)" stroke-width="21"/>
+  <use href="#handles" stroke="#eee9ff" stroke-opacity=".65" stroke-width="4" transform="translate(0 -6)"/>
+ </g>
+ <path d="M105 54C109 155 129 213 200 215C271 213 291 155 295 54Z" fill="url(#cup)"/>
+ <path d="M119 71Q132 190 177 200Q145 170 143 72" fill="#fff" opacity=".23"/>
+ <path d="M104 51C104 28 296 28 296 51V61C296 86 104 86 104 61Z" fill="url(#rim)"/>
+ <ellipse cx="200" cy="51" rx="96" ry="18" fill="url(#pearl)"/>
+ <ellipse cx="200" cy="51" rx="86" ry="12" fill="url(#metal)"/>
+ <use href="#star" y="5" fill="#5d3db5"/>
+ <use href="#star" fill="url(#pearl)" stroke="white" stroke-width="2"/>
+ <path d="M292 23Q294 47 316 48Q294 49 292 73Q290 49 268 48Q290 47 292 23Z" fill="white"/>
+</svg>

@@ -135,7 +135,7 @@ test('contests group by current phase and upcoming events show nearest first', a
   await clickButton('시작 예정');
   assert.deepEqual(titles(), ['soon', 'later']);
 });
-test('contest home uses the live spotlight and previews each phase separately', async () => {
+test('contest home prioritizes live contests and switches between phases', async () => {
   await render(HomePage);
   const launch = host.querySelector('.home-launch');
   assert.equal(launch.querySelector('h1').textContent, '프로그래밍 대회');
@@ -144,9 +144,10 @@ test('contest home uses the live spotlight and previews each phase separately', 
   assert.ok(launch.querySelector('a[href="/contests"]'));
   assert.ok(launch.querySelector('a[href="/contests?view=mine"]'));
   assert.equal(
-    host.querySelector('.contest-home-spotlight h2').textContent,
+    host.querySelector('.contest-home-results li strong').textContent,
     'running',
   );
+  await clickButton('다가오는 대회');
   const upcoming = host.querySelector('[aria-label="다가오는 대회"]');
   assert.deepEqual(
     [...upcoming.querySelectorAll('li strong')].map(
@@ -159,7 +160,16 @@ test('contest home uses the live spotlight and previews each phase separately', 
     '/contests?phase=upcoming',
   );
   assert.ok(host.querySelector('a[href="/support"]'));
-  assert.equal(host.querySelectorAll('zoj-public-notices').length, 1);
+  await clickButton('종료된 대회');
+  assert.equal(
+    host.querySelector('.contest-home-results li strong').textContent,
+    'past',
+  );
+  assert.equal(host.querySelectorAll('zoj-public-notices').length, 0);
+  assert.equal(
+    document.querySelector('script[src*="zoj-public-notices"]'),
+    null,
+  );
 });
 test('directory opens the requested phase from a home preview link', async () => {
   await render(Page, ['/contests?phase=ended']);

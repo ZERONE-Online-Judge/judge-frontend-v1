@@ -1,107 +1,36 @@
-.home-launch {
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  background: #f6f7f2;
-  color: #202335;
+.contest-home {
+  --zh-art: url('./trophy.svg');
 }
-
-.home-launch-aurora {
-  position: absolute;
-  z-index: -1;
-  inset: -20%;
-  background:
-    radial-gradient(ellipse at 23% 39%, #d9f8be 0, transparent 42%),
-    radial-gradient(ellipse at 80% 51%, #d8cef8 0, transparent 41%),
-    radial-gradient(ellipse at 49% 95%, #e3f2d9 0, transparent 47%);
-  animation: contest-home-aurora 14s ease-in-out infinite alternate;
+.contest-home-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
 }
-
-.home-launch::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: radial-gradient(#65697725 0.7px, transparent 0.7px);
-  background-size: 7px 7px;
-  mask-image: linear-gradient(transparent, #0005, transparent);
-  content: '';
-  pointer-events: none;
+.contest-home-guide p {
+  margin-top: 15px;
+  color: var(--zh-muted);
+  line-height: 1.7;
+  font-size: 17px;
 }
-
-@keyframes contest-home-aurora {
-  to {
-    transform: translate(4%, -3%) rotate(7deg);
+.contest-guide-links {
+  display: flex;
+  gap: 0 24px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+@media (max-width: 850px) {
+  .contest-home-guide {
+    grid-template-columns: 100%;
+    gap: 20px;
+  }
+  .contest-home-guide p {
+    font-size: 15px;
+  }
+  .contest-guide-links {
+    column-gap: 14px;
   }
 }
-
-.contest-hero {
-  padding-block: clamp(36px, 5vw, 65px) clamp(24px, 4vw, 44px);
-}
-
-.contest-hero-copy {
-  text-align: center;
-}
-
-.home-launch .contest-hero-copy h1 {
-  font-size: clamp(30px, 3.8vw, 52px);
-  font-weight: 750;
-  line-height: 1.26;
-  letter-spacing: -0.06em;
-  text-wrap: balance;
-}
-
-.home-experience .contest-hero-copy p {
-  max-width: 520px;
-  margin: 15px auto 0;
-  color: #515365;
-  font-size: clamp(14px, 1.3vw, 16px);
-  line-height: 1.72;
-  text-wrap: pretty;
-}
-
-.contest-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px 12px;
-  margin-top: 22px;
-}
-
-.contest-hero-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 9px 15px;
-  border-radius: var(--zoj-radius-control);
-  color: #4f466b;
-  font-size: 14px;
-  font-weight: 620;
-}
-
-.contest-hero-actions a:first-child {
-  background: #5547b5;
-  color: #fff;
-}
-
-.contest-hero-actions a:first-child:hover {
-  background: #463aa5;
-}
-
-.contest-hero-actions a:last-child:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.contest-hero-art {
-  position: relative;
-  width: min(620px, 100%);
-  margin: 34px auto 0;
-  padding-bottom: 43px;
-}
-
 .contest-hero-board {
   --score-sheet-border: #e7e3f0;
   padding: 7px 16px 15px;
@@ -109,8 +38,7 @@
   border: 1px solid #e4ddee;
   border-radius: 17px;
   background: #fff;
-  box-shadow: 0 14px 35px #45397420;
-  transform: rotate(-2deg);
+  box-shadow: 0 10px 32px #4539740c;
 }
 
 .contest-hero-board-heading {
@@ -233,74 +161,9 @@
   color: #80590a;
 }
 
-.contest-hero-result {
-  position: absolute;
-  right: -12px;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 10px 15px 10px 10px;
-  border: 1px solid #e1d8ed;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 9px 22px #43336e28;
-}
-
-.contest-hero-result-icon {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border-radius: 9px;
-  background: #dcf4e9;
-  color: #166349;
-}
-
-.contest-hero-result span:last-child {
-  display: grid;
-  gap: 2px;
-  line-height: 1.3;
-}
-
-.contest-hero-result small {
-  color: #5f596d;
-  font-size: 11px;
-}
-
-.contest-hero-result strong {
-  color: #255a4a;
-  font-size: 14px;
-}
-
-.contest-hero-star {
-  position: absolute;
-  right: -15px;
-  top: -18px;
-  color: #7053b2;
-}
-
-@media (max-width: 640px) {
-  .contest-hero-art {
-    width: min(460px, 100%);
-    margin-top: 26px;
-    padding-bottom: 48px;
-  }
-
-  .contest-hero-result {
-    right: 0;
-  }
-
-  .contest-hero-star {
-    top: -12px;
-    right: 0;
-  }
-}
-
 @media (max-width: 480px) {
   .contest-hero-board {
     padding: 4px 10px 10px;
-    transform: none;
   }
 
   .contest-hero-score-row {
@@ -308,11 +171,5 @@
     min-height: 34px;
     padding: 0;
     font-size: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-launch-aurora {
-    animation: none;
   }
 }

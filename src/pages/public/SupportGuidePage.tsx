@@ -1,3 +1,4 @@
+import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { ContestRankingGuide } from '@/components/public/JudgeParticipantExperience';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
@@ -101,6 +102,21 @@ export default function SupportGuidePage() {
           hash: location.hash,
         }}
       />
+    );
+  }
+
+  if (activeTab === 'help') {
+    return (
+      <ServiceHelp
+        title="대회 도움말"
+        questions={activeSection.groups}
+        contact={<Link to="/support/contact">대회 문의</Link>}
+      >
+        <Link to="/support">참가 방법</Link>
+        <Link to="/support/rules">대회 규칙</Link>
+        <Link to="/judge-status">지원 언어</Link>
+        <Link to="/support/host">개최 문의</Link>
+      </ServiceHelp>
     );
   }
 
@@ -235,39 +251,6 @@ export default function SupportGuidePage() {
                   </p>
                 </div>
               </>
-            ) : activeTab === 'help' ? (
-              <div className="support-faq-layout">
-                <aside>
-                  <span className="support-large-mark" aria-hidden="true">
-                    ?
-                  </span>
-                  <h3>
-                    궁금한 점을
-                    <br />
-                    하나씩 풀어볼까요?
-                  </h3>
-                  <p>대회 문제에 관한 질문은 해당 대회 게시판에 남겨 주세요.</p>
-                  <Link to="/judge-status" className="experience-text-link">
-                    현재 채점 상태 <ExperienceArrow />
-                  </Link>
-                </aside>
-                <div className="support-faq">
-                  {activeSection.groups.map((group, i) => (
-                    <details key={group.title}>
-                      <summary>
-                        <span>{String(i + 1).padStart(2, '0')}</span>
-                        <h3>{group.title}</h3>
-                        <i aria-hidden="true">+</i>
-                      </summary>
-                      <div>
-                        {group.items.map((item) => (
-                          <p key={item}>{item}</p>
-                        ))}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
             ) : (
               <>
                 <div className="support-rules">

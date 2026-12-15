@@ -28,7 +28,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
-    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id === '@/utils/Icons') return { SvgIcon: () => null };
     if (id === '@/components/common/PublicHero')
@@ -167,4 +168,28 @@ test('ranking rules live only in contest rules and preserve both scoring modes',
     host.querySelector('#judge-scoreboard-ioi').textContent,
     /총점이 높은 팀이 앞서고, 같으면 공동 순위/,
   );
+});
+
+test('help filters by answer content and restores the full list without leaving the page', async () => {
+  await render('/support/help');
+  const field = host.querySelector('input[type="search"]');
+  const total = host.querySelectorAll('details').length;
+  const search = async (text) =>
+    act(async () => {
+      const { set } = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value',
+      );
+      set.call(field, text);
+      field.dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+  await search('프리 즈');
+  assert.equal(host.querySelectorAll('details').length, 1);
+  assert.match(host.querySelector('summary').textContent, /스코어보드/);
+  await search('nevermatchesanyquestion');
+  assert.equal(host.querySelectorAll('details').length, 0);
+  await act(async () => host.querySelector('.zh-help-empty button').click());
+  assert.equal(host.querySelectorAll('details').length, total);
+  assert.equal(field.value, '');
+  assert.equal(host.querySelector('#location').textContent, '/support/help');
 });

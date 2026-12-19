@@ -94,6 +94,7 @@ export default function ProblemStatementPanel({
             <div className="mt-4">
               <MarkdownPreview
                 assets={assets}
+                ioFormat
                 statement={document.inputDescription}
               />
             </div>
@@ -108,6 +109,7 @@ export default function ProblemStatementPanel({
             <div className="mt-4">
               <MarkdownPreview
                 assets={assets}
+                ioFormat
                 statement={document.outputDescription}
               />
             </div>

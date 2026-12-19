@@ -21,6 +21,11 @@ function FakeMonaco(props) {
     () =>
       props.onMount({
         updateOptions() {},
+        getModel: () => ({
+          getLineCount: () => (editor.value ?? '').split('\n').length,
+        }),
+        onDidChangeModel: () => ({ dispose() {} }),
+        onDidChangeModelContent: () => ({ dispose() {} }),
         setValue: (value) => {
           restores.push(value);
           props.onChange(value);

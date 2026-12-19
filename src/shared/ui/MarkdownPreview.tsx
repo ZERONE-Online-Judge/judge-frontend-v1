@@ -1,5 +1,8 @@
 import ReactMarkdown, { type Components } from 'react-markdown';
-import { formatScoringTables } from '@zoj/problem-workspace-ui';
+import {
+  formatScoringTables,
+  formatStatementIO,
+} from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
 import rehypeKatex from 'rehype-katex';
 import rehypeRaw from 'rehype-raw';
@@ -67,11 +70,13 @@ const statementComponents: Components = {
 
 type MarkdownPreviewProps = {
   statement: string;
+  ioFormat?: boolean;
   assets?: ProblemAsset[];
 };
 
 export default function MarkdownPreview({
   statement,
+  ioFormat = false,
   assets = [],
 }: MarkdownPreviewProps) {
   const normalizedStatement = useMemo(
@@ -88,6 +93,7 @@ export default function MarkdownPreview({
         rehypePlugins={[
           rehypeRaw,
           [rehypeSanitize, statementSchema],
+          ...(ioFormat ? [formatStatementIO] : []),
           formatScoringTables,
           [
             rehypeKatex,

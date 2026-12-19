@@ -36,7 +36,7 @@
     "@monaco-editor/react": "^4.7.0",
     "@simplewebauthn/browser": "^14.0.0",
     "@tanstack/react-query": "^5.100.8",
-    "@zoj/code-editor": "file:vendor/zoj-code-editor-1.3.1-fa9e170d6324.tgz",
+    "@zoj/code-editor": "file:vendor/zoj-code-editor-1.4.0-e5adc63e19a0.tgz",
     "@zoj/frontend-update-ui": "file:vendor/zoj-frontend-update-ui-1.0.0.tgz",
     "@zoj/judge-guide-ui": "file:vendor/zoj-judge-guide-ui-1.1.6.tgz",
     "@zoj/problem-workspace-ui": "file:vendor/zoj-problem-workspace-ui-1.2.2.tgz",

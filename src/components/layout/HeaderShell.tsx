@@ -162,7 +162,11 @@ export default function HeaderShell({
           </svg>
         </button>
         <SiteBrand />
-        <div className="site-header-navigation">
+        <div
+          className={
+            contestHome?.title ? 'site-contest-slot' : 'site-header-navigation'
+          }
+        >
           <nav
             aria-label={ariaLabel}
             className="site-desktop-nav zoj-header__nav"
@@ -183,11 +187,10 @@ export default function HeaderShell({
             </nav>
           )}
         </div>
-        {!inContest &&
-          createElement('zoj-site-nav', {
-            product: 'contest',
-            key: location.pathname,
-          })}
+        {createElement('zoj-site-nav', {
+          product: 'contest',
+          key: location.pathname,
+        })}
         <div className="site-header-actions zoj-header__actions">
           {createElement('zoj-service-links', { product: 'contest' })}
           {actions}

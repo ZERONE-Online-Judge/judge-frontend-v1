@@ -237,7 +237,7 @@ test('support destinations belong to the main header in desktop and mobile navig
   client.clear();
 });
 
-test('contest header uses the default entry, shows timing, and restores site links on exit', async () => {
+test('contest header keeps shared navigation above the animated contest status', async () => {
   const Header = source('components/layout/Header.tsx').default;
   const contestHome = '/contests/sample';
   const key = ['public-contest', 'sample', 'anonymous'];
@@ -270,6 +270,12 @@ test('contest header uses the default entry, shows timing, and restores site lin
   try {
     const siteNav = document.querySelector('.site-desktop-nav');
     const contestNav = document.querySelector('.site-contest-context');
+    const shared = '.site-header-inner > zoj-site-nav[product="contest"]';
+    assert.equal(document.querySelectorAll(shared).length, 1);
+    assert.ok(
+      document.querySelector('.site-contest-slot > .site-contest-context'),
+    );
+    assert.equal(contestNav.closest('.site-header-navigation'), null);
     assert.ok(document.querySelector('header.zoj-header.site-header--contest'));
     const home = contestNav.querySelector('a.site-contest-name');
     assert.equal(home.textContent, '2026 ZOAC');
@@ -318,6 +324,8 @@ test('contest header uses the default entry, shows timing, and restores site lin
     );
     await click(logo.querySelector('.zoj-header__mark'));
     assert.equal(document.querySelector('.site-contest-context'), null);
+    assert.equal(document.querySelectorAll(shared).length, 1);
+    assert.equal(document.querySelector('.site-contest-slot'), null);
     assert.strictEqual(document.querySelector('.site-desktop-nav'), siteNav);
     assert.equal(siteNav.hasAttribute('inert'), false);
     assert.equal(menuButton().hasAttribute('inert'), false);

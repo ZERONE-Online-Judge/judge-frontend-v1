@@ -7,7 +7,8 @@ html:has(.site-header) {
   --zoj-header-font: var(--font-sans);
 }
 
-.site-header-navigation {
+.site-header-navigation,
+.site-contest-slot {
   position: relative;
   min-width: 0;
 }
@@ -287,11 +288,12 @@ html:has(.site-header) {
   .site-header--contest {
     --site-contest-divider-space: 12px;
   }
-  header.zoj-header.site-header--contest .site-header-inner {
+  header.zoj-header.site-header--contest:not(:has(zoj-site-nav:defined))
+    .site-header-inner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
-  .site-header--contest .site-header-actions {
+  .site-header--contest:not(:has(zoj-site-nav:defined)) .site-header-actions {
     margin-inline-start: 0;
   }
   .site-header:not(.site-header--contest) .site-header-navigation {
@@ -352,15 +354,16 @@ html:has(.site-header) {
     justify-content: flex-end;
     min-width: 0;
   }
-  header.zoj-header.site-header--contest .site-header-inner {
+  header.zoj-header.site-header--contest:not(:has(zoj-site-nav:defined))
+    .site-header-inner {
     grid-template-columns: max-content minmax(0, 1fr);
     row-gap: 0;
   }
-  .site-header--contest .site-header-navigation {
+  .site-header--contest :is(.site-header-navigation, .site-contest-slot) {
     grid-column: 1 / -1;
     grid-row: 2;
   }
-  .site-header--contest .site-header-actions {
+  .site-header--contest:not(:has(zoj-site-nav:defined)) .site-header-actions {
     grid-column: 2;
     grid-row: 1;
     min-height: 64px;
@@ -378,6 +381,28 @@ html:has(.site-header) {
   .site-contest-timing {
     font-size: 11px;
   }
+}
+/* Keep the common first row intact. The contest replaces only the
+   secondary links, and only once the title is available. */
+.site-contest-slot:has(~ zoj-site-nav:defined) {
+  grid-area: 2 / 1 / 3 / -1;
+  border-top: 1px solid var(--zs-line);
+  overflow: hidden;
+}
+.site-contest-slot ~ zoj-site-nav .zs-tabs {
+  display: none;
+}
+.site-contest-slot:has(~ zoj-site-nav:defined) .site-contest-context {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 46px;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+}
+.site-contest-slot:has(~ zoj-site-nav:defined) .site-contest-name {
+  max-width: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .zoj-modal-drawer > .site-menu-drawer.zoj-modal-shell,

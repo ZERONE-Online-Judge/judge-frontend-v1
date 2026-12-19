@@ -18,6 +18,7 @@ import AccountPasswordDialog from '@/components/auth/AccountPasswordDialog';
 import {
   centralSsoUrl,
   contestSsoReturnTarget,
+  readLoginRedirectTarget,
 } from '@/shared/lib/loginRedirect';
 
 type HeaderAuthControlsProps = {
@@ -63,7 +64,16 @@ export default function HeaderAuthControls({
   const generalSession = useSessionStore((state) => state.generalSession);
 
   if (!generalSession) {
+    const params = new URL(loginTo, window.location.origin).searchParams;
+    const loginUrl = centralSsoUrl(
+      'login',
+      contestSsoReturnTarget(
+        readLoginRedirectTarget(params),
+        params.get('contestId'),
+      ),
+    );
     return createElement('zoj-header-account', {
+      'data-zoj-login-url': params.get('reason') === 'presentation' ? undefined : loginUrl,
       state: 'signed-out',
       href: loginTo,
     });

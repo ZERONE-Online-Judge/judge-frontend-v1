@@ -3,6 +3,7 @@ import { Suspense, lazy, useId, useMemo, useRef, useState } from 'react';
 import {
   EditorFallbackBoundary,
   LanguageServiceStatus,
+  submissionTheme,
   useLanguageService,
   useEditorActivation,
   useEditorOverflowWidgets,
@@ -130,6 +131,7 @@ export default function CodeEditor({
               }}
               options={{
                 automaticLayout: true,
+                'semanticHighlighting.enabled': true,
                 fixedOverflowWidgets: true,
                 overflowWidgetsDomNode,
                 snippetSuggestions: 'none',
@@ -160,7 +162,7 @@ export default function CodeEditor({
                 maxTokenizationLineLength: 2000,
                 stopRenderingLineAfter: 4000,
               }}
-              theme="vs-dark"
+              theme={submissionTheme}
               value={value}
             />
           </Suspense>

@@ -1,6 +1,7 @@
+import { scoreResult } from '@zoj/problem-workspace-ui';
 import { formatScore } from '@/domains/submissionScoreboard/scoring';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { PageHeading } from '@/components/common/PageLayout';
@@ -94,7 +95,10 @@ function ContestProblemsContent({
   const isBeforeStart = phase === 'before';
   const [publicDivisionId, setPublicDivisionId] = useState('');
   const selectedPublicDivisionId =
-    publicDivisionId || divisions[0]?.division_id || '';
+    divisions.find((division) => division.division_id === publicDivisionId)
+      ?.division_id ??
+    divisions[0]?.division_id ??
+    '';
   const shouldUseParticipantScope = hasSessionAccess && !isEnded;
   const shouldUseParticipantAuth =
     isEnded && hasSessionAccess && problemAccess !== 'private';
@@ -114,15 +118,6 @@ function ContestProblemsContent({
     (isPreview ||
       (canViewContestResource(contest, hasSessionAccess, problemAccess) &&
         !isBeforeStart));
-
-  useEffect(() => {
-    if (
-      publicDivisionId &&
-      !divisions.some((division) => division.division_id === publicDivisionId)
-    ) {
-      setPublicDivisionId('');
-    }
-  }, [divisions, publicDivisionId]);
 
   const problemsQuery = useQuery({
     enabled: canViewProblems,
@@ -275,6 +270,7 @@ function ContestProblemsContent({
                           <span
                             className={`inline-flex min-h-7 items-center rounded px-3 text-xs font-bold tabular-nums ${problem.score === 100 ? 'bg-emerald-50 text-emerald-700' : problem.score > 0 ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}
                           >
+                            {scoreResult(problem.score, 100)?.label} ·{' '}
                             {formatScore(problem.score)} / 100점
                           </span>
                         ) : (

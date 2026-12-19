@@ -173,8 +173,8 @@ test('shows original and candidate scores with the explicit unapplied state', as
   assert.match(host.textContent, /재채점 이력1건/);
   assert.match(host.textContent, /요청: 운영자/);
   assert.match(host.textContent, /정답 파일 수정/);
-  assert.match(host.textContent, /기존 결과틀렸습니다25 \/ 100점/);
-  assert.match(host.textContent, /재채점 결과맞았습니다100 \/ 100점/);
+  assert.match(host.textContent, /기존 결과부분 정답25 \/ 100점/);
+  assert.match(host.textContent, /재채점 결과정답100 \/ 100점/);
   assert.match(host.textContent, /결과 반영 대기/);
   assert.match(host.textContent, /운영자가 반영하면/);
   assert.equal(interval(), false);
@@ -189,7 +189,7 @@ test('shows original and candidate scores with the explicit unapplied state', as
 test('pending candidate progress refreshes without changing the official result', async () => {
   pages[0] = page([example('pending')]);
   await render();
-  assert.match(host.textContent, /기존 결과틀렸습니다25 \/ 100점/);
+  assert.match(host.textContent, /기존 결과부분 정답25 \/ 100점/);
   assert.match(host.textContent, /시간 초과 재확인 중/);
   assert.match(host.textContent, /4\/15 · 27%/);
   assert.equal(interval(), 2_000);

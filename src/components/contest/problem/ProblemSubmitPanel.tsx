@@ -3,6 +3,7 @@ import {
   type ContestEditorTools,
 } from '@/domains/contestAdministration/editorTools';
 import {
+  LanguageServiceSwitch,
   SubmissionTemplateControl,
   type LanguageServiceBinding,
 } from '@zoj/code-editor';
@@ -196,7 +197,12 @@ export default function ProblemSubmitPanel({
           {title}
           {headingProblemLabel}
         </h2>
-        <WorkspaceFontSizeControl target="editor" SelectComponent={Select} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {(languageService || !tools.lspEnabled) && (
+            <LanguageServiceSwitch blockedByContest={!tools.lspEnabled} />
+          )}
+          <WorkspaceFontSizeControl target="editor" SelectComponent={Select} />
+        </div>
       </div>
 
       <label className="mt-6 grid gap-2">

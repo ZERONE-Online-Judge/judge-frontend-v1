@@ -1,3 +1,4 @@
+import { scoreResult } from '@zoj/problem-workspace-ui';
 import {
   MotionProgress,
   MotionProgressText,
@@ -20,6 +21,7 @@ type SubmissionStatusBadgeProps = {
 };
 
 const toneClasses: Record<string, string> = {
+  partial: 'border-indigo-200 bg-indigo-50 text-indigo-700',
   success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
   waiting: 'border-amber-200 bg-amber-50 text-amber-700',
   judging: 'border-amber-200 bg-amber-50 text-amber-700',
@@ -29,6 +31,7 @@ const toneClasses: Record<string, string> = {
 };
 
 const progressClasses: Record<string, string> = {
+  partial: 'bg-indigo-500',
   success: 'bg-emerald-500',
   waiting: 'bg-amber-400',
   judging: 'bg-amber-400',
@@ -43,7 +46,11 @@ export default function SubmissionStatusBadge({
   showScore = true,
 }: SubmissionStatusBadgeProps) {
   const status = submission?.status;
-  const tone = submissionStatusTone(status);
+  const result =
+    submission?.scoring_mode === 'ioi'
+      ? scoreResult(submission.score, submission.max_score ?? 100, status)
+      : null;
+  const tone = result?.tone ?? submissionStatusTone(status);
   const pending = isSubmissionPending(status);
   const progressText = submissionProgressText(
     submission ? { ...submission, progress_phase: null } : submission,
@@ -64,7 +71,7 @@ export default function SubmissionStatusBadge({
     >
       <ResultTransition
         as="span"
-        stateKey={`${status}:${submission?.progress_phase ?? ''}`}
+        stateKey={`${result?.tone ?? status}:${submission?.progress_phase ?? ''}`}
         className={[
           'inline-flex min-h-7 items-center rounded-full border px-3 py-1 text-xs font-bold break-keep',
           toneClasses[tone],
@@ -73,7 +80,7 @@ export default function SubmissionStatusBadge({
         {status === 'judging' &&
         submission?.progress_phase === 'tle_confirmation'
           ? '시간 초과 재확인 중'
-          : submissionStatusLabel(status)}
+          : (result?.label ?? submissionStatusLabel(status))}
       </ResultTransition>
       {scoreLabel ? (
         <strong className="text-xs font-semibold whitespace-nowrap text-indigo-700 tabular-nums">

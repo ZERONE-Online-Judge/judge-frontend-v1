@@ -1,3 +1,4 @@
+import { scoreResult } from '@zoj/problem-workspace-ui';
 import SubmissionScoreDetails from './SubmissionScoreDetails';
 import { useEffect, useState } from 'react';
 import {
@@ -21,6 +22,7 @@ type ContestSubmissionResultBadgeProps = {
 };
 
 const toneClassNames = {
+  partial: 'text-indigo-600 no-underline',
   success: 'text-emerald-600 no-underline',
   waiting: 'text-amber-600 no-underline',
   judging: 'text-amber-600 no-underline',
@@ -69,11 +71,15 @@ export default function ContestSubmissionResultBadge({
   submission,
   status,
 }: ContestSubmissionResultBadgeProps) {
-  const tone = submissionStatusTone(status);
+  const result =
+    submission?.scoring_mode === 'ioi'
+      ? scoreResult(submission.score, submission.max_score ?? 100, status)
+      : null;
+  const tone = result?.tone ?? submissionStatusTone(status);
   const label =
     status === 'judging' && submission?.progress_phase === 'tle_confirmation'
       ? '시간 초과 재확인 중'
-      : submissionStatusLabel(status);
+      : (result?.label ?? submissionStatusLabel(status));
   const detail = judgeMessage?.trim();
   const targetProgress = progressTarget(submission, status);
   const pending = isSubmissionPending(status);
@@ -83,7 +89,7 @@ export default function ContestSubmissionResultBadge({
     <div className="zoj-result-badge inline-flex max-w-full min-w-0 flex-col gap-2">
       <ResultTransition
         as="span"
-        stateKey={`${status}:${submission?.progress_phase ?? ''}`}
+        stateKey={`${result?.tone ?? status}:${submission?.progress_phase ?? ''}`}
         className={[
           'font-black decoration-1 underline-offset-2',
           toneClassNames[tone],

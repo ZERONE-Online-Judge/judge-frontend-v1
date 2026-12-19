@@ -1,3 +1,4 @@
+import { installSubmissionHighlighting } from '@zoj/code-editor';
 import Editor, { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api.js';
 import 'monaco-editor/esm/vs/editor/editor.all.js';
@@ -16,5 +17,6 @@ import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 // Supported judge languages need the editor worker, not a remote AMD loader.
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
 loader.config({ monaco });
+installSubmissionHighlighting(monaco);
 
 export default Editor;

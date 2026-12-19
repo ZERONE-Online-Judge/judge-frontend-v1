@@ -459,3 +459,17 @@ test('verbatim content and code keep literal TeX commands', async () => {
   );
   assert.equal(doc.querySelector('code').textContent, '$\\mbox{y}$');
 });
+
+test('score tables keep math and distinct conditions without duplicate headings', async () => {
+  const doc = await render(
+    '<div class="statement scoring-table-wrap"><table class="scoring-table unsafe" onclick="bad()"><thead><tr><th scope="col">그룹</th><th>배점</th><th>추가 조건</th></tr></thead><tbody><tr><th scope="row">1</th><td>30점</td><td><div class="scoring-condition"><strong>제약 조건</strong> <p>$K = 2, q = 300, n = 300$.</p></div></td></tr><tr><th>2</th><td>70점</td><td><div class="scoring-condition"><strong>그래프</strong><p>트리이다.</p></div></td></tr></tbody></table></div>',
+  );
+  const table = doc.querySelector('table.scoring-table');
+  assert.equal(table.parentElement.getAttribute('aria-label'), '채점표');
+  assert.equal(table.querySelector('tbody th').scope, 'row');
+  assert.equal(table.querySelectorAll('tbody strong').length, 1);
+  assert.equal(table.querySelector('tbody strong').textContent, '그래프');
+  assert.ok(table.querySelector('td .katex'));
+  assert.equal(table.getAttribute('onclick'), null);
+  assert.equal(table.classList.contains('unsafe'), false);
+});

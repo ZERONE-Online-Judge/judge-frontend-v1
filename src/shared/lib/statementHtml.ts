@@ -39,6 +39,8 @@ export const statementSchema: Options = {
     div: [
       [
         'className',
+        'scoring-table-wrap',
+        'scoring-condition',
         /^zoj-tex-(?:table(?:-ruled)?|center|flushleft|flushright|caption)$/,
       ],
     ],
@@ -48,6 +50,10 @@ export const statementSchema: Options = {
         /^zoj-tex-(?:smallcaps|roman|sans|size-(?:tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge))$/,
       ],
     ],
+    table: [
+      ...(defaultSchema.attributes?.table || []),
+      ['className', 'scoring-table'],
+    ],
     td: [
       ...(defaultSchema.attributes?.td || []),
       'colSpan',
@@ -56,6 +62,7 @@ export const statementSchema: Options = {
     ],
     th: [
       ...(defaultSchema.attributes?.th || []),
+      ['scope', 'col', 'row'],
       'colSpan',
       'rowSpan',
       ['align', 'left', 'center', 'right'],

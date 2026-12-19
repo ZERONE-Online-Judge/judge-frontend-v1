@@ -724,8 +724,8 @@ function OperatorSettingsContent({
                       title="코드 편집기 지원"
                       summary={[
                         settingsForm.lsp_enabled
-                          ? 'LSP 사용'
-                          : 'LSP 사용 안 함',
+                          ? '자동완성 사용'
+                          : '자동완성 사용 안 함',
                         settingsForm.basic_io_template_enabled
                           ? '기본 입출력 사용'
                           : '기본 입출력 사용 안 함',
@@ -740,7 +740,7 @@ function OperatorSettingsContent({
                           [
                             {
                               field: 'lsp_enabled',
-                              title: '코드 도우미 (LSP)',
+                              title: '자동완성',
                               description:
                                 '선택한 언어의 자동완성, 오류 진단, 코드 설명을 제공합니다.',
                             },

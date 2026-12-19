@@ -1,3 +1,4 @@
+import { scoreResult } from '@zoj/problem-workspace-ui';
 import type { ContestScoringMode } from '@/domains/contestAdministration/types';
 import type { Submission } from './types';
 
@@ -13,6 +14,18 @@ export function formatScore(value?: number | null) {
   return typeof value === 'number' && Number.isFinite(value)
     ? value.toLocaleString('ko-KR', { maximumFractionDigits: 2 })
     : '—';
+}
+
+export function submissionScoreResult(
+  submission?: Pick<
+    Submission,
+    'scoring_mode' | 'score' | 'max_score' | 'status'
+  > | null,
+  status = submission?.status,
+) {
+  return submission?.scoring_mode === 'ioi'
+    ? scoreResult(submission.score, submission.max_score ?? 100, status)
+    : null;
 }
 
 export function submissionScoreLabel(

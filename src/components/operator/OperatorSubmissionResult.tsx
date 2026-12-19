@@ -1,3 +1,4 @@
+import { submissionScoreResult } from '@/domains/submissionScoreboard/scoring';
 import type { Submission } from '@/domains/submissionScoreboard/types';
 import {
   isSubmissionPending,
@@ -24,7 +25,9 @@ export default function OperatorSubmissionResult({
           }}
         />
         <span className="text-xs text-slate-500">
-          기존 결과 · {submissionStatusLabel(submission.status)}
+          기존 결과 ·{' '}
+          {submissionScoreResult(submission)?.label ??
+            submissionStatusLabel(submission.status)}
         </span>
       </div>
     );

@@ -1,4 +1,4 @@
-import { scoreResult } from '@zoj/problem-workspace-ui';
+import { submissionScoreResult } from '@/domains/submissionScoreboard/scoring';
 import SubmissionScoreDetails from './SubmissionScoreDetails';
 import { useEffect, useState } from 'react';
 import {
@@ -71,10 +71,7 @@ export default function ContestSubmissionResultBadge({
   submission,
   status,
 }: ContestSubmissionResultBadgeProps) {
-  const result =
-    submission?.scoring_mode === 'ioi'
-      ? scoreResult(submission.score, submission.max_score ?? 100, status)
-      : null;
+  const result = submissionScoreResult(submission, status);
   const tone = result?.tone ?? submissionStatusTone(status);
   const label =
     status === 'judging' && submission?.progress_phase === 'tle_confirmation'

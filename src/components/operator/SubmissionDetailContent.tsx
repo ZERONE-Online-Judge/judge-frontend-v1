@@ -1,3 +1,4 @@
+import { submissionScoreResult } from '@/domains/submissionScoreboard/scoring';
 import {
   MotionProgress,
   MotionProgressText,
@@ -20,6 +21,7 @@ import { formatDateTime } from '@/shared/lib/dateTime';
 import { ModalButton } from '@/shared/ui/ModalDialog';
 
 const resultColors = {
+  partial: 'text-indigo-700',
   success: 'text-emerald-700',
   waiting: 'text-amber-700',
   judging: 'text-amber-700',
@@ -52,6 +54,7 @@ export default function SubmissionDetailContent({
   const detail = parseVerificationDetails(submission.judge_message);
   const failedCase = submission.failed_testcase_order ?? detail.testcaseOrder;
   const pending = isSubmissionPending(submission.status);
+  const result = submissionScoreResult(submission);
   const language = submissionLanguageLabel(submission);
   const hasDiagnostics = Boolean(
     submission.compile_message?.trim() || submission.judge_message?.trim(),
@@ -75,11 +78,11 @@ export default function SubmissionDetailContent({
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
           <div role="status" className="min-w-0">
             <p className="text-xs font-medium text-slate-500">채점 결과</p>
-            <ResultTransition stateKey={submission.status}>
+            <ResultTransition stateKey={result?.tone ?? submission.status}>
               <h3
-                className={`mt-1 text-2xl font-semibold tracking-tight ${resultColors[submissionStatusTone(submission.status)]}`}
+                className={`mt-1 text-2xl font-semibold tracking-tight ${resultColors[result?.tone ?? submissionStatusTone(submission.status)]}`}
               >
-                {submissionStatusLabel(submission.status)}
+                {result?.label ?? submissionStatusLabel(submission.status)}
               </h3>
             </ResultTransition>
             {failedCase != null ? (

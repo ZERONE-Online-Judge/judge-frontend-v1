@@ -324,6 +324,19 @@ test('the result cell displays candidate progress and keeps the original result 
   assert.match(host.textContent, /기존 결과 · 틀렸습니다/);
 });
 
+test('preserve the published partial score while a new run is pending', async () => {
+  const submission = {
+    ...row('a', 'wrong_answer'),
+    scoring_mode: 'ioi',
+    score: 53,
+    max_score: 100,
+    rejudging_progress: { rejudging_id: 'r', status: 'judging' },
+  };
+  await act(async () => root.render(h(Result, { submission })));
+  assert.match(host.textContent, /기존 결과 · 부분 정답/);
+  assert.doesNotMatch(host.textContent, /틀렸습니다/);
+});
+
 test('applied rejudging has one short marker rather than repeating history in the row', async () => {
   await act(async () =>
     root.render(

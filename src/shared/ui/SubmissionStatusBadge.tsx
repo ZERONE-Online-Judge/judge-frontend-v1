@@ -1,10 +1,12 @@
-import { scoreResult } from '@zoj/problem-workspace-ui';
 import {
   MotionProgress,
   MotionProgressText,
   ResultTransition,
 } from '@/shared/ui/ProgressMotion';
-import { submissionScoreLabel } from '@/domains/submissionScoreboard/scoring';
+import {
+  submissionScoreLabel,
+  submissionScoreResult,
+} from '@/domains/submissionScoreboard/scoring';
 import {
   isSubmissionPending,
   submissionProgressPercent,
@@ -46,10 +48,7 @@ export default function SubmissionStatusBadge({
   showScore = true,
 }: SubmissionStatusBadgeProps) {
   const status = submission?.status;
-  const result =
-    submission?.scoring_mode === 'ioi'
-      ? scoreResult(submission.score, submission.max_score ?? 100, status)
-      : null;
+  const result = submissionScoreResult(submission, status);
   const tone = result?.tone ?? submissionStatusTone(status);
   const pending = isSubmissionPending(status);
   const progressText = submissionProgressText(

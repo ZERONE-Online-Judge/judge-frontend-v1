@@ -15,6 +15,19 @@ type Props = {
   compact?: boolean;
 };
 
+// Imported statements sometimes use the original asset path as the alt text.
+function errorDescription(alt: string, src: string) {
+  const text = alt.trim();
+  if (
+    text === src ||
+    /[/\\]|%(?:2f|5c)|^(?:data:|blob:|asset-\d+$)|\.(?:avif|gif|jpe?g|png|svg|webp|bmp|tiff?)(?:[?#]|$)/i.test(
+      text,
+    )
+  )
+    return '';
+  return text;
+}
+
 function ImageLoad({ src, alt = '', className, style, compact }: Props) {
   const image = useRef<HTMLImageElement>(null);
   const mounted = useRef(true);
@@ -48,6 +61,7 @@ function ImageLoad({ src, alt = '', className, style, compact }: Props) {
     };
   }, [ready]);
 
+  const description = state === 'error' && errorDescription(alt, src);
   return (
     <span
       className={
@@ -95,7 +109,9 @@ function ImageLoad({ src, alt = '', className, style, compact }: Props) {
                 ? '이미지를 불러오고 있습니다'
                 : '이미지를 불러오지 못했습니다'}
             </span>
-            {alt && <span className="statement-image-alt">{alt}</span>}
+            {description && (
+              <span className="statement-image-alt">{description}</span>
+            )}
           </span>
         </span>
       )}

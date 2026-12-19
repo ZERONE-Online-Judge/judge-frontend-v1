@@ -135,7 +135,8 @@ test('visible placeholder covers the network and browser decode, with original d
   assert.equal(status().getAttribute('aria-busy'), 'true');
   const placeholder = host.querySelector('[role=status]');
   assert.match(placeholder.textContent, /이미지를 불러오고 있습니다/);
-  assert.match(placeholder.textContent, /경로 그림/);
+  assert.equal(placeholder.textContent, '이미지를 불러오고 있습니다');
+  assert.equal(image.alt, '경로 그림');
   assert.equal(window.getComputedStyle(placeholder).minHeight, '96px');
   assert.equal(window.getComputedStyle(status()).display, 'contents');
   assert.equal(placeholder.style.width, '75%');
@@ -199,6 +200,26 @@ test('cached complete images still wait for decode without relying on a second l
     Object.defineProperty(proto, 'naturalWidth', width);
     if (previousDecode) proto.decode = previousDecode;
     else delete proto.decode;
+  }
+});
+
+test('loading and failure messages never show imported file references', async () => {
+  for (const alt of [
+    '/problems/example/file/statement/en/img-0001.jpg',
+    'fig-123.png',
+    'https://example.org/asset?signature=private',
+    'C:\\files\\image.webp',
+    'assets%2Ffigure',
+  ]) {
+    const image = await renderImage({
+      src: '/image/' + encodeURIComponent(alt),
+      alt,
+    });
+    const status = host.querySelector('[role=status]');
+    assert.equal(status.textContent, '이미지를 불러오고 있습니다');
+    await event(image, 'error');
+    assert.equal(status.textContent, '!이미지를 불러오지 못했습니다');
+    assert.equal(image.alt, alt);
   }
 });
 

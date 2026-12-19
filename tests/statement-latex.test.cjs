@@ -429,3 +429,33 @@ test('math after array indices and TeX quote marks survives line wrapping', asyn
   assert.equal(doc.querySelectorAll('.katex').length, 2);
   assert.match(doc.body.textContent, /S\[i\]\[j\]/);
 });
+
+test('imported math renders text boxes, repeated columns and wrapped verbatim text', async () => {
+  const doc = await render(
+    '<p><span>$\\mbox{gcd}(n,m)=1$</span>' +
+      '<span>$\\begin{array}{*{2}{c}}a &amp; b \\\\ c &amp; d\\end{array}$</span>' +
+      '<span>$\\verb|Zee said "Hi!"\n    to John|$</span></p>',
+  );
+  assert.equal(doc.querySelectorAll('.katex-error').length, 0);
+  assert.equal(doc.querySelectorAll('.katex .merror').length, 0);
+  assert.equal(doc.querySelectorAll('mtd').length, 4);
+  assert.deepEqual(
+    [...doc.querySelectorAll('annotation')].map((item) => item.textContent),
+    [
+      '\\text{gcd}(n,m)=1',
+      '\\begin{array}{cc}a & b \\\\ c & d\\end{array}',
+      '\\verb|Zee said "Hi!" to John|',
+    ],
+  );
+});
+
+test('verbatim content and code keep literal TeX commands', async () => {
+  const doc = await render(
+    '<span>$\\verb|\\mbox{x}|$</span><code>$\\mbox{y}$</code>',
+  );
+  assert.equal(
+    doc.querySelector('annotation').textContent,
+    '\\verb|\\mbox{x}|',
+  );
+  assert.equal(doc.querySelector('code').textContent, '$\\mbox{y}$');
+});

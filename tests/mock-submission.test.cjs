@@ -398,7 +398,7 @@ test('the contest page keeps its active mock job when an account obtains its par
     contest_id: 'contest',
     title: '모의채점 대회',
     mock_judging_enabled: true,
-    allowed_languages: ['cpp17'],
+    allowed_languages: ['cpp17', 'python311'],
   };
   const division = { division_id: 'division', name: '일반부' };
   const participantContest = {
@@ -417,7 +417,7 @@ test('the contest page keeps its active mock job when an account obtains its par
     division_id: 'division',
     problem_code: 'A',
     title: '문제 A',
-    allowed_languages: ['cpp17'],
+    allowed_languages: ['cpp17', 'python311'],
   };
   let activeParticipantSession = null;
   let panel;
@@ -429,6 +429,8 @@ test('the contest page keeps its active mock job when an account obtains its par
   }
   Object.assign(pageMocks, {
     '@zoj/problem-workspace-ui': {
+      resolveDraftLanguage:
+        require('@zoj/problem-workspace-ui').resolveDraftLanguage,
       StatementFontSizeProvider: passChildren,
       WorkspaceFontSizeControl: nothing,
       ResizableProblemWorkspace: ({ editor }) => editor,
@@ -486,8 +488,8 @@ test('the contest page keeps its active mock job when an account obtains its par
       getDivisionProblems: async () => [problem],
     },
     '@/domains/submissionScoreboard/languagePreference': {
-      effectiveJudgeLanguages: () => ['cpp17'],
-      isJudgeLanguage: (language) => language === 'cpp17',
+      effectiveJudgeLanguages: () => ['cpp17', 'python311'],
+      isJudgeLanguage: (language) => ['cpp17', 'python311'].includes(language),
       loadLastJudgeLanguage: () => 'cpp17',
       saveLastJudgeLanguage: nothing,
     },
@@ -552,6 +554,14 @@ test('the contest page keeps its active mock job when an account obtains its par
   assert.equal(panel.message, '모의채점이 완료되었습니다.');
   assert.match(host.textContent, /맞았습니다/);
 
+  // B has only a stale language. Its first edit should pin the new choice.
+  const draftB = 'zoj.codeDraft.contest%3Acontest.problem%3Aproblem-b';
+  window.localStorage.setItem(
+    draftB,
+    JSON.stringify({ language: 'cpp17', sourceCode: '' }),
+  );
+  await act(async () => panel.onLanguageChange('python311'));
+
   // The app keeps previous query data globally. A delayed B fetch must not
   // expose A's editor/submit action under B's route while its data is loading.
   const postsBeforeSwitch = calls.filter(
@@ -574,7 +584,10 @@ test('the contest page keeps its active mock job when an account obtains its par
     title: '문제 B',
   });
   assert.equal(panel.problemCode, 'B');
-  await act(async () => panel.onSourceCodeChange('int main(){return 1;}'));
+  assert.equal(panel.language, 'python311');
+  await act(async () => panel.onSourceCodeChange('print(1)'));
+  assert.equal(panel.language, 'python311');
+  assert.equal(JSON.parse(window.localStorage.getItem(draftB)).language, 'python311');
   await act(async () => panel.onSubmit());
   await flush();
   const newCreation = calls.filter((call) => call.method === 'POST').at(-1);

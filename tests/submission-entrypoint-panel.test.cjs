@@ -599,3 +599,33 @@ test('server all-22 language response renders all choices while explicit subsets
     ids.filter((id) => ['python314', 'kotlin24'].includes(id)),
   );
 });
+
+test('submitting a passed example still requires the Java entry point confirmation', async () => {
+  const code =
+    'public class Different { public static void main(String[] args) {} }';
+  await render({
+    language: 'java8',
+    sourceCode: code,
+    sampleRunner: {
+      start: async () => ({
+        token: 'test',
+        examples: [{ input: '', output: 'ok' }],
+      }),
+      read: async () => ({
+        status: 'accepted',
+        done: true,
+        cases: [{ index: 1, status: 'accepted', output: 'ok\n' }],
+      }),
+    },
+  });
+  await act(async () => button('테스트하기').click());
+  const submit = document.querySelector('.zoj-sample-submit');
+  assert.equal(submit.textContent, '제출하기');
+  await act(async () => submit.click());
+  assert.equal(document.querySelector('.zoj-sample'), null);
+  assert.equal(submissions.length, 0);
+  assert.match(document.querySelector('dialog').textContent, /Main.java/);
+  await click('그대로 제출');
+  assert.equal(submissions.length, 1);
+  assert.equal(submissions[0].sourceCode, code);
+});

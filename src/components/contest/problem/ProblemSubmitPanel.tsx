@@ -311,6 +311,8 @@ export default function ProblemSubmitPanel({
         <SampleRunButton
           key={submissionContextKey}
           runner={sampleRunner}
+          onSubmit={requestSubmission}
+          submitLabel={submitLabel}
           Dialog={ModalDialog}
           language={languageProfile(language)?.label ?? language}
           source={sourceCode}

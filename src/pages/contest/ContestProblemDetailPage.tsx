@@ -5,6 +5,7 @@ import type { SampleRunner } from '@zoj/problem-workspace-ui';
 import { contestLanguageService } from '@/shared/lib/languageService';
 import {
   ResizableProblemWorkspace,
+  resolveDraftLanguage,
   StatementFontSizeProvider,
   WorkspaceFontSizeControl,
 } from '@zoj/problem-workspace-ui';
@@ -538,16 +539,18 @@ function ContestProblemDetailContent({
   const persistedDraft = selectedSubmissionId
     ? null
     : loadCodeDraft(activeDraftScope, activeDraftKey);
-  const fallbackLanguage = isJudgeLanguage(selectedSubmission?.language)
-    ? selectedSubmission.language
-    : lastJudgeLanguage;
-  const preferredLanguage =
-    draftLanguages[activeDraftKey] ??
-    persistedDraft?.language ??
-    fallbackLanguage;
+  const activeSourceCode =
+    draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
   const allowedLanguages = effectiveJudgeLanguages(
     contest.allowed_languages,
     problem?.allowed_languages,
+  );
+  const preferredLanguage = resolveDraftLanguage(
+    activeSourceCode,
+    draftLanguages[activeDraftKey] ?? persistedDraft?.language,
+    lastJudgeLanguage,
+    allowedLanguages,
+    allowedLanguages[0] ?? lastJudgeLanguage,
   );
   const reusedMockSource =
     reusedMockSources[activeDraftKey] ?? persistedDraft?.reusedSource;
@@ -584,8 +587,6 @@ function ContestProblemDetailContent({
       : (allowedLanguages[0] ?? preferredLanguage));
   const requiresLanguageSelection =
     viewedSourceLanguage?.requiresSelection ?? false;
-  const activeSourceCode =
-    draftSourceCodes[activeDraftKey] ?? persistedDraft?.sourceCode ?? '';
   const mockPrincipal = mockSubmissionPrincipal(
     generalSession?.account,
     generalSession?.accessToken ?? activeParticipantSession?.accessToken,
@@ -864,8 +865,20 @@ function ContestProblemDetailContent({
   }
 
   function handleSourceCodeChange(nextSourceCode: string) {
+    const firstEdit =
+      !selectedSubmissionId &&
+      !reusedMockSource &&
+      !activeSourceCode &&
+      nextSourceCode.length > 0;
+    if (firstEdit) {
+      setDraftLanguages((previous) => ({
+        ...previous,
+        [activeDraftKey]: activeLanguage,
+      }));
+    }
     saveCodeDraft(activeDraftScope, activeDraftKey, {
       sourceCode: nextSourceCode,
+      ...(firstEdit ? { language: activeLanguage } : {}),
     });
     setDraftSourceCodes((previous) => ({
       ...previous,

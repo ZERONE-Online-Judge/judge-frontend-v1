@@ -40,14 +40,22 @@ export function effectiveJudgeLanguages(
 export function loadLastJudgeLanguage(): JudgeLanguage {
   if (typeof window === 'undefined') return DEFAULT_JUDGE_LANGUAGE;
 
-  const value = window.localStorage.getItem(LAST_JUDGE_LANGUAGE_KEY);
-  return isJudgeLanguage(value) ? value : DEFAULT_JUDGE_LANGUAGE;
+  try {
+    const value = window.localStorage.getItem(LAST_JUDGE_LANGUAGE_KEY);
+    return isJudgeLanguage(value) ? value : DEFAULT_JUDGE_LANGUAGE;
+  } catch {
+    return DEFAULT_JUDGE_LANGUAGE;
+  }
 }
 
 export function saveLastJudgeLanguage(language: JudgeLanguage) {
   if (typeof window === 'undefined') return;
 
-  window.localStorage.setItem(LAST_JUDGE_LANGUAGE_KEY, language);
+  try {
+    window.localStorage.setItem(LAST_JUDGE_LANGUAGE_KEY, language);
+  } catch {
+    // The active page can still remember a choice when storage is blocked.
+  }
 }
 
 /** Keep a viewed receipt's language until the author makes a valid new choice. */

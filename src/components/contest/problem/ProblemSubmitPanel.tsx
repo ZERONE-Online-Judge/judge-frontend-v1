@@ -312,7 +312,7 @@ export default function ProblemSubmitPanel({
           key={submissionContextKey}
           runner={sampleRunner}
           Dialog={ModalDialog}
-          language={language}
+          language={languageProfile(language)?.label ?? language}
           source={sourceCode}
           disabled={submitDisabled}
         />

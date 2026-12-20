@@ -70,6 +70,7 @@ export function fieldLabel(field: string) {
     is_active: '활성 상태',
     memory_limit_mb: '메모리 제한',
     mock_judging_enabled: '모의채점',
+    sample_tests_enabled: '예제 테스트',
     lsp_enabled: '자동완성',
     basic_io_template_enabled: '기본 입출력 템플릿',
     fast_io_template_enabled: '빠른 입출력 템플릿',

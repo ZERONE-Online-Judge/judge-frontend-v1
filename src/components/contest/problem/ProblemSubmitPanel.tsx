@@ -1,3 +1,4 @@
+import { SampleRunButton, type SampleRunner } from '@zoj/problem-workspace-ui';
 import {
   contestEditorTools,
   type ContestEditorTools,
@@ -55,6 +56,7 @@ type ProblemSubmitPanelProps = {
   messageStatus: 'idle' | 'loading' | 'ready' | 'error';
   onLanguageChange: (language: JudgeLanguage) => void;
   onSourceCodeChange: (sourceCode: string) => void;
+  sampleRunner?: SampleRunner;
   onSubmit: () => void;
   canSubmit?: boolean;
   languageSelectionRequired?: boolean;
@@ -81,6 +83,7 @@ export default function ProblemSubmitPanel({
   messageStatus,
   onLanguageChange,
   onSourceCodeChange,
+  sampleRunner,
   onSubmit,
   canSubmit = true,
   languageSelectionRequired = false,
@@ -304,6 +307,16 @@ export default function ProblemSubmitPanel({
       >
         {isSubmitting ? submittingLabel : submitLabel}
       </button>
+      {sampleRunner && (
+        <SampleRunButton
+          key={submissionContextKey}
+          runner={sampleRunner}
+          Dialog={ModalDialog}
+          language={language}
+          source={sourceCode}
+          disabled={submitDisabled}
+        />
+      )}
 
       <div className="mt-4">
         <PageNotice message={message} status={messageStatus} />

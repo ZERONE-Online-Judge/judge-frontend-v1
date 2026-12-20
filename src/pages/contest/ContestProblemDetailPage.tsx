@@ -1,3 +1,7 @@
+import { apiRequest } from '@/shared/api/client';
+import { statementVersions } from '@/domains/problemManagement/statementLanguages';
+import { useStatementLanguage } from '@/domains/problemManagement/useStatementLanguage';
+import type { SampleRunner } from '@zoj/problem-workspace-ui';
 import { contestLanguageService } from '@/shared/lib/languageService';
 import {
   ResizableProblemWorkspace,
@@ -695,6 +699,39 @@ function ContestProblemDetailContent({
       return generalSession?.accessToken;
     },
   });
+  const [sampleLanguage] = useStatementLanguage(
+    problem ? Object.keys(statementVersions(problem)) : ['ko'],
+    problem?.default_statement_language || 'ko',
+  );
+  const samplePath = `/contests/${contestId}/problems/${problem?.problem_id}/sample-runs`;
+  async function sampleToken() {
+    return canMockJudge
+      ? getMockToken()
+      : (await ensureParticipantSession())?.accessToken;
+  }
+  const sampleRunner: SampleRunner | undefined =
+    contest.sample_tests_enabled && problem
+      ? {
+          start: async (signal) =>
+            apiRequest(samplePath, await sampleToken(), {
+              method: 'POST',
+              signal,
+              body: JSON.stringify({
+                language: activeLanguage,
+                source_code: activeSourceCode,
+                statement_language: sampleLanguage,
+              }),
+            }),
+          read: async (run, signal) =>
+            apiRequest(
+              samplePath + '/' + encodeURIComponent(run),
+              await sampleToken(),
+              { signal },
+            ),
+          error: (error) =>
+            formatUserApiError(error, '예제 테스트를 진행하지 못했습니다'),
+        }
+      : undefined;
   const submitPanelTitle = canMockJudge ? '모의채점' : '코드 제출';
   const submitPanelButtonLabel = canMockJudge ? '모의채점 실행' : '제출하기';
 
@@ -1072,6 +1109,7 @@ function ContestProblemDetailContent({
                 editor={
                   canShowSubmit ? (
                     <ProblemSubmitPanel
+                      sampleRunner={sampleRunner}
                       editorTools={contest}
                       languageService={languageService}
                       allowedLanguages={allowedLanguages}

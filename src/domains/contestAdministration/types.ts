@@ -56,6 +56,7 @@ export type Contest = {
   format_type?: ContestFormatType | null;
   problem_access_after_end?: ContestResourceAccess;
   allowed_languages?: JudgeLanguage[] | null;
+  sample_tests_enabled?: boolean;
   lsp_enabled?: boolean;
   basic_io_template_enabled?: boolean;
   fast_io_template_enabled?: boolean;
@@ -168,6 +169,7 @@ export type ContestSettingsPatch = Partial<
     | 'freeze_at'
     | 'problem_access_after_end'
     | 'allowed_languages'
+    | 'sample_tests_enabled'
     | 'lsp_enabled'
     | 'basic_io_template_enabled'
     | 'fast_io_template_enabled'

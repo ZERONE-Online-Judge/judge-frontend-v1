@@ -73,6 +73,7 @@ import { dateTimeLocalToIso, dateTimeLocalValue } from '@/shared/lib/dateTime';
 
 type SettingsForm = BoardWritingPolicy & {
   scoring_mode: 'icpc' | 'ioi';
+  sample_tests_enabled: boolean;
   lsp_enabled: boolean;
   basic_io_template_enabled: boolean;
   fast_io_template_enabled: boolean;
@@ -148,6 +149,7 @@ function settingsFormFromContest(contest: Contest): SettingsForm {
 
   return normalizeVisibility({
     ...boardWritingSettingsFromContest(contest),
+    sample_tests_enabled: contest.sample_tests_enabled ?? true,
     lsp_enabled: contest.lsp_enabled ?? true,
     basic_io_template_enabled: contest.basic_io_template_enabled ?? true,
     fast_io_template_enabled: contest.fast_io_template_enabled ?? true,
@@ -348,6 +350,9 @@ function OperatorSettingsContent({
       visibility: form.visibility,
       visibility_after_end: form.visibility_after_end,
       problem_access_after_end: form.problem_access_after_end,
+      ...(contest?.sample_tests_enabled !== undefined
+        ? { sample_tests_enabled: form.sample_tests_enabled }
+        : {}),
       lsp_enabled: form.lsp_enabled,
       basic_io_template_enabled: form.basic_io_template_enabled,
       fast_io_template_enabled: form.fast_io_template_enabled,
@@ -452,6 +457,7 @@ function OperatorSettingsContent({
       if (
         [
           'allowed_languages',
+          'sample_tests_enabled',
           'lsp_enabled',
           'basic_io_template_enabled',
           'fast_io_template_enabled',
@@ -723,6 +729,13 @@ function OperatorSettingsContent({
                     <SettingsSection
                       title="코드 편집기 지원"
                       summary={[
+                        ...(contest.sample_tests_enabled !== undefined
+                          ? [
+                              settingsForm.sample_tests_enabled
+                                ? '예제 테스트 사용'
+                                : '예제 테스트 사용 안 함',
+                            ]
+                          : []),
                         settingsForm.lsp_enabled
                           ? '자동완성 사용'
                           : '자동완성 사용 안 함',
@@ -738,6 +751,12 @@ function OperatorSettingsContent({
                       <div className="grid gap-3">
                         {(
                           [
+                            {
+                              field: 'sample_tests_enabled',
+                              title: '예제 테스트',
+                              description:
+                                '제출 전에 공개 예제로 코드를 실행하고 결과와 오류 로그를 확인할 수 있습니다.',
+                            },
                             {
                               field: 'lsp_enabled',
                               title: '자동완성',
@@ -757,21 +776,27 @@ function OperatorSettingsContent({
                                 '선택한 언어의 빠른 입출력 코드 템플릿을 제공합니다.',
                             },
                           ] as const
-                        ).map(({ field, title, description }) => (
-                          <ChoiceCard
-                            key={field}
-                            type="checkbox"
-                            name={field}
-                            title={title}
-                            description={description}
-                            checked={settingsForm[field]}
-                            onChange={(checked) =>
-                              setSettingsForm((prev) =>
-                                prev ? { ...prev, [field]: checked } : prev,
-                              )
-                            }
-                          />
-                        ))}
+                        )
+                          .filter(
+                            (item) =>
+                              item.field !== 'sample_tests_enabled' ||
+                              contest.sample_tests_enabled !== undefined,
+                          )
+                          .map(({ field, title, description }) => (
+                            <ChoiceCard
+                              key={field}
+                              type="checkbox"
+                              name={field}
+                              title={title}
+                              description={description}
+                              checked={settingsForm[field]}
+                              onChange={(checked) =>
+                                setSettingsForm((prev) =>
+                                  prev ? { ...prev, [field]: checked } : prev,
+                                )
+                              }
+                            />
+                          ))}
                       </div>
                     </SettingsSection>
                   ) : null}

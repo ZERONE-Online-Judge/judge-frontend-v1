@@ -629,3 +629,27 @@ test('submitting a passed example still requires the Java entry point confirmati
   assert.equal(submissions.length, 1);
   assert.equal(submissions[0].sourceCode, code);
 });
+
+test('only the primary contest action uses a filled button', async () => {
+  host.classList.add('zoj-participant');
+  const style = document.createElement('style');
+  // jsdom does not resolve custom properties in background shorthands.
+  style.textContent = fs
+    .readFileSync(
+      path.resolve(__dirname, '../src/components/contest/ContestWorkspace.css'),
+      'utf8',
+    )
+    .replaceAll('var(--zoj-accent)', '#4f46e5');
+  document.head.append(style);
+  try {
+    for (const submitLabel of ['제출하기', '모의채점 실행']) {
+      await render({ submitLabel, sampleRunner: {} });
+      const background = (label) =>
+        window.getComputedStyle(button(label)).backgroundColor;
+      assert.equal(background(submitLabel), 'rgb(79, 70, 229)');
+      assert.notEqual(background('테스트하기'), background(submitLabel));
+    }
+  } finally {
+    style.remove();
+  }
+});

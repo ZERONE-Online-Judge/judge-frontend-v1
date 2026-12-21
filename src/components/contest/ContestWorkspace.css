@@ -532,14 +532,16 @@ main:has(.zoj-contest-shell) {
   background: var(--zoj-surface);
 }
 
-.zoj-participant .zoj-problem-submit > button {
+.zoj-participant .zoj-problem-submit > .zoj-submit-primary {
   border-radius: var(--zoj-radius-control);
   font-weight: 600;
 }
-.zoj-participant .zoj-problem-submit > button:not(:disabled) {
+.zoj-participant .zoj-problem-submit > .zoj-submit-primary:not(:disabled) {
   background: var(--zoj-accent);
 }
-.zoj-participant .zoj-problem-submit > button:not(:disabled):hover {
+.zoj-participant
+  .zoj-problem-submit
+  > .zoj-submit-primary:not(:disabled):hover {
   background: var(--zoj-accent-hover);
 }
 

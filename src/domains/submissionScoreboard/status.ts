@@ -28,9 +28,9 @@ export function submissionStatusLabel(status?: string | null) {
     case 'judging':
       return '채점 중';
     case 'accepted':
-      return '맞았습니다';
+      return '정답';
     case 'wrong_answer':
-      return '틀렸습니다';
+      return '오답';
     case 'compile_error':
       return '컴파일 에러';
     case 'runtime_error':

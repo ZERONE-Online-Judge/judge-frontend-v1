@@ -510,23 +510,23 @@ test('problem drafts and concurrent submissions stay isolated when switching pro
     creates[1].gate.resolve(submission('b-submit', 'accepted')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
   await act(async () =>
     waits[0].gate.resolve(submission('a-submit', 'wrong_answer')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
-  assert.doesNotMatch(result().textContent, /틀렸습니다/);
+  assert.match(result().textContent, /정답/);
+  assert.doesNotMatch(result().textContent, /오답/);
   await click(problemButton('두 수의 합'));
   assert.equal(editor().value, 'int main(){return 0;}');
   assert.equal(
     container.querySelector('select[aria-label="제출 언어"]').value,
     'cpp17',
   );
-  assert.match(result().textContent, /틀렸습니다/);
+  assert.match(result().textContent, /오답/);
   await click(problemButton('경로 찾기'));
   assert.equal(editor().value, 'print(6)');
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
 });
 
 test('polling recovery checks the same submission and preserves failure output whitespace', async () => {
@@ -604,18 +604,18 @@ test('completed review attempts survive leaving and returning to the tab', async
   await createCompletedRun('accepted solution', 'first-review');
   await createCompletedRun('wrong solution', 'second-review', 'wrong_answer');
   assert.match(reviewHistory().textContent, /제출 이력 2건/);
-  assert.match(result().textContent, /틀렸습니다/);
+  assert.match(result().textContent, /오답/);
   await leaveReview();
   await render();
   assert.equal(creates.length, 2);
   assert.equal(waits.length, 0);
   assert.match(reviewHistory().textContent, /제출 이력 2건/);
-  assert.match(result().textContent, /틀렸습니다/);
+  assert.match(result().textContent, /오답/);
   const previous = [...reviewHistory().querySelectorAll('button')].find(
     (item) => item.textContent.includes('#1'),
   );
   await click(previous);
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
   assert.match(result().textContent, /accepted solution/);
   assert.doesNotMatch(result().textContent, /wrong solution/);
 });
@@ -636,7 +636,7 @@ test('returning to a pending review resumes its existing submission without anot
     waits[1].gate.resolve(submission('a-submit', 'accepted')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
   assert.match(reviewHistory().textContent, /제출 이력 1건/);
   await act(async () =>
     waits[0].gate.resolve(submission('a-submit', 'judging')),
@@ -644,7 +644,7 @@ test('returning to a pending review resumes its existing submission without anot
   await flush();
   assert.match(
     result().textContent,
-    /맞았습니다/,
+    /정답/,
     'an abandoned poll must not overwrite the newer completed result',
   );
   assert.equal(waits.length, 2);
@@ -666,7 +666,7 @@ test('a create response received while away retains the submission ID for return
     waits[0].gate.resolve(submission('a-submit', 'accepted')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
 });
 
 test('returning before the original create response never resubmits the code', async () => {
@@ -712,7 +712,7 @@ test('polling errors remain visible after return until explicitly retried', asyn
     waits[1].gate.resolve(submission('a-submit', 'accepted')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
 });
 
 test('review history is isolated by reviewer, permission identity and contest', async () => {
@@ -766,7 +766,7 @@ test('refreshing an access token preserves history and polls with the new token'
     waits[1].gate.resolve(submission('a-submit', 'accepted')),
   );
   await flush();
-  assert.match(result().textContent, /맞았습니다/);
+  assert.match(result().textContent, /정답/);
   assert.match(reviewHistory().textContent, /제출 이력 1건/);
 });
 

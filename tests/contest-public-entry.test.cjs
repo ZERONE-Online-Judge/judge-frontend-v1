@@ -1535,3 +1535,37 @@ test('a blocked feature request immediately replaces an already-open cached cont
   assert.ok(state.generalSession);
   assert.ok(state.participantSession);
 });
+
+test('personal problem scores distinguish untouched IOI zeros from judged attempts', () => {
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const Result = source(
+    'components/contest/problem/ContestProblemResult.tsx',
+  ).default;
+  const badge = (overrides, compact = true) =>
+    renderToStaticMarkup(
+      h(Result, {
+        problem: {
+          ...problem,
+          scoring_mode: 'ioi',
+          score: 0,
+          solve_status: 'unsolved',
+          ...overrides,
+        },
+        compact,
+      }),
+    );
+  assert.match(badge({ has_attempted: false }), />미제출</);
+  assert.match(badge({ has_attempted: true }), />채점 중</);
+  assert.match(badge({ solve_status: 'wrong' }), />0점</);
+  assert.match(badge({ solve_status: 'partial', score: 75 }), />75점</);
+  assert.match(badge({ solve_status: 'accepted', score: 100 }), />100점</);
+  assert.match(
+    badge({ solve_status: 'partial', score: 75 }, false),
+    />부분 정답 · 75 \/ 100점</,
+  );
+  assert.match(
+    badge({ solve_status: 'accepted', score: 100 }, false),
+    />정답 · 100 \/ 100점</,
+  );
+  assert.match(badge({ scoring_mode: 'acm', solve_status: 'wrong' }), />오답</);
+});

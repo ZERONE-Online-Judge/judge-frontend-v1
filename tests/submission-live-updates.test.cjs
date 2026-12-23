@@ -321,7 +321,7 @@ test('the result cell displays candidate progress and keeps the original result 
   assert.match(host.textContent, /재채점 중/);
   assert.match(host.textContent, /시간 초과 재확인 중/);
   assert.match(host.textContent, /4\/10/);
-  assert.match(host.textContent, /기존 결과 · 틀렸습니다/);
+  assert.match(host.textContent, /기존 결과 · 오답/);
 });
 
 test('preserve the published partial score while a new run is pending', async () => {
@@ -334,7 +334,7 @@ test('preserve the published partial score while a new run is pending', async ()
   };
   await act(async () => root.render(h(Result, { submission })));
   assert.match(host.textContent, /기존 결과 · 부분 정답/);
-  assert.doesNotMatch(host.textContent, /틀렸습니다/);
+  assert.doesNotMatch(host.textContent, /오답/);
 });
 
 test('applied rejudging has one short marker rather than repeating history in the row', async () => {

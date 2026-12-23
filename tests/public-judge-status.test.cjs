@@ -403,7 +403,7 @@ test('participant walkthrough autoplays and loops without controls or operator p
     await act(() => nextFrame());
     assert.match(
       host.querySelector('.zoj-result-badge').textContent,
-      /맞았습니다/,
+      /정답/,
     );
     assert.match(host.textContent, /17 ms/);
     assert.ok(nextFrame, 'terminal result automatically loops');

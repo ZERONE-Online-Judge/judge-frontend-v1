@@ -757,7 +757,7 @@ test('resolver shows progress and the last outcome until all results are public'
     changes.map((change) => change.body),
     [{ action: 'start' }, { action: 'next', expected_step: 0 }],
   );
-  assert.match(container.textContent, /A번맞았습니다/);
+  assert.match(container.textContent, /A번정답/);
   assert.match(container.textContent, /2위 → 1위/);
   const progress = container.querySelector('[role="progressbar"]');
   assert.equal(progress.getAttribute('aria-valuenow'), '50');
@@ -765,7 +765,7 @@ test('resolver shows progress and the last outcome until all results are public'
   assert.equal(progress.getAttribute('aria-valuetext'), '1 / 2팀·문제 공개');
   await click(button('다음 문제 공개'));
   assert.deepEqual(changes[2].body, { action: 'next', expected_step: 1 });
-  assert.doesNotMatch(container.textContent, /A번 맞았습니다|2위 → 1위/);
+  assert.doesNotMatch(container.textContent, /A번 정답|2위 → 1위/);
   assert.equal(container.querySelector('[role="progressbar"]'), null);
   assert.match(container.textContent, /결과 공개 완료/);
   assert.equal(button('다음 문제 공개'), undefined);

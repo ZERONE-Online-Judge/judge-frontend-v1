@@ -21,7 +21,7 @@ import { formatDateTime } from '@/shared/lib/dateTime';
 import { ModalButton } from '@/shared/ui/ModalDialog';
 
 const resultColors = {
-  partial: 'text-indigo-700',
+  partial: 'text-blue-700',
   success: 'text-emerald-700',
   waiting: 'text-amber-700',
   judging: 'text-amber-700',

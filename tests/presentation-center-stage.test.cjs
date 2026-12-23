@@ -348,7 +348,7 @@ for (const mode of ['icpc', 'ioi']) {
     }
     assert.doesNotMatch(
       pending.textContent,
-      /85|321\.25|3위|정답입니다|만점|\+60/,
+      /85|321\.25|3위|정답|만점|\+60/,
     );
     const result = await center(value, 'result');
     assert.equal(
@@ -415,7 +415,7 @@ test('IOI TLE with a positive partial score shows score gain, never an ICPC fail
     '/ 100점',
   );
   assert.match(element.textContent, /팀 총점321\.25/);
-  assert.doesNotMatch(element.textContent, /시간 초과|맞았습니다|페널티/);
+  assert.doesNotMatch(element.textContent, /시간 초과|정답|페널티/);
   assert.match(element.textContent, /7 → 3위/);
 });
 
@@ -439,7 +439,7 @@ test('IOI full marks depend on the problem maximum, while a no-gain accepted raw
   );
   assert.equal(element.dataset.tone, 'unchanged');
   assert.match(element.textContent, /점수 변화 없음/);
-  assert.doesNotMatch(element.textContent, /맞았습니다|\+0점/);
+  assert.doesNotMatch(element.textContent, /정답|\+0점/);
 });
 
 test('IOI missing event score fields use the corresponding published problem cells rather than the team total', async () => {
@@ -463,8 +463,8 @@ test('IOI missing event score fields use the corresponding published problem cel
 
 test('ICPC verdicts remain distinct, without showing IOI score metadata sent with the event', async () => {
   for (const [status, text, tone] of [
-    ['accepted', '정답입니다', 'success'],
-    ['wrong_answer', '틀렸습니다', 'failure'],
+    ['accepted', '정답', 'success'],
+    ['wrong_answer', '오답', 'failure'],
     ['time_limit_exceeded', '시간 초과', 'failure'],
   ]) {
     const element = await center(reveal({ mode: 'icpc', status }));
@@ -701,7 +701,7 @@ for (const modeSource of ['response', 'contest'])
     assert.ok(spotlight);
     assert.equal(spotlight.dataset.tone, 'partial');
     assert.match(spotlight.textContent, /\+17\.75점/);
-    assert.doesNotMatch(spotlight.textContent, /시간 초과|맞았습니다/);
+    assert.doesNotMatch(spotlight.textContent, /시간 초과|정답/);
     assert.equal(display.dataset.presentationTheme, 'contrast');
     assert.equal(
       display.style.getPropertyValue('--presentation-font-scale'),

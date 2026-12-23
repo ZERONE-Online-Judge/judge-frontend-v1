@@ -207,7 +207,7 @@ test('admin detail uses the operator result and source layout with collapsed adm
   );
   assert.match(
     dialog().querySelector('[aria-label="채점 결과"]').textContent,
-    /맞았습니다/,
+    /정답/,
   );
   assert.match(dialog().textContent, /1,200 ms/);
   assert.match(dialog().textContent, /22 MB/);
@@ -312,7 +312,7 @@ test('pending progress updates and disappears when the official result arrives',
   assert.equal(dialog().querySelector('[role="progressbar"]'), null);
   assert.match(
     dialog().querySelector('[aria-label="채점 결과"]').textContent,
-    /맞았습니다/,
+    /정답/,
   );
 });
 

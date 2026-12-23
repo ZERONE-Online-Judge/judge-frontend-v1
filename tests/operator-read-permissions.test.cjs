@@ -445,7 +445,7 @@ test('submission viewers use safe filter labels and inspect source/results witho
   await click(button('보기'));
   const detail = document.querySelector('dialog[aria-label="제출 상세"]');
   assert.ok(detail?.open);
-  assert.match(detail.textContent, /틀렸습니다/);
+  assert.match(detail.textContent, /오답/);
   assert.match(detail.textContent, /int main\(\) \{ return 0; \}/);
   assert.match(detail.textContent, /컴파일 성공/);
   assert.match(detail.textContent, /실패 입력1 2/);

@@ -23,7 +23,7 @@ type SubmissionStatusBadgeProps = {
 };
 
 const toneClasses: Record<string, string> = {
-  partial: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+  partial: 'border-blue-200 bg-blue-50 text-blue-700',
   success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
   waiting: 'border-amber-200 bg-amber-50 text-amber-700',
   judging: 'border-amber-200 bg-amber-50 text-amber-700',
@@ -33,7 +33,7 @@ const toneClasses: Record<string, string> = {
 };
 
 const progressClasses: Record<string, string> = {
-  partial: 'bg-indigo-500',
+  partial: 'bg-blue-500',
   success: 'bg-emerald-500',
   waiting: 'bg-amber-400',
   judging: 'bg-amber-400',

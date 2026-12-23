@@ -22,7 +22,7 @@ type ContestSubmissionResultBadgeProps = {
 };
 
 const toneClassNames = {
-  partial: 'text-indigo-600 no-underline',
+  partial: 'text-blue-600 no-underline',
   success: 'text-emerald-600 no-underline',
   waiting: 'text-amber-600 no-underline',
   judging: 'text-amber-600 no-underline',

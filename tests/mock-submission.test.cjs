@@ -552,7 +552,7 @@ test('the contest page keeps its active mock job when an account obtains its par
   await settle(wait, row('session-scope-job', 'accepted', 100));
   assert.equal(panel.messageStatus, 'ready');
   assert.equal(panel.message, '모의채점이 완료되었습니다.');
-  assert.match(host.textContent, /맞았습니다/);
+  assert.match(host.textContent, /정답/);
 
   // B has only a stale language. Its first edit should pin the new choice.
   const draftB = 'zoj.codeDraft.contest%3Acontest.problem%3Aproblem-b';

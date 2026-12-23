@@ -739,7 +739,7 @@ test('resolver presentation focuses the old board, announces its result, then mo
   await clock.advance();
   assert.equal(spotlight.dataset.stage, 'result');
   assert.match(spotlight.textContent, /Beta/);
-  assert.match(spotlight.textContent, /정답입니다/);
+  assert.match(spotlight.textContent, /정답/);
   assert.equal(
     display.querySelector('tbody tr').dataset.scoreboardRow,
     'alpha',

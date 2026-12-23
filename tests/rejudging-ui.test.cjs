@@ -206,8 +206,8 @@ test('comparison preserves old/new verdicts and applying needs explicit confirma
   await open();
   assert.match(document.body.textContent, /기존 결과/);
   assert.match(document.body.textContent, /새 결과/);
-  assert.match(document.body.textContent, /틀렸습니다/);
-  assert.match(document.body.textContent, /맞았습니다/);
+  assert.match(document.body.textContent, /오답/);
+  assert.match(document.body.textContent, /정답/);
   assert.equal(calls.length, 0);
   await click(button('새 결과 반영'));
   assert.equal(calls.length, 0);
@@ -331,7 +331,7 @@ test('comparison exposes actual preparation and judging progress in both respons
   };
   await refreshComparison();
   for (const container of resultContainers()) {
-    assert.match(container.textContent, /맞았습니다/);
+    assert.match(container.textContent, /정답/);
     assert.match(container.textContent, /25ms/);
     assert.doesNotMatch(container.textContent, /\d+%|채점 중|재확인/);
     assert.equal(container.querySelector('[style]'), null);

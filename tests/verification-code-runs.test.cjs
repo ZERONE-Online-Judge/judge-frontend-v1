@@ -549,7 +549,7 @@ test('compact results keep long logs collapsed and separate input, expected and 
   const summary = entry.querySelector('[aria-live="polite"]');
   assert.match(
     summary.textContent,
-    /기대 판정 일치.*판정.*틀렸습니다.*테스트케이스 #2/,
+    /기대 판정 일치.*판정.*오답.*테스트케이스 #2/,
   );
   assert.doesNotMatch(
     summary.textContent,
@@ -738,7 +738,7 @@ test('agent shows real executions, escaped candidate downloads and cost without 
   );
   await flush();
   assert.match(saved.textContent, /실제 채점 기록/);
-  assert.match(saved.textContent, /원본 코드.*선택 1개.*틀렸습니다/);
+  assert.match(saved.textContent, /원본 코드.*선택 1개.*오답/);
   assert.match(saved.textContent, /수정안 1.*전체 12개.*정답/);
   assert.match(saved.textContent, /\$0.0120.*한도 \$0.20/);
   const link = saved.querySelector('a[download="candidate-1.py"]');
@@ -885,7 +885,7 @@ test('latest accepted verdict and logs survive a fresh browser session without A
   );
   await flush();
   const entry = row('persisted.py');
-  assert.match(entry.textContent, /기대 판정 일치.*판정.*맞았습니다/);
+  assert.match(entry.textContent, /기대 판정 일치.*판정.*정답/);
   assert.match(entry.textContent, /서버 저장 · 운영자 공유/);
   assert.match(entry.textContent, /출제 운영자/);
   assert.match(entry.textContent, /all 30 tests passed/);
@@ -1460,13 +1460,13 @@ test('a case opens a modal with its own input, expected output, actual output an
   const entry = await restoreFullExecution();
   await act(async () =>
     entry
-      .querySelector('button[aria-label="테스트 #7 틀렸습니다 상세 보기"]')
+      .querySelector('button[aria-label="테스트 #7 오답 상세 보기"]')
       .click(),
   );
   await flush();
   const dialog = document.querySelector('dialog');
   assert.ok(dialog.open);
-  assert.match(dialog.textContent, /테스트 #7.*틀렸습니다 · 7ms · 1 MiB/);
+  assert.match(dialog.textContent, /테스트 #7.*오답 · 7ms · 1 MiB/);
   assert.deepEqual(
     [...dialog.querySelectorAll('pre')]
       .slice(0, 3)
@@ -1494,7 +1494,7 @@ test('incomplete verification leaves unrun cases disabled and never claims full 
     true,
   );
   assert.match(
-    entry.querySelector('button[aria-label="테스트 #7 틀렸습니다 상세 보기"]')
+    entry.querySelector('button[aria-label="테스트 #7 오답 상세 보기"]')
       .textContent,
     /WA/,
   );
@@ -1716,7 +1716,7 @@ test('verification polling keeps one case panel and replaces pending cases with 
       45 - completed,
     );
     assert.equal(
-      entry.querySelectorAll('button[aria-label*="맞았습니다 상세 보기"]')
+      entry.querySelectorAll('button[aria-label*="정답 상세 보기"]')
         .length,
       completed,
     );

@@ -1,3 +1,4 @@
+import ContestProblemResult from './ContestProblemResult';
 import { parseProblemDocument } from '@/domains/problemManagement/document';
 import type { Problem, ProblemAsset } from '@/domains/problemManagement/types';
 import MarkdownPreview from '@/shared/ui/MarkdownPreview';
@@ -38,11 +39,14 @@ export default function ProblemStatementPanel({
           <h1 className="text-3xl font-black tracking-normal text-slate-950">
             {problem.problem_code}. {variant.title || problem.title}
           </h1>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             <ProblemMetaPills
               baseLimitsOnly={baseLimitsOnly}
               problem={problem}
             />
+            {problem.scoring_mode === 'ioi' && (
+              <ContestProblemResult problem={problem} />
+            )}
           </div>
           <StatementLanguageSelect
             languages={Object.keys(versions)}

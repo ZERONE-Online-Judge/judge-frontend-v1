@@ -10,7 +10,7 @@ const verdicts: Record<string, string> = {
   preparing: '준비 중',
   judging: '채점 중',
   accepted: '정답',
-  wrong_answer: '틀렸습니다',
+  wrong_answer: '오답',
   compile_error: '컴파일 오류',
   runtime_error: '실행 오류',
   system_error: '채점 시스템 오류',

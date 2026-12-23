@@ -255,7 +255,7 @@ test('submission group detail preserves failure verdict and does not render hidd
   );
   const text = markup.replace(/<[^>]+>/g, '');
   assert.match(text, /30 \/ 100점/);
-  assert.match(markup, /틀렸습니다/);
+  assert.match(markup, /오답/);
   assert.match(markup, /#8/);
   assert.doesNotMatch(markup, /SECRET-TEST/);
   assert.match(markup, /최고점을 여러 제출/);

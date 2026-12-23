@@ -240,7 +240,7 @@ test('loads only the current problem and keeps source lazy until explicitly requ
   assert.ok(calls[0].signal);
   await settle(calls[0], page([row('saved')]));
   assert.match(host.textContent, /내 모의채점 기록/);
-  assert.match(host.textContent, /맞았습니다/);
+  assert.match(host.textContent, /정답/);
   assert.match(host.textContent, /12 ms/);
   assert.equal(judge.result.submission_id, 'saved');
   assert.equal(calls.length, 1);

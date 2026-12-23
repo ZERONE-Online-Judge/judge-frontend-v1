@@ -596,5 +596,5 @@ test('real subtask details remain open through score interpolation and final res
   );
   assert.equal(host.querySelector('details'), details);
   assert.equal(details.open, true);
-  assert.match(details.textContent, /맞았습니다/);
+  assert.match(details.textContent, /정답/);
 });

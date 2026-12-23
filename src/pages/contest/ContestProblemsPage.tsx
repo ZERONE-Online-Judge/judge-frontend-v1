@@ -1,5 +1,4 @@
-import { scoreResult } from '@zoj/problem-workspace-ui';
-import { formatScore } from '@/domains/submissionScoreboard/scoring';
+import ContestProblemResult from '@/components/contest/problem/ContestProblemResult';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -35,39 +34,6 @@ import {
   problemSubmissionRestrictedMessage,
   problemViewRestrictedMessage,
 } from '@/domains/teamParticipation/restrictions';
-
-type ProblemStatus = 'success' | 'failed' | 'pending';
-
-function problemStatus(solveStatus?: string | null): ProblemStatus {
-  if (solveStatus === 'accepted') return 'success';
-  if (solveStatus === 'wrong') return 'failed';
-
-  return 'pending';
-}
-
-function ProblemStatusBadge({ status }: { status: ProblemStatus }) {
-  const labels = {
-    success: '성공',
-    failed: '실패',
-    pending: '미해결',
-  };
-  const classNames = {
-    success: 'bg-emerald-50 text-emerald-700',
-    failed: 'bg-red-50 text-red-700',
-    pending: 'bg-slate-100 text-slate-500',
-  };
-
-  return (
-    <span
-      className={[
-        'inline-flex h-7 items-center rounded px-3 text-xs font-black',
-        classNames[status],
-      ].join(' ')}
-    >
-      {labels[status]}
-    </span>
-  );
-}
 
 function ContestProblemsContent({
   contest,
@@ -265,19 +231,11 @@ function ContestProblemsContent({
                         </Link>
                       </td>
                       <td data-label="풀이 상태" className="px-4 py-4">
-                        {contest.scoring_mode === 'ioi' &&
-                        problem.score != null ? (
-                          <span
-                            className={`inline-flex min-h-7 items-center rounded px-3 text-xs font-bold tabular-nums ${problem.score === 100 ? 'bg-emerald-50 text-emerald-700' : problem.score > 0 ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}
-                          >
-                            {scoreResult(problem.score, 100)?.label} ·{' '}
-                            {formatScore(problem.score)} / 100점
-                          </span>
-                        ) : (
-                          <ProblemStatusBadge
-                            status={problemStatus(problem.solve_status)}
-                          />
-                        )}
+                        <ContestProblemResult
+                          problem={problem}
+                          scored={contest.scoring_mode === 'ioi'}
+                          compact
+                        />
                       </td>
                       <td
                         data-label="시간"

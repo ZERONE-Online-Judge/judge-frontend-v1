@@ -276,11 +276,7 @@ export default function PresentationCenterStage({
             ) : (
               <div className="presentation-center-verdict">
                 <InterfaceIcon name={improved ? 'check' : 'minus'} size={48} />
-                <strong>
-                  {event.status === 'accepted'
-                    ? '정답입니다'
-                    : submissionStatusLabel(event.status)}
-                </strong>
+                <strong>{submissionStatusLabel(event.status)}</strong>
               </div>
             )}
             {!suspense ? (

@@ -134,7 +134,7 @@ test('mock judging completes with its verdict and a real final progress value', 
     body.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'),
     '100',
   );
-  assert.match(body.textContent, /맞았습니다/);
+  assert.match(body.textContent, /정답/);
   assert.match(body.textContent, /완료/);
 });
 
@@ -198,7 +198,7 @@ test('single review preserves progress and replaces it with its completed verdic
     onResume() {},
   });
   assert.equal(done.querySelector('[role="progressbar"]'), null);
-  assert.match(done.textContent, /맞았습니다/);
+  assert.match(done.textContent, /정답/);
 });
 
 test('operator preview shows its own measured progress and no percentage for unknown work', () => {

@@ -46,38 +46,9 @@ export default function HeroSection({
 }
 
 function HeroTitle({ headline }: { headline: string }) {
-  if (headline !== 'ZERONE ONLINE JUDGE') {
-    return (
-      <h1 className="animate-hero-title text-[clamp(1.75rem,8vw,4.5rem)] leading-tight font-semibold text-white lg:text-7xl">
-        {headline}
-      </h1>
-    );
-  }
-
   return (
-    <h1
-      aria-label={headline}
-      className="animate-hero-title relative h-[1em] w-full max-w-full overflow-visible text-[clamp(1.45rem,7vw,4.5rem)] leading-none font-semibold text-white lg:text-7xl"
-    >
-      <span
-        aria-hidden="true"
-        className="hero-zoj-title absolute inset-0 flex items-center justify-center"
-      >
-        <span className="hero-zoj-word hero-zoj-word-left">
-          <span className="hero-zoj-letter">Z</span>
-          <span className="hero-zoj-extra">ERONE</span>
-        </span>
-        <span className="hero-zoj-gap"> </span>
-        <span className="hero-zoj-word">
-          <span className="hero-zoj-letter">O</span>
-          <span className="hero-zoj-extra">NLINE</span>
-        </span>
-        <span className="hero-zoj-gap"> </span>
-        <span className="hero-zoj-word hero-zoj-word-right">
-          <span className="hero-zoj-letter">J</span>
-          <span className="hero-zoj-extra">UDGE</span>
-        </span>
-      </span>
+    <h1 className="animate-hero-title text-[clamp(1.75rem,8vw,4.5rem)] leading-tight font-semibold text-white lg:text-7xl">
+      {headline}
     </h1>
   );
 }

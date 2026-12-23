@@ -50,7 +50,7 @@ const PUBLIC_PAGES: Record<string, [string, string]> = {
   ],
   '/support/privacy': [
     '개인정보처리방침',
-    'Zerone Online Judge의 개인정보 처리 기준을 안내합니다. 수집 항목, 이용 목적, 보관과 파기 기준 및 개인정보 관련 문의 방법을 확인하세요.',
+    'ZOJ의 개인정보 처리 기준을 안내합니다. 수집 항목, 이용 목적, 보관과 파기 기준 및 개인정보 관련 문의 방법을 확인하세요.',
   ],
   '/support/host': [
     '대회 개최 문의',
@@ -247,24 +247,30 @@ export function applyPageMetadata(
         ? metadata.title
         : contestPageTitle(metadata.title.replace(/ \| ZOJ(?: Contest)?$/, ''));
   if (!preserveTitle) document.title = title;
-  updateMeta('name', 'description', metadata.description);
-  updateMeta('name', 'robots', metadata.robots);
-  updateMeta('property', 'og:title', title);
-  updateMeta('property', 'og:description', metadata.description);
-  updateMeta('property', 'og:type', 'website');
-  updateMeta('property', 'og:site_name', SITE_TITLE);
-  updateMeta('property', 'og:locale', 'ko_KR');
   const canonical = canonicalUrl(metadata.canonical);
-  updateMeta('property', 'og:url', canonical);
-  updateMeta('property', 'og:image', `${SITE_ORIGIN}/og-logo.png`);
-  updateMeta('property', 'og:image:width', '1200');
-  updateMeta('property', 'og:image:height', '630');
-  updateMeta('property', 'og:image:alt', 'ZOJ · Zerone Online Judge');
-  updateMeta('name', 'twitter:card', 'summary_large_image');
-  updateMeta('name', 'twitter:title', title);
-  updateMeta('name', 'twitter:description', metadata.description);
-  updateMeta('name', 'twitter:image', `${SITE_ORIGIN}/og-logo.png`);
-  updateMeta('name', 'twitter:image:alt', 'ZOJ · Zerone Online Judge');
+  const sharePath = document.querySelector<HTMLMetaElement>(
+    'meta[name="zoj-share-path"]',
+  )?.content;
+  if (!sharePath || sharePath !== metadata.path) {
+    document.querySelector('meta[name="zoj-share-path"]')?.remove();
+    updateMeta('name', 'description', metadata.description);
+    updateMeta('name', 'robots', metadata.robots);
+    updateMeta('property', 'og:title', title);
+    updateMeta('property', 'og:description', metadata.description);
+    updateMeta('property', 'og:type', 'website');
+    updateMeta('property', 'og:site_name', SITE_TITLE);
+    updateMeta('property', 'og:locale', 'ko_KR');
+    updateMeta('property', 'og:url', canonical);
+    updateMeta('property', 'og:image', `${SITE_ORIGIN}/og-logo.png`);
+    updateMeta('property', 'og:image:width', '1200');
+    updateMeta('property', 'og:image:height', '630');
+    updateMeta('property', 'og:image:alt', 'ZOJ');
+    updateMeta('name', 'twitter:card', 'summary_large_image');
+    updateMeta('name', 'twitter:title', title);
+    updateMeta('name', 'twitter:description', metadata.description);
+    updateMeta('name', 'twitter:image', `${SITE_ORIGIN}/og-logo.png`);
+    updateMeta('name', 'twitter:image:alt', 'ZOJ');
+  }
 
   const links = [
     ...document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'),

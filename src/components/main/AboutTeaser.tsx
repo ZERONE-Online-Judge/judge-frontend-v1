@@ -17,7 +17,7 @@ export default function AboutTeaser() {
       <div className="relative flex flex-col items-start justify-between gap-7 sm:flex-row sm:items-center">
         <div>
           <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-[#b8f28b]">
-            ZERONE ONLINE JUDGE
+            ZOJ
           </p>
           <h2
             id="about-teaser-heading"

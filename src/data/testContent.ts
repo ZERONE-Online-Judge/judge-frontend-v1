@@ -14,8 +14,8 @@ export type MainPageContent = {
 export const mainPageContent = {
   hero: {
     imageSrc: heroImage,
-    imageAlt: 'ZERONE Online Judge 메인 배너',
-    headline: 'ZERONE ONLINE JUDGE',
+    imageAlt: 'ZOJ 메인 배너',
+    headline: 'ZOJ',
     description:
       '프로그래밍 대회의 문제, 참가자, 제출, 채점과 스코어보드를 관리합니다.',
   },

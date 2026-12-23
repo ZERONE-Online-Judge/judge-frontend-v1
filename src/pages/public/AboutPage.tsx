@@ -256,7 +256,7 @@ export default function AboutPage() {
       <PublicHero className="about-hero">
         <div className="experience-hero-grid">
           <div className="experience-hero-copy">
-            <p className="experience-eyebrow">ZERONE ONLINE JUDGE</p>
+            <p className="experience-eyebrow">ZOJ</p>
             <h1 id="about-heading">ZOJ 소개</h1>
             <p className="experience-lead">
               ZOJ는 문제 등록, 코드 제출, 자동 채점과 스코어보드를 제공하는

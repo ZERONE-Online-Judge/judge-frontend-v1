@@ -184,10 +184,10 @@ test('choosing a mobile link closes the menu and back does not reopen it', async
   assert.equal(currentPath, '/notices');
   assert.equal(document.querySelector('dialog'), null);
   await click(menuButton());
-  await click(
-    document.querySelector('.site-menu-drawer .zoj-header__home img'),
-  );
-  assert.equal(currentPath, '/');
+  const logo = document.querySelector('.site-menu-drawer .zoj-header__home');
+  assert.equal(logo.getAttribute('href'), 'https://zoj.kr/');
+  logo.addEventListener('click', (event) => event.preventDefault());
+  await click(logo.querySelector('img'));
   assert.equal(document.querySelector('dialog'), null);
 });
 
@@ -315,14 +315,14 @@ test('contest header keeps shared navigation above the animated contest status',
     await click(home);
     assert.equal(currentPath, contestHome);
     const brand = document.querySelector('.zoj-header__brand');
-    const logo = brand.querySelector('a[aria-label="ZOJ Contest 홈"]');
+    const logo = brand.querySelector('a[aria-label="ZOJ 홈"]');
     assert.equal(brand.querySelectorAll('a').length, 1);
-    assert.equal(logo.getAttribute('href'), '/');
+    assert.equal(logo.getAttribute('href'), 'https://zoj.kr/');
     assert.equal(
       logo.querySelector('.zoj-header__wordmark').textContent,
       'ZOJ Contest',
     );
-    await click(logo.querySelector('.zoj-header__mark'));
+    await act(() => navigate('/'));
     assert.equal(document.querySelector('.site-contest-context'), null);
     assert.equal(document.querySelectorAll(shared).length, 1);
     assert.equal(document.querySelector('.site-contest-slot'), null);

@@ -1,13 +1,12 @@
 import backgroundLogoUrl from '@/assets/logos/background-logo.png';
-import { Link } from 'react-router-dom';
 
 export default function SiteBrand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="zoj-header__brand">
-      <Link
+      <a
         className="zoj-header__home"
-        to="/"
-        aria-label="ZOJ Contest 홈"
+        href="https://zoj.kr/"
+        aria-label="ZOJ 홈"
         onClick={onNavigate}
       >
         <img
@@ -22,7 +21,7 @@ export default function SiteBrand({ onNavigate }: { onNavigate?: () => void }) {
           <span className="zoj-header__name">ZOJ</span>{' '}
           <span className="zoj-header__product">Contest</span>
         </span>
-      </Link>
+      </a>
       <span className="zoj-header__description">프로그래밍 대회</span>
     </div>
   );

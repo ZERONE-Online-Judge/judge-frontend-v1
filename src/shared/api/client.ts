@@ -1,3 +1,4 @@
+import { centralSsoEnabled } from '@/shared/lib/loginRedirect';
 import {
   acquireFrontendUpdateBlocker,
   protectFrontendWrite,
@@ -102,6 +103,8 @@ async function performApiFetchRaw(
     const identity = JSON.stringify([
       general?.accessToken,
       general?.refreshToken,
+      // A cookie-only recheck must not join a request reusing the rejected bearer.
+      !general?.refreshToken && Boolean(token),
       init.body ?? '{}',
     ]);
     if (generalSessionRequestInFlight?.identity === identity) {
@@ -433,6 +436,7 @@ async function refreshStaffAccessToken(token: string): Promise<string | null> {
 
 async function refreshGeneralAccessToken(
   token: string,
+  cookieOnly = false,
 ): Promise<string | null> {
   const general = loadStoredGeneralSession();
   if (!general || general.accessToken !== token) return null;
@@ -441,7 +445,7 @@ async function refreshGeneralAccessToken(
     generalRefreshInFlight = (async () => {
       const { response, payload } = await apiFetchRaw(
         '/auth/general/refresh',
-        general.refreshToken ? undefined : token,
+        general.refreshToken || cookieOnly ? undefined : token,
         {
           method: 'POST',
           ...(general.refreshToken
@@ -464,6 +468,14 @@ async function refreshGeneralAccessToken(
           .data!,
         general,
       );
+      // A cookie may have changed accounts in another tab. Only the shared
+      // login flow may switch accounts and clear the old query cache.
+      if (
+        centralSsoEnabled() &&
+        !general.refreshToken &&
+        next.account.email !== general.account.email
+      )
+        return null;
       // A revocation event or a newer login may have arrived while refreshing.
       // Never restore credentials that the logout flow has already removed.
       const current = loadStoredGeneralSession();
@@ -600,6 +612,20 @@ async function tryRefreshTokenForRequest(
   const general = loadStoredGeneralSession();
   const participant = loadStoredParticipantSession();
   if (
+    centralSsoEnabled() &&
+    general?.accessToken === token &&
+    !general.refreshToken
+  ) {
+    const renewed = await refreshGeneralAccessToken(token);
+    // The projection can be reused at the expiry boundary even though /me
+    // already rejected it. Ask SSO once without that local bearer. Never
+    // replay an operation as a different account or loop on a denial.
+    if (renewed === token && path === '/auth/general/me') {
+      return refreshGeneralAccessToken(token, true);
+    }
+    return renewed;
+  }
+  if (
     general?.accessToken === token &&
     (path.startsWith('/auth/general/') ||
       (participant?.isPreview &&
@@ -637,8 +663,18 @@ export async function refreshActiveAccessTokens() {
 }
 
 function clearStoredSessionForFailedToken(token: string, path: string) {
-  if (expireStoredAccountSession(token, path)) return;
   const general = loadStoredGeneralSession();
+  // Contest uses the same bearer for account and operator requests. A local
+  // endpoint can still deny access after SSO confirms an active account.
+  // The refresh endpoint and explicit revocation stream remain authoritative.
+  if (
+    centralSsoEnabled() &&
+    general?.accessToken === token &&
+    !general.refreshToken &&
+    path !== '/auth/general/refresh'
+  )
+    return;
+  if (expireStoredAccountSession(token, path)) return;
   let changed = false;
 
   if (general?.accessToken === token) {

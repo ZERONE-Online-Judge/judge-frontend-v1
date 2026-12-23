@@ -320,3 +320,42 @@ test('a refresh response already in flight cannot restore a forcibly logged-out 
   assert.equal(storage.loadStoredParticipantSession(), null);
   assert.equal(document.querySelector('dialog')?.open, true);
 });
+
+test('a delayed expiry from another tab cannot clear a restored login or its cache', async () => {
+  await mount();
+  queryClient.setQueryDefaults(['restored'], { gcTime: Infinity });
+  queryClient.setQueryData(['restored'], 'ready');
+  storage.saveGeneralSession({ ...general, accessToken: 'renewed' });
+  await act(async () => {
+    window.dispatchEvent(
+      new window.StorageEvent('storage', {
+        key: storage.SESSION_EXPIRED_STORAGE_KEY,
+        newValue: JSON.stringify({
+          email: general.account.email,
+          requestPath: '/auth/session-events',
+        }),
+      }),
+    );
+  });
+  assert.equal(
+    useSessionStore.getState().generalSession.accessToken,
+    'renewed',
+  );
+  assert.equal(Boolean(document.querySelector('dialog')), false);
+  assert.equal(queryClient.getQueryData(['restored']), 'ready');
+});
+
+test('a successful login closes a prior expiry notice without navigating', async () => {
+  await mount();
+  await act(async () =>
+    streams[0].send('event: session_revoked\ndata: {}\n\n'),
+  );
+  assert.equal(document.querySelector('dialog')?.open, true);
+  await act(async () => {
+    useSessionStore
+      .getState()
+      .setGeneralSession({ ...general, accessToken: 'renewed' });
+  });
+  assert.equal(Boolean(document.querySelector('dialog')), false);
+  assert.equal(window.location.pathname, '/contests/contest/problems');
+});

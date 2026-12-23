@@ -479,3 +479,92 @@ test('cancelling the device prompt releases the refresh guard without submitting
   await flush();
   assert.equal(calls.filter((x) => x.endsWith('/sso')).length, 2);
 });
+
+function cookieSession() {
+  global.__ZOJ_SSO_ORIGIN__ = 'https://sso.zoj.kr';
+  storage.saveGeneralSession({ ...general, refreshToken: '' });
+  useSessionStore.getState().syncSessionsFromStorage();
+}
+
+test('focus and simultaneous account checks replace a rejected token even when SSO reuses it', async () => {
+  cookieSession();
+  let renewals = 0;
+  global.fetch = async (url, init) => {
+    const token = init.headers.authorization;
+    if (url.endsWith('/sso') || url.endsWith('/refresh')) {
+      if (!token) renewals++;
+      return response(200, {
+        ...profile(token ? 'old' : 'renewed'),
+        refresh_token: '',
+      });
+    }
+    return token === 'Bearer renewed'
+      ? response(200, profile('renewed'))
+      : response(401);
+  };
+  await mount();
+  window.dispatchEvent(new Event('focus'));
+  const results = await Promise.all(
+    [1, 2].map(() => apiRequest('/auth/general/me', 'old')),
+  );
+  assert.equal(results[0].access_token, 'renewed');
+  assert.equal(renewals, 1);
+  assert.equal(storage.loadStoredGeneralSession().accessToken, 'renewed');
+  assert.equal(expired, 0);
+});
+
+test('a permission-specific 401 after a successful SSO refresh does not sign out the account', async () => {
+  cookieSession();
+  global.fetch = async (url) =>
+    url.endsWith('/refresh')
+      ? response(200, { ...profile('old'), refresh_token: '' })
+      : response(401);
+  await assert.rejects(apiRequest('/notifications', 'old'), { status: 401 });
+  assert.equal(storage.loadStoredGeneralSession()?.accessToken, 'old');
+  assert.equal(expired, 0);
+});
+
+for (const status of [401, 503]) {
+  test(`cookie recheck returning ${status} distinguishes expiry from service interruption`, async () => {
+    cookieSession();
+    global.fetch = async (url, init) => {
+      if (url.endsWith('/refresh'))
+        return init.headers.authorization
+          ? response(200, { ...profile('old'), refresh_token: '' })
+          : response(status);
+      return response(401);
+    };
+    await assert.rejects(apiRequest('/auth/general/me', 'old'), { status });
+    assert.equal(
+      storage.loadStoredGeneralSession()?.accessToken,
+      status === 401 ? undefined : 'old',
+    );
+    assert.equal(expired, status === 401 ? 1 : 0);
+  });
+}
+
+for (const reuseOld of [false, true]) {
+  test(`a cookie refresh never retries as another account (old token reused: ${reuseOld})`, async () => {
+    cookieSession();
+    let attempts = 0;
+    global.fetch = async (url, init) => {
+      if (!url.endsWith('/refresh')) {
+        attempts++;
+        return response(401);
+      }
+      if (reuseOld && init.headers.authorization)
+        return response(200, { ...profile('old'), refresh_token: '' });
+      return response(200, {
+        ...profile('other'),
+        refresh_token: '',
+        account: { email: 'other@example.test', display_name: 'Other' },
+      });
+    };
+    await assert.rejects(apiRequest('/auth/general/me', 'old'), {
+      status: 401,
+    });
+    assert.equal(attempts, 1);
+    assert.equal(storage.loadStoredGeneralSession()?.accessToken, 'old');
+    assert.equal(expired, 0);
+  });
+}

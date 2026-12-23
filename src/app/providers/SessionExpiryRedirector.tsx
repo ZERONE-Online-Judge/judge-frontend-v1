@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useSessionStore } from '@/domains/identityAccess/sessionStore';
 import { isDedicatedPresentationPath } from '@/domains/presentationAccess/paths';
 import {
   SESSION_EXPIRED_EVENT,
@@ -50,9 +51,15 @@ export default function SessionExpiryRedirector() {
     }
 
     window.addEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+    const unsubscribe = useSessionStore.subscribe((current, previous) => {
+      const token = current.generalSession?.accessToken;
+      if (token && token !== previous.generalSession?.accessToken)
+        setExpiredPath(null);
+    });
     const onSuspended = () => setExpiredPath(null);
     window.addEventListener('zoj:account-suspended', onSuspended);
     return () => {
+      unsubscribe();
       window.removeEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
       window.removeEventListener('zoj:account-suspended', onSuspended);
     };

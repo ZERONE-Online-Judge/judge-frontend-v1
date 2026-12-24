@@ -1,3 +1,6 @@
+import { RuntimeErrorButton } from '@zoj/problem-workspace-ui';
+import '@zoj/problem-workspace-ui/result.css';
+import ModalDialog from '@/shared/ui/ModalDialog';
 import { submissionScoreResult } from '@/domains/submissionScoreboard/scoring';
 import SubmissionScoreDetails from './SubmissionScoreDetails';
 import { useEffect, useState } from 'react';
@@ -77,7 +80,7 @@ export default function ContestSubmissionResultBadge({
     status === 'judging' && submission?.progress_phase === 'tle_confirmation'
       ? '시간 초과 재확인 중'
       : (result?.label ?? submissionStatusLabel(status));
-  const detail = judgeMessage?.trim();
+  const detail = status === 'runtime_error' ? null : judgeMessage?.trim();
   const targetProgress = progressTarget(submission, status);
   const pending = isSubmissionPending(status);
   const scope = `${submission?.submission_id ?? submission?.submitted_at ?? ''}:${submission?.progress_total ?? ''}`;
@@ -102,6 +105,11 @@ export default function ContestSubmissionResultBadge({
             {label}{' '}
             <ElapsedTime key={scope} submittedAt={submission?.submitted_at} />
           </>
+        ) : status === 'runtime_error' && !result ? (
+          <RuntimeErrorButton
+            reason={submission?.runtime_reason}
+            Dialog={ModalDialog}
+          />
         ) : (
           label
         )}

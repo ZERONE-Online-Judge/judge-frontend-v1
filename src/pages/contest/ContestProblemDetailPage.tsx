@@ -5,11 +5,14 @@ import type { SampleRunner } from '@zoj/problem-workspace-ui';
 import { contestLanguageService } from '@/shared/lib/languageService';
 import {
   ResizableProblemWorkspace,
+  RuntimeErrorButton,
   resolveDraftLanguage,
   StatementFontSizeProvider,
   WorkspaceFontSizeControl,
 } from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
+import '@zoj/problem-workspace-ui/result.css';
+import ModalDialog from '@/shared/ui/ModalDialog';
 import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import SubmissionScoreDetails from '@/components/contest/submissions/SubmissionScoreDetails';
 import { sortProblemsByCode } from '@/domains/problemManagement/problemCodeOrder';
@@ -110,6 +113,7 @@ type MockResult = Pick<
   Submission,
   | 'submission_id'
   | 'status'
+  | 'runtime_reason'
   | 'scoring_mode'
   | 'score'
   | 'max_score'
@@ -191,7 +195,14 @@ function MockJudgeResult({
               : 'bg-amber-100 text-amber-700',
           ].join(' ')}
         >
-          {pendingLabel}
+          {result.status === 'runtime_error' ? (
+            <RuntimeErrorButton
+              reason={result.runtime_reason}
+              Dialog={ModalDialog}
+            />
+          ) : (
+            pendingLabel
+          )}
         </ResultTransition>
       </div>
       <div className="mt-3">

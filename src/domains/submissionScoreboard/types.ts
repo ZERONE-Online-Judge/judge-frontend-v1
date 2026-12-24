@@ -57,6 +57,7 @@ export type Submission = {
   source_code?: string;
   compile_message?: string | null;
   judge_message?: string | null;
+  runtime_reason?: string | null;
   failed_testcase_order?: number | null;
   progress_current?: number | null;
   progress_total?: number | null;
@@ -114,6 +115,7 @@ export type SubmissionProgressState = Pick<
     Partial<Submission>,
     | 'submission_id'
     | 'submitted_at'
+    | 'runtime_reason'
     | 'scoring_mode'
     | 'score'
     | 'max_score'

@@ -158,3 +158,18 @@ test('full verification progress shows retries with the same immutable testcase 
   assert.match(text(html), /시간 초과 재확인 중 · 판정 확인 4 \/ 15개 · 27%/);
   assert.doesNotMatch(html, /판정 확인 8 \/ 15/);
 });
+
+test('contest and mock runtime errors hide diagnostics behind the verdict button', () => {
+  const submission = {
+    submission_id: 'test', status: 'runtime_error', runtime_reason: 'IndexError',
+    submitted_at: '2026-12-20T00:00:00Z',
+  };
+  const outputs = [
+    render(ParticipantBadge, { submission, status: submission.status, judgeMessage: 'private traceback' }),
+    render(MockBadge, { result: submission }),
+  ];
+  for (const html of outputs) {
+    assert.match(html, /aria-haspopup="dialog"[^>]*>런타임 에러<\/button>/);
+    assert.doesNotMatch(html, /IndexError|private traceback|채점 메시지 보기/);
+  }
+});

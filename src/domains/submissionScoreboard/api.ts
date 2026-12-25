@@ -14,6 +14,7 @@ import type {
   ScoreboardReleaseAction,
   Submission,
   SubmissionCreateRequest,
+  SubmissionTimeline,
   SubmissionKindFilter,
 } from '@/domains/submissionScoreboard/types';
 import { apiPageRequest, apiRequest } from '@/shared/api/client';
@@ -326,6 +327,19 @@ export function getOperatorSubmission(
   return apiRequest<Submission>(
     `/operator/contests/${contestId}/submissions/${submissionId}`,
     token,
+  );
+}
+
+export function getOperatorSubmissionTimeline(
+  contestId: string,
+  submissionId: string,
+  token: string,
+  signal?: AbortSignal,
+) {
+  return apiRequest<SubmissionTimeline>(
+    `/operator/contests/${contestId}/submissions/${submissionId}/progress-history`,
+    token,
+    { signal },
   );
 }
 

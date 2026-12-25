@@ -37,6 +37,7 @@ export default function SubmissionDetailContent({
   runtime,
   memory,
   codeLength,
+  showRawLog = false,
   children,
 }: {
   submission: Submission;
@@ -45,6 +46,7 @@ export default function SubmissionDetailContent({
   runtime: string;
   memory: string;
   codeLength: string;
+  showRawLog?: boolean;
   children?: ReactNode;
 }) {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>(
@@ -57,7 +59,10 @@ export default function SubmissionDetailContent({
   const result = submissionScoreResult(submission);
   const language = submissionLanguageLabel(submission);
   const hasDiagnostics = Boolean(
-    submission.compile_message?.trim() || submission.judge_message?.trim(),
+    submission.compile_message?.trim() ||
+    detail.message ||
+    detail.input !== undefined ||
+    (showRawLog && submission.judge_message?.trim()),
   );
 
   async function copyCode() {
@@ -206,7 +211,7 @@ export default function SubmissionDetailContent({
                 </div>
               </>
             ) : null}
-            {submission.judge_message?.trim() ? (
+            {showRawLog && submission.judge_message?.trim() ? (
               <details className="min-w-0 border-t border-[var(--zoj-border)] pt-4">
                 <summary className="cursor-pointer text-xs text-slate-500">
                   원본 채점 로그

@@ -138,6 +138,7 @@ export default function AdminSubmissionDetailDialog({
         ) : null}
         {entry && submission && !error ? (
           <SubmissionDetailContent
+            showRawLog
             key={submission.submission_id}
             submission={submission}
             owner={owner}

@@ -23,6 +23,18 @@ export type SubtaskResult = {
   failed_testcase_order?: number | null;
 };
 
+export type SubmissionTimeline = {
+  requested_at: number;
+  preparing_at: number | null;
+  judging_at: number | null;
+  finished_at: number | null;
+  status: string;
+  rejudged: boolean;
+  current: number | null;
+  total: number | null;
+  points: { at: number; current: number }[];
+};
+
 export type Submission = {
   language_catalog?: string | null;
   language_catalog_digest?: string | null;

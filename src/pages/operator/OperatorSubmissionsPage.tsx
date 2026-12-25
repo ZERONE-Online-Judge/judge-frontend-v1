@@ -4,6 +4,7 @@ import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { submissionLanguageLabel } from '@/domains/submissionScoreboard/languageLabel';
 import ModalDialog from '@/shared/ui/ModalDialog';
 import SubmissionDetailContent from '@/components/operator/SubmissionDetailContent';
+import SubmissionProgressHistory from '@/components/operator/SubmissionProgressHistory';
 import RejudgingPanel from '@/components/operator/RejudgingPanel';
 import {
   canRejudgeSubmission,
@@ -1367,6 +1368,11 @@ function SubmissionDetailModal({
             )}
             codeLength={codeLength(submission)}
           >
+            <SubmissionProgressHistory
+              contestId={contestId}
+              submission={submission}
+              token={token}
+            />
             <SubmissionRejudgingHistory
               key={`history:${submission.submission_id}`}
               contestId={contestId}

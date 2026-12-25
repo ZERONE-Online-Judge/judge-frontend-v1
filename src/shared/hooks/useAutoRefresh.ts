@@ -21,10 +21,11 @@ export function useCooldown(cooldownUntil: number) {
   return remainingSeconds;
 }
 
-export function useClockTick(intervalMs = 1000) {
+export function useClockTick(intervalMs: number | null = 1000) {
   const [now, setNow] = useState(0);
 
   useEffect(() => {
+    if (intervalMs === null) return;
     const update = () => setNow(Date.now());
     const firstTick = window.setTimeout(update, 0);
     const timer = window.setInterval(update, intervalMs);

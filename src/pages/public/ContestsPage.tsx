@@ -1,3 +1,4 @@
+import usePublicMotion from '@/shared/hooks/usePublicMotion';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHeading';
 import { useQuery } from '@tanstack/react-query';
@@ -56,6 +57,7 @@ const contestSections: Omit<ContestSection, 'contests'>[] = [
 ];
 
 export default function ContestsPage() {
+  const motion = usePublicMotion();
   const [params, setParams] = useSearchParams();
   const filter: ContestFilter = params.get('view') === 'mine' ? 'mine' : 'all';
   const requestedPhase = params.get('phase');
@@ -167,7 +169,7 @@ export default function ContestsPage() {
   }
 
   return (
-    <div className="public-experience contest-directory">
+    <div data-motion={motion} className="public-experience contest-directory">
       <section
         className="experience-container experience-section contest-public-page-content directory-content"
         id="contest-directory"

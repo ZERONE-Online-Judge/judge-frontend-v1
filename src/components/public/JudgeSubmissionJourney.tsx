@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExperienceReveal } from '@/components/common/PublicExperience';
 import { PageHeading } from '@/components/common/PageLayout';
 import ContestSubmissionsTable from '@/components/contest/submissions/ContestSubmissionsTable';
@@ -37,7 +37,23 @@ const descriptions = [
   ],
 ];
 
-export default function JudgeSubmissionJourney() {
+export default function JudgeSubmissionJourney({
+  manual = false,
+}: {
+  manual?: boolean;
+}) {
+  const section = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(
+    () => typeof window === 'undefined' || !window.IntersectionObserver,
+  );
+  useEffect(() => {
+    if (!section.current || !window.IntersectionObserver) return;
+    const observer = new window.IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
+    );
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
   const [{ step, submittedAt }, setScene] = useState(() => ({
     step: 0,
     submittedAt: new Date().toISOString(),
@@ -47,7 +63,7 @@ export default function JudgeSubmissionJourney() {
   const status = stages[step];
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || !inView || manual) return;
     const timer = window.setTimeout(() => {
       setScene((current) => {
         const next = (current.step + 1) % stages.length;
@@ -59,7 +75,7 @@ export default function JudgeSubmissionJourney() {
       });
     }, stageDurations[step]);
     return () => window.clearTimeout(timer);
-  }, [step, isVisible]);
+  }, [step, isVisible, inView, manual]);
 
   const submission: Submission = {
     submission_id: 'a1b2c3d4-demo',
@@ -80,7 +96,11 @@ export default function JudgeSubmissionJourney() {
   ).length;
 
   return (
-    <section className="experience-soft-section" id="judge-journey">
+    <section
+      ref={section}
+      className="experience-soft-section"
+      id="judge-journey"
+    >
       <div className="experience-container experience-section">
         <ExperienceReveal>
           <div className="experience-section-heading">
@@ -89,7 +109,9 @@ export default function JudgeSubmissionJourney() {
               <h2>제출 상태 변경 예시</h2>
             </div>
             <p>
-              참가자의 채점현황이 자동으로 바뀌는 모습을 살펴보세요.
+              {manual
+                ? '단계를 선택해 채점현황을 살펴보세요.'
+                : '참가자의 채점현황이 자동으로 바뀌는 모습을 살펴보세요.'}
               <br />
               언어를 누르면 제출 코드를 확인할 수 있습니다.
             </p>
@@ -101,6 +123,18 @@ export default function JudgeSubmissionJourney() {
                 aria-current={index === step ? 'step' : undefined}
                 className={index <= step ? 'is-reached' : ''}
               >
+                {manual && (
+                  <button
+                    type="button"
+                    aria-label={
+                      index === 3 ? '결과 도착' : submissionStatusLabel(stage)
+                    }
+                    aria-pressed={index === step}
+                    onClick={() =>
+                      setScene((current) => ({ ...current, step: index }))
+                    }
+                  />
+                )}
                 <span>0{index + 1}</span>
                 {index === 3 ? '결과 도착' : submissionStatusLabel(stage)}
               </li>
@@ -117,7 +151,7 @@ export default function JudgeSubmissionJourney() {
                 variant="contest"
                 description="대회 중에는 로그인한 참가팀의 제출만 확인합니다."
               />
-              <span className="judge-small-label">참가자 화면 · 예시</span>
+              <span className="judge-small-label">참가자 화면 예시</span>
             </div>
             <ContestSubmissionsTable
               preview
@@ -136,8 +170,8 @@ export default function JudgeSubmissionJourney() {
             </div>
           </div>
           <p className="judge-section-footnote">
-            참가자 화면의 자동 반복 예시입니다. 코드와 수치는 설명용이며 실제
-            제출은 생성하지 않습니다. 대기·채점 시간은 제출마다 다릅니다.
+            코드와 수치는 설명용이며 실제 제출은 생성하지 않습니다. 대기 시간과
+            채점 시간은 제출마다 다릅니다.
           </p>
         </ExperienceReveal>
       </div>

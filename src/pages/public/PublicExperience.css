@@ -494,7 +494,7 @@
 }
 .judge-refresh {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
@@ -506,17 +506,6 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
-}
-.judge-refresh i {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: #aaa8ba;
-  border-radius: 50%;
-}
-.judge-refresh i.is-refreshing {
-  background: var(--xp-purple);
-  animation: judge-light 1s infinite;
 }
 .judge-refresh time {
   font-variant-numeric: tabular-nums;
@@ -1678,6 +1667,39 @@
   .support-privacy aside nav {
     grid-template-columns: 1fr;
   }
+}
+.public-experience:not([data-motion='full']) .judge-flow-steps li {
+  position: relative;
+}
+.public-experience .judge-flow-steps li button {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.public-experience .judge-flow-steps li button:hover {
+  background: #655abc0c;
+}
+.public-experience .judge-flow-steps li button:focus-visible {
+  outline: 2px solid var(--xp-purple);
+}
+/* Keep the illustration and short fades while dropping continuous effects. */
+.public-experience[data-motion='light'] .experience-reveal {
+  transform: none;
+  transition: opacity 140ms ease;
+}
+.public-experience[data-motion='light']
+  :is(
+    .directory-art-ticket,
+    .directory-loading *,
+    .support-art *,
+    .judge-animate-in,
+    .experience-hero-copy
+  ) {
+  animation: none;
+}
+.public-experience[data-motion='light'] .judge-flow-steps li {
+  transition: background 120ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .public-experience *,

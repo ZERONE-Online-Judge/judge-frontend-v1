@@ -145,7 +145,8 @@ export default function ContestSubmissionsTable({
   loadSource,
   sourceScopeKey,
 }: ContestSubmissionsTableProps) {
-  const now = useClockTick() || undefined;
+  // The guide advances on scene changes and needs no independent clock.
+  const now = useClockTick(preview ? null : undefined) || undefined;
   const problemById = new Map(
     problems.map((problem) => [problem.problem_id, problem]),
   );

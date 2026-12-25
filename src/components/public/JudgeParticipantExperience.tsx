@@ -301,7 +301,11 @@ export function ContestRankingGuide() {
   );
 }
 
-export default function JudgeParticipantExperience() {
+export default function JudgeParticipantExperience({
+  manual = false,
+}: {
+  manual?: boolean;
+}) {
   return (
     <>
       <nav
@@ -328,7 +332,7 @@ export default function JudgeParticipantExperience() {
         </Link>
       </nav>
       <JudgeLanguageReference />
-      <JudgeSubmissionJourney />
+      <JudgeSubmissionJourney manual={manual} />
       <JudgeTimeReference />
       <JudgeMemoryReference />
       <JudgeVerdictReference />

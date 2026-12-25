@@ -1,3 +1,4 @@
+import usePublicMotion from '@/shared/hooks/usePublicMotion';
 import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { ContestRankingGuide } from '@/components/public/JudgeParticipantExperience';
@@ -56,6 +57,7 @@ function supportPath(tabId: SupportTabId) {
 }
 
 export default function SupportGuidePage() {
+  const motion = usePublicMotion();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const pathTab = location.pathname.split('/')[2];
@@ -121,7 +123,10 @@ export default function SupportGuidePage() {
   }
 
   return (
-    <div className="public-experience judge-experience support-experience">
+    <div
+      data-motion={motion}
+      className="public-experience judge-experience support-experience"
+    >
       <header className="zs-guide-heading">
         <h1>{hosting ? '대회 개최 문의' : hero.title}</h1>
         {hosting && (

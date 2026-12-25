@@ -193,7 +193,10 @@ test('zero connected servers and stale data never claim a live connection', () =
 test('judge status polling pauses when the document is hidden', () => {
   visible = true;
   render(status);
-  assert.equal(options.refetchInterval, 5000);
+  assert.equal(options.refetchInterval, 30000);
+  const refreshing = render(status, { isFetching: true });
+  assert.match(refreshing, /마지막 확인/);
+  assert.doesNotMatch(refreshing, /상태를 갱신|is-refreshing/);
   assert.equal(options.refetchIntervalInBackground, false);
   visible = false;
   render(status);
@@ -349,6 +352,15 @@ test('participant walkthrough autoplays and loops without controls or operator p
   };
   window.setInterval = () => 1;
   window.clearInterval = () => {};
+  window.matchMedia = () => ({ matches: true }); // Skip decorative reveals in jsdom.
+  let onIntersection;
+  window.IntersectionObserver = class {
+    constructor(callback) {
+      onIntersection = callback;
+    }
+    observe() {}
+    disconnect() {}
+  };
   const Journey = source(
     'components/public/JudgeSubmissionJourney.tsx',
   ).default;
@@ -366,6 +378,12 @@ test('participant walkthrough autoplays and loops without controls or operator p
         React.createElement(MemoryRouter, null, React.createElement(Journey)),
       ),
     );
+    assert.equal(
+      nextFrame,
+      undefined,
+      'offscreen example does not start a timer',
+    );
+    await act(() => onIntersection([{ isIntersecting: true }]));
     assert.equal(host.querySelectorAll('.zoj-submission-row').length, 1);
     assert.equal(host.querySelectorAll('a[href*="/contests/"]').length, 0);
     assert.match(host.textContent, /채점 대기 중/);
@@ -401,10 +419,7 @@ test('participant walkthrough autoplays and loops without controls or operator p
     );
     assert.doesNotMatch(host.textContent, /17 ms/);
     await act(() => nextFrame());
-    assert.match(
-      host.querySelector('.zoj-result-badge').textContent,
-      /정답/,
-    );
+    assert.match(host.querySelector('.zoj-result-badge').textContent, /정답/);
     assert.match(host.textContent, /17 ms/);
     assert.ok(nextFrame, 'terminal result automatically loops');
     await act(() => nextFrame());
@@ -428,6 +443,23 @@ test('participant walkthrough autoplays and loops without controls or operator p
       ),
     );
     assert.ok(nextFrame, 'returning to the page resumes autoplay');
+    await act(() => onIntersection([{ isIntersecting: false }]));
+    assert.equal(nextFrame, undefined, 'scrolling past the journey pauses it');
+    await act(() => onIntersection([{ isIntersecting: true }]));
+    await act(() =>
+      root.render(
+        React.createElement(
+          MemoryRouter,
+          null,
+          React.createElement(Journey, { manual: true }),
+        ),
+      ),
+    );
+    assert.equal(nextFrame, undefined, 'manual example has no recurring timer');
+    const buttons = host.querySelectorAll('.judge-flow-steps button');
+    assert.equal(buttons.length, 4);
+    await act(() => buttons[3].click());
+    assert.match(host.textContent, /17 ms/);
   } finally {
     await act(() => root.unmount());
     dom.window.close();

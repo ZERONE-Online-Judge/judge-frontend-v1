@@ -1,5 +1,6 @@
+import usePublicMotion from '@/shared/hooks/usePublicMotion';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -11,7 +12,10 @@ import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
 import JudgeParticipantExperience from '@/components/public/JudgeParticipantExperience';
 import './PublicExperience.css';
 
+const ParticipantGuide = memo(JudgeParticipantExperience);
+
 export default function JudgeStatusPage() {
+  const motion = usePublicMotion();
   const navigate = useNavigate();
   const { hash } = useLocation();
   useEffect(() => {
@@ -29,7 +33,7 @@ export default function JudgeStatusPage() {
   const query = useQuery({
     queryKey: ['public-judge-status'],
     queryFn: getPublicJudgeStatus,
-    refetchInterval: isDocumentVisible ? 5_000 : false,
+    refetchInterval: isDocumentVisible ? 30_000 : false,
     refetchIntervalInBackground: false,
   });
   const status = query.data;
@@ -57,7 +61,10 @@ export default function JudgeStatusPage() {
         ? '현재 연결된 채점 서버가 없습니다. 제출한 코드의 상태는 대회 채점현황에서 확인해 주세요.'
         : '서버 연결을 확인했습니다. 내 코드의 진행 상황과 결과는 대회 채점현황에서 확인해 주세요.';
   return (
-    <div className={`public-experience judge-experience is-${tone}`}>
+    <div
+      data-motion={motion}
+      className={`public-experience judge-experience is-${tone}`}
+    >
       <header className="zs-guide-heading">
         <h1>채점 안내</h1>
       </header>
@@ -84,13 +91,6 @@ export default function JudgeStatusPage() {
             </div>
           </div>
           <div className="judge-refresh">
-            <span>
-              <i
-                className={query.isFetching ? 'is-refreshing' : ''}
-                aria-hidden="true"
-              />
-              {query.isFetching ? '상태를 갱신하는 중입니다' : ''}
-            </span>
             <span>
               마지막 확인{' '}
               <time
@@ -121,7 +121,7 @@ export default function JudgeStatusPage() {
         </ExperienceReveal>
       </section>
 
-      <JudgeParticipantExperience />
+      <ParticipantGuide manual={motion !== 'full'} />
       <section className="experience-container experience-section">
         <ExperienceReveal className="experience-callout">
           <div>

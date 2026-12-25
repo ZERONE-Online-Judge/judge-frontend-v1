@@ -1,3 +1,4 @@
+import { hasContestPermission } from '@/domains/identityAccess/permissions';
 import type { ContestEditorTools } from '@/domains/contestAdministration/editorTools';
 import { ACTIVE_LANGUAGES } from '../../shared/judgeCatalog.ts';
 import ProblemCodeInput from '@/components/operator/ProblemCodeInput';
@@ -685,6 +686,11 @@ export default function OperatorProblemsPage() {
             key={contestId}
             contestId={contestId}
             token={session.accessToken}
+            canExport={hasContestPermission(
+              session,
+              contestId,
+              'contest.problem.resource.view',
+            )}
           />
         ) : (
           <PageLayout
@@ -702,7 +708,9 @@ export default function OperatorProblemsPage() {
 function OperatorProblemsContent({
   contestId,
   token,
+  canExport,
 }: {
+  canExport: boolean;
   contestId: string;
   token: string;
 }) {
@@ -2603,6 +2611,33 @@ function OperatorProblemsContent({
                       <div className="flex flex-wrap items-center gap-2">
                         {editorMode === 'edit' && selectedProblem ? (
                           <>
+                            {canExport && (
+                              <button
+                                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-50"
+                                type="button"
+                                title="대회 원본을 유지하고 에디터에서 수정·검증한 뒤 문제집 공개를 신청합니다."
+                                disabled={
+                                  exportProblemMutation.isPending ||
+                                  problemWritePending ||
+                                  hasUnsavedProblem
+                                }
+                                onClick={() => {
+                                  const query = new URLSearchParams({
+                                    contest: contestId,
+                                    problem: selectedProblem.problem_id,
+                                  });
+                                  window.open(
+                                    'https://editor.zoj.kr/problems/source?' +
+                                      query.toString(),
+                                    '_blank',
+                                    'noopener,noreferrer',
+                                  );
+                                }}
+                              >
+                                <InterfaceIcon name="code" size={16} />
+                                에디터로 보내기
+                              </button>
+                            )}
                             <button
                               className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
                               disabled={
@@ -2640,7 +2675,7 @@ function OperatorProblemsContent({
                       <>
                         {hasUnsavedProblem ? (
                           <p className="text-xs text-slate-500">
-                            편집한 내용을 저장한 뒤 ZIP으로 내보낼 수 있습니다.
+                            편집한 내용을 저장한 뒤 내보낼 수 있습니다.
                           </p>
                         ) : null}
                         {exportProblemMutation.error ? (

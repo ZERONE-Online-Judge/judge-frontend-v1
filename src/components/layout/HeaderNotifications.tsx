@@ -162,7 +162,7 @@ export default function HeaderNotifications() {
           ].map((item) => ({
             id: item.notification_id,
             type: item.notification_type,
-            title: `${item.contest_title} · ${item.title}`,
+            title: `[${item.contest_title}] ${item.title}`,
             body: item.body,
             href: item.href,
             createdAt: item.created_at,

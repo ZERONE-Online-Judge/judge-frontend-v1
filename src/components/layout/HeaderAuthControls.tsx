@@ -73,7 +73,8 @@ export default function HeaderAuthControls({
       ),
     );
     return createElement('zoj-header-account', {
-      'data-zoj-login-url': params.get('reason') === 'presentation' ? undefined : loginUrl,
+      'data-zoj-login-url':
+        params.get('reason') === 'presentation' ? undefined : loginUrl,
       state: 'signed-out',
       href: loginTo,
     });
@@ -86,12 +87,19 @@ export default function HeaderAuthControls({
 
   return (
     <>
-      {ssoAccountUrl && createElement('zoj-admin-shortcut', {
-        hidden: true,
-        'account-email': generalSession.account.email,
-        'session-url': new URL('/api/header-session', ssoAccountUrl).href,
-      })}
-      <HeaderNotifications />
+      {ssoAccountUrl &&
+        createElement('zoj-admin-shortcut', {
+          hidden: true,
+          'account-email': generalSession.account.email,
+          'session-url': new URL('/api/header-session', ssoAccountUrl).href,
+        })}
+      {ssoAccountUrl ? (
+        createElement('zoj-inbox', {
+          'account-email': generalSession.account.email,
+        })
+      ) : (
+        <HeaderNotifications />
+      )}
       {ssoAccountUrl ? (
         <SharedAccountControl
           generalSession={generalSession}

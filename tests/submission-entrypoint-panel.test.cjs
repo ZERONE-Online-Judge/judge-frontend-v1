@@ -150,6 +150,24 @@ after(() => {
   dom.window.close();
 });
 
+test('contest side panel keeps the pin setting for submissions and mock judging', async () => {
+  window.localStorage.removeItem('zoj.contest.pinSubmit.v1');
+  await render({ layout: 'side' });
+  const pin = button('상단 고정');
+  assert.equal(pin.getAttribute('aria-checked'), 'true');
+  const editor = host.querySelector('textarea');
+  await click('상단 고정');
+  assert.equal(pin.getAttribute('aria-checked'), 'false');
+  assert.equal(host.querySelector('textarea'), editor);
+  await render({ layout: 'standalone' });
+  assert.equal(button('상단 고정'), undefined);
+  await render({ layout: 'side', title: '모의채점' });
+  assert.equal(button('상단 고정').getAttribute('aria-checked'), 'false');
+  await click('상단 고정');
+  assert.equal(button('상단 고정').getAttribute('aria-checked'), 'true');
+  assert.deepEqual(submissions, []);
+});
+
 test('valid Java keeps naming guidance and submits exact bytes without a modal', async () => {
   const code = validJava.replaceAll(' ', ' \r\n');
   await render({ sourceCode: code });
@@ -583,7 +601,9 @@ test('server all-22 language response renders all choices while explicit subsets
     sourceCode: 'void main(){}',
   });
   assert.deepEqual(
-    [...host.querySelector('select[aria-label="제출 언어"]').options].map((o) => o.value),
+    [...host.querySelector('select[aria-label="제출 언어"]').options].map(
+      (o) => o.value,
+    ),
     [...ids],
   );
   assert.match(host.textContent, /최상위 void main/);
@@ -595,7 +615,9 @@ test('server all-22 language response renders all choices while explicit subsets
     sourceCode: 'print(42)',
   });
   assert.deepEqual(
-    [...host.querySelector('select[aria-label="제출 언어"]').options].map((o) => o.value),
+    [...host.querySelector('select[aria-label="제출 언어"]').options].map(
+      (o) => o.value,
+    ),
     ids.filter((id) => ['python314', 'kotlin24'].includes(id)),
   );
 });

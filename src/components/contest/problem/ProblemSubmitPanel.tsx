@@ -10,6 +10,7 @@ import {
 } from '@zoj/code-editor';
 import {
   ResizableEditor,
+  SubmitPinSwitch,
   WorkspaceFontSizeControl,
 } from '@zoj/problem-workspace-ui';
 import '@zoj/problem-workspace-ui/styles.css';
@@ -201,6 +202,9 @@ export default function ProblemSubmitPanel({
           {headingProblemLabel}
         </h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {layout === 'side' && (
+            <SubmitPinSwitch storageKey="zoj.contest.pinSubmit.v1" />
+          )}
           {(languageService || !tools.lspEnabled) && (
             <LanguageServiceSwitch blockedByContest={!tools.lspEnabled} />
           )}

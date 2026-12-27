@@ -203,14 +203,14 @@
 }
 .zoj-modal-action[data-tone='primary'] {
   border-color: var(--zoj-accent);
-  background: var(--zoj-accent);
+  background: var(--zt-primary, var(--zoj-accent));
   color: white;
 }
 .zoj-modal-action[data-tone='primary']:hover {
-  background: var(--zoj-accent-hover);
+  background: var(--zt-primary-hover, var(--zoj-accent-hover));
 }
 .zoj-modal-action[data-tone='danger'] {
-  border-color: #e11d48;
+  border-color: var(--zt-danger, #e11d48);
   background: #e11d48;
   color: white;
 }

@@ -49,7 +49,7 @@
   min-width: 0;
   padding: 18px 10px 15px;
   border-radius: 12px;
-  background: #f6f7fb;
+  background: var(--zt-inset, #f6f7fb);
   text-align: center;
 }
 .session-transfer-icon {
@@ -57,7 +57,7 @@
   place-items: center;
   height: 36px;
   margin-bottom: 3px;
-  color: #9098ab;
+  color: var(--zt-muted, #9098ab);
 }
 .session-transfer-icon svg {
   width: 28px;
@@ -66,26 +66,26 @@
 .session-transfer-label {
   font-size: 11px;
   line-height: 1.5;
-  color: #747e93;
+  color: var(--zt-muted, #747e93);
 }
 .session-transfer-device strong {
   max-width: 100%;
   font-size: 13px;
   line-height: 1.6;
   font-weight: 600;
-  color: #59657e;
+  color: var(--zt-muted, #59657e);
   overflow-wrap: anywhere;
 }
 .session-transfer-outcome {
   margin-top: 4px;
   font-size: 11px;
   line-height: 1.5;
-  color: #737e93;
+  color: var(--zt-muted, #737e93);
 }
 .session-transfer-device--current {
   align-self: stretch;
   justify-content: center;
-  background: #f0edff;
+  background: var(--zt-accent-soft, #f0edff);
 }
 .session-transfer-device--current :is(.session-transfer-icon, strong) {
   color: var(--zoj-accent);
@@ -94,7 +94,7 @@
   width: 20px;
   height: 20px;
   justify-self: center;
-  color: #9095af;
+  color: var(--zt-muted, #9095af);
 }
 .session-transfer-activity {
   display: flex;
@@ -105,7 +105,7 @@
   margin-top: 15px;
   font-size: 11px;
   line-height: 1.6;
-  color: #66728a;
+  color: var(--zt-muted, #66728a);
 }
 .session-transfer-activity > span:first-child {
   display: inline-flex;
@@ -124,7 +124,7 @@
   border-top: 1px solid var(--zoj-border);
   padding-top: 12px;
   font-size: 12px;
-  color: #66728a;
+  color: var(--zt-muted, #66728a);
 }
 .session-transfer-others summary {
   cursor: pointer;
@@ -189,5 +189,5 @@
 }
 
 .session-transfer-modal .zoj-modal-action[data-tone='secondary'] {
-  color: #59657e;
+  color: var(--zt-muted, #59657e);
 }

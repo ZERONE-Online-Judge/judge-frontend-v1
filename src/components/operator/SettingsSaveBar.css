@@ -9,22 +9,22 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 20px;
-  border: 1px solid #c7d2fe;
+  border: 1px solid var(--zt-info-edge, #c7d2fe);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--zt-panel, rgba(255, 255, 255, 0.98));
   box-shadow: 0 6px 28px #1e293b22;
 }
 .operator-settings-savebar strong {
-  color: #312e81;
+  color: var(--zt-accent, #312e81);
   font-size: 14px;
 }
 .operator-settings-savebar p {
   font-size: 12px;
   margin-top: 3px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .operator-settings-savebar p[role='alert'] {
-  color: #be123c;
+  color: var(--zt-danger, #be123c);
 }
 .settings-save,
 .settings-reset {
@@ -42,8 +42,8 @@
   color: white;
 }
 .settings-reset {
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  border: 1px solid var(--zt-line, #e2e8f0);
+  color: var(--zt-text, #475569);
 }
 .settings-save:disabled,
 .settings-reset:disabled {

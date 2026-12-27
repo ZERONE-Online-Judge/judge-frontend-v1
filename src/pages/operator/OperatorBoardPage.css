@@ -11,7 +11,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: var(--zt-inset, #f1f5f9);
 }
 .operator-board-filters button {
   display: flex;
@@ -21,11 +21,11 @@
   border-radius: 7px;
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--zt-text, #475569);
 }
 .operator-board-filters button[aria-pressed='true'] {
-  color: #4338ca;
-  background: white;
+  color: var(--zt-accent, #4338ca);
+  background: var(--zt-panel, white);
   box-shadow: 0 1px 3px #0f172a15;
 }
 .operator-board-filters button span {
@@ -42,10 +42,10 @@
 .operator-board-search select {
   min-width: 0;
   height: 40px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--zt-info-edge, #cbd5e1);
   border-radius: 8px;
   padding: 0 12px;
-  background: white;
+  background: var(--zt-panel, white);
   font-size: 13px;
 }
 .operator-board-search input {
@@ -56,12 +56,12 @@
   width: 140px;
 }
 .operator-board-toolbar :is(button, input, select):focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--zt-accent, #6366f1);
   outline-offset: 2px;
 }
 .operator-board-list {
   min-width: 0;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--zt-line, #e2e8f0);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -69,7 +69,7 @@
   display: none;
 }
 .operator-board-list > li + li {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--zt-line, #e2e8f0);
 }
 .operator-board-row {
   display: flex;
@@ -81,12 +81,12 @@
   transition: background 0.15s;
 }
 .operator-board-row:hover {
-  background: #f8fafc;
+  background: var(--zt-hover, #f8fafc);
 }
 .operator-board-row[aria-expanded='true'] {
   align-items: flex-start;
   padding: 22px 24px 12px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .operator-board-row[aria-expanded='true'] > svg {
   margin-top: 5px;
@@ -102,7 +102,7 @@
   font-weight: 650;
 }
 .operator-board-row:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--zt-accent, #6366f1);
   outline-offset: -2px;
 }
 .operator-board-row-main {
@@ -120,14 +120,14 @@
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
-  color: #0f172a;
+  color: var(--zt-ink, #0f172a);
 }
 .operator-board-preview {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
-  color: #52627a;
+  color: var(--zt-muted, #52627a);
 }
 .operator-board-row[aria-expanded='true'] .operator-board-preview {
   display: none;
@@ -137,7 +137,7 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   font-size: 12px;
-  color: #52627a;
+  color: var(--zt-muted, #52627a);
   overflow-wrap: anywhere;
 }
 .operator-board-author {
@@ -148,39 +148,39 @@
   min-width: 0;
 }
 .operator-board-author-name {
-  color: #334155;
+  color: var(--zt-text, #334155);
   font-weight: 550;
 }
 .operator-board-author-context {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .operator-board-meta time {
   margin-left: auto;
   font-size: 11px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .contest-question-detail.operator-question-detail {
   padding: 0;
 }
 .operator-question-post {
   padding: 0 24px 20px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .operator-question-post .contest-question-body {
   padding: 10px 0 20px;
   font-size: 14px;
   line-height: 1.85;
-  color: #334155;
+  color: var(--zt-text, #334155);
 }
 .operator-question-post .operator-question-tools {
   gap: 12px;
   margin: 0;
   padding-top: 12px;
-  border-top: 1px solid #eef0f4;
+  border-top: 1px solid var(--zt-line, #eef0f4);
 }
 .operator-question-post .operator-thread-reply-button {
   background: #4f46e5;
-  border-color: #4f46e5;
+  border-color: var(--zt-accent, #4f46e5);
   color: #fff;
 }
 .operator-question-post .operator-thread-reply-button:hover:not(:disabled) {
@@ -188,7 +188,7 @@
 }
 .operator-question-detail > .contest-replies {
   padding: 18px 24px 24px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--zt-line, #e2e8f0);
 }
 .operator-question-detail > .contest-reply-form {
   margin-top: 0;

@@ -1,6 +1,6 @@
 .about-history-timeline {
-  --history-accent: #6454ad;
-  --history-line: #e1e3eb;
+  --history-accent: var(--zt-accent, #6454ad);
+  --history-line: var(--zt-line, #e1e3eb);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -88,7 +88,7 @@
   margin-top: 2px;
   padding: 5px 9px;
   border-radius: 5px;
-  background: #f0ecff;
+  background: var(--zt-accent-soft, #f0ecff);
   color: var(--history-accent);
   font-size: 11px;
   font-weight: 650;
@@ -102,7 +102,7 @@
   margin: 22px 0 0;
   padding: 22px 24px;
   border-radius: 12px;
-  background: #f7f8fb;
+  background: var(--zt-inset, #f7f8fb);
 }
 .about-history-stats > div {
   min-width: 0;

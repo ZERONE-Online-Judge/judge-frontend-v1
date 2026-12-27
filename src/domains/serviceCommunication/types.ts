@@ -1,4 +1,4 @@
-export type ServiceNotice = {
+export type ServiceNotice = import('@zoj/notice-content').NoticeBody & {
   service_notice_id: string;
   title: string;
   summary: string;

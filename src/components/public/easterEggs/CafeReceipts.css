@@ -1,16 +1,16 @@
 .cafe-example {
   min-width: 0;
   padding: 30px 24px;
-  border: 1px solid #e8e3ee;
+  border: 1px solid var(--zt-line, #e8e3ee);
   border-radius: 22px;
-  background: #f7f5fa;
+  background: var(--zt-inset, #f7f5fa);
 }
 .cafe-example-heading {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 13px;
-  color: #8b7b9b;
+  color: var(--zt-accent, #8b7b9b);
   font-size: 11px;
 }
 .cafe-example-heading svg {
@@ -23,7 +23,7 @@
   font-weight: 650;
   line-height: 1.5;
   letter-spacing: -0.035em;
-  color: #30263f;
+  color: var(--zt-accent, #30263f);
 }
 .cafe-receipts {
   display: grid;
@@ -36,8 +36,8 @@
   position: relative;
   min-width: 0;
   padding: 18px 10px 14px;
-  color: #60574d;
-  background: #fffefa;
+  color: var(--zt-warn, #60574d);
+  background: var(--zt-panel, #fffefa);
   filter: drop-shadow(0 5px 5px #4937320d);
   font-size: 12px;
   transform: rotate(-2deg);
@@ -47,7 +47,7 @@
   position: absolute;
   inset: auto 0 -7px;
   height: 8px;
-  background: #fffefa;
+  background: var(--zt-panel, #fffefa);
   clip-path: polygon(
     0 0,
     100% 0,
@@ -93,7 +93,7 @@
   text-align: center;
 }
 .cafe-receipt header strong {
-  color: #4b443d;
+  color: var(--zt-warn, #4b443d);
   font:
     650 10px ui-monospace,
     monospace;
@@ -104,7 +104,7 @@
     9px ui-monospace,
     monospace;
   letter-spacing: 0.06em;
-  color: #aaa195;
+  color: var(--zt-warn, #aaa195);
 }
 .cafe-receipt-columns,
 .cafe-receipt li,
@@ -116,8 +116,8 @@
 }
 .cafe-receipt-columns {
   padding-block: 7px;
-  border-block: 1px dashed #d8d0c4;
-  color: #a2988a;
+  border-block: 1px dashed var(--zt-warn-edge, #d8d0c4);
+  color: var(--zt-warn, #a2988a);
   font-size: 9px;
 }
 .cafe-receipt ul {
@@ -136,11 +136,11 @@
 .cafe-receipt li small {
   padding-left: 2px;
   font-size: 8px;
-  color: #aaa195;
+  color: var(--zt-warn, #aaa195);
 }
 .cafe-receipt footer {
   padding-top: 10px;
-  border-top: 1px dashed #d8d0c4;
+  border-top: 1px dashed var(--zt-warn-edge, #d8d0c4);
   font-size: 9px;
 }
 .cafe-receipt-mark {
@@ -149,26 +149,26 @@
   margin: 16px auto 0;
   background: repeating-linear-gradient(
     90deg,
-    #c0b8ab 0 1px,
+    var(--zt-warn-soft, #c0b8ab) 0 1px,
     transparent 1px 3px,
-    #c0b8ab 3px 5px,
+    var(--zt-warn-soft, #c0b8ab) 3px 5px,
     transparent 5px 7px
   );
   opacity: 0.5;
 }
 .cafe-answer {
   padding-top: 22px;
-  border-top: 1px solid #e5deed;
+  border-top: 1px solid var(--zt-accent-edge, #e5deed);
 }
 .cafe-answer label {
   display: block;
   margin-bottom: 14px;
   font-size: 14px;
-  color: #61556e;
+  color: var(--zt-accent, #61556e);
   letter-spacing: -0.025em;
 }
 .cafe-answer label strong {
-  color: #4b385e;
+  color: var(--zt-accent, #4b385e);
   font-weight: 650;
 }
 .cafe-answer-row {
@@ -183,12 +183,12 @@
   width: 112px;
   padding: 0 13px;
   height: 43px;
-  background: #fff;
-  border: 1px solid #ded5e9;
+  background: var(--zt-panel, #fff);
+  border: 1px solid var(--zt-accent-edge, #ded5e9);
   border-radius: 10px;
 }
 .cafe-answer-field:focus-within {
-  border-color: #9a83bc;
+  border-color: var(--zt-accent-edge, #9a83bc);
   box-shadow: 0 0 0 3px #ad92ce17;
 }
 .cafe-answer-field input {
@@ -198,21 +198,21 @@
   border: 0;
   outline: none;
   background: none;
-  color: #51405f;
+  color: var(--zt-accent, #51405f);
   text-align: right;
   font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 .cafe-answer-field > span {
-  color: #a298ac;
+  color: var(--zt-accent, #a298ac);
   font-size: 12px;
 }
 .cafe-answer-field.is-correct {
-  border-color: #9ec4b2;
-  background: #f4faf6;
+  border-color: var(--zt-good-edge, #9ec4b2);
+  background: var(--zt-inset, #f4faf6);
 }
 .cafe-answer-field.is-wrong {
-  border-color: #c7a9bf;
+  border-color: var(--zt-pink-edge, #c7a9bf);
 }
 .cafe-answer-row button {
   display: flex;
@@ -236,7 +236,7 @@
   background: #624b77;
 }
 .cafe-answer-row button:focus-visible {
-  outline: 2px solid #a68bbf;
+  outline: 2px solid var(--zt-accent-edge, #a68bbf);
   outline-offset: 3px;
 }
 .cafe-answer-row button:disabled {
@@ -246,7 +246,7 @@
 .cafe-answer-feedback {
   display: flex;
   align-items: center;
-  color: #669780;
+  color: var(--zt-good, #669780);
 }
 .cafe-answer-feedback > svg:not(.cafe-cry) {
   width: 26px;

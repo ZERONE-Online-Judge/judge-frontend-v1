@@ -2,9 +2,9 @@
   min-width: 0;
   container-type: inline-size;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--zt-line, #e2e8f0);
   border-radius: 12px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .judge-support-files__heading {
   display: flex;
@@ -13,24 +13,24 @@
   justify-content: space-between;
   gap: 4px 16px;
   padding: 13px 16px;
-  background: #f8fafc;
+  background: var(--zt-inset, #f8fafc);
 }
 .judge-support-files__heading h3 {
   margin: 0;
-  color: #334155;
+  color: var(--zt-text, #334155);
   font-size: 13px;
   font-weight: 650;
 }
 .judge-support-files__heading p {
   margin: 0;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
   line-height: 1.6;
 }
 .judge-support-files .judge-support-file {
   padding: 16px;
   border: 0;
-  border-top: 1px solid #e8edf4;
+  border-top: 1px solid var(--zt-line, #e8edf4);
   border-radius: 0;
 }
 .judge-support-file__content {
@@ -50,10 +50,10 @@
   flex: 0 0 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid #e8edf4;
+  border: 1px solid var(--zt-line, #e8edf4);
   border-radius: 9px;
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--zt-inset, #f8fafc);
+  color: var(--zt-muted, #64748b);
 }
 .judge-support-file__description {
   min-width: 0;
@@ -63,7 +63,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  color: #1e293b;
+  color: var(--zt-ink, #1e293b);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.5;
@@ -72,14 +72,14 @@
 .judge-support-file__required {
   padding: 1px 5px;
   border-radius: 4px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: var(--zt-inset, #f1f5f9);
+  color: var(--zt-muted, #64748b);
   font-size: 10px;
   font-weight: 550;
 }
 .judge-support-file__description p {
   margin: 3px 0 0;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -95,21 +95,21 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 3px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 11px;
   line-height: 1.5;
 }
 .judge-support-file__status.is-ready {
-  color: #047857;
+  color: var(--zt-good, #047857);
 }
 .judge-support-file__status.is-missing {
-  color: #b45309;
+  color: var(--zt-warn, #b45309);
 }
 .judge-support-file__filename {
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  color: #4f46e5;
+  color: var(--zt-accent, #4f46e5);
   font-size: 13px;
   font-weight: 550;
   line-height: 1.5;
@@ -124,7 +124,7 @@
 }
 .judge-support-file__filename:disabled,
 .judge-support-file__empty {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 13px;
   line-height: 1.5;
   cursor: default;
@@ -142,10 +142,10 @@
   justify-content: center;
   gap: 5px;
   padding: 0 11px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--zt-line, #e2e8f0);
   border-radius: 7px;
-  background: #fff;
-  color: #475569;
+  background: var(--zt-panel, #fff);
+  color: var(--zt-text, #475569);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
@@ -153,23 +153,23 @@
   cursor: pointer;
 }
 .judge-support-file__button:hover:not(:disabled):not(.is-disabled) {
-  background: #f8fafc;
+  background: var(--zt-hover, #f8fafc);
 }
 .judge-support-file__upload {
-  border-color: #d9d5fb;
-  background: #f5f3ff;
-  color: #5542d6;
+  border-color: var(--zt-accent-edge, #d9d5fb);
+  background: var(--zt-inset, #f5f3ff);
+  color: var(--zt-accent, #5542d6);
 }
 .judge-support-file__upload:hover:not(.is-disabled) {
-  background: #ede9fe;
+  background: var(--zt-accent-soft, #ede9fe);
 }
 .judge-support-file__delete {
   border-color: transparent;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .judge-support-file__delete:hover:not(:disabled) {
-  background: #fff1f2;
-  color: #be123c;
+  background: var(--zt-hover, #fff1f2);
+  color: var(--zt-danger, #be123c);
 }
 .judge-support-file__button:disabled,
 .judge-support-file__button.is-disabled {
@@ -181,7 +181,7 @@
 }
 .judge-support-file button:focus-visible,
 .judge-support-file__upload:focus-within {
-  outline: 2px solid #7163eb;
+  outline: 2px solid var(--zt-accent, #7163eb);
   outline-offset: 2px;
 }
 @container (min-width: 32rem) {

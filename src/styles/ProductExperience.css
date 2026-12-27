@@ -1,10 +1,10 @@
 /* Product-wide reading rhythm. Semantic verdicts and presentation screens
    retain their own colors, timing and layout. */
 .zoj-product {
-  background: #f8f9fb;
+  background: var(--zt-inset, #f8f9fb);
   color: var(--zoj-ink);
-  --product-hairline: #e4e7ec;
-  --product-quiet: #667085;
+  --product-hairline: var(--zt-line, #e4e7ec);
+  --product-quiet: var(--zt-muted, #667085);
 }
 .zoj-product .zoj-page-heading h1 {
   font-weight: 650;
@@ -25,7 +25,7 @@
 .zoj-product .operator-panel,
 .zoj-product .operator-settings-card,
 .zoj-product .operator-settings-section {
-  background: white;
+  background: var(--zt-panel, white);
   border-color: var(--product-hairline);
   border-radius: 12px;
   box-shadow: 0 1px 2px #10182803;
@@ -53,7 +53,7 @@
   min-height: 120px;
   padding: 22px;
   border: 1px solid var(--product-hairline);
-  background: white;
+  background: var(--zt-panel, white);
   border-radius: 12px;
   align-items: start;
 }
@@ -61,7 +61,7 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: #f6f7f9;
+  background: var(--zt-inset, #f6f7f9);
 }
 .zoj-product .operator-metric strong {
   display: block;
@@ -81,8 +81,8 @@
   padding: 14px;
 }
 .zoj-product .operator-quick-link:hover {
-  background: #f8f8fc;
-  border-color: #c7c3e4;
+  background: var(--zt-hover, #f8f8fc);
+  border-color: var(--zt-edge, #c7c3e4);
 }
 .zoj-product :is(.operator-action, .experience-button) {
   border-radius: 8px;
@@ -98,7 +98,7 @@
   outline-offset: 3px;
 }
 .zoj-product .contest-directory {
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .zoj-product .contest-public-page-content {
   padding-top: 40px;
@@ -115,7 +115,7 @@
 }
 .zoj-product .contest-public-page-heading h1 {
   margin: 10px 0 12px;
-  color: #1d2433;
+  color: var(--zt-ink, #1d2433);
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 650;
   line-height: 1.2;
@@ -135,7 +135,7 @@
   font-variant-numeric: tabular-nums;
 }
 .zoj-product .experience-eyebrow {
-  color: #6d67a2;
+  color: var(--zt-accent, #6d67a2);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -146,7 +146,7 @@
 .zoj-product .contest-directory .directory-scope {
   padding: 4px;
   border-radius: 9px;
-  background: #f5f5fc;
+  background: var(--zt-inset, #f5f5fc);
 }
 .zoj-product .contest-directory .directory-scope button {
   min-height: 36px;
@@ -159,7 +159,7 @@
 }
 .zoj-product .contest-directory .directory-search {
   min-height: 44px;
-  background: white;
+  background: var(--zt-panel, white);
   border-color: var(--product-hairline);
   border-radius: 9px;
 }
@@ -176,16 +176,16 @@
   padding-top: 32px;
 }
 .zoj-product .experience-soft-section {
-  background: #f4f5f8;
+  background: var(--zt-inset, #f4f5f8);
 }
 .zoj-product .contest-public-hero {
   background: #202333;
-  border-color: #2a2e40;
+  border-color: var(--zt-edge, #2a2e40);
   box-shadow: 0 8px 32px #11182708;
 }
 .zoj-product .contest-public-overview {
-  --cp-purple: #6d5bdb;
-  --cp-muted: #667085;
+  --cp-purple: var(--zt-accent, #6d5bdb);
+  --cp-muted: var(--zt-muted, #667085);
 }
 .zoj-product .home-shortcuts > a {
   border-color: var(--product-hairline);
@@ -237,7 +237,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .zoj-product .contest-directory .directory-resources > div {
   display: grid;
@@ -246,11 +246,11 @@
   gap: 12px;
 }
 .zoj-product .contest-directory .directory-resources dt {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-weight: 500;
 }
 .zoj-product .contest-directory .directory-resources dd {
-  color: #596579;
+  color: var(--zt-muted, #596579);
   overflow: visible;
   overflow-wrap: anywhere;
   text-overflow: clip;

@@ -13,10 +13,10 @@
   gap: 10px;
   box-sizing: border-box;
   padding: 18px;
-  border: 1px solid #dce2ed;
+  border: 1px solid var(--zt-info-edge, #dce2ed);
   border-radius: 8px;
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--zt-inset, #f8fafc);
+  color: var(--zt-muted, #64748b);
   vertical-align: middle;
   font-size: 13px;
   line-height: 1.6;
@@ -29,7 +29,7 @@
   gap: 3px;
 }
 .statement-image-alt {
-  color: #8a94a6;
+  color: var(--zt-muted, #8a94a6);
   font-size: 11px;
 }
 .statement-image-spinner,
@@ -41,16 +41,16 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: 2px solid #d8deea;
+  border: 2px solid var(--zt-info-edge, #d8deea);
   border-radius: 50%;
 }
 .statement-image-spinner {
-  border-top-color: #7773cc;
+  border-top-color: var(--zt-accent, #7773cc);
 }
 .statement-image-placeholder[data-error='true'] {
-  border-color: #f1d6dc;
-  background: #fff8f9;
-  color: #a35064;
+  border-color: var(--zt-danger-edge, #f1d6dc);
+  background: var(--zt-inset, #fff8f9);
+  color: var(--zt-danger, #a35064);
 }
 .statement-image-failed-icon {
   border-color: currentColor;

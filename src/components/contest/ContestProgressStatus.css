@@ -20,7 +20,7 @@
 .contest-progress-status[data-phase='running']
   .contest-progress-status__top
   > span {
-  color: #047857;
+  color: var(--zt-good, #047857);
 }
 .contest-progress-status__footer {
   display: flex;
@@ -54,5 +54,5 @@
 .contest-progress-status__note {
   margin-top: 12px;
   font-size: 11px;
-  color: #b45309;
+  color: var(--zt-warn, #b45309);
 }

@@ -1,7 +1,7 @@
 .contest-schedule-clock {
-  --clock-accent: var(--zoj-accent, #6651d2);
-  --clock-green: #047857;
-  --clock-line: var(--zoj-border, #e8e8f1);
+  --clock-accent: var(--zoj-accent, var(--zt-accent, #6651d2));
+  --clock-green: var(--zt-good, #047857);
+  --clock-line: var(--zoj-border, var(--zt-line, #e8e8f1));
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 38px;
@@ -205,7 +205,7 @@
   z-index: 1;
 }
 .contest-clock-moment[data-kind='end']::before {
-  background: var(--zoj-surface, #fff);
+  background: var(--zoj-surface, var(--zt-panel, #fff));
   border: 1.5px solid var(--clock-accent);
 }
 .contest-clock-moment dt {

@@ -24,7 +24,7 @@
   border-bottom: 1px solid var(--zoj-border);
 }
 .judge-language-table thead {
-  background: #f7f8fb;
+  background: var(--zt-inset, #f7f8fb);
 }
 .judge-language-table thead th {
   font-size: 12px;
@@ -68,7 +68,7 @@
   border: 1px solid var(--zoj-border);
   border-radius: 20px;
   padding: 32px;
-  background: white;
+  background: var(--zt-panel, white);
 }
 .judge-experience .judge-card-intro {
   font-size: 14px;
@@ -99,7 +99,7 @@
   align-items: center;
   text-align: left;
   padding: 16px 14px;
-  border-bottom: 3px solid #e1e3e9;
+  border-bottom: 3px solid var(--zt-line, #e1e3e9);
   font-size: 14px;
   transition:
     border-color 0.35s,
@@ -107,17 +107,17 @@
     background 0.35s;
 }
 .judge-flow-steps li span {
-  color: #7b8193;
+  color: var(--zt-muted, #7b8193);
   font:
     13px ui-monospace,
     monospace;
 }
 .judge-flow-steps li.is-reached {
-  border-color: #8e79e5;
+  border-color: var(--zt-accent-edge, #8e79e5);
 }
 .judge-flow-steps li[aria-current='step'] {
-  color: #5b3cc4;
-  background: #ece8fb;
+  color: var(--zt-accent, #5b3cc4);
+  background: var(--zt-accent-soft, #ece8fb);
   border-radius: 10px 10px 0 0;
   font-weight: 600;
 }
@@ -130,25 +130,25 @@
   padding: 6px 9px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
-  background: #eef1f5;
+  color: var(--zt-text, #475569);
+  background: var(--zt-inset, #eef1f5);
 }
 .judge-demo-badge.is-success {
-  color: #116549;
-  background: #dff5e9;
+  color: var(--zt-good, #116549);
+  background: var(--zt-good-soft, #dff5e9);
 }
 .judge-demo-badge.is-judging {
-  color: #6343b1;
-  background: #eee8fc;
+  color: var(--zt-accent, #6343b1);
+  background: var(--zt-accent-soft, #eee8fc);
 }
 .judge-demo-badge.is-waiting {
-  color: #855018;
-  background: #fff1d8;
+  color: var(--zt-warn, #855018);
+  background: var(--zt-warn-soft, #fff1d8);
 }
 .judge-demo-badge.is-danger,
 .judge-demo-badge.is-runtime {
-  color: #a73544;
-  background: #ffe8eb;
+  color: var(--zt-danger, #a73544);
+  background: var(--zt-danger-soft, #ffe8eb);
 }
 .judge-experience .judge-segmented {
   display: flex;
@@ -158,14 +158,14 @@
   padding: 4px;
   width: fit-content;
   max-width: 100%;
-  background: #f1f2f7;
+  background: var(--zt-inset, #f1f2f7);
   border-radius: 9px;
   margin-block: 20px;
 }
 .judge-segmented button {
   padding: 8px 12px;
   border-radius: 6px;
-  color: #5a6277;
+  color: var(--zt-muted, #5a6277);
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
@@ -176,12 +176,12 @@
   min-height: 36px;
 }
 .judge-segmented button[aria-pressed='true'] {
-  background: white;
-  color: #6042ba;
+  background: var(--zt-panel, white);
+  color: var(--zt-accent, #6042ba);
   box-shadow: 0 1px 4px #171c3014;
 }
 .judge-segmented button:hover {
-  color: #6042ba;
+  color: var(--zt-accent, #6042ba);
 }
 .judge-burst-control {
   display: flex;
@@ -261,21 +261,21 @@
   font-style: normal;
 }
 .judge-verdict-options button[aria-pressed='true'] {
-  background: white;
-  border-color: #ded7ee;
+  background: var(--zt-panel, white);
+  border-color: var(--zt-accent-edge, #ded7ee);
   box-shadow: 0 2px 5px #171c3004;
-  color: #6343b1;
+  color: var(--zt-accent, #6343b1);
   font-weight: 600;
 }
 .judge-verdict-options button[aria-pressed='true'] > i {
   opacity: 1;
 }
 .judge-verdict-options button:hover {
-  background: white;
+  background: var(--zt-panel, white);
 }
 .judge-verdict-detail {
-  background: white;
-  border: 1px solid #e0e4ec;
+  background: var(--zt-panel, white);
+  border: 1px solid var(--zt-line, #e0e4ec);
   border-radius: 20px;
   padding: 36px;
 }
@@ -291,8 +291,8 @@
 }
 .judge-experience .judge-verdict-visual {
   padding: 20px;
-  background: #f6f7fa;
-  border-left: 3px solid #afbdcd;
+  background: var(--zt-inset, #f6f7fa);
+  border-left: 3px solid var(--zt-edge, #afbdcd);
   border-radius: 0 10px 10px 0;
   margin-block: 25px;
   font:
@@ -302,13 +302,13 @@
   overflow-wrap: anywhere;
 }
 .judge-verdict-detail.is-success .judge-verdict-visual {
-  background: #f0faf3;
-  border-color: #7fc8a0;
+  background: var(--zt-inset, #f0faf3);
+  border-color: var(--zt-good-edge, #7fc8a0);
 }
 .judge-verdict-detail.is-danger .judge-verdict-visual,
 .judge-verdict-detail.is-runtime .judge-verdict-visual {
-  background: #fff5f5;
-  border-color: #e8a4ac;
+  background: var(--zt-inset, #fff5f5);
+  border-color: var(--zt-danger-edge, #e8a4ac);
 }
 .judge-experience .judge-verdict-next {
   color: var(--xp-ink);
@@ -339,7 +339,7 @@
   font-weight: 650;
 }
 .judge-ranking-links a:hover {
-  background: #f1eff8;
+  background: var(--zt-hover, #f1eff8);
 }
 .judge-ranking-links svg {
   width: 14px;
@@ -376,7 +376,7 @@
   margin-top: 30px;
 }
 .judge-rank-rules li > span {
-  color: #8e79c3;
+  color: var(--zt-accent, #8e79c3);
   font:
     13px ui-monospace,
     monospace;
@@ -401,13 +401,13 @@
   border-top: 1px solid var(--zoj-border);
 }
 .judge-experience .judge-score-demo {
-  background: #f9f8fd;
+  background: var(--zt-inset, #f9f8fd);
 }
 .judge-mini-scoreboard {
-  border: 1px solid #e1ddec;
+  border: 1px solid var(--zt-line, #e1ddec);
   border-radius: 10px;
   overflow: hidden;
-  background: white;
+  background: var(--zt-panel, white);
 }
 .judge-mini-scoreboard > div {
   display: grid;
@@ -426,8 +426,8 @@
   min-height: auto;
   padding-block: 12px;
   color: var(--xp-muted);
-  background: #f1eff8;
-  border-bottom: 1px solid #e1ddec;
+  background: var(--zt-inset, #f1eff8);
+  border-bottom: 1px solid var(--zt-line, #e1ddec);
   font-size: 11px;
 }
 .judge-ioi-example {
@@ -450,14 +450,14 @@
 }
 .judge-ioi-example thead {
   color: var(--xp-muted);
-  background: #f1eff8;
+  background: var(--zt-inset, #f1eff8);
 }
 .judge-ioi-example tr {
-  border-bottom: 1px solid #e1ddec;
+  border-bottom: 1px solid var(--zt-line, #e1ddec);
 }
 .judge-ioi-example tfoot {
-  color: #6746b8;
-  background: #f9f8fd;
+  color: var(--zt-accent, #6746b8);
+  background: var(--zt-inset, #f9f8fd);
   font-weight: 700;
 }
 .judge-ioi-example tfoot tr {
@@ -486,10 +486,10 @@
 }
 .judge-score-equation i {
   font-style: normal;
-  color: #818499;
+  color: var(--zt-muted, #818499);
 }
 .judge-score-equation .is-total {
-  color: #6746b8;
+  color: var(--zt-accent, #6746b8);
 }
 .judge-score-equation p {
   color: var(--xp-muted);
@@ -570,7 +570,7 @@
     padding: 8px 10px;
     min-height: 40px;
     font-size: 11px;
-    background: #eeedf4;
+    background: var(--zt-inset, #eeedf4);
     gap: 6px;
   }
   .judge-verdict-options button > span {
@@ -623,8 +623,8 @@
   color: #fff;
 }
 .judge-speed-card.is-python {
-  background: #f3f0fb;
-  color: #30214e;
+  background: var(--zt-inset, #f3f0fb);
+  color: var(--zt-accent, #30214e);
 }
 .judge-speed-card > span {
   font-size: 13px;
@@ -645,7 +645,7 @@
   color: #b8f28b;
 }
 .judge-speed-card.is-python strong {
-  color: #6543ae;
+  color: var(--zt-accent, #6543ae);
 }
 .judge-speed-card i {
   font-style: normal;
@@ -662,8 +662,8 @@
 .judge-speed-example {
   margin-top: 26px;
   padding: 24px 28px;
-  border-left: 3px solid #a18bd6;
-  background: #faf9fd;
+  border-left: 3px solid var(--zt-accent-edge, #a18bd6);
+  background: var(--zt-inset, #faf9fd);
 }
 .judge-speed-example p {
   font-size: 14px;
@@ -717,19 +717,19 @@
 }
 .judge-memory-options button {
   padding: 10px 18px;
-  border: 1px solid #dddce8;
+  border: 1px solid var(--zt-line, #dddce8);
   border-radius: 999px;
   font-weight: 700;
-  background: white;
-  color: #42405c;
+  background: var(--zt-panel, white);
+  color: var(--zt-text, #42405c);
 }
 .judge-memory-options button[aria-pressed='true'] {
   color: white;
   background: #39335c;
-  border-color: #39335c;
+  border-color: var(--zt-accent, #39335c);
 }
 .judge-memory-options button:focus-visible {
-  outline: 3px solid #a8a2ff;
+  outline: 3px solid var(--zt-accent-edge, #a8a2ff);
   outline-offset: 3px;
 }
 .judge-memory-meter {
@@ -760,7 +760,7 @@
 }
 .judge-memory-table th,
 .judge-memory-table td {
-  border-bottom: 1px solid #e5e4ee;
+  border-bottom: 1px solid var(--zt-line, #e5e4ee);
   padding: 12px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -773,7 +773,7 @@
 .judge-journey-screen {
   min-width: 0;
   padding: 28px;
-  background: #f7f8fb;
+  background: var(--zt-inset, #f7f8fb);
   border: 1px solid var(--zoj-border);
   border-radius: 16px;
 }
@@ -792,7 +792,7 @@
 }
 .judge-experience .judge-journey-code-hint {
   margin-top: 16px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
 }
 .judge-journey-explanation {
@@ -808,8 +808,8 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  color: #5b3cc4;
-  background: #ece8fb;
+  color: var(--zt-accent, #5b3cc4);
+  background: var(--zt-accent-soft, #ece8fb);
   font:
     14px ui-monospace,
     monospace;

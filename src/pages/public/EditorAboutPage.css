@@ -1,6 +1,6 @@
 .editor-about-page {
-  --editor-preview-border: #e1e4f2;
-  --editor-preview-muted: #69718c;
+  --editor-preview-border: var(--zt-info-edge, #e1e4f2);
+  --editor-preview-muted: var(--zt-muted, #69718c);
 }
 .editor-about-eyebrow {
   display: flex;
@@ -9,7 +9,7 @@
 }
 .editor-about-new {
   padding: 3px 10px;
-  border: 1px solid #b8f28b80;
+  border: 1px solid var(--zt-good-edge, #b8f28b80);
   border-radius: 99px;
   color: #b8f28b;
   font-size: 10px;
@@ -38,7 +38,7 @@
     border-color 0.2s ease;
 }
 .editor-about-entry-card:hover {
-  border-color: #b8f28b80;
+  border-color: var(--zt-good-edge, #b8f28b80);
   background: #ffffff12;
 }
 .editor-about-entry-icon {
@@ -48,8 +48,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #b8f28b;
-  color: #171c30;
+  background: var(--zt-good-soft, #b8f28b);
+  color: var(--zt-ink, #171c30);
   font-size: 18px;
   font-weight: 700;
 }
@@ -88,8 +88,8 @@
   min-width: 0;
   border: 1px solid var(--editor-preview-border);
   border-radius: 18px;
-  color: #20253c;
-  background: #fff;
+  color: var(--zt-ink, #20253c);
+  background: var(--zt-panel, #fff);
   box-shadow: 0 18px 60px #24224908;
 }
 .editor-about-window-title {
@@ -99,8 +99,8 @@
   min-height: 46px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--editor-preview-border);
-  background: #f8f9ff;
-  color: #59617d;
+  background: var(--zt-inset, #f8f9ff);
+  color: var(--zt-muted, #59617d);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -113,11 +113,11 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c7cadd;
+  background: var(--zt-hover, #c7cadd);
 }
 .editor-about-example {
   margin-left: auto;
-  color: #777f98;
+  color: var(--zt-muted, #777f98);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -132,22 +132,22 @@
   gap: 3px;
   padding: 18px 10px;
   border-right: 1px solid var(--editor-preview-border);
-  background: #fafbff;
+  background: var(--zt-inset, #fafbff);
   font-size: 10px;
 }
 .editor-about-sidebar small {
   margin: 8px 8px 4px;
-  color: #8b91a9;
+  color: var(--zt-muted, #8b91a9);
   font-size: 9px;
 }
 .editor-about-sidebar span {
   padding: 7px 8px;
-  color: #69718c;
+  color: var(--zt-muted, #69718c);
   border-radius: 7px;
 }
 .editor-about-sidebar .is-selected {
-  color: #5947db;
-  background: #eeecff;
+  color: var(--zt-accent, #5947db);
+  background: var(--zt-accent-soft, #eeecff);
   font-weight: 650;
 }
 .editor-about-statement {
@@ -163,16 +163,16 @@
   font-size: 13px;
 }
 .editor-about-panel-title > span {
-  color: #7e719d;
+  color: var(--zt-accent, #7e719d);
   font-size: 10px;
   padding: 4px 9px;
   border-radius: 6px;
-  background: #f1eef8;
+  background: var(--zt-inset, #f1eef8);
 }
 .editor-about-source {
   border: 1px solid var(--editor-preview-border);
   border-radius: 10px;
-  background: #fbfcff;
+  background: var(--zt-panel, #fbfcff);
   padding: 12px;
 }
 .editor-about-source small,
@@ -183,7 +183,7 @@
   margin-bottom: 10px;
 }
 .editor-about-page .editor-about-source pre {
-  color: #515b7e;
+  color: var(--zt-info, #515b7e);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-family: inherit;
@@ -197,7 +197,7 @@
 .editor-about-rendered .prose {
   font-size: 11px;
   line-height: 1.9;
-  color: #404b70;
+  color: var(--zt-info, #404b70);
 }
 .editor-about-rendered .prose p + p {
   margin-top: 12px;
@@ -227,8 +227,8 @@
   display: inline-flex;
   align-items: center;
   border-radius: 99px;
-  color: #776098;
-  background: #f2eef8;
+  color: var(--zt-accent, #776098);
+  background: var(--zt-inset, #f2eef8);
   padding: 4px 10px;
   font-size: 10px;
   line-height: 1.8;
@@ -237,7 +237,7 @@
   padding: 24px;
 }
 .editor-about-page .editor-about-demo-note {
-  color: #7c849c;
+  color: var(--zt-muted, #7c849c);
   font-size: 11px;
   line-height: 1.8;
   margin-top: 18px;
@@ -249,30 +249,30 @@
   gap: 10px;
   align-items: center;
   padding: 14px 0;
-  border-bottom: 1px solid #eff0f7;
+  border-bottom: 1px solid var(--zt-line, #eff0f7);
   font-size: 11px;
 }
 .editor-about-verification-heading {
-  color: #8b91a9;
+  color: var(--zt-muted, #8b91a9);
   padding-top: 0;
   font-size: 10px;
 }
 .editor-about-verification-row > span {
-  color: #797089;
+  color: var(--zt-accent, #797089);
 }
 .editor-about-verification-row > span.is-accepted {
-  color: #348366;
+  color: var(--zt-good, #348366);
 }
 .editor-about-verification-result {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #d9eee4;
+  border: 1px solid var(--zt-good-edge, #d9eee4);
   border-radius: 10px;
-  background: #f1faf6;
+  background: var(--zt-inset, #f1faf6);
   padding: 16px;
   margin-top: 20px;
-  color: #3a7a62;
+  color: var(--zt-good, #3a7a62);
 }
 .editor-about-verification-result > span {
   font-size: 23px;
@@ -288,7 +288,7 @@
 .editor-about-feature-copy p.editor-about-caution {
   font-size: 11px;
   line-height: 1.85;
-  color: #81869c;
+  color: var(--zt-muted, #81869c);
 }
 .editor-about-revision,
 .editor-about-review-note {
@@ -306,8 +306,8 @@
   height: 36px;
   flex: none;
   border-radius: 10px;
-  background: #f0edff;
-  color: #7460bb;
+  background: var(--zt-accent-soft, #f0edff);
+  color: var(--zt-accent, #7460bb);
   font-size: 11px;
 }
 .editor-about-revision strong,
@@ -317,14 +317,14 @@
 .editor-about-revision p,
 .editor-about-review-note p {
   margin-top: 5px;
-  color: #7c849c;
+  color: var(--zt-muted, #7c849c);
   font-size: 10px;
   line-height: 1.8;
 }
 .editor-about-revision-tag {
   margin-left: auto;
   font-size: 9px;
-  color: #9b7c3c;
+  color: var(--zt-warn, #9b7c3c);
   white-space: nowrap;
 }
 .editor-about-commit-connector {
@@ -332,18 +332,18 @@
   align-items: center;
   gap: 12px;
   font-size: 10px;
-  color: #9a8abc;
+  color: var(--zt-accent, #9a8abc);
   margin: 0 0 0 33px;
 }
 .editor-about-commit-connector > span {
   display: block;
   width: 2px;
   height: 42px;
-  background: #ddd6f0;
+  background: var(--zt-accent-soft, #ddd6f0);
 }
 .editor-about-revision.is-shared {
-  border-color: #d8cfee;
-  background: #faf8ff;
+  border-color: var(--zt-accent-edge, #d8cfee);
+  background: var(--zt-inset, #faf8ff);
 }
 .editor-about-review-note {
   margin-top: 16px;
@@ -370,7 +370,7 @@
 }
 .editor-about-publish-options article {
   padding: 32px;
-  background: #f8f9ff;
+  background: var(--zt-inset, #f8f9ff);
   border: 1px solid var(--editor-preview-border);
   border-radius: 18px;
 }
@@ -380,8 +380,8 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #eeebfc;
-  color: #7766bf;
+  background: var(--zt-accent-soft, #eeebfc);
+  color: var(--zt-accent, #7766bf);
   font-size: 14px;
   margin-bottom: 22px;
 }
@@ -485,14 +485,14 @@
   padding: 24px;
   border: 1px solid var(--editor-preview-border);
   border-radius: 16px;
-  background: #f8f9ff;
+  background: var(--zt-inset, #f8f9ff);
 }
 .editor-about-role-label {
   display: block;
   margin-bottom: 12px;
   font-size: 11px;
   font-weight: 600;
-  color: #7766bf;
+  color: var(--zt-accent, #7766bf);
 }
 .editor-about-role-map article p {
   margin-top: 12px;
@@ -509,8 +509,8 @@
 .editor-about-role-map article > div > span {
   padding: 4px 9px;
   border-radius: 6px;
-  background: #efedf8;
-  color: #776098;
+  background: var(--zt-inset, #efedf8);
+  color: var(--zt-accent, #776098);
   font-size: 10px;
 }
 .editor-about-role-map .editor-about-role-connector {
@@ -519,7 +519,7 @@
   justify-content: center;
   gap: 12px;
   margin: 12px 0;
-  color: #8a7aa8;
+  color: var(--zt-accent, #8a7aa8);
   font-size: 11px;
 }
 .editor-about-role-connector > span {
@@ -547,12 +547,12 @@
   margin-top: 12px;
 }
 .editor-about-purpose-note {
-  border-left: 2px solid #bcafd7;
+  border-left: 2px solid var(--zt-edge, #bcafd7);
   padding-left: 16px;
   margin-top: 26px;
 }
 .editor-about-purpose-note strong {
-  color: #685584;
+  color: var(--zt-accent, #685584);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -593,8 +593,8 @@
   border-bottom: 1px solid var(--editor-preview-border);
 }
 .editor-about-comparison-table thead th {
-  background: #f7f8fd;
-  color: #67708a;
+  background: var(--zt-inset, #f7f8fd);
+  color: var(--zt-muted, #67708a);
   font-size: 12px;
   font-weight: 600;
 }
@@ -606,8 +606,8 @@
   color: var(--xp-muted);
 }
 .editor-about-comparison-table :is(th, td):last-child {
-  background: #f6f3fd;
-  color: #655085;
+  background: var(--zt-inset, #f6f3fd);
+  color: var(--zt-accent, #655085);
 }
 .editor-about-comparison-table tbody tr:last-child > * {
   border-bottom: 0;
@@ -617,11 +617,11 @@
 }
 .editor-about-value-points article {
   padding: 22px;
-  background: #fafbff;
+  background: var(--zt-inset, #fafbff);
   border-radius: 12px;
 }
 .editor-about-value-points span {
-  color: #655085;
+  color: var(--zt-accent, #655085);
   font-size: 13px;
   font-weight: 600;
 }
@@ -629,10 +629,10 @@
   margin-top: 22px !important;
   font-size: 11px;
   line-height: 1.8;
-  color: #8990a3;
+  color: var(--zt-muted, #8990a3);
 }
 .editor-about-comparison-source a {
-  color: #7766bf;
+  color: var(--zt-accent, #7766bf);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -647,10 +647,10 @@
 }
 .editor-about-publishing-flow li {
   padding: 20px 0;
-  border-top: 2px solid #c5b8df;
+  border-top: 2px solid var(--zt-accent-edge, #c5b8df);
 }
 .editor-about-publishing-flow li > span {
-  color: #a18cbd;
+  color: var(--zt-accent, #a18cbd);
   font-size: 11px;
 }
 .editor-about-publishing-flow h3 {
@@ -680,7 +680,7 @@
   .editor-about-comparison-hint {
     display: block;
     margin-top: 24px !important;
-    color: #8990a3;
+    color: var(--zt-muted, #8990a3);
     font-size: 11px;
     line-height: 1.8;
   }

@@ -91,7 +91,7 @@
 }
 
 .login-field input[aria-invalid='true'] {
-  border-color: #b91c1c;
+  border-color: var(--zt-danger, #b91c1c);
 }
 
 .login-field input[autocomplete='one-time-code'] {
@@ -99,7 +99,7 @@
 }
 
 .login-field-error {
-  color: #b91c1c;
+  color: var(--zt-danger, #b91c1c);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -112,7 +112,7 @@
   padding: 12px 18px;
   border: 1px solid var(--zoj-accent);
   border-radius: var(--zoj-radius-control);
-  background: var(--zoj-accent);
+  background: var(--zt-primary, var(--zoj-accent));
   color: #fff;
   font-size: 15px;
   font-weight: 650;
@@ -120,7 +120,7 @@
 }
 
 .login-action:hover:not(:disabled) {
-  background: var(--zoj-accent-hover);
+  background: var(--zt-primary-hover, var(--zoj-accent-hover));
 }
 
 .login-action:disabled {
@@ -361,19 +361,19 @@
   padding: 5px 0;
   border: 0;
   background: transparent;
-  color: #6254bb;
+  color: var(--zt-accent, #6254bb);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 .login-method-options button:hover {
-  color: #4f3bdd;
+  color: var(--zt-accent, #4f3bdd);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .login-method-options button:focus-visible {
-  outline: 2px solid #6553eb;
+  outline: 2px solid var(--zt-accent, #6553eb);
   outline-offset: 4px;
   border-radius: 2px;
 }

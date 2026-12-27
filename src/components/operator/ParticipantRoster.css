@@ -2,9 +2,9 @@
   --participant-member-actions-width: 100px;
   min-width: 0;
   padding: 22px 24px 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--zt-line, #e2e8f0);
   border-radius: 14px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 
 .participant-team-roster[data-multiple-member-actions] {
@@ -23,7 +23,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   padding-bottom: 18px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--zt-line, #e2e8f0);
 }
 
 .participant-roster-team {
@@ -37,7 +37,7 @@
 
 .participant-roster-team-title h3 {
   min-width: 0;
-  color: #0f172a;
+  color: var(--zt-ink, #0f172a);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.35px;
@@ -47,26 +47,26 @@
 .participant-team-status {
   border-radius: 6px;
   padding: 3px 7px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--zt-inset, #f1f5f9);
+  color: var(--zt-text, #475569);
   font-size: 11px;
   font-weight: 600;
 }
 
 .participant-team-status.is-active {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--zt-good-soft, #ecfdf5);
+  color: var(--zt-good, #047857);
 }
 
 .participant-team-status.is-disqualified {
-  background: #fff1f2;
-  color: #be123c;
+  background: var(--zt-inset, #fff1f2);
+  color: var(--zt-danger, #be123c);
 }
 
 .participant-team-status.is-withdrawn,
 .participant-access-badge.is-withdrawn {
-  background: #fff7ed;
-  color: #9a3412;
+  background: var(--zt-warn-soft, #fff7ed);
+  color: var(--zt-danger, #9a3412);
 }
 
 .participant-withdrawal-summary {
@@ -74,7 +74,7 @@
   gap: 4px;
   margin-top: 8px;
   max-width: 64ch;
-  color: #9a3412;
+  color: var(--zt-danger, #9a3412);
   font-size: 12px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -85,7 +85,7 @@
   flex-wrap: wrap;
   gap: 4px 14px;
   margin-top: 5px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
 }
 
@@ -100,22 +100,22 @@
 .participant-roster-actions button {
   min-height: 36px;
   padding: 7px 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--zt-line, #e2e8f0);
   border-radius: 7px;
-  color: #475569;
+  color: var(--zt-text, #475569);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .participant-roster-actions button:hover {
-  background: #f8fafc;
-  color: #4f46e5;
+  background: var(--zt-hover, #f8fafc);
+  color: var(--zt-accent, #4f46e5);
 }
 
 .participant-roster-actions button.is-destructive:hover {
-  color: #be123c;
-  background: #fff1f2;
+  color: var(--zt-danger, #be123c);
+  background: var(--zt-hover, #fff1f2);
 }
 
 .participant-roster-members {
@@ -134,7 +134,7 @@
 
 .participant-roster-columns {
   padding: 15px 0 4px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 11px;
 }
 
@@ -143,7 +143,7 @@
   min-width: 0;
   align-items: center;
   gap: 16px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--zt-line, #edf0f5);
 }
 
 .participant-member-body {
@@ -166,32 +166,32 @@
 .participant-member-access-actions button {
   min-height: 36px;
   padding: 7px 10px;
-  border: 1px solid #fecdd3;
+  border: 1px solid var(--zt-danger-edge, #fecdd3);
   border-radius: 7px;
-  color: #be123c;
+  color: var(--zt-danger, #be123c);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .participant-member-access-actions button:hover {
-  background: #fff1f2;
+  background: var(--zt-hover, #fff1f2);
 }
 
 .participant-member-access-actions button.is-problem-restriction-action {
-  border-color: #e2e8f0;
-  color: #475569;
+  border-color: var(--zt-line, #e2e8f0);
+  color: var(--zt-text, #475569);
 }
 
 .participant-member-access-actions button.is-problem-restriction-action:hover {
-  background: #f8fafc;
-  color: #4f46e5;
+  background: var(--zt-hover, #f8fafc);
+  color: var(--zt-accent, #4f46e5);
 }
 
 .participant-roster-actions button.is-restore,
 .participant-member-access-actions button.is-restore {
-  border-color: #c7d2fe;
-  color: #4f46e5;
+  border-color: var(--zt-info-edge, #c7d2fe);
+  color: var(--zt-accent, #4f46e5);
 }
 
 .participant-roster-actions button:disabled,
@@ -210,20 +210,20 @@
 }
 
 .participant-access-badge.is-blocked {
-  color: #be123c;
-  background: #fff1f2;
+  color: var(--zt-danger, #be123c);
+  background: var(--zt-inset, #fff1f2);
 }
 
 .participant-access-badge.is-problem-restricted {
-  color: #6d28d9;
-  background: #f5f3ff;
+  color: var(--zt-accent, #6d28d9);
+  background: var(--zt-inset, #f5f3ff);
   white-space: normal;
 }
 
 .participant-access-reason {
   margin-top: 8px;
   max-width: 64ch;
-  color: #9f1239;
+  color: var(--zt-danger, #9f1239);
   font-size: 12px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -258,26 +258,26 @@ summary.participant-member-row::-webkit-details-marker {
 
 .participant-member-full-name {
   min-width: 0;
-  color: #1e293b;
+  color: var(--zt-ink, #1e293b);
   font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .participant-member-role {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 11px;
   white-space: nowrap;
 }
 
 .participant-member-role.is-leader {
-  color: #6355c7;
+  color: var(--zt-accent, #6355c7);
   font-weight: 600;
 }
 
 .participant-member-email {
   min-width: 0;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -293,13 +293,13 @@ summary.participant-member-row::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
   white-space: nowrap;
 }
 
 .participant-member-status.is-active {
-  color: #047857;
+  color: var(--zt-good, #047857);
   font-weight: 600;
 }
 
@@ -317,7 +317,7 @@ summary.participant-member-row::-webkit-details-marker {
 }
 
 .participant-member-last-used {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 11px;
   overflow-wrap: anywhere;
 }
@@ -330,7 +330,7 @@ summary.participant-member-row::-webkit-details-marker {
   justify-content: center;
   justify-self: end;
   border-radius: 7px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   transition: background 160ms ease;
 }
 
@@ -343,8 +343,8 @@ summary.participant-member-row::-webkit-details-marker {
 }
 
 summary.participant-member-row:hover .participant-member-chevron {
-  background: #f1f5f9;
-  color: #4f46e5;
+  background: var(--zt-hover, #f1f5f9);
+  color: var(--zt-accent, #4f46e5);
 }
 
 .participant-member-detail {
@@ -357,8 +357,8 @@ summary.participant-member-row:hover .participant-member-chevron {
   margin-bottom: 16px;
   padding: 14px 16px;
   border-radius: 8px;
-  background: #f8fafc;
-  color: #475569;
+  background: var(--zt-inset, #f8fafc);
+  color: var(--zt-text, #475569);
   font-size: 12px;
 }
 
@@ -377,7 +377,7 @@ summary.participant-member-row:hover .participant-member-chevron {
 }
 
 .participant-member-login-time {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   overflow-wrap: anywhere;
 }
 
@@ -385,7 +385,7 @@ summary.participant-member-row:hover .participant-member-chevron {
 .participant-member-access-actions button:focus-visible,
 summary.participant-member-row:focus-visible {
   border-radius: 6px;
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--zt-accent, #6366f1);
   outline-offset: 3px;
 }
 

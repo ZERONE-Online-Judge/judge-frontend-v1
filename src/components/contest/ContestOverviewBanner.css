@@ -24,7 +24,7 @@
   letter-spacing: 0.12em;
 }
 .contest-public-eyebrow {
-  color: #adb1c7;
+  color: var(--zt-muted, #adb1c7);
 }
 .contest-public-status {
   display: inline-flex;
@@ -43,13 +43,13 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #aca0ef;
+  background: var(--zt-accent-soft, #aca0ef);
 }
 .contest-public-status[data-phase='running'] {
   color: #b8f28b;
 }
 .contest-public-status[data-phase='running'] > i {
-  background: #b8f28b;
+  background: var(--zt-good-soft, #b8f28b);
   box-shadow: 0 0 0 4px #b8f28b15;
 }
 .contest-public-hero-copy {
@@ -83,7 +83,7 @@
   row-gap: 0.75rem;
   padding-block: 20px;
   border-top: 1px solid #ffffff19;
-  color: #9198b0;
+  color: var(--zt-muted, #9198b0);
 }
 .contest-banner-affiliations {
   display: flex;

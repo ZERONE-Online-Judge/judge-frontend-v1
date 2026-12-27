@@ -9,10 +9,10 @@
 .zoj-submission-recency[data-recent-submission='true'] {
   border-color: color-mix(
     in srgb,
-    #c7d2fe var(--zoj-submission-recency),
-    #e2e8f0
+    var(--zt-info-edge, #c7d2fe) var(--zoj-submission-recency),
+    var(--zt-line, #e2e8f0)
   );
-  background: color-mix(in srgb, #e0e7ff var(--zoj-submission-recency), white);
+  background: color-mix(in srgb, var(--zt-info-soft, #e0e7ff) var(--zoj-submission-recency), var(--zt-panel, white));
   box-shadow: inset 3px 0 0
     color-mix(in srgb, #818cf8 var(--zoj-submission-recency), transparent);
 }
@@ -22,7 +22,7 @@
   tbody
   tr[data-recent-submission='true']:hover,
 .zoj-submission-recency[data-recent-submission='true']:hover {
-  background: color-mix(in srgb, #dfe5ff var(--zoj-submission-recency), white);
+  background: color-mix(in srgb, var(--zt-info-soft, #dfe5ff) var(--zoj-submission-recency), var(--zt-panel, white));
 }
 
 @media (prefers-reduced-motion: reduce) {

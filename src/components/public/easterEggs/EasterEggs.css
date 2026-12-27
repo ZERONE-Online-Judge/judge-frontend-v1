@@ -53,8 +53,8 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  color: #3a3655;
-  background: #f8f7fc;
+  color: var(--zt-text, #3a3655);
+  background: var(--zt-inset, #f8f7fc);
   animation: egg-unfold 650ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
 }
 @keyframes egg-unfold {
@@ -75,7 +75,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 22px 32px;
-  border-bottom: 1px solid #e8e5f1;
+  border-bottom: 1px solid var(--zt-line, #e8e5f1);
 }
 .egg-typing-bar h2 {
   display: flex;
@@ -86,10 +86,10 @@
     monospace;
 }
 .egg-typing-bar h2 > svg {
-  color: #8b79af;
+  color: var(--zt-accent, #8b79af);
 }
 .egg-typing-bar h2 small {
-  color: #a2a0b1;
+  color: var(--zt-muted, #a2a0b1);
   font-size: 11px;
 }
 .egg-typing-tools {
@@ -102,12 +102,12 @@
   align-items: baseline;
   gap: 7px;
   padding-inline: 10px 20px;
-  color: #8b84a2;
+  color: var(--zt-muted, #8b84a2);
 }
 .egg-typing-tools output strong {
   font-size: 28px;
   font-weight: 650;
-  color: #5d4b8c;
+  color: var(--zt-accent, #5d4b8c);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -119,22 +119,22 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #e7e3ef;
+  border: 1px solid var(--zt-line, #e7e3ef);
   border-radius: 12px;
-  background: #ffffffb0;
-  color: #7c718f;
+  background: var(--zt-glass, #ffffffb0);
+  color: var(--zt-accent, #7c718f);
 }
 .egg-typing-tools button:hover {
-  background: #eeebf6;
-  color: #56446f;
+  background: var(--zt-hover, #eeebf6);
+  color: var(--zt-accent, #56446f);
 }
 .egg-typing-tools button:focus-visible {
-  outline: 2px solid #9d8bc4;
+  outline: 2px solid var(--zt-accent-edge, #9d8bc4);
   outline-offset: 3px;
 }
 .egg-typing-done {
   font-size: 12px;
-  color: #588e7b;
+  color: var(--zt-good, #588e7b);
 }
 .egg-typing-sheet {
   position: relative;
@@ -174,15 +174,15 @@
   tab-size: 4;
 }
 .egg-typing-reference .is-correct {
-  color: #4b425f;
+  color: var(--zt-text, #4b425f);
 }
 .egg-typing-reference .is-error {
-  color: #bf6b7c;
-  background: #f9e6ec;
+  color: var(--zt-danger, #bf6b7c);
+  background: var(--zt-danger-soft, #f9e6ec);
   border-radius: 2px;
 }
 .egg-typing-reference .is-current {
-  border-left: 2px solid #8e75bb;
+  border-left: 2px solid var(--zt-accent, #8e75bb);
   margin-left: -2px;
 }
 .egg-typing-input {

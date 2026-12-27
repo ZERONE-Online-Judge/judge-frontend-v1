@@ -1,5 +1,5 @@
 .about-learn {
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .about-learn-grid {
   display: grid;
@@ -68,7 +68,7 @@
   color: var(--muted);
 }
 .about-purpose {
-  background: #f6f4fb;
+  background: var(--zt-inset, #f6f4fb);
 }
 .about-use-grid {
   display: grid;
@@ -78,8 +78,8 @@
 .about-use-grid article {
   min-width: 0;
   padding: 28px;
-  background: #fff;
-  border: 1px solid #e9e5f2;
+  background: var(--zt-panel, #fff);
+  border: 1px solid var(--zt-line, #e9e5f2);
   border-radius: var(--zoj-radius-card);
 }
 .about-use-grid .about-eyebrow {
@@ -102,7 +102,7 @@
   gap: 40px;
   margin-top: 48px;
   padding-top: 40px;
-  border-top: 1px solid #ddd6ed;
+  border-top: 1px solid var(--zt-accent-edge, #ddd6ed);
 }
 .about-contribution .about-eyebrow {
   color: var(--purple);

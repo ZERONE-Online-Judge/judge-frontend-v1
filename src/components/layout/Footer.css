@@ -30,7 +30,7 @@
   object-fit: contain;
   padding: 6px;
   border-radius: 10px;
-  background: #eeebff;
+  background: var(--zt-accent-soft, #eeebff);
 }
 .zoj-footer-logo > span {
   display: grid;
@@ -41,7 +41,7 @@
   letter-spacing: -0.04em;
 }
 .zoj-footer-logo > span > span {
-  color: #9fa5b8;
+  color: var(--zt-muted, #9fa5b8);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.025em;
@@ -107,7 +107,7 @@
 .zoj-footer a:focus-visible,
 .zoj-footer button:focus-visible,
 .zoj-footer summary:focus-visible {
-  outline: 2px solid #b8f28b;
+  outline: 2px solid var(--zt-good-edge, #b8f28b);
   outline-offset: 6px;
   border-radius: 2px;
 }
@@ -138,7 +138,7 @@
 .zoj-footer-team summary > span > span {
   font-size: 9px;
   letter-spacing: 0.12em;
-  color: #828aa2;
+  color: var(--zt-muted, #828aa2);
 }
 .zoj-footer-plus {
   font-size: 20px;
@@ -165,7 +165,7 @@
   color: #e5e8f1;
 }
 .zoj-footer-team > div span {
-  color: #9ca4ba;
+  color: var(--zt-muted, #9ca4ba);
   font-size: 11px;
   line-height: 1.6;
 }

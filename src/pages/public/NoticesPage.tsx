@@ -1,3 +1,5 @@
+import { NoticeContent } from '@zoj/notice-content';
+import '@zoj/notice-content/styles.css';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { useQuery } from '@tanstack/react-query';
 import { Fragment, useEffect, useMemo } from 'react';
@@ -428,8 +430,9 @@ function NoticeRow({
               </div>
             ) : null}
             <div className="notices-body-text">
-              {notice.body ||
-                '별도로 등록된 본문이 없습니다. 위 안내 내용을 확인해 주세요.'}
+              {notice.body || notice.attachments?.length ? (
+                <NoticeContent notice={notice} />
+              ) : '별도로 등록된 본문이 없습니다. 위 안내 내용을 확인해 주세요.'}
             </div>
             <div className="notices-body-footer">
               <span>ZOJ 서비스 공지</span>

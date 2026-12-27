@@ -165,7 +165,7 @@
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: var(--zoj-accent);
+  accent-color: var(--zt-primary, var(--zoj-accent));
   cursor: pointer;
 }
 

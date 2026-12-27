@@ -661,7 +661,7 @@ test('only the primary contest action uses a filled button', async () => {
       path.resolve(__dirname, '../src/components/contest/ContestWorkspace.css'),
       'utf8',
     )
-    .replaceAll('var(--zoj-accent)', '#4f46e5');
+    .replaceAll('var(--zt-primary, var(--zoj-accent))', '#4f46e5');
   document.head.append(style);
   try {
     for (const submitLabel of ['제출하기', '모의채점 실행']) {

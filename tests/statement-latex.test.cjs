@@ -337,7 +337,7 @@ test('problem preview portals keep collection table spacing without styling unre
       path.resolve(__dirname, '../src/shared/ui/statementLatex.css'),
       'utf8',
     ),
-  ].join('\n');
+  ].join('\n').replace(/var\(--zt-[\w-]+, (#[a-f\d]+)\)/gi, '$1'); // Resolve light theme fallbacks for jsdom.
   doc.head.append(style);
   const computed = (selector) =>
     doc.defaultView.getComputedStyle(doc.querySelector(selector));

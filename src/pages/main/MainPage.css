@@ -24,12 +24,12 @@
   font-size: 13px;
   min-width: 21px;
   line-height: 21px;
-  background: #f2f3f8;
+  background: var(--zt-inset, #f2f3f8);
   border-radius: 6px;
   padding-inline: 4px;
 }
 .contest-home-phases [aria-pressed='true'] span {
-  background: #f0edff;
+  background: var(--zt-accent-soft, #f0edff);
 }
 .contest-home-results li a {
   display: grid;
@@ -43,7 +43,7 @@
   font-size: 15px;
 }
 .contest-home-results li a:hover {
-  background: #fafaff;
+  background: var(--zt-hover, #fafaff);
 }
 .contest-home-results li strong {
   color: var(--zh-ink);

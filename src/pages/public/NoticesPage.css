@@ -92,7 +92,7 @@
   outline: none;
 }
 .notices-search input::placeholder {
-  color: #9296a5;
+  color: var(--zt-muted, #9296a5);
 }
 .notices-search input::-webkit-search-cancel-button {
   display: none;
@@ -191,21 +191,21 @@
   align-items: center;
   padding: 4px 8px;
   border-radius: 5px;
-  background: #f0edf5;
-  color: #7b6a91;
+  background: var(--zt-inset, #f0edf5);
+  color: var(--zt-accent, #7b6a91);
   font-size: 11px;
   font-weight: 550;
   white-space: nowrap;
   letter-spacing: 0;
 }
 .notices-badge.is-emergency {
-  color: #a5422e;
-  background: #fff0e9;
+  color: var(--zt-danger, #a5422e);
+  background: var(--zt-warn-soft, #fff0e9);
 }
 .notices-row-chevron {
   display: grid;
   place-items: center;
-  color: #91889f;
+  color: var(--zt-accent, #91889f);
   transition: transform 0.2s;
 }
 .notices-row.is-expanded .notices-row-chevron {
@@ -276,9 +276,9 @@
   color: var(--zoj-muted);
 }
 .notices-message.is-error {
-  border-color: #eadaca;
-  background: #fcf7f0;
-  color: #966b43;
+  border-color: var(--zt-warn-edge, #eadaca);
+  background: var(--zt-inset, #fcf7f0);
+  color: var(--zt-warn, #966b43);
 }
 .notices-message strong {
   font-size: 14px;
@@ -309,8 +309,8 @@
   height: 48px;
   border-radius: 12px;
   margin: 0 auto 18px;
-  color: #a38ab9;
-  background: #f8f5fb;
+  color: var(--zt-accent, #a38ab9);
+  background: var(--zt-inset, #f8f5fb);
 }
 .notices-empty h3 {
   font-size: 17px;
@@ -346,7 +346,7 @@
   background: var(--zoj-surface-hover);
 }
 .notices-pagination button[aria-current='page'] {
-  background: #f0eaf7;
+  background: var(--zt-inset, #f0eaf7);
   border-color: var(--zoj-border-selected);
   color: var(--zoj-accent-hover);
 }
@@ -355,7 +355,7 @@
   opacity: 0.3;
 }
 .notices-pagination > span {
-  color: #b2a8bc;
+  color: var(--zt-accent, #b2a8bc);
   font-size: 12px;
 }
 .public-experience .notices-update-note {
@@ -381,7 +381,7 @@
   display: block;
   height: 14px;
   border-radius: 4px;
-  background: #eeeaf3;
+  background: var(--zt-inset, #eeeaf3);
 }
 .notices-loading i {
   width: 50px;

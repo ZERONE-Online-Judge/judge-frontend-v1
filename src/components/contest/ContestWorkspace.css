@@ -1,15 +1,15 @@
 /* Participant workspace: neutral surfaces, compact navigation and clear content hierarchy. */
 main:has(.zoj-contest-shell) {
-  background: #f8fafc;
+  background: var(--zt-inset, #f8fafc);
 }
 .zoj-participant {
-  --zoj-surface: #ffffff;
-  --zoj-surface-raised: #f8fafc;
-  --zoj-surface-hover: #f1f5f9;
-  --zoj-border: #e2e8f0;
-  --zoj-border-selected: #c7d2fe;
-  --zoj-ink: #182230;
-  --zoj-muted: #64748b;
+  --zoj-surface: var(--zt-page, #ffffff);
+  --zoj-surface-raised: var(--zt-inset, #f8fafc);
+  --zoj-surface-hover: var(--zt-inset, #f1f5f9);
+  --zoj-border: var(--zt-line, #e2e8f0);
+  --zoj-border-selected: var(--zt-info-edge, #c7d2fe);
+  --zoj-ink: var(--zt-ink, #182230);
+  --zoj-muted: var(--zt-muted, #64748b);
   --zoj-radius-card: 0.75rem;
   --zoj-radius-inset: 0.5rem;
   --zoj-radius-control: 0.5rem;
@@ -59,7 +59,7 @@ main:has(.zoj-contest-shell) {
 }
 .zoj-participant
   :is(button, a, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #818cf8;
+  outline: 2px solid var(--zt-info-edge, #818cf8);
   outline-offset: 3px;
 }
 .zoj-participant
@@ -74,15 +74,15 @@ main:has(.zoj-contest-shell) {
   white-space: nowrap;
 }
 .zoj-participant thead {
-  color: #64748b;
-  background: #f8fafc;
+  color: var(--zt-muted, #64748b);
+  background: var(--zt-inset, #f8fafc);
 }
 .zoj-participant thead tr {
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--zt-inset, #f8fafc);
+  color: var(--zt-muted, #64748b);
 }
 .zoj-participant tbody tr:hover {
-  background: #fafbff;
+  background: var(--zt-hover, #fafbff);
 }
 .zoj-contest-tabs {
   margin-top: 1.5rem;
@@ -118,7 +118,7 @@ main:has(.zoj-contest-shell) {
   font-weight: 650;
 }
 .zoj-contest-tab:disabled {
-  color: #a3adbd;
+  color: var(--zt-muted, #a3adbd);
   cursor: not-allowed;
 }
 .zoj-contest-empty {
@@ -134,7 +134,7 @@ main:has(.zoj-contest-shell) {
     .zoj-problem-workspace,
     .zoj-problem-document
   ) {
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .zoj-participant .zoj-contest-filter {
   display: flex;
@@ -149,7 +149,7 @@ main:has(.zoj-contest-shell) {
 }
 .zoj-participant .zoj-contest-filter select {
   max-width: 21rem;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .zoj-participant .contest-progress-status__summary h2 {
   font-size: 1.5rem;
@@ -229,7 +229,7 @@ main:has(.zoj-contest-shell) {
 }
 .zoj-participant .zoj-problem-submit {
   border-left: 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--zt-line, #e2e8f0);
   padding: 1.25rem;
   align-self: stretch;
 }
@@ -252,7 +252,7 @@ main:has(.zoj-contest-shell) {
   }
   .zoj-participant .zoj-problem-submit {
     border-top: 0;
-    border-left: 1px solid #e2e8f0;
+    border-left: 1px solid var(--zt-line, #e2e8f0);
   }
 }
 @media (min-width: 1600px) {
@@ -300,7 +300,7 @@ main:has(.zoj-contest-shell) {
 .zoj-participant .zoj-scoreboard-table td,
 .zoj-participant .zoj-scoreboard-table th {
   padding: 0.875rem 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--zt-line, #e2e8f0);
 }
 .zoj-participant .zoj-scoreboard-table .zoj-score-rank {
   position: sticky;
@@ -310,7 +310,7 @@ main:has(.zoj-contest-shell) {
   min-width: 3rem;
   padding-inline: 0.5rem;
   text-align: center;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .zoj-participant .zoj-scoreboard-table .zoj-score-team {
   position: sticky;
@@ -320,7 +320,7 @@ main:has(.zoj-contest-shell) {
   width: auto;
   min-width: 14rem;
   overflow-wrap: anywhere;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   box-shadow: 3px 0 5px -4px #64748b;
 }
 .zoj-participant
@@ -328,7 +328,7 @@ main:has(.zoj-contest-shell) {
   thead
   :is(.zoj-score-rank, .zoj-score-team) {
   z-index: 3;
-  background: #f8fafc;
+  background: var(--zt-inset, #f8fafc);
 }
 .zoj-participant .zoj-scoreboard-table tbody tr:last-child td {
   border-bottom: 0;
@@ -407,9 +407,9 @@ main:has(.zoj-contest-shell) {
   .zoj-participant .zoj-problems-table tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--zt-line, #e2e8f0);
     border-radius: 0.75rem;
-    background: white;
+    background: var(--zt-panel, white);
     padding: 1rem;
     gap: 0.625rem 1rem;
   }
@@ -441,7 +441,7 @@ main:has(.zoj-contest-shell) {
   .zoj-participant .zoj-problems-table td:nth-child(n + 4)::before {
     content: attr(data-label);
     margin-right: 0.5rem;
-    color: #94a3b8;
+    color: var(--zt-muted, #94a3b8);
     font-size: 0.75rem;
   }
   .zoj-participant .zoj-submission-row {
@@ -451,9 +451,9 @@ main:has(.zoj-contest-shell) {
     max-width: 100%;
     gap: 1rem;
     padding: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--zt-line, #e2e8f0);
     border-radius: 0.75rem;
-    background: white;
+    background: var(--zt-panel, white);
   }
   .zoj-participant .zoj-submission-row td {
     display: grid;
@@ -467,14 +467,14 @@ main:has(.zoj-contest-shell) {
   .zoj-participant .zoj-submission-row td::before {
     content: attr(data-label);
     font-size: 0.6875rem;
-    color: #64748b;
+    color: var(--zt-muted, #64748b);
     font-weight: 400;
   }
   .zoj-participant .zoj-submission-row td:nth-child(4) {
     grid-column: 1 / -1;
     grid-row: 1;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--zt-line, #f1f5f9);
   }
   .zoj-participant .zoj-submission-row td:last-child {
     grid-column: 2;
@@ -518,22 +518,22 @@ main:has(.zoj-contest-shell) {
   font-weight: 600;
 }
 .zoj-participant .zoj-problem-submit > .zoj-submit-primary:not(:disabled) {
-  background: var(--zoj-accent);
+  background: var(--zt-primary, var(--zoj-accent));
 }
 .zoj-participant
   .zoj-problem-submit
   > .zoj-submit-primary:not(:disabled):hover {
-  background: var(--zoj-accent-hover);
+  background: var(--zt-primary-hover, var(--zoj-accent-hover));
 }
 
 .zoj-participant :is(.zoj-problems-table, .zoj-submissions-table) tbody tr {
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .zoj-participant
   :is(.zoj-problems-table, .zoj-submissions-table)
   tbody
   tr:hover {
-  background: #fafbfe;
+  background: var(--zt-hover, #fafbfe);
 }
 
 /* The shared drag separator owns the boundary between both problem panes. */

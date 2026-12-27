@@ -3,10 +3,10 @@
   gap: 16px;
   margin-bottom: 16px;
   padding: 22px 24px;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--zt-line, #dfe3ee);
   border-radius: 12px;
-  background: #fff;
-  color: #263248;
+  background: var(--zt-panel, #fff);
+  color: var(--zt-ink, #263248);
   min-width: 0;
 }
 .scoreboard-release__header {
@@ -29,8 +29,8 @@
 .scoreboard-release__division {
   flex: none;
   padding-right: 12px;
-  border-right: 1px solid #e3e6ee;
-  color: #737d8e;
+  border-right: 1px solid var(--zt-line, #e3e6ee);
+  color: var(--zt-muted, #737d8e);
   font-size: 12px;
   font-weight: 550;
   letter-spacing: 0;
@@ -41,9 +41,9 @@
   gap: 6px;
   flex: none;
   border-radius: 5px;
-  background: #f3f0fa;
+  background: var(--zt-inset, #f3f0fa);
   padding: 4px 8px;
-  color: #6c577f;
+  color: var(--zt-accent, #6c577f);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
@@ -55,19 +55,19 @@
   background: currentColor;
 }
 .scoreboard-release[data-state='complete'] .scoreboard-release__status {
-  background: #eef8f3;
-  color: #3d7557;
+  background: var(--zt-inset, #eef8f3);
+  color: var(--zt-good, #3d7557);
 }
 .scoreboard-release__description {
   margin: 0;
   font-size: 12px;
   line-height: 1.8;
-  color: #66758b;
+  color: var(--zt-muted, #66758b);
   overflow-wrap: anywhere;
 }
 .scoreboard-release__guide {
   margin-top: -8px;
-  color: #727b8b;
+  color: var(--zt-muted, #727b8b);
   font-size: 11px;
   line-height: 1.8;
 }
@@ -97,7 +97,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid var(--zt-line, #edf0f5);
   padding-top: 16px;
 }
 .scoreboard-release__primary-actions {
@@ -112,11 +112,11 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  border: 1px solid #dedfe9;
+  border: 1px solid var(--zt-line, #dedfe9);
   border-radius: 7px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   padding: 8px 14px;
-  color: #7a7290;
+  color: var(--zt-muted, #7a7290);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -126,17 +126,17 @@
     border-color 0.15s;
 }
 .scoreboard-release__button:hover:not(:disabled) {
-  background: #f8f6fc;
-  border-color: #c6bcdb;
+  background: var(--zt-hover, #f8f6fc);
+  border-color: var(--zt-edge, #c6bcdb);
 }
 .scoreboard-release__button--primary {
   background: #6553ac;
-  border-color: #6553ac;
+  border-color: var(--zt-accent, #6553ac);
   color: #fff;
 }
 .scoreboard-release__button--primary:hover:not(:disabled) {
   background: #574493;
-  border-color: #574493;
+  border-color: var(--zt-accent, #574493);
 }
 .scoreboard-release__undo {
   display: inline-flex;
@@ -153,21 +153,21 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
-  color: #6b697a;
+  color: var(--zt-muted, #6b697a);
   transition:
     background 0.15s,
     color 0.15s;
 }
 .scoreboard-release__undo:hover:not(:disabled) {
-  background: #f3f3f7;
-  color: #656174;
+  background: var(--zt-hover, #f3f3f7);
+  color: var(--zt-muted, #656174);
 }
 .scoreboard-release :is(button):disabled {
   cursor: not-allowed;
   opacity: 0.4;
 }
 .scoreboard-release :is(button, summary):focus-visible {
-  outline: 2px solid #a69acb;
+  outline: 2px solid var(--zt-accent-edge, #a69acb);
   outline-offset: 3px;
 }
 .scoreboard-release__complete-summary {
@@ -177,18 +177,18 @@
   flex-wrap: wrap;
   margin: 0;
   font-size: 12px;
-  color: #768094;
+  color: var(--zt-muted, #768094);
   line-height: 1.8;
 }
 .scoreboard-release__complete-summary strong {
   font-weight: 650;
-  color: #5a6679;
+  color: var(--zt-muted, #5a6679);
 }
 .scoreboard-release__problem-total {
   padding-left: 12px;
   margin-left: 5px;
-  border-left: 1px solid #e1e5ec;
-  color: #737d8e;
+  border-left: 1px solid var(--zt-line, #e1e5ec);
+  color: var(--zt-muted, #737d8e);
   font-size: 11px;
 }
 .scoreboard-release__progress {
@@ -210,20 +210,20 @@
 }
 .scoreboard-release__progress-labels strong {
   font-size: 21px;
-  color: #536078;
+  color: var(--zt-muted, #536078);
   line-height: 1.3;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 .scoreboard-release__progress-labels strong > .scoreboard-release__step-total {
   font-weight: 450;
-  color: #7e889b;
+  color: var(--zt-muted, #7e889b);
   font-size: 17px;
 }
 .scoreboard-release__progress-labels p > span,
 .scoreboard-release__progress-labels > span {
   font-size: 11px;
-  color: #717d91;
+  color: var(--zt-muted, #717d91);
 }
 .scoreboard-release__progress progress {
   width: 100%;
@@ -231,11 +231,11 @@
   border: 0;
   border-radius: 4px;
   overflow: hidden;
-  background: #edeaf4;
+  background: var(--zt-hover, #edeaf4);
   accent-color: #9a88bf;
 }
 .scoreboard-release__progress progress::-webkit-progress-bar {
-  background: #edeaf4;
+  background: var(--zt-hover, #edeaf4);
   border-radius: 4px;
 }
 .scoreboard-release__progress progress::-webkit-progress-value {
@@ -252,10 +252,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #f8f9fc;
+  background: var(--zt-inset, #f8f9fc);
   border-radius: 7px;
   padding: 12px 14px;
-  color: #738096;
+  color: var(--zt-muted, #738096);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -269,17 +269,17 @@
 }
 .scoreboard-release__event strong {
   font-weight: 650;
-  color: #677289;
+  color: var(--zt-muted, #677289);
   overflow-wrap: anywhere;
 }
 .scoreboard-release__verdict {
   margin-left: 4px;
   font-size: 11px;
-  color: #786889;
+  color: var(--zt-accent, #786889);
 }
 .scoreboard-release__rank {
   flex: none;
-  color: #735b93;
+  color: var(--zt-accent, #735b93);
   font-size: 11px;
   font-weight: 600;
 }
@@ -294,29 +294,29 @@
 }
 .scoreboard-release__ranks button {
   min-height: 38px;
-  border: 1px solid #e3dfed;
+  border: 1px solid var(--zt-line, #e3dfed);
   border-radius: 6px;
-  background: #f8f6fb;
+  background: var(--zt-inset, #f8f6fb);
   padding: 8px 12px;
-  color: #817394;
+  color: var(--zt-accent, #817394);
   font: inherit;
   font-size: 11px;
   line-height: 1.6;
 }
 .scoreboard-release__ranks button:hover:not(:disabled) {
-  background: #f0ebf8;
-  border-color: #c8b9db;
+  background: var(--zt-hover, #f0ebf8);
+  border-color: var(--zt-accent-edge, #c8b9db);
 }
 .scoreboard-release__ranks button[data-revealed='true'] {
-  color: #7a9b88;
-  background: #f5faf7;
-  border-color: #e7efe9;
+  color: var(--zt-good, #7a9b88);
+  background: var(--zt-inset, #f5faf7);
+  border-color: var(--zt-line, #e7efe9);
   opacity: 0.7;
 }
 .scoreboard-release__error {
-  color: #b68181;
-  background: #fff8f8;
-  border: 1px solid #f2e4e4;
+  color: var(--zt-danger, #b68181);
+  background: var(--zt-inset, #fff8f8);
+  border: 1px solid var(--zt-danger-edge, #f2e4e4);
   border-radius: 7px;
   padding: 10px 12px;
   font-size: 12px;
@@ -424,13 +424,13 @@
 }
 .scoreboard-release__team-progress {
   font-size: 11px;
-  color: #717d91;
+  color: var(--zt-muted, #717d91);
   line-height: 1.6;
   margin: 0;
 }
 .scoreboard-release__team-progress strong {
   font-weight: 650;
-  color: #526178;
+  color: var(--zt-muted, #526178);
 }
 @media (max-width: 640px) {
   .scoreboard-release[data-state='complete'] .scoreboard-release__footer {

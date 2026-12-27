@@ -222,7 +222,7 @@
   }
   56%,
   68% {
-    color: #a991ff;
+    color: var(--zt-accent, #a991ff);
     text-shadow:
       0 0 18px rgb(123 97 255 / 0.55),
       0 0 34px rgb(255 255 255 / 0.18);
@@ -430,18 +430,18 @@
   }
 
   .zoj-horizontal-scroll::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: var(--zt-inset, #f1f5f9);
     border-radius: 999px;
   }
 
   .zoj-horizontal-scroll::-webkit-scrollbar-thumb {
-    background: #94a3b8;
-    border: 3px solid #f1f5f9;
+    background: var(--zt-edge, #94a3b8);
+    border: 3px solid var(--zt-line, #f1f5f9);
     border-radius: 999px;
   }
 
   .zoj-horizontal-scroll::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
+    background: var(--zt-edge, #64748b);
   }
 }
 
@@ -560,4 +560,86 @@
       align-items: stretch;
     }
   }
+}
+
+/* Keep utility foregrounds separate from fills such as white labels on primary buttons. */
+@theme inline {
+  --background-color-white: var(--zt-panel, white);
+  --background-color-indigo-600: var(--zt-primary, #4f46e5);
+  --background-color-indigo-700: var(--zt-primary-hover, #4338ca);
+  --background-color-zoj-blue: var(--zt-primary, #4f46e5);
+  --text-color-slate-400: var(--zt-muted, var(--color-slate-400));
+  --text-color-slate-500: var(--zt-muted, var(--color-slate-500));
+  --text-color-slate-600: var(--zt-text, var(--color-slate-600));
+  --text-color-slate-700: var(--zt-text, var(--color-slate-700));
+  --text-color-slate-800: var(--zt-ink, var(--color-slate-800));
+  --text-color-slate-900: var(--zt-ink, var(--color-slate-900));
+  --text-color-slate-950: var(--zt-ink, var(--color-slate-950));
+  --background-color-slate-50: var(--zt-inset, var(--color-slate-50));
+  --background-color-slate-100: var(--zt-hover, var(--color-slate-100));
+  --border-color-slate-100: var(--zt-line, var(--color-slate-100));
+  --border-color-slate-200: var(--zt-line, var(--color-slate-200));
+  --border-color-slate-300: var(--zt-edge, var(--color-slate-300));
+  --text-color-indigo-600: var(--zt-accent, var(--color-indigo-600));
+  --text-color-indigo-700: var(--zt-accent, var(--color-indigo-700));
+  --text-color-indigo-800: var(--zt-accent, var(--color-indigo-800));
+  --text-color-indigo-900: var(--zt-accent, var(--color-indigo-900));
+  --text-color-indigo-950: var(--zt-accent, var(--color-indigo-950));
+  --background-color-indigo-50: var(--zt-accent-soft, var(--color-indigo-50));
+  --background-color-indigo-100: var(--zt-accent-soft, var(--color-indigo-100));
+  --border-color-indigo-100: var(--zt-accent-edge, var(--color-indigo-100));
+  --border-color-indigo-200: var(--zt-accent-edge, var(--color-indigo-200));
+  --border-color-indigo-300: var(--zt-accent-edge, var(--color-indigo-300));
+  --text-color-purple-700: var(--zt-accent, var(--color-purple-700));
+  --background-color-purple-50: var(--zt-accent-soft, var(--color-purple-50));
+  --border-color-purple-200: var(--zt-accent-edge, var(--color-purple-200));
+  --text-color-violet-500: var(--zt-accent, var(--color-violet-500));
+  --text-color-violet-600: var(--zt-accent, var(--color-violet-600));
+  --text-color-violet-700: var(--zt-accent, var(--color-violet-700));
+  --text-color-violet-800: var(--zt-accent, var(--color-violet-800));
+  --background-color-violet-50: var(--zt-accent-soft, var(--color-violet-50));
+  --border-color-violet-100: var(--zt-accent-edge, var(--color-violet-100));
+  --border-color-violet-200: var(--zt-accent-edge, var(--color-violet-200));
+  --text-color-red-500: var(--zt-danger, var(--color-red-500));
+  --text-color-red-600: var(--zt-danger, var(--color-red-600));
+  --text-color-red-700: var(--zt-danger, var(--color-red-700));
+  --text-color-red-800: var(--zt-danger, var(--color-red-800));
+  --background-color-red-50: var(--zt-danger-soft, var(--color-red-50));
+  --background-color-red-100: var(--zt-danger-soft, var(--color-red-100));
+  --border-color-red-200: var(--zt-danger-edge, var(--color-red-200));
+  --text-color-rose-600: var(--zt-danger, var(--color-rose-600));
+  --text-color-rose-700: var(--zt-danger, var(--color-rose-700));
+  --text-color-rose-800: var(--zt-danger, var(--color-rose-800));
+  --text-color-rose-900: var(--zt-danger, var(--color-rose-900));
+  --background-color-rose-50: var(--zt-danger-soft, var(--color-rose-50));
+  --background-color-rose-100: var(--zt-danger-soft, var(--color-rose-100));
+  --border-color-rose-100: var(--zt-danger-edge, var(--color-rose-100));
+  --border-color-rose-200: var(--zt-danger-edge, var(--color-rose-200));
+  --border-color-rose-300: var(--zt-danger-edge, var(--color-rose-300));
+  --text-color-amber-600: var(--zt-warn, var(--color-amber-600));
+  --text-color-amber-700: var(--zt-warn, var(--color-amber-700));
+  --text-color-amber-800: var(--zt-warn, var(--color-amber-800));
+  --text-color-amber-900: var(--zt-warn, var(--color-amber-900));
+  --text-color-amber-950: var(--zt-warn, var(--color-amber-950));
+  --background-color-amber-50: var(--zt-warn-soft, var(--color-amber-50));
+  --background-color-amber-100: var(--zt-warn-soft, var(--color-amber-100));
+  --background-color-amber-200: var(--zt-warn-soft, var(--color-amber-200));
+  --border-color-amber-100: var(--zt-warn-edge, var(--color-amber-100));
+  --border-color-amber-200: var(--zt-warn-edge, var(--color-amber-200));
+  --border-color-amber-300: var(--zt-warn-edge, var(--color-amber-300));
+  --text-color-blue-600: var(--zt-info, var(--color-blue-600));
+  --text-color-blue-700: var(--zt-info, var(--color-blue-700));
+  --background-color-blue-50: var(--zt-info-soft, var(--color-blue-50));
+  --border-color-blue-200: var(--zt-info-edge, var(--color-blue-200));
+  --text-color-sky-700: var(--zt-info, var(--color-sky-700));
+  --text-color-sky-800: var(--zt-info, var(--color-sky-800));
+  --background-color-sky-50: var(--zt-info-soft, var(--color-sky-50));
+  --border-color-sky-200: var(--zt-info-edge, var(--color-sky-200));
+  --text-color-emerald-600: var(--zt-good, var(--color-emerald-600));
+  --text-color-emerald-700: var(--zt-good, var(--color-emerald-700));
+  --text-color-emerald-800: var(--zt-good, var(--color-emerald-800));
+  --text-color-emerald-900: var(--zt-good, var(--color-emerald-900));
+  --background-color-emerald-50: var(--zt-good-soft, var(--color-emerald-50));
+  --background-color-emerald-100: var(--zt-good-soft, var(--color-emerald-100));
+  --border-color-emerald-200: var(--zt-good-edge, var(--color-emerald-200));
 }

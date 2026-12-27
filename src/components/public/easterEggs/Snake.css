@@ -14,7 +14,7 @@
   inset: 0;
   touch-action: none;
   user-select: none;
-  color: #705787;
+  color: var(--zt-accent, #705787);
 }
 .snake-toolbar {
   position: absolute;
@@ -32,9 +32,9 @@
   gap: 12px;
   min-height: 42px;
   padding-inline: 12px;
-  border: 1px solid #e5deed;
+  border: 1px solid var(--zt-accent-edge, #e5deed);
   border-radius: 12px;
-  background: #fffffff2;
+  background: var(--zt-glass, #fffffff2);
 }
 .snake-toolbar output i {
   width: 13px;
@@ -57,10 +57,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #e5deed;
+  border: 1px solid var(--zt-accent-edge, #e5deed);
   border-radius: 12px;
-  color: #8a779b;
-  background: #ffffffc9;
+  color: var(--zt-accent, #8a779b);
+  background: var(--zt-glass, #ffffffc9);
   cursor: pointer;
 }
 .snake-toolbar svg,
@@ -70,8 +70,8 @@
 }
 .snake-toolbar button:hover,
 .snake-direction-pad button:active {
-  background: #ede5f4;
-  color: #614676;
+  background: var(--zt-accent-soft, #ede5f4);
+  color: var(--zt-accent, #614676);
 }
 .snake-toolbar button:disabled,
 .snake-direction-pad button:disabled {
@@ -108,7 +108,7 @@
   top: 25%;
   left: 25%;
   border-radius: 50%;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   box-shadow: 0 7px #fff;
 }
 .snake-segment.faces-right::after {
@@ -158,10 +158,10 @@
   justify-content: center;
   gap: 10px;
   padding: 13px 22px;
-  border: 1px solid #cdbddb;
+  border: 1px solid var(--zt-accent-edge, #cdbddb);
   border-radius: 14px;
-  color: #6b4c83;
-  background: #fffffff0;
+  color: var(--zt-accent, #6b4c83);
+  background: var(--zt-glass, #fffffff0);
   box-shadow: 0 8px 32px #49335c12;
   font-size: 14px;
   cursor: pointer;

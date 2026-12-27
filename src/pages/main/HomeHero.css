@@ -32,12 +32,12 @@
   }
 }
 .contest-hero-board {
-  --score-sheet-border: #e7e3f0;
+  --score-sheet-border: var(--zt-line, #e7e3f0);
   padding: 7px 16px 15px;
   overflow: hidden;
-  border: 1px solid #e4ddee;
+  border: 1px solid var(--zt-accent-edge, #e4ddee);
   border-radius: 17px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   box-shadow: 0 10px 32px #4539740c;
 }
 
@@ -47,7 +47,7 @@
   gap: 7px;
   min-height: 45px;
   border-bottom: 1px solid var(--score-sheet-border);
-  color: #29233f;
+  color: var(--zt-ink, #29233f);
   font-size: 15px;
   font-weight: 700;
 }
@@ -61,7 +61,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  color: #6753a1;
+  color: var(--zt-accent, #6753a1);
 }
 
 .contest-hero-board-mark {
@@ -85,14 +85,14 @@
 
 .contest-hero-board button:hover,
 .contest-hero-star:hover {
-  background: #eee8fa;
+  background: var(--zt-accent-soft, #eee8fa);
 }
 
 .contest-hero-example {
   padding: 3px 7px;
   border-radius: 6px;
-  background: #f2edf9;
-  color: #64537e;
+  background: var(--zt-inset, #f2edf9);
+  color: var(--zt-accent, #64537e);
   font-size: 11px;
   font-weight: 600;
 }
@@ -107,7 +107,7 @@
   min-height: 39px;
   padding: 0 4px;
   border-top: 1px solid var(--score-sheet-border);
-  color: #29253e;
+  color: var(--zt-ink, #29253e);
   font-size: 13px;
   font-weight: 550;
 }
@@ -115,7 +115,7 @@
 .contest-hero-score-labels {
   min-height: 34px;
   border-top: 0;
-  color: #625d73;
+  color: var(--zt-muted, #625d73);
   font-size: 12px;
 }
 
@@ -131,7 +131,7 @@
 
 .contest-hero-score-row:nth-child(2) {
   border-radius: 7px 7px 0 0;
-  background: #f6f3fc;
+  background: var(--zt-inset, #f6f3fc);
 }
 
 .contest-hero-verdict {
@@ -140,25 +140,25 @@
   height: 22px;
   place-items: center;
   border-radius: 6px;
-  background: #eff0f6;
-  color: #656177;
+  background: var(--zt-inset, #eff0f6);
+  color: var(--zt-muted, #656177);
   font-size: 12px;
   font-weight: 650;
 }
 
 .contest-hero-verdict[data-verdict='accepted'] {
-  background: #dcf4e9;
-  color: #166349;
+  background: var(--zt-good-soft, #dcf4e9);
+  color: var(--zt-good, #166349);
 }
 
 .contest-hero-verdict[data-verdict='attempted'] {
-  background: #fff0ef;
-  color: #a14f4c;
+  background: var(--zt-inset, #fff0ef);
+  color: var(--zt-danger, #a14f4c);
 }
 
 .contest-hero-verdict[data-verdict='pending'] {
-  background: #faf0d2;
-  color: #80590a;
+  background: var(--zt-warn-soft, #faf0d2);
+  color: var(--zt-warn, #80590a);
 }
 
 @media (max-width: 480px) {

@@ -6,7 +6,7 @@
   margin: 0;
 }
 .passkey-hint {
-  color: var(--color-text-secondary, #64748b);
+  color: var(--color-text-secondary, var(--zt-muted, #64748b));
   font-size: 13px;
   line-height: 1.7;
 }
@@ -19,7 +19,7 @@
 .passkey-verification p {
   font-size: 13px;
   line-height: 1.7;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .passkey-content label {
   font-size: 13px;
@@ -29,13 +29,13 @@
   width: 100%;
   min-width: 0;
   padding: 11px 13px;
-  border: 1px solid #dce1ee;
+  border: 1px solid var(--zt-info-edge, #dce1ee);
   border-radius: 10px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   font: inherit;
 }
 .passkey-content input:focus-visible {
-  outline: 2px solid #6553eb;
+  outline: 2px solid var(--zt-accent, #6553eb);
   outline-offset: 2px;
 }
 .passkey-list {
@@ -51,7 +51,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid var(--zt-line, #edf0f6);
 }
 .passkey-list li div {
   min-width: 0;
@@ -61,7 +61,7 @@
 }
 .passkey-list small {
   font-size: 11px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .passkey-list strong {
   font-size: 14px;

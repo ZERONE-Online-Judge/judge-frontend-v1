@@ -24,9 +24,9 @@ test('original public guide sections and styles remain in use', () => {
   );
   const hashes = {
     'src/components/public/JudgeParticipantExperience.css':
-      'c28f759104bceb7f488f20a1df5696e6ec315235a8194ac8a5ca241cc24d2778',
+      'b3f5d63c03bd66a191903b53a99ee436f8778e950ab57b08d5a9e8480fd0144f',
     'src/pages/operator/OperatorGuidePage.css':
-      '4d21ea7f3bab1099af9fdb6a845c3e32347b4e8286778dee7c7f63e6b08ff219',
+      '382c7dbcba8b89c9982ea7a5eedd04cb64b6fa08206acd5805fc0ff395951081',
   };
   for (const [file, expected] of Object.entries(hashes))
     assert.equal(

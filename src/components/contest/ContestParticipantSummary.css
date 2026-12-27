@@ -37,14 +37,14 @@
   gap: 0.45rem 1rem;
 }
 .contest-participant-problems [data-status='solved'] {
-  --problem-state-bg: #ecfdf5;
-  --problem-state-border: #a7f3d0;
-  --problem-state-ink: #047857;
+  --problem-state-bg: var(--zt-good-soft, #ecfdf5);
+  --problem-state-border: var(--zt-good-edge, #a7f3d0);
+  --problem-state-ink: var(--zt-good, #047857);
 }
 .contest-participant-problems [data-status='attempted'] {
-  --problem-state-bg: #fffbeb;
-  --problem-state-border: #fcd58a;
-  --problem-state-ink: #92400e;
+  --problem-state-bg: var(--zt-warn-soft, #fffbeb);
+  --problem-state-border: var(--zt-warn-edge, #fcd58a);
+  --problem-state-ink: var(--zt-warn, #92400e);
 }
 .contest-participant-problem-legend,
 .contest-participant-problem-list {

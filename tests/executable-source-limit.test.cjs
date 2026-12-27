@@ -5,7 +5,10 @@ const path = require('node:path');
 const Module = require('node:module');
 const ts = require('typescript');
 const { JSDOM } = require('jsdom');
-const dom = new JSDOM('<!doctype html><div id="app"></div>');
+const dom = new JSDOM('<!doctype html><div id="app"></div>', {
+  url: 'https://contest.example.org/',
+  pretendToBeVisual: true,
+});
 global.window = dom.window;
 global.document = dom.window.document;
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -44,6 +47,13 @@ function load(relative) {
   m.paths = Module._nodeModulePaths(path.dirname(file));
   const native = m.require.bind(m);
   m.require = (id) => {
+    if (id === '@/domains/identityAccess/sessionStore')
+      return {
+        useSessionStore: (selector) =>
+          selector({ generalSession: { account: { account_id: 'me' } } }),
+      };
+    if (id === '@/shared/lib/loginRedirect')
+      return { centralSsoOrigin: () => 'https://sso.example.org' };
     if (id.endsWith('/LocalMonacoEditor') || id === './LocalMonacoEditor')
       return { __esModule: true, default: FakeMonaco };
     if (id === '@/shared/api/client')
@@ -132,19 +142,19 @@ test('verification file read supports full1MiB UTF-8 and rejects extra bytes/NUL
   let range;
   global.fetch = async (_url, options) => {
     range = options.headers.Range;
-    return new Response('가'.repeat(349525) + 'x');
+    return new global.Response('가'.repeat(349525) + 'x');
   };
   assert.equal(
     (await assets.getStorageObjectText('owned/source', 'synthetic')).length,
     349526,
   );
   assert.equal(range, 'bytes=0-1048576');
-  global.fetch = async () => new Response('x'.repeat(1048577));
+  global.fetch = async () => new global.Response('x'.repeat(1048577));
   await assert.rejects(
     assets.getStorageObjectText('owned/source', 'synthetic'),
     /UTF-8.*1 MiB/,
   );
-  global.fetch = async () => new Response('x'.repeat(8192) + '\0');
+  global.fetch = async () => new global.Response('x'.repeat(8192) + '\0');
   await assert.rejects(
     assets.getStorageObjectText('owned/source', 'synthetic'),
     /텍스트 소스/,
@@ -154,6 +164,13 @@ test('verification file read supports full1MiB UTF-8 and rejects extra bytes/NUL
 test('Monaco validates resulting replacement, permits big selected paste, and restores oversized edit once', async () => {
   changes = [];
   restores = [];
+  global.fetch = async (url) => {
+    assert.equal(url.pathname, '/api/account/editor/theme');
+    return {
+      ok: true,
+      json: async () => ({ data: { account_id: 'me', theme: 'monokai' } }),
+    };
+  };
   const value = 'x'.repeat(900000);
   const root = createRoot(document.getElementById('app'));
   function ControlledEditor() {
@@ -169,9 +186,10 @@ test('Monaco validates resulting replacement, permits big selected paste, and re
   }
   await React.act(async () => {
     root.render(React.createElement(ControlledEditor));
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => global.setTimeout(resolve, 0));
   });
   assert.ok(document.querySelector('[data-monaco]'));
+  assert.equal(editor.theme, 'zoj-code-monokai');
   const paste = new window.Event('paste', { bubbles: true, cancelable: true });
   Object.defineProperty(paste, 'clipboardData', {
     value: { getData: () => 'y'.repeat(900000) },

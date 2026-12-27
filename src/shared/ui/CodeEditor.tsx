@@ -1,9 +1,14 @@
+import {
+  useAccountEditorPreference,
+  useEditorTheme,
+} from '@zoj/code-editor/theme';
+import { useSessionStore } from '@/domains/identityAccess/sessionStore';
+import { centralSsoOrigin } from '@/shared/lib/loginRedirect';
 import { useWorkspaceFontSize } from '@zoj/problem-workspace-ui';
 import { Suspense, lazy, useId, useMemo, useRef, useState } from 'react';
 import {
   EditorFallbackBoundary,
   LanguageServiceStatus,
-  submissionTheme,
   useLanguageService,
   useEditorActivation,
   useEditorOverflowWidgets,
@@ -34,9 +39,14 @@ export default function CodeEditor({
   height = 320,
   languageService,
 }: CodeEditorProps) {
+  const accountId = useSessionStore(
+    (state) => state.generalSession?.account.account_id,
+  );
+  const preference = useAccountEditorPreference(centralSsoOrigin(), accountId);
+  const theme = useEditorTheme(preference);
   const editorId = useId();
   const { setElement, active: editorActive } = useEditorActivation();
-  const overflowWidgetsDomNode = useEditorOverflowWidgets();
+  const overflowWidgetsDomNode = useEditorOverflowWidgets(theme.base);
   const { fontSize } = useWorkspaceFontSize('editor');
   const editorFontSize = fontSize ?? 14;
   const oversized = useMemo(
@@ -57,19 +67,25 @@ export default function CodeEditor({
   return (
     <div
       ref={setElement}
-      className="overflow-hidden rounded-md border border-slate-800 bg-slate-950 shadow-inner"
+      className="overflow-hidden rounded-md border shadow-inner"
+      style={{
+        ...theme.surface,
+        borderColor:
+          theme.surface.colorScheme === 'light' ? '#dce0eb' : '#30344b',
+      }}
     >
       {(oversized || rejected) && (
-        <p role="status" className="p-3 text-xs text-amber-200">
+        <p role="status" className="p-3 text-xs">
           {SOURCE_LIMIT_MESSAGE} 원본 내용은 변경하지 않았습니다.
         </p>
       )}
       {oversized ? (
         <textarea
           aria-label="제출 소스 코드"
-          className="w-full resize-y p-4 font-mono text-xs text-slate-100"
+          className="w-full resize-y p-4 font-mono text-xs"
           disabled={disabled}
           style={{
+            ...theme.surface,
             height: editorHeight,
             fontSize: editorFontSize,
             lineHeight: `${Math.round((editorFontSize * 22) / 14)}px`,
@@ -84,7 +100,7 @@ export default function CodeEditor({
           onUnavailable={service.onUnavailable}
           fallback={
             <div>
-              <p role="status" className="p-3 text-xs text-amber-200">
+              <p role="status" className="p-3 text-xs">
                 기본 편집기로 계속 작성할 수 있습니다.
               </p>
               <textarea
@@ -92,8 +108,12 @@ export default function CodeEditor({
                 value={value}
                 disabled={disabled}
                 onChange={(event) => onChange(event.target.value)}
-                className="w-full p-4 font-mono text-slate-100"
-                style={{ height: editorHeight, fontSize: editorFontSize }}
+                className="w-full p-4 font-mono"
+                style={{
+                  ...theme.surface,
+                  height: editorHeight,
+                  fontSize: editorFontSize,
+                }}
               />
             </div>
           }
@@ -101,7 +121,7 @@ export default function CodeEditor({
           <Suspense
             fallback={
               <div
-                className="flex items-center justify-center text-sm font-semibold text-slate-400"
+                className="flex items-center justify-center text-sm font-semibold"
                 style={{ height: editorHeight }}
               >
                 코드 에디터를 불러오는 중입니다.
@@ -162,7 +182,7 @@ export default function CodeEditor({
                 maxTokenizationLineLength: 2000,
                 stopRenderingLineAfter: 4000,
               }}
-              theme={submissionTheme}
+              theme={theme.name}
               value={value}
             />
           </Suspense>

@@ -62,3 +62,18 @@ test('shared guide translations are complete and fall back to common labels', ()
   }
   assert.equal(translateGuide('홈', 'en'), undefined);
 });
+
+test('current and archived benchmark captions use the selected language', () => {
+  const keys = Object.keys(require('../src/guideMessages.json'));
+  for (const [start, note] of [
+    ['현재 카탈로그의', '언어·작업별 반복 횟수'],
+    ['2026-12-04 이전 실행 환경의', '언어·작업별로 약 1.2초'],
+  ]) {
+    const label = [start, note]
+      .map((part) => keys.find((key) => key.startsWith(part)))
+      .join(' ');
+    for (const language of ['en', 'ja', 'zh-CN']) {
+      assert.doesNotMatch(translateGuide(label, language), /[가-힣]/);
+    }
+  }
+});

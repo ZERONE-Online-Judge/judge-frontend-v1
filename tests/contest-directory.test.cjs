@@ -273,33 +273,27 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
-  const sharedPath = '/assets/zoj-shared/v5';
-  const footerModule = `${sharedPath}/zoj-site-footer.js`;
-  const destinationsSource = fs.readFileSync(
-    path.resolve(
-      __dirname,
-      '../public' + sharedPath,
-      'zoj-service-destinations.js',
-    ),
-    'utf8',
-  );
+  const footerModule = '/assets/zoj-shared/v13/zoj-site-footer.js';
   const footerSource = fs.readFileSync(
     path.resolve(__dirname, '../public' + footerModule),
     'utf8',
   );
   window.eval(
-    destinationsSource.replace(/^export /gm, '') +
-      footerSource
-        .replace(/^import .*\n/, '')
-        .replaceAll(
-          'import.meta.url',
-          JSON.stringify(window.location.origin + footerModule),
-        ),
+    footerSource.replaceAll(
+      'import.meta.url',
+      JSON.stringify(window.location.origin + footerModule),
+    ),
   );
   await render(Footer);
   const footerElement = host.querySelector('zoj-site-footer');
   assert.equal(footerElement.getAttribute('product'), 'contest');
   const footer = footerElement.shadowRoot;
+  const services = footer.querySelector('.zoj-footer-service-links');
+  const developer = services.querySelector(
+    'a[href="https://developer.zoj.kr/"]',
+  );
+  assert.equal(developer.textContent, '디벨로퍼 센터');
+  assert.equal(developer.previousElementSibling.textContent, '에디터');
   assert.equal(footer.querySelector('details').open, false);
   assert.equal(footer.querySelectorAll('details a[href^="mailto:"]').length, 4);
   for (const section of ['rules', 'help', 'contact']) {

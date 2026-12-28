@@ -33,7 +33,9 @@ export default function HomeHero({ children }: PropsWithChildren) {
             </Link>
           </div>
         </div>
-        <div className="zh-art" aria-hidden="true" />
+        <div className="zh-visual" aria-hidden="true">
+          <RankingExample />
+        </div>
       </header>
       <div className="zh-wrap zh-dashboard">
         {children}
@@ -154,5 +156,65 @@ export default function HomeHero({ children }: PropsWithChildren) {
         </section>
       </div>
     </div>
+  );
+}
+
+// Each column shows the three teams' ranks at a checkpoint.
+const rankings = [
+  [1, 1, 2, 3, 3, 3],
+  [3, 2, 1, 1, 2, 2],
+  [2, 3, 3, 2, 1, 1],
+];
+
+function RankingExample() {
+  return (
+    <svg viewBox="0 0 480 240" className="contest-ranks" focusable="false">
+      <path
+        d="M16 28V212M96 28V212M176 28V212M256 28V212M336 28V212M416 28V212"
+        stroke="currentColor"
+        strokeDasharray="3 5"
+        opacity=".26"
+      />
+      {rankings.map((ranks) => {
+        const points = ranks.map((rank, i) => ({
+          x: 16 + i * 80,
+          y: 120 + (rank - 2) * 70,
+        }));
+        const finish = points[points.length - 1];
+        const path = points
+          .map(({ x, y }, i) =>
+            i === 0
+              ? `M${x},${y}`
+              : `C${x - 40},${points[i - 1].y} ${x - 40},${y} ${x},${y}`,
+          )
+          .join(' ');
+        return (
+          <g key={ranks[0]} className="contest-trace">
+            <path d={path} fill="none" stroke="currentColor" strokeWidth="5" />
+            {points.map(({ x, y }) => (
+              <circle
+                key={x}
+                cx={x}
+                cy={y}
+                r="7"
+                fill="currentColor"
+                stroke="var(--zt-panel, white)"
+                strokeWidth="3"
+              />
+            ))}
+            <circle
+              cx={finish.x}
+              cy={finish.y}
+              r="15"
+              fill="currentColor"
+              opacity=".15"
+            />
+            <text x="443" y={finish.y} fill="currentColor">
+              #{ranks[ranks.length - 1]}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }

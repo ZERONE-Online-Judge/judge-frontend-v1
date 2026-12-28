@@ -1,0 +1,150 @@
+{
+  "ZOJ 계정 보안": [
+    "ZOJ account security",
+    "ZOJ アカウントのセキュリティ",
+    "ZOJ 账号安全"
+  ],
+  "에디터와 ZOJ에서 같은 계정과 패스키를 사용합니다.": [
+    "Editor and ZOJ use the same account and passkeys.",
+    "エディタと ZOJ では同じアカウントとパスキーを使います。",
+    "编辑器和 ZOJ 共用账号和通行密钥。"
+  ],
+  "계정을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.": [
+    "Could not verify the account. Try again later.",
+    "アカウントを確認できませんでした。しばらくしてからお試しください。",
+    "无法验证账号，请稍后重试。"
+  ],
+  "로그인할 이메일을 입력해 주세요.": [
+    "Enter your email to sign in.",
+    "ログイン用メールアドレスを入力してください。",
+    "请输入登录邮箱。"
+  ],
+  "등록된 이메일": ["Registered email", "登録メールアドレス", "已注册邮箱"],
+  "참가자와 운영자 모두 같은 화면에서 로그인합니다.": [
+    "Contestants and organizers sign in here.",
+    "参加者も運営者もここからログインします。",
+    "选手和组织者均在此登录。"
+  ],
+  "로그인 안내 · 자주 묻는 질문": [
+    "Sign-in FAQ",
+    "ログインに関するよくある質問",
+    "登录常见问题"
+  ],
+  "등록된 이메일을 입력하고 「다음」을 누르세요. 비밀번호가 등록되어 있으면 비밀번호 입력 화면이 먼저 표시되고, 비밀번호가 없으면 이메일 인증번호로 로그인합니다. 패스키나 이메일 인증으로 다른 로그인 방법을 선택할 수도 있습니다.": [
+    "Enter your registered email and select Next. If you have a password, enter it first. Otherwise use the code sent by email. You can also choose a passkey or email verification.",
+    "登録メールアドレスを入力し「次へ」を押します。パスワードを設定済みの場合はまず入力します。未設定の場合はメールの確認コードでログインします。パスキーやメール認証にも切り替えられます。",
+    "输入已注册的邮箱并点击“下一步”。已设置密码时先输入密码，否则使用邮件验证码。也可以改用通行密钥或邮件验证。"
+  ],
+  "등록되지 않은 이메일은 로그인할 수 없습니다. 참가 등록에 사용한 이메일이나 계정 등록 여부는 대회 운영자에게 확인해 주세요.": [
+    "Only registered addresses can sign in. Ask the organizer to confirm the email used for registration and the account status.",
+    "未登録のアドレスではログインできません。参加登録時のメールアドレスと登録状況は運営者にご確認ください。",
+    "未注册的邮箱无法登录。请向比赛组织者确认报名邮箱和账号注册情况。"
+  ],
+  "이메일 인증으로 로그인한 뒤 패스키 추가 안내에서 등록하세요. 나중에도 「내 정보 → 패스키 관리」에서 추가하거나 삭제할 수 있습니다.": [
+    "Sign in by email and follow the prompt to add a passkey. You can also add or remove passkeys later under Profile → Manage passkeys.",
+    "メール認証でログイン後、案内に従ってパスキーを追加します。後から「プロフィール → パスキー管理」でも追加・削除できます。",
+    "通过邮件验证登录后，按提示添加通行密钥。也可稍后在“个人资料 → 管理通行密钥”中添加或删除。"
+  ],
+  "이메일 입력 후 「다음 → 패스키로 로그인」을 누르고 기기의 지문·얼굴 인식 또는 PIN으로 인증하세요. 기기를 사용할 수 없으면 이메일 인증으로 로그인할 수 있습니다.": [
+    "Enter your email, select Next → Sign in with a passkey and use your device’s fingerprint, face recognition or PIN. If the device is unavailable, use email verification.",
+    "メールを入力し「次へ → パスキーでログイン」を選び、指紋、顔認証、PIN で認証します。端末が使えない場合はメール認証も利用できます。",
+    "输入邮箱，选择“下一步 → 使用通行密钥登录”，用设备的指纹、人脸识别或 PIN 验证。设备不可用时可使用邮件验证。"
+  ],
+  "「내 정보 → 비밀번호 설정」에서 이메일 또는 등록된 패스키로 본인 확인 후 변경할 수 있습니다. 비밀번호를 잊었다면 로그인 화면의 「비밀번호 찾기」에서도 같은 방법으로 인증하세요.": [
+    "In Profile → Password settings, verify by email or passkey to change your password. If forgotten, select Forgot password on the sign-in page and verify the same way.",
+    "「プロフィール → パスワード設定」でメールか登録済みパスキーで本人確認後に変更できます。忘れた場合はログイン画面の「パスワードを忘れた場合」から同じ方法で認証します。",
+    "在“个人资料 → 密码设置”中通过邮箱或已登记的通行密钥验证后即可修改密码。忘记密码时可在登录页选择“忘记密码”并以相同方式验证。"
+  ],
+  "변경하면 기존 로그인은 모두 해제됩니다. 새 비밀번호로 다시 로그인하고 이메일 또는 패스키로 본인 확인을 완료해 주세요.": [
+    "Changing your password signs you out everywhere. Sign in again with your new password and verify by email or passkey.",
+    "変更すると全端末からログアウトします。新しいパスワードで再度ログインし、メールかパスキーで認証してください。",
+    "修改密码后所有登录都会退出。请用新密码重新登录，并通过邮箱或通行密钥验证。"
+  ],
+  "비밀번호가 맞는데 본인 인증을 요청해요.": [
+    "Why am I asked to verify after entering the right password?",
+    "パスワードが正しいのに本人確認を求められます。",
+    "密码正确，为什么还要验证身份？"
+  ],
+  "새로운 브라우저나 처음 사용하는 IP에서는 비밀번호 확인 후 이메일 인증 또는 패스키 인증을 선택하세요. 같은 브라우저에서 인증한 여러 IP는 함께 기억하므로, 다른 IP에서 로그인한 뒤 이전 IP로 돌아와도 비밀번호만으로 로그인할 수 있습니다. 다른 기기에서 로그인하거나 로그아웃해도 이 기록은 유지됩니다.": [
+    "On a new browser or IP, verify by email or passkey after entering your password. A browser can remember several verified IPs. Returning to one only requires your password. Logging out or using another device keeps this record.",
+    "新しいブラウザや IP ではパスワード入力後にメールかパスキーで認証します。同じブラウザで複数の認証済み IP を記憶でき、以前の IP に戻るとパスワードだけでログインできます。ログアウトや別端末の使用後も記録は残ります。",
+    "在新浏览器或新 IP 上输入密码后，请选择邮箱或通行密钥验证。同一浏览器可记住多个已验证 IP，回到之前的 IP 时只需密码。退出或使用其他设备登录后记录仍保留。"
+  ],
+  "인증한 IP 목록과 브라우저 쿠키는 마지막 로그인부터 1년 동안 유지되며, 로그인할 때 함께 갱신됩니다. 비밀번호를 재설정하거나 패스키를 삭제하면 기억한 환경이 해제됩니다. 브라우저 쿠키를 지우거나 다른 브라우저·새로운 IP를 사용하면 다시 인증해야 합니다.": [
+    "Verified IPs and the browser cookie last one year from the latest sign-in and renew together. Resetting your password or removing a passkey clears trusted environments. Clearing cookies or using a new browser or IP requires verification again.",
+    "認証済み IP と Cookie は最終ログインから 1 年間保持され、ログイン時に更新されます。パスワードの再設定やパスキーの削除で記憶は解除されます。Cookie の削除や新しいブラウザ・IP の使用には再認証が必要です。",
+    "已验证 IP 列表和浏览器 Cookie 自上次登录起保留一年，每次登录同时续期。重置密码或删除通行密钥会清除信任记录。清除 Cookie 或使用新浏览器或 IP 时需重新验证。"
+  ],
+  "이메일 주소가 올바른지 확인하고 스팸함도 확인해 주세요.": [
+    "Check your email address and spam folder.",
+    "メールアドレスと迷惑メールフォルダを確認してください。",
+    "请核对邮箱地址并检查垃圾邮件。"
+  ],
+  "잠시 기다려도 메일이 오지 않으면 재전송 대기 시간이 지난 뒤 「인증번호 다시 받기」를 눌러 주세요.": [
+    "If the email still hasn’t arrived after the waiting period, select Resend code.",
+    "届かない場合は待機時間の後に「確認コードを再送」を押してください。",
+    "等待后仍未收到邮件，请在倒计时结束后点击“重新发送验证码”。"
+  ],
+  "인증번호는 5분 동안 사용할 수 있습니다. 만료되면 다시 발급받고, 가장 최근에 받은 인증번호를 입력하세요.": [
+    "Codes expire after five minutes. Request a new code if needed and enter only the latest one.",
+    "確認コードは 5 分間有効です。期限切れの場合は再発行し、最新のコードを入力してください。",
+    "验证码有效期为 5 分钟。过期后请重新获取并输入最新验证码。"
+  ],
+  "인증번호를 여러 번 틀리거나 너무 자주 요청하면 잠시 제한될 수 있습니다. 화면에 표시된 안내에 따라 다시 시도해 주세요.": [
+    "Repeated incorrect entries or frequent requests can trigger a temporary limit. Follow the on-screen instructions to try again.",
+    "入力ミスや頻繁なリクエストで一時制限されることがあります。画面の案内に従って再試行してください。",
+    "多次输入错误或请求过于频繁可能触发临时限制。请按页面提示重试。"
+  ],
+  "팀으로 참가하더라도 각자의 등록된 이메일로 로그인합니다. 팀장과 팀원 모두 본인의 이메일을 사용하세요.": [
+    "Every team member, including the captain, signs in with their own registered email.",
+    "チーム参加でもリーダーを含め各自の登録メールアドレスでログインしてください。",
+    "团队参赛时，队长和队员都需使用自己注册的邮箱登录。"
+  ],
+  "다른 기기에서 로그인 중이라고 나와요.": [
+    "I’m already signed in on another device.",
+    "別の端末でログイン中と表示されます。",
+    "提示已在其他设备登录。"
+  ],
+  "이 브라우저에서 계속 사용할지 선택하는 창이 표시됩니다. 「여기서 로그인」을 선택하면 이전 세션이 로그아웃됩니다.": [
+    "A dialog asks whether to continue here. Choosing Sign in here ends the previous session.",
+    "このブラウザで続けるか確認する画面が開きます。「ここでログイン」を選ぶと以前のセッションは終了します。",
+    "弹窗会询问是否在此浏览器继续。选择“在此登录”将结束原有会话。"
+  ],
+  "기존 기기에서 계속 사용하려면 「기존 로그인 유지」를 선택하세요.": [
+    "Choose Keep current session to continue on the original device.",
+    "以前の端末で続ける場合は「現在のログインを維持」を選びます。",
+    "若要继续使用原设备，请选择“保持原登录”。"
+  ],
+  "관리자 계정을 확인하는 중": [
+    "Checking administrator account…",
+    "管理者アカウントを確認中…",
+    "正在检查管理员账号…"
+  ],
+  "프레젠테이션 로그인": [
+    "Presentation sign-in",
+    "プレゼンテーション用ログイン",
+    "演示登录"
+  ],
+  "대회 운영자가 발급한 계정 주소로 발표 화면을 엽니다.": [
+    "Open the presentation with the account address issued by the organizer.",
+    "運営者が発行したアカウントのアドレスで発表画面を開きます。",
+    "使用比赛组织者分配的账号地址打开演示页面。"
+  ],
+  "프레젠테이션 계정 주소": [
+    "Presentation account address",
+    "発表用アカウントのアドレス",
+    "演示账号地址"
+  ],
+  "계정@score.zoj.kr": [
+    "account@score.zoj.kr",
+    "account@score.zoj.kr",
+    "account@score.zoj.kr"
+  ],
+  "발표 화면 열기": ["Open presentation", "発表画面を開く", "打开演示页面"],
+  "공유 링크를 찾을 수 없습니다. 링크를 다시 확인해 주세요.": [
+    "Share link not found. Check the link and try again.",
+    "共有リンクが見つかりません。リンクを確認してください。",
+    "找不到分享链接，请检查链接。"
+  ],
+  "대회 목록으로": ["Back to contests", "コンテスト一覧へ", "返回比赛列表"]
+}

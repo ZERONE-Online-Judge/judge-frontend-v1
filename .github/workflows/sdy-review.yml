@@ -1,0 +1,25 @@
+name: SDY review signal
+on:
+  pull_request_review:
+    types: [submitted]
+  pull_request:
+    paths:
+      - ".github/scripts/sdy-*.cjs"
+      - ".github/workflows/sdy-*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.review.state == 'approved' &&
+       github.event.review.user.login == 'playlistSDY' &&
+       github.event.pull_request.user.login == 'fgfg1025')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test .github/scripts/sdy-merge.test.cjs

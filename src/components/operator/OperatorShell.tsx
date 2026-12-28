@@ -11,7 +11,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import PageLayout from '@/components/common/PageLayout';
 import { ManagementPanel } from '@/components/common/ManagementCards';
-import { accessText, operatorNavText } from '@/data/uiText';
+import { accessText, operatorNavText, routeText } from '@/data/uiText';
 import { operatorContextRoleTitle } from '@/domains/identityAccess/contestRoles';
 import { tokenQueryIdentity } from '@/domains/identityAccess/queryIdentity';
 import {
@@ -384,6 +384,9 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
     ? operatorContextRoleTitle(staffSession.staff, contestId)
     : null;
   const basePath = `/operator/contests/${contestId}`;
+  const overviewPath = hasContestAccess(generalSession, contestId)
+    ? `/contests/${encodeURIComponent(contestId)}/intro`
+    : null;
   const questions = questionsQuery.data ?? [];
   const notices = noticesQuery.data ?? [];
   const problems = sortProblemsByCode(problemsQuery.data ?? []);
@@ -450,6 +453,20 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
     return (
       <>
         {visibleTabs.filter((tab) => !tab.path).map(tabLink)}
+        {overviewPath ? (
+          <Link
+            to={overviewPath}
+            className="operator-menu__link"
+            aria-label={routeText.contestIntroduction}
+            title={routeText.contestIntroduction}
+            onClick={closeMenu}
+          >
+            <InterfaceIcon name="info" />
+            <span className="operator-menu__label">
+              {routeText.contestIntroduction}
+            </span>
+          </Link>
+        ) : null}
         {hasParticipantPreviewAccess(generalSession, contestId!) ? (
           <Link
             to={participantPreviewPath(contestId!)}

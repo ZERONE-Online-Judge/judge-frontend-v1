@@ -284,7 +284,7 @@ async function render(element = h(OperatorTabs, { contestId: 'contest' })) {
 function tabs() {
   return [
     ...container.querySelectorAll(
-      'nav[aria-label="운영자 메뉴"] a:not([target="_blank"])',
+      'nav[aria-label="운영자 메뉴"] a[href^="/operator/"]',
     ),
   ].map((link) =>
     link
@@ -636,7 +636,8 @@ test('settings and staff roles expose separate tabs with operators immediately a
   const links = [
     ...container.querySelectorAll('nav[aria-label="운영자 메뉴"] a'),
   ];
-  assert.equal(links[2].textContent.trim(), '운영자 추가');
+  assert.equal(links[2].textContent.trim(), '설정');
+  assert.equal(links[3].textContent.trim(), '운영자 추가');
   assert.equal(
     hasContestPermission(session, 'contest', 'contest.settings.manage'),
     true,
@@ -1180,6 +1181,19 @@ test('rail-width resize dismisses drawer without changing saved sidebar collapse
   assert.equal(desktopListeners.size, 0);
 });
 
+test('operators can open the contest overview without preview access', async () => {
+  session = forRoles('settings_manager');
+  await render();
+  const dialog = await openMenu();
+  const overview = dialog.querySelector('nav a[aria-label="대회 개요"]');
+  assert.equal(overview.getAttribute('href'), '/contests/contest/intro');
+  assert.equal(overview.target, '');
+  assert.equal(overview.previousElementSibling.textContent, '운영 홈');
+  assert.equal(overview.nextElementSibling.textContent, '설정');
+  await act(async () => overview.click());
+  assert.equal(document.querySelector('dialog'), null);
+});
+
 test('participant preview is a permission-gated menu tab in desktop and drawer navigation', async () => {
   session = forRoles('participant_preview');
   await render();
@@ -1187,6 +1201,9 @@ test('participant preview is a permission-gated menu tab in desktop and drawer n
     '[aria-label="참가자 화면 미리보기"]',
   );
   assert.ok(preview.closest('nav[aria-label="운영자 메뉴"]'));
+  const overview = preview.previousElementSibling;
+  assert.equal(overview.textContent, '대회 개요');
+  assert.equal(overview.getAttribute('href'), '/contests/contest/intro');
   assert.equal(preview.closest('.operator-context'), null);
   assert.equal(preview.target, '_blank');
   assert.equal(preview.rel, 'noopener noreferrer');

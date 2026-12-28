@@ -165,8 +165,7 @@ export default function ScoreboardPractice() {
             운영 전 미리 체험
           </span>
           <p>
-            가상 {board.rows.length}팀 · {PRACTICE_PROBLEMS.length}문제의 발표를
-            직접 진행해 보세요.
+            {`가상 ${board.rows.length}팀 · ${PRACTICE_PROBLEMS.length}문제의 발표를 직접 진행해 보세요.`}
           </p>
         </div>
         <button

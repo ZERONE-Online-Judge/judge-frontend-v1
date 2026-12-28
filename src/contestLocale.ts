@@ -10,6 +10,13 @@ export function translateContest(label: string, language: string) {
   const i = ['en', 'ja', 'zh-CN'].indexOf(language);
   if (i < 0) return;
   if (Object.hasOwn(labels, label)) return labels[label][i];
+  const runs = /^([\d,]+)회$/.exec(label);
+  if (runs) return runs[1] + [' times', ' 回', ' 次'][i];
+  const operation =
+    /^(.+) · (단순 나머지 누적|배열 이진 탐색|분기·비트 연산|연속 메모리 접근|의존 곱셈·나머지|의존 무작위 메모리 접근)$/.exec(
+      label,
+    );
+  if (operation) return operation[1] + ' · ' + labels[operation[2]][i];
   const date = koreanDate.exec(label);
   if (date) {
     // The calendar day and clock are already in KST. Format without shifting zones.

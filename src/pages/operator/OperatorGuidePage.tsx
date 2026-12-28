@@ -352,7 +352,11 @@ function GuideContent({
                   {category.articles.map((article, index) => (
                     <GuideArticleCard
                       key={`${category.id}:${article.id}:${validArticle?.id ?? ''}`}
-                      article={article}
+                      article={
+                        translate && article.example
+                          ? { ...article, example: translate(article.example) }
+                          : article
+                      }
                       index={index}
                       initiallyOpen={
                         index === 0 || article.id === selectedArticle

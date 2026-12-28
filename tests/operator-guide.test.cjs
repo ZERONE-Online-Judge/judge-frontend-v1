@@ -735,10 +735,9 @@ test('operator search includes localized article titles and original keywords', 
   }
 });
 
-test('all guide chapters have translated summaries, checklists and opening instructions', () => {
+test('all guide chapters have translated summaries, checklists, examples and all instructions', () => {
   const messages = require('../src/pageMessages.json');
   for (const chapter of operatorGuideCategories) {
-    const opening = chapter.articles[0];
     const labels = [
       chapter.label,
       chapter.title,
@@ -747,9 +746,12 @@ test('all guide chapters have translated summaries, checklists and opening instr
       ...chapter.articles.flatMap((article) => [
         article.title,
         article.summary,
+        ...article.steps,
+        article.effect,
+        ...(article.example && /[가-힣]/u.test(article.example)
+          ? [article.example]
+          : []),
       ]),
-      ...opening.steps,
-      opening.effect,
     ];
     for (const label of labels) {
       const translations = messages[label];

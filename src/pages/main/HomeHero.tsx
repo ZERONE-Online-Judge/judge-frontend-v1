@@ -19,31 +19,28 @@ export default function HomeHero({ children }: PropsWithChildren) {
     usePublicEasterEggs();
   return (
     <div className="home-launch">
-      <section className="zh-hero" aria-labelledby="home-launch-title">
-        <div className="zh-wrap">
-          <div className="zh-copy">
-            <span className="zh-brand">ZOJ CONTEST</span>
-            <h1 id="home-launch-title">프로그래밍 대회</h1>
-            <p>개인이나 팀으로 참가하고 실시간 순위표에서 결과를 확인하세요.</p>
-            <div className="zh-actions">
-              <Link to="/contests">
-                대회 목록 <InterfaceIcon name="arrowRight" size={17} />
-              </Link>
-              <Link to="/contests?view=mine">
-                내 대회 <InterfaceIcon name="arrowRight" size={17} />
-              </Link>
-            </div>
-          </div>
-          <div className="zh-art" aria-hidden="true">
-            <i className="zh-orbit" />
-            <i className="zh-orbit" />
-            <div className="zh-object" />
+      <header className="zh-wrap zh-hero" aria-labelledby="home-launch-title">
+        <div className="zh-copy">
+          <span className="zh-brand">ZOJ CONTEST</span>
+          <h1 id="home-launch-title">프로그래밍 대회</h1>
+          <p>개인이나 팀으로 참가하고 실시간 순위표에서 결과를 확인하세요.</p>
+          <div className="zh-actions">
+            <Link to="/contests">
+              대회 목록 <InterfaceIcon name="arrowRight" size={17} />
+            </Link>
+            <Link to="/contests?view=mine">
+              내 대회 <InterfaceIcon name="arrowRight" size={17} />
+            </Link>
           </div>
         </div>
-      </section>
-      {children}
-      <section className="zh-band" aria-labelledby="contest-guide-title">
-        <div className="zh-wrap zh-section contest-home-guide">
+        <div className="zh-art" aria-hidden="true" />
+      </header>
+      <div className="zh-wrap zh-dashboard">
+        {children}
+        <section
+          className="contest-home-guide"
+          aria-labelledby="contest-guide-title"
+        >
           <div>
             <h2 id="contest-guide-title">실시간 순위표</h2>
             <p>
@@ -51,17 +48,6 @@ export default function HomeHero({ children }: PropsWithChildren) {
               <br />
               IOI 대회는 문제별 점수의 합으로 순위를 정해요.
             </p>
-            <div className="contest-guide-links">
-              <Link className="zh-link" to="/support">
-                대회 참가 방법 <InterfaceIcon name="arrowRight" size={16} />
-              </Link>
-              <Link className="zh-link" to="/support/rules">
-                대회 규칙 <InterfaceIcon name="arrowRight" size={16} />
-              </Link>
-              <Link className="zh-link" to="/support/host">
-                대회 개최 문의 <InterfaceIcon name="arrowRight" size={16} />
-              </Link>
-            </div>
           </div>
           <div className="contest-hero-art">
             <div className="contest-hero-board">
@@ -154,8 +140,19 @@ export default function HomeHero({ children }: PropsWithChildren) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
+          <div className="contest-guide-links">
+            <Link className="zh-link" to="/support">
+              대회 참가 방법 <InterfaceIcon name="arrowRight" size={16} />
+            </Link>
+            <Link className="zh-link" to="/support/rules">
+              대회 규칙 <InterfaceIcon name="arrowRight" size={16} />
+            </Link>
+            <Link className="zh-link" to="/support/host">
+              대회 개최 문의 <InterfaceIcon name="arrowRight" size={16} />
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

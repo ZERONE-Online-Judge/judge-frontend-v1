@@ -21,21 +21,25 @@ const phases = [
   {
     key: 'running',
     title: '진행 중',
+    more: '진행 중인 대회 전체 보기',
     empty: '진행 중인 대회가 없습니다.',
   },
   {
     key: 'upcoming',
     title: '다가오는 대회',
+    more: '다가오는 대회 전체 보기',
     empty: '공개된 예정 대회가 없습니다.',
   },
   {
     key: 'ended',
     title: '종료된 대회',
+    more: '종료된 대회 전체 보기',
     empty: '공개된 종료 대회가 없습니다.',
   },
 ] as const satisfies readonly {
   key: ContestDirectoryPhase;
   title: string;
+  more: string;
   empty: string;
 }[];
 
@@ -106,15 +110,9 @@ export default function MainPage() {
   return (
     <div className="zh-home contest-home">
       <HomeHero>
-        <section
-          className="zh-wrap zh-section"
-          aria-labelledby="contest-home-directory-title"
-        >
+        <section aria-labelledby="contest-home-directory-title">
           <div className="zh-heading">
             <h2 id="contest-home-directory-title">대회 일정과 결과</h2>
-            <Link className="zh-link" to="/contests">
-              전체 대회 보기 <InterfaceIcon name="arrowRight" size={16} />
-            </Link>
           </div>
           {contestsQuery.isError && (
             <div className="zh-feedback" role="alert">
@@ -174,8 +172,7 @@ export default function MainPage() {
                     className="zh-link contest-home-phase-link"
                     to={'/contests?phase=' + active.key}
                   >
-                    {active.title} 전체 보기{' '}
-                    <InterfaceIcon name="arrowRight" size={16} />
+                    {active.more} <InterfaceIcon name="arrowRight" size={16} />
                   </Link>
                 )}
               </section>

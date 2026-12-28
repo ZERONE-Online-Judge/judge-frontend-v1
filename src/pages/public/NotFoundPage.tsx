@@ -12,9 +12,9 @@ export default function NotFoundPage() {
       <PageNotice message={publicPageText.notFound.message} status="error" />
       <Link
         className="bg-zoj-blue flex h-11 w-fit items-center rounded px-5 text-sm font-bold text-white transition hover:bg-blue-700"
-        to="/"
+        to="/contests"
       >
-        {publicPageText.notFound.homeLink}
+        {publicPageText.notFound.contestsLink}
       </Link>
     </PageLayout>
   );

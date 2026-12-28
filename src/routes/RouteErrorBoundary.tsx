@@ -117,7 +117,7 @@ export default class RouteErrorBoundary extends Component<
 
     return (
       <PageLayout
-        description="로그인 세션이 끊겼거나 화면 상태를 복구하지 못했습니다. 다시 로그인하거나 홈으로 이동해 주세요."
+        description="로그인 세션이 끊겼거나 화면 상태를 복구하지 못했습니다. 다시 로그인하거나 대회 목록으로 이동해 주세요."
         title="화면을 다시 불러오지 못했습니다"
       >
         <div className="flex flex-wrap gap-3">
@@ -131,9 +131,9 @@ export default class RouteErrorBoundary extends Component<
           <Link
             className="rounded border border-slate-200 px-5 py-3 text-sm font-black text-slate-700 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700"
             reloadDocument
-            to="/"
+            to="/contests"
           >
-            홈으로 이동
+            대회 목록
           </Link>
         </div>
       </PageLayout>

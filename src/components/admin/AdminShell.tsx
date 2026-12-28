@@ -124,8 +124,8 @@ export function AdminLayout({
           </span>
         </Link>
         <AdminTabs />
-        <Link className="admin-public-link" to="/">
-          서비스 홈페이지 <InterfaceIcon name="arrowUpRight" />
+        <Link className="admin-public-link" to="/contests">
+          대회 목록 <InterfaceIcon name="arrowUpRight" />
         </Link>
       </aside>
       <div className="admin-workspace">

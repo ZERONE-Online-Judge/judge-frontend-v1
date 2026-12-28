@@ -77,7 +77,7 @@ function source(relative) {
   return loaded.exports;
 }
 const Page = source('pages/public/ContestsPage.tsx').default;
-const HomePage = source('pages/main/MainPage.tsx').default;
+const ContestIndex = source('routes/ContestIndex.tsx').default;
 const Footer = source('components/layout/Footer.tsx').default;
 function contest(id, start, end, status = 'open') {
   return {
@@ -135,43 +135,22 @@ test('contests group by current phase and upcoming events show nearest first', a
   await clickButton('시작 예정');
   assert.deepEqual(titles(), ['soon', 'later']);
 });
-test('contest home prioritizes live contests and switches between phases', async () => {
-  await render(HomePage);
-  const launch = host.querySelector('.home-launch');
-  assert.equal(launch.querySelector('h1').textContent, '프로그래밍 대회');
-  assert.ok(launch.querySelector('[aria-label*="스코어보드 예시"]'));
-  assert.ok(launch.querySelector('[aria-label="ZOJ 네모 점"]'));
-  assert.ok(launch.querySelector('a[href="/contests"]'));
-  assert.ok(launch.querySelector('a[href="/contests?view=mine"]'));
-  assert.equal(
-    host.querySelector('.contest-home-results li strong').textContent,
-    'running',
-  );
-  await clickButton('다가오는 대회');
-  const upcoming = host.querySelector('[aria-label="다가오는 대회"]');
-  assert.deepEqual(
-    [...upcoming.querySelectorAll('li strong')].map(
-      (title) => title.textContent,
-    ),
-    ['soon', 'later'],
-  );
-  assert.equal(
-    upcoming.querySelector('.contest-home-phase-link').getAttribute('href'),
-    '/contests?phase=upcoming',
-  );
-  assert.ok(host.querySelector('a[href="/support"]'));
-  await clickButton('종료된 대회');
-  assert.equal(
-    host.querySelector('.contest-home-results li strong').textContent,
-    'past',
-  );
-  assert.equal(host.querySelectorAll('zoj-public-notices').length, 0);
-  assert.equal(
-    document.querySelector('script[src*="zoj-public-notices"]'),
-    null,
-  );
+test('root replaces the history entry and preserves directory filters and hash', async () => {
+  const { useLocation, useNavigationType, Routes, Route } = require('react-router-dom');
+  function Destination() {
+    const { pathname, search, hash } = useLocation();
+    return useNavigationType() + ' ' + pathname + search + hash;
+  }
+  function Router() {
+    return h(Routes, null,
+      h(Route, { path: '/', element: h(ContestIndex) }),
+      h(Route, { path: '/contests', element: h(Destination) }),
+    );
+  }
+  await render(Router, ['/?phase=ended#results']);
+  assert.equal(host.textContent, 'REPLACE /contests?phase=ended#results');
 });
-test('directory opens the requested phase from a home preview link', async () => {
+test('directory opens the requested phase from a direct link', async () => {
   await render(Page, ['/contests?phase=ended']);
   assert.deepEqual(titles(), ['past']);
 });

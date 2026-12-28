@@ -14,7 +14,6 @@ export const routeText = {
   contestScoreboard: '대회 스코어보드',
   contestSubmissions: '대회 채점현황',
   contests: '대회 목록',
-  home: '메인',
   judgeStatus: '채점 안내',
   login: '로그인',
   notFound: '찾을 수 없는 페이지',
@@ -108,7 +107,7 @@ export const publicPageText = {
     title: '채점 상태',
   },
   notFound: {
-    homeLink: '메인으로 이동',
+    contestsLink: '대회 목록',
     message: '주소가 잘못되었거나 더 이상 사용할 수 없는 페이지입니다.',
     eyebrow: '404',
     title: '페이지를 찾을 수 없습니다',

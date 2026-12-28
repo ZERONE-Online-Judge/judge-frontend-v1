@@ -69,7 +69,23 @@ function source(relative) {
   return loaded.exports;
 }
 const { useNavigate } = require('react-router-dom');
-const HomeHero = source('pages/main/HomeHero.tsx').default;
+const { usePublicEasterEggs } = source('components/public/easterEggs/context.ts');
+function TestTriggers() {
+  const { snakeActive, openSnake, openTyping, tapSpotlight } = usePublicEasterEggs();
+  const trigger = (label, onClick, active) => React.createElement('button', {
+    'aria-label': label,
+    'aria-pressed': active,
+    onClick,
+  });
+  return React.createElement(React.Fragment, null,
+    trigger('ZOJ 네모 점', (event) => {
+      event.currentTarget.focus({ preventScroll: true });
+      openSnake(event.currentTarget.getBoundingClientRect());
+    }, snakeActive),
+    trigger('예제 코드', (event) => openTyping(event.currentTarget.getBoundingClientRect())),
+    trigger('별', (event) => tapSpotlight({ x: event.clientX, y: event.clientY })),
+  );
+}
 const PublicEasterEggs = source(
   'components/public/easterEggs/PublicEasterEggs.tsx',
 ).default;
@@ -95,7 +111,7 @@ function tree() {
       PublicEasterEggs,
       null,
       React.createElement(Navigation),
-      React.createElement(HomeHero),
+      React.createElement(TestTriggers),
       React.createElement(CafeReceipts),
     ),
   );
@@ -167,12 +183,6 @@ function receiptAnswer() {
 }
 
 test('one code click expands typing, while old games and hidden keyboard shortcuts are gone', async () => {
-  assert.equal(
-    document.querySelector('.home-launch h1').textContent,
-    '프로그래밍 대회',
-  );
-  assert.ok(label('ZOJ 네모 점'));
-  assert.ok(document.querySelector('.contest-hero-board [role="img"]'));
   for (const key of [
     'ArrowUp',
     'ArrowUp',
@@ -584,7 +594,7 @@ function snakeTimers(t) {
 test('one dot click starts a single segment, grows naturally, pauses and restores the dot on close', async (t) => {
   const timers = snakeTimers(t);
   await click(label('ZOJ 네모 점'));
-  assert.ok(document.querySelector('.contest-hero-board-mark.is-playing'));
+  assert.ok(document.querySelector('[aria-label="ZOJ 네모 점"][aria-pressed="true"]'));
   assert.equal(label('지렁이 길이').textContent, '1');
   assert.equal(document.querySelectorAll('.snake-segment').length, 1);
   assert.equal(timers.timeouts.size, 1);
@@ -609,7 +619,7 @@ test('one dot click starts a single segment, grows naturally, pauses and restore
   await click(label('지렁이 닫기'));
   assert.equal(document.querySelector('dialog'), null);
   assert.equal(
-    document.querySelector('.contest-hero-board-mark.is-playing'),
+    document.querySelector('[aria-label="ZOJ 네모 점"][aria-pressed="true"]'),
     null,
   );
   assert.equal(document.activeElement, label('ZOJ 네모 점'));

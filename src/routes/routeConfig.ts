@@ -1,4 +1,5 @@
 import { lazy, type ElementType } from 'react';
+import ContestIndex from '@/routes/ContestIndex';
 import { routeText } from '@/data/uiText';
 import { legacyPortalRoutes } from '@/shared/lib/portalLinks';
 
@@ -40,7 +41,6 @@ const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
 const ContestSsoReturnPage = lazy(
   () => import('@/pages/auth/ContestSsoReturnPage'),
 );
-const MainPage = lazy(() => import('@/pages/main/MainPage'));
 const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 const OperatorBoardPage = lazy(
   () => import('@/pages/operator/OperatorBoardPage'),
@@ -99,9 +99,10 @@ export const appRoutes: readonly AppRoute[] = [
     showInNavigation: false,
   },
   {
-    name: routeText.home,
+    name: routeText.contests,
     path: '/',
-    Component: MainPage,
+    Component: ContestIndex,
+    showInNavigation: false,
   },
   {
     name: '에디터로 돌아가기',
@@ -332,7 +333,5 @@ export const appRoutes: readonly AppRoute[] = [
 ];
 
 export const navigationRoutes = appRoutes.filter(
-  (route) =>
-    route.path !== '/' &&
-    !('showInNavigation' in route && route.showInNavigation === false),
+  (route) => route.showInNavigation !== false,
 );

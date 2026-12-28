@@ -151,5 +151,1969 @@
     "Could not verify the sign-in session.",
     "ログインセッションを確認できませんでした。",
     "无法验证登录会话。"
-  ]
+  ],
+  "개 질문": ["questions", "件の質問", "个问题"],
+  "질문을 불러오는 중입니다.": [
+    "Loading questions…",
+    "質問を読み込み中です。",
+    "正在加载问题。"
+  ],
+  "참가 유형과 참가팀을 관리하고, 문제 제한·기권·접근 차단 및 로그인 세션을 확인합니다.": [
+    "Manage divisions and teams, check problem restrictions, withdrawals, blocked access and sign-in sessions.",
+    "参加区分とチームを管理し、問題制限、棄権、アクセス遮断、ログインセッションを確認します。",
+    "管理组别和队伍，检查题目限制、弃权、访问封禁及登录会话。"
+  ],
+  "참가 유형 관리 펼치기": [
+    "Expand division management",
+    "参加区分の管理を展開",
+    "展开组别管理"
+  ],
+  "참가 유형 관리": ["Manage divisions", "参加区分の管理", "管理组别"],
+  "참가팀 등록 펼치기": [
+    "Expand team registration",
+    "参加チーム登録を展開",
+    "展开队伍注册"
+  ],
+  "새 참가팀을 등록합니다. 기존 팀은 목록의 편집 버튼에서 수정합니다.": [
+    "Register a new team. Use Edit in the list for existing teams.",
+    "新しいチームを登録します。既存チームは一覧から編集します。",
+    "注册新队伍。已有队伍请点击列表中的编辑按钮。"
+  ],
+  "일괄 등록 펼치기": [
+    "Expand bulk registration",
+    "一括登録を展開",
+    "展开批量注册"
+  ],
+  "일괄 등록": ["Bulk registration", "一括登録", "批量注册"],
+  "CSV·TSV 내용을 확인하고 수정한 뒤 참가팀을 등록합니다.": [
+    "Review and edit CSV or TSV data before registering teams.",
+    "CSV・TSV の内容を確認・修正してチームを登録します。",
+    "核对并修改 CSV 或 TSV 数据后注册队伍。"
+  ],
+  "참가팀 목록": ["Team list", "参加チーム一覧", "参赛队伍列表"],
+  "등록된 참가팀과 팀원 상태입니다.": [
+    "Registered teams and member status.",
+    "登録チームとメンバーの状況です。",
+    "已注册队伍和成员状态。"
+  ],
+  "참가팀 유형 필터": [
+    "Filter teams by division",
+    "参加区分で絞り込み",
+    "按组别筛选队伍"
+  ],
+  "참가팀 검색": ["Search teams", "チームを検索", "搜索队伍"],
+  "팀/이름/이메일/상태 검색": [
+    "Search team, name, email or status",
+    "チーム・名前・メール・状態で検索",
+    "搜索队伍、姓名、邮箱或状态"
+  ],
+  "표시할 참가팀이 없습니다.": [
+    "No teams to display.",
+    "表示するチームがありません。",
+    "没有可显示的队伍。"
+  ],
+  "문제 본문, 예제, 채점 파일, 테스트케이스를 관리합니다.": [
+    "Manage statements, examples, judging files and tests.",
+    "問題文、例、採点ファイル、テストケースを管理します。",
+    "管理题面、样例、评测文件和测试用例。"
+  ],
+  "문제 추가하기": ["Add problem", "問題を追加", "添加题目"],
+  "Editor에서 가져오기": [
+    "Import from Editor",
+    "Editor からインポート",
+    "从编辑器导入"
+  ],
+  "(새 탭)": ["(new tab)", "（新しいタブ）", "（新标签页）"],
+  "ZOJ ZIP 불러오기": ["Load ZOJ ZIP", "ZOJ ZIP を読み込む", "导入 ZOJ ZIP"],
+  "새 문제 생성하기": ["Create a new problem", "新しい問題を作成", "新建题目"],
+  "Polygon Linux 패키지 가져오기 안내": [
+    "Importing a Polygon Linux package",
+    "Polygon Linux パッケージのインポート手順",
+    "Polygon Linux 题包导入指南"
+  ],
+  "Polygon Linux 패키지(ZIP)는 Editor에서 가져올 수 있습니다.": [
+    "Import Polygon Linux ZIP packages in the editor.",
+    "Polygon Linux パッケージ（ZIP）はエディタからインポートできます。",
+    "可在编辑器中导入 Polygon Linux 题包（ZIP）。"
+  ],
+  "가져온 문제는 Editor의 공통 대회 등록·업데이트 창에서 대회에 적용하세요.": [
+    "Use the contest registration and update dialog in the editor to apply imported problems.",
+    "エディタのコンテスト登録・更新画面で取り込んだ問題を反映してください。",
+    "在编辑器的比赛注册与更新窗口将导入的题目应用到比赛。"
+  ],
+  "Editor에서 Linux ZIP 가져오기": [
+    "Import Linux ZIP in Editor",
+    "Editor で Linux ZIP をインポート",
+    "在编辑器导入 Linux ZIP"
+  ],
+  "문제 복사": ["Copy problem", "問題をコピー", "复制题目"],
+  "이 유형에 등록된 문제가 없습니다. 위의 문제 추가하기에서 추가하세요.": [
+    "No problems in this division. Use Add problem above.",
+    "この区分には問題がありません。上の「問題を追加」から追加してください。",
+    "该组别暂无题目。请使用上方的“添加题目”。"
+  ],
+  "문제 편집": ["Edit problem", "問題を編集", "编辑题目"],
+  "새 문제를 만들거나 목록에서 수정할 문제를 선택하세요.": [
+    "Create a problem or select one from the list to edit.",
+    "問題を作成するか、一覧から編集する問題を選択してください。",
+    "新建题目或从列表选择要编辑的题目。"
+  ],
+  "수정할 문제를 선택하세요": [
+    "Select a problem to edit",
+    "編集する問題を選択",
+    "选择要修改的题目"
+  ],
+  "기존 문제는 목록에서 선택하고, 새 문제는 위의 문제 추가하기에서 추가하세요.": [
+    "Select an existing problem from the list or use Add problem above.",
+    "既存の問題は一覧から、新しい問題は上の「問題を追加」から選んでください。",
+    "从列表选择已有题目，或点击上方“添加题目”新建。"
+  ],
+  "문제와 예제를 읽고 직접 풀어보며 검수하세요. 테스트 제출은 참가팀 성적에 반영되지 않습니다.": [
+    "Review the statement and examples and try solving the problem. Test submissions do not affect team scores.",
+    "問題文と例を読み、実際に解いて検証します。テスト提出はチーム成績に影響しません。",
+    "阅读题面和样例并尝试解题验证。测试提交不影响队伍成绩。"
+  ],
+  "등록된 문제가 없습니다.": [
+    "No problems registered.",
+    "登録済みの問題はありません。",
+    "暂无已登记题目。"
+  ],
+  "대회 전체 제출과 채점 진행 상태를 운영자 기준으로 확인합니다.": [
+    "View all contest submissions and judging progress as staff.",
+    "運営としてコンテスト全体の提出と採点進捗を確認します。",
+    "从管理端查看比赛的全部提交和评测进度。"
+  ],
+  "선택한 보기·필터의 전체 제출": [
+    "All submissions in this view and filter",
+    "選択した表示・絞り込みの全提出",
+    "当前视图和筛选条件下的全部提交"
+  ],
+  "현재 페이지의 채점 중·대기": [
+    "Judging or waiting on this page",
+    "このページで採点中・待機中",
+    "本页评测中或等待中的提交"
+  ],
+  "대기 작업": ["Pending jobs", "待機中のジョブ", "等待中的任务"],
+  "대시보드 집계": ["Dashboard totals", "ダッシュボード集計", "看板统计"],
+  "새로고침 중…": ["Refreshing…", "更新中…", "正在刷新…"],
+  "검수·테스트 제출": [
+    "Review and test submissions",
+    "検証・テスト提出",
+    "验题及测试提交"
+  ],
+  "제출 목록, 좌우로 스크롤하여 채점 정보 확인": [
+    "Submissions. Scroll horizontally for judging details.",
+    "提出一覧。左右にスクロールして採点情報を確認できます。",
+    "提交列表。横向滚动以查看评测信息。"
+  ],
+  "팀/계정": ["Team/account", "チーム／アカウント", "队伍/账号"],
+  "· 갱신 중": ["· Updating", "・更新中", "· 更新中"],
+  "재채점 작업": ["Rejudging jobs", "再採点ジョブ", "重测任务"],
+  "새 결과를 비교한 뒤 반영합니다. 반영 전까지 기존 판정과 점수를 유지합니다.": [
+    "Compare new results before applying them. Current verdicts and scores remain until then.",
+    "新しい結果を比較してから反映します。それまでは現在の判定と得点を維持します。",
+    "比较新结果后再应用。在此之前保留原评测结果和分数。"
+  ],
+  "작업 목록을 불러오는 중입니다.": [
+    "Loading jobs…",
+    "ジョブ一覧を読み込み中です。",
+    "正在加载任务列表。"
+  ],
+  "운영자용 내부 순위입니다. 프리즈 이후에도 최신 채점 결과가 반영됩니다.": [
+    "Internal staff standings include the latest judgments even during a freeze.",
+    "運営用の内部順位です。凍結中も最新の採点結果を反映します。",
+    "管理端内部排名，封榜后仍显示最新评测结果。"
+  ],
+  "스코어보드 보기 기준": [
+    "Scoreboard perspective",
+    "順位表の表示基準",
+    "榜单视角"
+  ],
+  "운영자 기준": ["Staff view", "運営視点", "工作人员视角"],
+  "참가자 기준": ["Participant view", "参加者視点", "选手视角"],
+  "프레젠테이션 뷰": ["Presentation view", "プレゼン表示", "展示视图"],
+  "이 기기에서 팝업을 열거나 자동 로그인 링크로 발표용 기기를 연결하세요.": [
+    "Open a popup on this device or connect a presentation device with an automatic sign-in link.",
+    "この端末で別ウィンドウを開くか、自動ログインリンクで発表用端末を接続してください。",
+    "在当前设备打开弹窗，或通过自动登录链接连接展示设备。"
+  ],
+  "프레젠테이션 팝업": [
+    "Presentation window",
+    "プレゼンウィンドウ",
+    "展示弹窗"
+  ],
+  "전용 계정 만들기": [
+    "Create dedicated account",
+    "専用アカウントを作成",
+    "创建专用账号"
+  ],
+  "발급 후 7일 동안 여러 기기에서 동시에 사용할 수 있습니다. 링크와 계정은 발표 담당자에게만 전달해 주세요. 재발급하거나 사용 중지하면 모든 연결이 종료됩니다.": [
+    "Use the account on multiple devices for seven days. Share it and the link only with presenters. Reissuing or disabling it disconnects all devices.",
+    "発行後7日間は複数端末で同時利用できます。リンクとアカウントは発表担当者のみに共有してください。再発行・停止で全接続が切れます。",
+    "签发后 7 天内可在多台设备同时使用。链接和账号仅限展示负责人使用。重新签发或停用后所有连接都会断开。"
+  ],
+  "발표 화면의 화면 설정에서 유형·테마·글자 크기·표 자동 스크롤을 바꿀 수 있습니다. 자동 스크롤은 기본적으로 켜져 있으며, 각 유형의 표에서 넘치는 내용만 이동합니다.": [
+    "Change the division, theme, text size and automatic scrolling in presentation settings. Auto-scroll is on by default and moves only overflowing content in each division.",
+    "発表画面の設定で区分、テーマ、文字サイズ、自動スクロールを変更できます。自動スクロールは初期状態で有効で、区分ごとに表のはみ出す部分だけが移動します。",
+    "在展示设置中修改组别、主题、字号和自动滚动。默认开启自动滚动，仅滚动各组榜单中超出显示区域的内容。"
+  ],
+  "종료 후 순위 공개": ["Post-contest reveal", "終了後の順位公開", "赛后揭榜"],
+  "대회 공개": ["Contest visibility", "コンテストの公開", "比赛公开"],
+  "대회 공개 · 종료 후 공개": [
+    "Visibility during and after the contest",
+    "開催中と終了後の公開設定",
+    "比赛期间和赛后公开设置"
+  ],
+  "대회 공개 여부": ["List contest publicly", "コンテストを公開", "公开比赛"],
+  "대회 종료 전, 대회 목록과 소개를 볼 수 있는 대상을 정합니다.": [
+    "Choose who can see the listing and introduction before the contest ends.",
+    "終了前に一覧と紹介を閲覧できる人を指定します。",
+    "设置赛前及赛中谁能查看比赛列表和介绍。"
+  ],
+  "로그인하지 않아도 대회 목록과 소개를 볼 수 있습니다.": [
+    "Guests can view the listing and introduction.",
+    "ログインしなくても一覧と紹介を閲覧できます。",
+    "访客无需登录即可查看列表和介绍。"
+  ],
+  "해당 대회의 참가자와 운영자가 로그인한 경우에만 보입니다.": [
+    "Only registered participants and staff who are signed in can view it.",
+    "ログインした当該コンテストの参加者と運営のみ閲覧できます。",
+    "仅已登录的本场选手和工作人员可见。"
+  ],
+  "상태가 ‘초안’ 또는 ‘예정(비공개)’이면 이 설정과 관계없이 운영자에게만 보입니다. 등록된 참가자도 볼 수 없습니다.": [
+    "Drafts and private scheduled contests are always staff-only, even for registered participants.",
+    "下書きと開催予定（非公開）は常に運営のみ閲覧できます。登録済み参加者にも表示されません。",
+    "草稿或未公开的预定比赛始终仅工作人员可见，已登记选手也无法查看。"
+  ],
+  "종료 후 대회 공개 여부": [
+    "Contest visibility after the end",
+    "終了後のコンテスト公開",
+    "赛后比赛可见性"
+  ],
+  "대회가 종료되면 아래 설정으로 자동 전환됩니다.": [
+    "These settings take effect automatically when the contest ends.",
+    "終了すると以下の設定に自動で切り替わります。",
+    "比赛结束时自动切换至以下设置。"
+  ],
+  "종료 후 누구나 대회 목록과 소개를 볼 수 있습니다.": [
+    "Anyone can see the listing and introduction after the contest.",
+    "終了後は誰でも一覧と紹介を閲覧できます。",
+    "赛后所有人可查看比赛列表和介绍。"
+  ],
+  "종료 후에도 해당 참가자와 운영자에게만 보입니다.": [
+    "Only contest participants and staff retain access.",
+    "終了後も当該参加者と運営のみ閲覧できます。",
+    "赛后仍仅本场选手和工作人员可见。"
+  ],
+  "대회 목록과 소개를 공개합니다. 문제집·스코어보드 등 자료를 볼 수 있는 대상은 종료 후 자료 공개 범위에서 따로 정합니다.": [
+    "Publish the listing and introduction. Set access to problems, standings and other materials separately under post-contest access.",
+    "一覧と紹介を公開します。問題集や順位表などの閲覧範囲は終了後の資料公開設定で別途指定します。",
+    "公开比赛列表和介绍。题目、榜单等资料的权限在赛后资料公开范围中另行设置。"
+  ],
+  "대회 개요 크레딧": [
+    "Staff credits on overview",
+    "概要のクレジット",
+    "概览页署名"
+  ],
+  "종료 전 표시 · 종료 후 표시": [
+    "Show before and after the end",
+    "終了前・終了後に表示",
+    "结束前和结束后显示"
+  ],
+  "대회 개요에 역할별 이름과 등록된 ZOJ 아이디를 표시합니다.": [
+    "Show each role, name and registered ZOJ handle on the overview.",
+    "概要に役割別の氏名と登録済み ZOJ ID を表示します。",
+    "在概览页按角色显示姓名和已登记的 ZOJ 用户名。"
+  ],
+  "시작 전·진행 중 표시": [
+    "Show before and during the contest",
+    "開始前・開催中に表示",
+    "赛前及赛中显示"
+  ],
+  "종료 후 표시": ["Show after the contest", "終了後に表示", "赛后显示"],
+  "시작 전 참가 규모": [
+    "Pre-contest participation counts",
+    "開始前の参加規模",
+    "赛前参赛规模"
+  ],
+  "대회 시작 전 참가팀 수·참가인원 숨기기": [
+    "Hide team and participant counts until the start",
+    "開始前はチーム数・参加人数を非表示",
+    "赛前隐藏队伍和选手人数"
+  ],
+  "대회 시작 전에는 비로그인·참가자 화면과 공개 API에서 참가팀 수와 참가인원을 숨깁니다. 시작 시각부터 자동으로 공개되며 운영자의 내부 집계는 계속 표시됩니다.": [
+    "Hide both counts on guest and participant screens and in the public API until the contest starts. Staff can still see the internal figures.",
+    "開始前はゲスト・参加者画面と公開 API でチーム数・参加人数を非表示にし、開始時に自動公開します。運営の内部集計は引き続き表示されます。",
+    "赛前在访客和选手页面及公开 API 中隐藏队伍数和参赛人数。比赛开始时自动公开，工作人员仍可查看内部统计。"
+  ],
+  "진행 중 스코어보드 공개": [
+    "Live scoreboard visibility",
+    "開催中の順位表公開",
+    "赛中榜单可见性"
+  ],
+  "참가자만 열람": ["Participants only", "参加者のみ", "仅选手可见"],
+  "미참가자에게 스코어보드 공개": [
+    "Show standings to nonparticipants",
+    "未参加者に順位表を公開",
+    "向未参赛者公开榜单"
+  ],
+  "이 설정을 켜면 로그인 여부와 관계없이 대회에 참가하지 않은 사람도 진행 중인 공개 대회의 스코어보드를 볼 수 있습니다. 프리즈와 미공개 결과 숨김은 그대로 적용됩니다. 종료 후에는 아래 ‘종료 후 자료 공개 범위’ 설정을 따릅니다.": [
+    "Allow anyone to view the scoreboard of an ongoing public contest, including guests. The freeze and hidden results still apply. Post-contest access settings take over when the contest ends.",
+    "開催中の公開コンテストの順位表をログイン不要で公開します。凍結や未公開結果の非表示は維持します。終了後は以下の資料公開設定が適用されます。",
+    "开启后，未参赛者无需登录也可查看进行中的公开比赛榜单。封榜和结果隐藏仍生效，赛后遵循下方的资料公开范围设置。"
+  ],
+  "프레젠테이션 일정 알림": [
+    "Presentation reminders",
+    "プレゼンの時刻通知",
+    "展示屏日程提醒"
+  ],
+  "프리즈 30·20·10·5분 전 / 종료 30·20·10·5분 전": [
+    "30, 20, 10 and 5 minutes before freeze and end",
+    "凍結・終了の各30・20・10・5分前",
+    "封榜及结束前 30、20、10、5 分钟"
+  ],
+  "몇 분 전에 안내할지 쉼표로 구분해 입력하세요. 비워 두면 해당 분 단위 알림을 끕니다.": [
+    "Separate minutes with commas. Leave blank to turn off minute reminders.",
+    "何分前に通知するかカンマ区切りで入力します。空欄にすると分単位の通知を停止します。",
+    "用逗号分隔提前提醒的分钟数。留空关闭该项分钟提醒。"
+  ],
+  "프리즈 알림": ["Freeze reminders", "凍結通知", "封榜提醒"],
+  "(분 전)": ["(minutes before)", "(分前)", "（提前分钟数）"],
+  "프리즈 알림 기본값 복원": [
+    "Reset freeze reminders",
+    "凍結通知を初期値に戻す",
+    "恢复封榜提醒默认值"
+  ],
+  "예: 30, 20, 10, 5": [
+    "e.g. 30, 20, 10, 5",
+    "例：30, 20, 10, 5",
+    "例如 30, 20, 10, 5"
+  ],
+  "프리즈 30·20·10·5분 전에 안내합니다.": [
+    "Remind 30, 20, 10 and 5 minutes before freeze.",
+    "凍結の30・20・10・5分前に通知します。",
+    "封榜前 30、20、10、5 分钟提醒。"
+  ],
+  "종료 알림": ["End reminders", "終了通知", "结束提醒"],
+  "종료 알림 기본값 복원": [
+    "Reset end reminders",
+    "終了通知を初期値に戻す",
+    "恢复结束提醒默认值"
+  ],
+  "종료 30·20·10·5분 전에 안내합니다.": [
+    "Remind 30, 20, 10 and 5 minutes before the end.",
+    "終了の30・20・10・5分前に通知します。",
+    "结束前 30、20、10、5 分钟提醒。"
+  ],
+  "시작 10초 전 · 프리즈 3초 전 · 종료 60초 전": [
+    "10 s before start · 3 s before freeze · 60 s before end",
+    "開始10秒前・凍結3秒前・終了60秒前",
+    "开始前 10 秒 · 封榜前 3 秒 · 结束前 60 秒"
+  ],
+  "카운트다운 · 고정": [
+    "Countdown · Fixed",
+    "カウントダウン・固定",
+    "倒计时 · 固定"
+  ],
+  "알림을 꺼도 카운트다운은 표시되며, 시간이 겹치면 카운트다운이 먼저 나옵니다.": [
+    "Countdowns appear even with reminders off and take priority when they overlap.",
+    "通知を切ってもカウントダウンは表示されます。時刻が重なるとカウントダウンが優先されます。",
+    "关闭提醒后倒计时仍显示，时间重叠时优先显示倒计时。"
+  ],
+  "기본값은 각각 30·20·10·5분 전입니다. 변경사항을 저장하면 프레젠테이션 스코어보드에 적용됩니다.": [
+    "Defaults are 30, 20, 10 and 5 minutes. Save to apply to the presentation scoreboard.",
+    "初期値は各30・20・10・5分前です。保存するとプレゼン用順位表に反映されます。",
+    "默认均为提前 30、20、10、5 分钟。保存后应用到展示榜单。"
+  ],
+  "종료 후 순위 공개 방식": [
+    "How to reveal final standings",
+    "終了後の順位公開方法",
+    "赛后排名公布方式"
+  ],
+  "순위별 공개": ["Reveal by rank", "順位別公開", "按名次公布"],
+  "참가자 스코어보드와 프레젠테이션에 같은 방식이 적용됩니다. 발표 조작은 운영자 스코어보드 탭에서 합니다.": [
+    "The same mode applies to participant and presentation scoreboards. Control the reveal on the staff scoreboard tab.",
+    "参加者とプレゼンの順位表に同じ方式を適用します。発表は運営の順位表タブで操作します。",
+    "选手和展示榜单采用同一方式。在管理端榜单选项卡控制公布过程。"
+  ],
+  "결과 순차 공개 (리졸버)": [
+    "Reveal results in sequence (resolver)",
+    "結果を順次公開（リゾルバー）",
+    "逐步揭榜（Resolver）"
+  ],
+  "종료 후 프리즈 표와 팀명을 유지합니다. 운영자가 발표를 시작한 뒤 하위 팀의 첫 미공개 문제의 제출을 한 번에 공개하면 점수와 순위가 움직입니다.": [
+    "Keep the frozen board and team names after the end. When staff start the reveal, disclose all submissions on the lowest team's first hidden problem together to update scores and ranks.",
+    "終了後も凍結した表とチーム名を保ちます。発表開始後、下位チームの最初の未公開問題の提出をまとめて公開し、得点と順位を更新します。",
+    "结束后保留封榜时的榜单和队名。开始揭榜后，从排名靠后的队伍起，一次公布其首道未公开题目的所有提交，更新分数和名次。"
+  ],
+  "프리즈 표 유지 → 발표 시작 → 다음 문제 공개 · 순위 이동": [
+    "Keep frozen standings → Start reveal → Reveal next problem and update ranks",
+    "凍結維持 → 発表開始 → 次の問題を公開し順位更新",
+    "保持封榜 → 开始揭榜 → 公布下一题并更新排名"
+  ],
+  "운영진 일괄 공개": [
+    "Release all manually",
+    "運営が一括公開",
+    "工作人员一键公布"
+  ],
+  "종료 후 운영자가 전체 공개 버튼을 누를 때까지 프리즈 표를 유지합니다. 공개 후 남은 채점과 재채점 결과도 계속 반영됩니다.": [
+    "Keep standings frozen until staff release all results. Later judgments and rejudging continue to update the board.",
+    "運営が一括公開するまで凍結を維持します。公開後も残りの採点と再採点を反映します。",
+    "赛后保持封榜，直至工作人员点击全部公布。后续评测及重测结果持续更新。"
+  ],
+  "선택한 최종 순위의 팀을 확정 순위로 공개합니다. 발표한 순위는 고정되며, 아직 공개하지 않은 팀은 별도의 프리즈 순위 영역에 표시합니다.": [
+    "Confirm the team at the selected final rank. Published ranks are locked and teams awaiting release appear in a separate frozen section.",
+    "選んだ最終順位のチームを確定公開します。発表した順位は固定し、未発表チームは別の凍結順位欄に表示します。",
+    "按所选最终名次公布对应队伍。已公布名次固定，未公布队伍显示在单独的封榜区域。"
+  ],
+  "팀명·프리즈 기록 유지 → 개별 순위 공개 시작 → 선택한 최종 순위 확정": [
+    "Keep names and frozen records → Begin rank reveal → Confirm selected rank",
+    "チーム名・凍結記録維持 → 順位別発表開始 → 選択順位を確定",
+    "保留队名和封榜记录 → 开始按名次公布 → 确认所选名次"
+  ],
+  "종료 즉시 전체 공개": [
+    "Release all at the end",
+    "終了時に即時一括公開",
+    "结束时立即全部公布"
+  ],
+  "대회가 종료되면 자동으로 프리즈가 풀리고 모든 팀의 성적이 표시됩니다. 남은 채점과 재채점 결과도 계속 반영됩니다.": [
+    "Unfreeze automatically at the end and show all scores. Pending judgments and rejudging continue to update the board.",
+    "終了時に自動で凍結を解除し、全成績を表示します。残りの採点・再採点も反映します。",
+    "结束时自动解封并显示全部队伍成绩。后续评测和重测结果持续更新。"
+  ],
+  "대회 종료 → 프리즈 자동 해제 → 전체 성적 실시간 반영": [
+    "Contest ends → Automatic unfreeze → Live updates for all results",
+    "終了 → 自動で凍結解除 → 全成績を随時更新",
+    "比赛结束 → 自动解封 → 实时更新全部成绩"
+  ],
+  "새 대회의 기본값은 리졸버입니다. 순위별·결과 순차 공개는 발표 시작 시 성적을 고정합니다. 운영진 일괄 공개는 버튼을 누른 뒤 남은 채점과 재채점 결과도 계속 반영합니다.": [
+    "New contests default to the resolver. Rank and sequential modes lock scores at the start of the reveal. Manual release keeps updating with pending judgments and rejudging after release.",
+    "新規コンテストの初期値はリゾルバーです。順位別・順次公開は発表開始時に成績を固定します。一括公開は公開後も残りの採点・再採点を反映します。",
+    "新比赛默认使用逐步揭榜。按名次或逐步公布会在开始揭榜时锁定成绩。手动全部公布后仍会更新剩余评测和重测结果。"
+  ],
+  "누가 볼 수 있는지는 아래 ‘종료 후 자료 공개 범위 → 스코어보드’에서 별도로 정합니다. 순위를 공개해도 열람 범위가 비공개이면 참가자는 볼 수 없습니다.": [
+    "Set access separately under post-contest resources → Scoreboard. Participants cannot view a private scoreboard even after ranks are released.",
+    "閲覧者は終了後の資料公開範囲 → 順位表で別途指定します。非公開なら発表後も参加者は閲覧できません。",
+    "查看权限在赛后资料公开范围 → 榜单中另行设置。若设为不公开，公布排名后选手仍无法查看。"
+  ],
+  "문제집 비공개 · 스코어보드 비공개": [
+    "Problems private · Standings private",
+    "問題集・順位表ともに非公開",
+    "题目和榜单均不公开"
+  ],
+  "종료 후 각 자료를 누가 볼 수 있는지 선택하세요. 대회가 공개인 동안 문제집·스코어보드·채점현황의 비로그인 공개가 적용됩니다. 해설은 종료 후에만 공개됩니다.": [
+    "Choose who can see each resource after the contest. Guests can access problems, standings and submissions only while the contest is public. Editorials are released only after the end.",
+    "終了後の各資料の閲覧者を指定します。問題集・順位表・提出状況のゲスト公開にはコンテストの公開が必要です。解説は終了後のみ公開されます。",
+    "选择赛后各资料的查看范围。仅在比赛公开时访客才能查看开放的题目、榜单和评测记录。题解只在赛后公开。"
+  ],
+  "종료 후 참가자와 방문자가 볼 수 없습니다.": [
+    "Participants and guests lose access after the contest.",
+    "終了後は参加者とゲストが閲覧できません。",
+    "赛后选手和访客均不可查看。"
+  ],
+  "참가자 공개 유지": [
+    "Keep available to participants",
+    "参加者への公開を維持",
+    "保持对选手公开"
+  ],
+  "해당 대회 참가자로 로그인하면 볼 수 있습니다.": [
+    "Sign in as a participant of this contest to view.",
+    "当該コンテストの参加者としてログインすると閲覧できます。",
+    "本场比赛选手登录后可查看。"
+  ],
+  "로그인하지 않은 방문자도 볼 수 있습니다.": [
+    "Guests can view without signing in.",
+    "未ログインでも閲覧できます。",
+    "访客无需登录即可查看。"
+  ],
+  "문제 목록과 문제 본문의 공개 범위입니다. 비공개로 바꾸면 해설도 비공개로 바뀌고 모의채점이 꺼집니다.": [
+    "Access to problem lists and statements. Private access also hides editorials and disables practice judging.",
+    "問題一覧と問題文の公開範囲です。非公開にすると解説も非公開になり模擬採点が無効になります。",
+    "题目列表和题面的可见范围。设为不公开后将同时隐藏题解并停用模拟评测。"
+  ],
+  "순위와 팀별 성적을 누가 볼 수 있는지 정합니다. 위에서 선택한 종료 후 순위 공개 방식과 별도로 적용됩니다.": [
+    "Choose who can see ranks and team results independently of the reveal method above.",
+    "上記の発表方式とは別に順位とチーム成績の閲覧者を指定します。",
+    "单独设置排名和队伍成绩的查看范围，与上方公布方式相互独立。"
+  ],
+  "제출 목록과 채점 결과의 열람 범위입니다. 제출 소스 코드의 열람 권한과는 별개입니다.": [
+    "Access to submission lists and results is separate from source code access.",
+    "提出一覧と判定の閲覧権限です。ソースコードの閲覧権限は別です。",
+    "提交列表和评测结果的查看权限与源代码权限相互独立。"
+  ],
+  "종료 후 게시판을 열람할 수 있는 대상입니다. 글을 쓰게 하려면 아래 ‘게시판 작성 허용’도 켜세요.": [
+    "Set board access after the contest. To allow posts, also enable posting below.",
+    "終了後の掲示板の閲覧範囲です。投稿には下の投稿許可も有効にしてください。",
+    "设置赛后讨论区的可见范围。如需发帖，还须在下方允许发帖。"
+  ],
+  "문제집 종료 후 공개가 켜져야 해설 공개 범위를 설정할 수 있습니다.": [
+    "Enable post-contest access to problems before setting editorial visibility.",
+    "終了後の問題集公開を有効にすると解説の公開範囲を設定できます。",
+    "启用赛后题目公开后才能设置题解可见范围。"
+  ],
+  "대회 종료 후 공지사항을 열람할 수 있는 대상입니다.": [
+    "Choose who can see notices after the contest.",
+    "終了後のお知らせの閲覧範囲です。",
+    "赛后公告的可见范围。"
+  ],
+  "문제집을 비공개로 바꾸면 해설도 비공개로 바뀌고 모의채점이 꺼집니다. 게시판 작성 허용은 아래에서 별도로 설정합니다.": [
+    "Hiding problems also hides editorials and disables practice judging. Configure board posting separately below.",
+    "問題集を非公開にすると解説も非公開になり模擬採点が無効になります。掲示板への投稿は下で別途設定します。",
+    "隐藏题目时也会隐藏题解并停用模拟评测。发帖权限在下方单独设置。"
+  ],
+  "진행률 가리기": ["Hide progress", "進捗を隠す", "隐藏进度"],
+  "채점 진행률과 프리즈 이후 제출 횟수의 공개 여부를 정합니다.": [
+    "Choose whether to show judging progress and post-freeze submission counts.",
+    "採点進捗と凍結後の提出回数を表示するか指定します。",
+    "设置是否显示评测进度及封榜后的提交次数。"
+  ],
+  "프리즈 이후 제출 횟수 표시": [
+    "Show submission counts after freeze",
+    "凍結後の提出回数を表示",
+    "显示封榜后的提交次数"
+  ],
+  "프리즈 중 미공개 제출 횟수를 ?n으로 표시합니다. 모든 순위 공개 방식과 참가자·발표 화면에 적용되며, 채점 결과와 실제 순위는 공개하지 않습니다. 꺼두면 공개된 기존 기록만 표시합니다.": [
+    "Show hidden submission counts as ?n during a freeze on participant and presentation screens in all release modes. Results and actual ranks stay hidden. Turn off to show only previously published records.",
+    "凍結中の未公開提出数を ?n で表示します。全発表方式の参加者・発表画面に適用し、判定と実際の順位は隠します。無効時は公開済みの記録だけを表示します。",
+    "封榜期间以 ?n 表示未公开的提交次数，适用于所有公布方式的选手和展示页面。评测结果及实际排名仍隐藏。关闭后仅显示此前已公开的记录。"
+  ],
+  "참가자 채점 진행률": [
+    "Participant judging progress",
+    "参加者の採点進捗",
+    "选手评测进度"
+  ],
+  "보이기": ["Show", "表示", "显示"],
+  "테스트케이스 진행률과 채점 대기 정보를 표시합니다.": [
+    "Show test case progress and queue information.",
+    "テストケースの進捗と採点待ち情報を表示します。",
+    "显示测试用例进度和排队信息。"
+  ],
+  "가리기": ["Hide", "非表示", "隐藏"],
+  "진행률과 대기 순번을 가리고, 채점 경과 시간만 표시합니다.": [
+    "Hide progress and queue position. Show only elapsed judging time.",
+    "進捗と待ち順を隠し、採点の経過時間のみ表示します。",
+    "隐藏进度和排队位置，仅显示评测耗时。"
+  ],
+  "모의채점 진행률 보이기": [
+    "Show practice judging progress",
+    "模擬採点の進捗を表示",
+    "显示模拟评测进度"
+  ],
+  "정규 제출의 진행률은 가린 채 모의채점 진행률만 보여줍니다. 꺼두면 모의채점도 경과 시간만 표시합니다.": [
+    "Show practice progress while keeping official progress hidden. Turn off to show only elapsed time for practice runs too.",
+    "通常提出の進捗を隠し模擬採点のみ表示します。無効時は模擬採点も経過時間のみ表示します。",
+    "仅显示模拟评测进度，正式提交仍隐藏进度。关闭后模拟评测也只显示耗时。"
+  ],
+  "게시판 작성 범위": [
+    "Board posting permissions",
+    "掲示板の投稿範囲",
+    "讨论区发帖权限"
+  ],
+  "질문 기본 공개 · 댓글 전체": [
+    "Questions public by default · Everyone can comment",
+    "質問は公開が既定・全員コメント可",
+    "问题默认公开 · 所有人可评论"
+  ],
+  "질문의 기본 공개 범위와 댓글 작성 권한을 정하고, 참가자의 선택을 허용하거나 특정 범위로 고정합니다.": [
+    "Set default question visibility and commenting permissions. Allow participants to choose or enforce a fixed policy.",
+    "質問の初期公開範囲とコメント権限を設定し、参加者に選択を許可するか固定します。",
+    "设置提问默认可见范围和评论权限，允许选手选择或固定为指定范围。"
+  ],
+  "게시글 공개 범위": ["Post visibility", "投稿の公開範囲", "帖子可见范围"],
+  "게시글 공개 범위 선택": [
+    "Choose post visibility",
+    "投稿の公開範囲を選択",
+    "选择帖子可见范围"
+  ],
+  "게시글 기본 공개 범위": [
+    "Default post visibility",
+    "投稿の初期公開範囲",
+    "帖子默认可见范围"
+  ],
+  "새 질문에 적용됩니다. 기존 글의 공개 범위는 게시판에서 개별 변경할 수 있습니다.": [
+    "Applies to new questions. Edit existing posts individually on the board.",
+    "新規質問に適用します。既存の投稿は掲示板で個別に変更できます。",
+    "应用于新提问，现有帖子可在讨论区单独修改。"
+  ],
+  "댓글 작성 범위": ["Who can comment", "コメント権限", "评论权限"],
+  "댓글 작성 범위 선택": [
+    "Choose who can comment",
+    "コメント権限を選択",
+    "选择评论权限"
+  ],
+  "댓글 기본 작성 범위": [
+    "Default commenting permissions",
+    "コメントの初期権限",
+    "默认评论权限"
+  ],
+  "고정 정책은 기존 질문에도 적용됩니다. 비공개 질문은 작성자 팀과 운영진만 볼 수 있으며, ‘운영진만’이면 질문 작성자도 댓글을 작성할 수 없습니다.": [
+    "Fixed rules also apply to existing questions. Only the author's team and staff see private questions. Staff-only comments exclude the author too.",
+    "固定設定は既存の質問にも適用します。非公開質問は投稿チームと運営のみ閲覧でき、運営のみの設定では質問者もコメントできません。",
+    "固定策略也适用于已有问题。私密问题仅提问者所在队伍和工作人员可见。若仅工作人员可评论，提问者也不能评论。"
+  ],
+  "종료 후 참여": ["Post-contest participation", "終了後の参加", "赛后参与"],
+  "게시판 작성 차단 · 모의채점 사용 안 함": [
+    "Posting blocked · Practice judging off",
+    "投稿禁止・模擬採点無効",
+    "禁止发帖 · 模拟评测已停用"
+  ],
+  "대회가 끝난 뒤에도 질문을 주고받거나 문제를 연습할 수 있도록 설정합니다.": [
+    "Allow questions and practice after the contest ends.",
+    "終了後の質問や練習を設定します。",
+    "设置是否允许赛后问答和练习。"
+  ],
+  "대회 종료 후 게시판 작성 허용": [
+    "Allow board posts after the contest",
+    "終了後の掲示板投稿を許可",
+    "允许赛后发帖"
+  ],
+  "참가자가 질문과 댓글을 작성할 수 있습니다. 게시판 공개 범위가 비공개이면 작성도 차단됩니다.": [
+    "Participants can ask questions and comment. Private boards block posting.",
+    "参加者が質問やコメントを投稿できます。非公開の掲示板には投稿できません。",
+    "选手可以提问和评论。讨论区未公开时无法发帖。"
+  ],
+  "문제집을 볼 수 있는 사용자가 연습 제출로 채점 결과를 확인합니다. 일반 채점현황과 스코어보드에는 기록하지 않습니다.": [
+    "Users with problem access can submit practice runs. Results stay off the official submission list and scoreboard.",
+    "問題集を閲覧できる人は練習提出で判定を確認できます。通常の提出一覧と順位表には記録されません。",
+    "能查看题目的用户可提交练习并查看结果，不计入正式评测记录和榜单。"
+  ],
+  "문제집을 참가자 또는 비로그인 공개로 바꾸면 사용할 수 있습니다.": [
+    "Enable problem access for participants or guests first.",
+    "問題集を参加者またはゲストに公開すると利用できます。",
+    "先向选手或访客公开题目后即可使用。"
+  ],
+  "설정 저장": ["Save settings", "設定を保存", "保存设置"],
+  "저장된 설정과 같습니다": [
+    "No unsaved changes",
+    "保存済みの設定と同じです",
+    "设置与已保存内容一致"
+  ],
+  "펼친 항목과 접힌 항목의 변경사항을 함께 저장합니다.": [
+    "Save edits in both open and collapsed sections.",
+    "開いた項目も閉じた項目も一緒に保存します。",
+    "一并保存展开及折叠项目中的修改。"
+  ],
+  "설정·채점·대회 운영의 사용법과 문제 대처 안내입니다.": [
+    "Instructions and troubleshooting for settings, judging and contest operations.",
+    "設定、採点、コンテスト運営の手順とトラブル対処を案内します。",
+    "提供设置、评测和比赛运营的操作及排障指南。"
+  ],
+  "카테고리": ["Categories", "カテゴリー", "类别"],
+  "안내": ["Guide", "案内", "指南"],
+  "운영 가이드 검색": [
+    "Search staff guide",
+    "運営ガイドを検索",
+    "搜索管理指南"
+  ],
+  "궁금한 기능이나 증상을 검색하세요": [
+    "Search features or symptoms",
+    "機能や症状を検索",
+    "搜索功能或问题现象"
+  ],
+  "많이 찾는 안내": ["Popular guides", "よく読まれるガイド", "常用指南"],
+  "스코어보드 체험": ["Try the scoreboard", "順位表を体験", "体验榜单"],
+  "메일": ["Email", "メール", "邮件"],
+  "채점 서버": ["Judge server", "採点サーバー", "评测服务器"],
+  "운영 가이드 목차": [
+    "Staff guide contents",
+    "運営ガイドの目次",
+    "管理指南目录"
+  ],
+  "가이드 카테고리": ["Guide categories", "ガイドのカテゴリー", "指南分类"],
+  "채점 서버 · 실행 환경과 결과": [
+    "Judge server · Environment and results",
+    "採点サーバー・実行環境と結果",
+    "评测服务器 · 运行环境和结果"
+  ],
+  "운영로그 · 이력 추적": [
+    "Staff log · Track changes",
+    "運営ログ・履歴の追跡",
+    "管理日志 · 追踪记录"
+  ],
+  "문제 해결 · 상황별 점검": [
+    "Troubleshooting · Checks by scenario",
+    "トラブル対応・状況別確認",
+    "排障 · 分情况检查"
+  ],
+  "보이는 메뉴가 다른가요?": [
+    "Seeing different menus?",
+    "表示されるメニューが違いますか？",
+    "看到的菜单有差异？"
+  ],
+  "역할에 따라 사용할 수 있는": [
+    "Your role determines",
+    "役割により利用できる",
+    "角色决定可用的"
+  ],
+  "메뉴와 기능이 달라집니다.": [
+    "which menus and features you can use.",
+    "メニューと機能が異なります。",
+    "菜单和功能。"
+  ],
+  "권한 안내 보기": [
+    "View permissions guide",
+    "権限ガイドを見る",
+    "查看权限指南"
+  ],
+  "대회 설정에서 선택한 방식": [
+    "Mode selected in contest settings",
+    "コンテスト設定で選択した方式",
+    "比赛设置中所选的方式"
+  ],
+  "미리 체험해보기": ["Try a preview", "事前に体験", "提前体验"],
+  "대회가 종료되면 아래 순위표 영역에 유형별 발표 조작이 나타납니다.": [
+    "After the contest, reveal controls for each division appear in the standings below.",
+    "終了後、下の順位表に区分ごとの発表操作が表示されます。",
+    "比赛结束后，下方榜单显示各组的揭榜操作。"
+  ],
+  "참가자와 프레젠테이션에 함께 반영되며, 프레젠테이션은 결과만 표시합니다.": [
+    "Changes apply to participant and presentation screens. The presentation shows only results.",
+    "参加者・発表画面の両方に反映され、発表画面には結果だけが表示されます。",
+    "同步应用到选手和展示页面，展示页面仅显示结果。"
+  ],
+  "공개 스코어보드 표시": [
+    "Public scoreboard display",
+    "公開順位表の表示",
+    "公开榜单显示"
+  ],
+  "오토": ["Auto", "自動", "自动"],
+  "프리즈 시간이 지나면 공개 스코어보드를 자동으로 멈춤": [
+    "Automatically freeze the public scoreboard at the scheduled time",
+    "予定時刻に公開順位表を自動凍結",
+    "到达封榜时间时自动冻结公开榜单"
+  ],
+  "프리즈 시간 이후에도 공개 스코어보드를 실시간 유지": [
+    "Keep live updates after the scheduled freeze",
+    "凍結時刻後も公開順位表を随時更新",
+    "封榜时间后公开榜单仍实时更新"
+  ],
+  "지금 기준으로 공개 스코어보드를 프리즈 상태로 유지": [
+    "Freeze the public scoreboard as of now",
+    "現時点で公開順位表を凍結",
+    "立即冻结公开榜单"
+  ],
+  "기본 운용은 프리즈 시간 자동 적용입니다. 라이브와 프리즈는 수동 유지 모드입니다.": [
+    "Scheduled freeze is the default. Live and Frozen are manual overrides.",
+    "既定は時刻による自動凍結です。ライブと凍結は手動で維持するモードです。",
+    "默认按计划自动封榜。实时和封榜是手动保持模式。"
+  ],
+  "공개 화면:": ["Public view", "公開画面", "公开页面"],
+  "프리즈 기준 시각": ["Freeze time", "凍結基準時刻", "封榜基准时间"],
+  "순위표": ["Standings", "順位表", "排名表"],
+  "유형별 스코어보드를 확인합니다.": [
+    "Check standings by division.",
+    "区分別の順位表を確認します。",
+    "查看各组榜单。"
+  ],
+  "프리즈 후 제출 횟수 표시 설정": [
+    "Configure post-freeze submission counts",
+    "凍結後の提出回数の表示設定",
+    "设置封榜后提交次数的显示"
+  ],
+  "프리즈 후 제출 횟수": [
+    "Submissions after freeze",
+    "凍結後の提出回数",
+    "封榜后提交次数"
+  ],
+  "표시 (?n)": ["Show (?n)", "表示（?n）", "显示（?n）"],
+  "프리즈로 가려진 미공개 제출 횟수를 ?n으로 표시합니다.": [
+    "Show the number of hidden submissions as ?n.",
+    "凍結中の未公開提出回数を ?n で表示します。",
+    "用 ?n 表示封榜期间未公开的提交次数。"
+  ],
+  "참가자·발표 화면 기준": [
+    "Participant and presentation views",
+    "参加者・発表画面基準",
+    "选手和展示视角"
+  ],
+  "스코어보드를 불러오는 중입니다.": [
+    "Loading scoreboard…",
+    "順位表を読み込み中です。",
+    "正在加载榜单。"
+  ],
+  "대회 순위표, 좌우로 스크롤하여 문제별 결과 확인": [
+    "Contest standings. Scroll horizontally for results by problem.",
+    "コンテスト順位表。左右にスクロールして問題別の結果を確認できます。",
+    "比赛排名表。横向滚动查看各题结果。"
+  ],
+  "팀별 순위와 문제별 해결 현황": [
+    "Team rankings and solves by problem",
+    "チーム順位と問題別の正解状況",
+    "队伍排名和各题通过情况"
+  ],
+  "총시간(min)": ["Total time (min)", "合計時間（分）", "总时间（分钟）"],
+  "전체화면": ["Full screen", "全画面", "全屏"],
+  "화면 설정": ["Display settings", "表示設定", "显示设置"],
+  "프레젠테이션 효과음": [
+    "Presentation sounds",
+    "プレゼンの効果音",
+    "展示音效"
+  ],
+  "효과음을 켤까요?": [
+    "Enable sound effects?",
+    "効果音を有効にしますか？",
+    "开启音效？"
+  ],
+  "카운트다운과 결과 공개를 소리로 알려드립니다.": [
+    "Play sounds for countdowns and result reveals.",
+    "カウントダウンと結果発表を音でお知らせします。",
+    "倒计时和揭榜时播放声音。"
+  ],
+  "효과음 켜기": ["Enable sounds", "効果音を有効にする", "开启音效"],
+  "권한이 있는 이 대회의 작업, 접속과 이메일 발송 기록을 확인합니다.": [
+    "Review actions, access and email history for this contest within your permissions.",
+    "権限の範囲でコンテストの操作、アクセス、メール送信履歴を確認します。",
+    "在权限范围内查看本场比赛的操作、访问和邮件发送记录。"
+  ],
+  "대회 작업 기록": ["Contest activity", "コンテスト操作履歴", "比赛操作记录"],
+  "대회 설정, 공지, 게시판, 참가팀, 문제, 채점 관련 변경 작업이 기록됩니다.": [
+    "Tracks changes to settings, notices, boards, teams, problems and judging.",
+    "設定、お知らせ、掲示板、チーム、問題、採点の変更を記録します。",
+    "记录比赛设置、公告、讨论区、队伍、题目和评测的变更。"
+  ],
+  "작업 로그": ["Action log", "操作ログ", "操作日志"],
+  "접속 로그": ["Access log", "アクセスログ", "访问日志"],
+  "이메일 발송 로그": ["Email log", "メール送信ログ", "邮件发送日志"],
+  "계정 이메일로 필터": [
+    "Filter by account email",
+    "アカウントのメールで絞り込み",
+    "按账号邮箱筛选"
+  ],
+  "필터 적용": ["Apply filters", "絞り込みを適用", "应用筛选"],
+  "운영 로그를 불러오는 중입니다.": [
+    "Loading logs…",
+    "運営ログを読み込み中です。",
+    "正在加载管理日志。"
+  ],
+  "건 중": ["total, showing", "件中", "条中"],
+  "건 표시": ["shown", "件表示", "条已显示"],
+  "대회 헤더": ["Contest header", "コンテストヘッダー", "比赛页眉"],
+  "종료까지": ["Ends in", "終了まで", "距结束"],
+  "대회 메뉴": ["Contest menu", "コンテストメニュー", "比赛菜单"],
+  "대회 참가 정보": ["Entry details", "参加情報", "参赛信息"],
+  "등록된 참가자": ["Registered participants", "登録済み参加者", "已注册选手"],
+  "대회 기관": ["Organizations", "関係団体", "相关机构"],
+  "주관": ["Organizer", "運営団体", "承办方"],
+  "한국 시간 (KST)": [
+    "Korea Standard Time (KST)",
+    "韓国標準時（KST）",
+    "韩国标准时间（KST）"
+  ],
+  "대회 종료까지": [
+    "Time until the contest ends",
+    "コンテスト終了まで",
+    "距比赛结束"
+  ],
+  "일": ["Days", "日", "天"],
+  "프리즈까지": ["Time until freeze", "凍結まで", "距封榜"],
+  "대회 진행률": ["Contest progress", "コンテスト進捗", "比赛进度"],
+  "참가 부문": ["Division", "参加部門", "参赛组别"],
+  "참가 권한 없음": [
+    "No participant access",
+    "参加権限がありません",
+    "无参赛权限"
+  ],
+  "현재 로그인한 계정은 이 대회의 참가자로 등록되어 있지 않습니다.": [
+    "The current account is not registered for this contest.",
+    "現在のアカウントはこのコンテストに参加登録されていません。",
+    "当前账号未登记为本场比赛的选手。"
+  ],
+  "참가 등록된 계정으로 다시 로그인하거나 대회 운영자에게 참가자 등록 상태를 확인하세요.": [
+    "Sign in with the registered account or ask an organizer to check your registration.",
+    "登録したアカウントでログインし直すか、運営に登録状況を確認してください。",
+    "请使用已登记的账号重新登录，或联系主办方确认参赛登记情况。"
+  ],
+  "현재 진행 중인 대회입니다.": [
+    "This contest is in progress.",
+    "現在開催中です。",
+    "比赛正在进行中。"
+  ],
+  "운영": ["Manage", "運営", "管理"],
+  "개요 화면": ["Contest overview", "概要画面", "概览页面"],
+  "운영 메뉴 고정": ["Pin staff menu", "運営メニューを固定", "固定管理菜单"],
+  "서비스 마스터": ["Service master", "サービス統括管理者", "服务主管理员"],
+  "운영 권한이 있는 대회의 참가팀, 문제, 제출, 공지를 관리합니다.": [
+    "Manage teams, problems, submissions and announcements for your contests.",
+    "運営権限のあるコンテストのチーム、問題、提出、お知らせを管理します。",
+    "管理你有权限的比赛的队伍、题目、提交和公告。"
+  ],
+  "대회 링크 공유": [
+    "Share contest link",
+    "コンテストリンクを共有",
+    "分享比赛链接"
+  ],
+  "대회 진행 중": ["Contest in progress", "コンテスト開催中", "比赛进行中"],
+  "한국 시간(KST) 기준": [
+    "All times in KST",
+    "韓国時間（KST）基準",
+    "以韩国时间（KST）为准"
+  ],
+  "참가자가 문제를 풀고 코드를 제출할 수 있습니다.": [
+    "Participants can solve problems and submit code.",
+    "参加者は問題を解きコードを提出できます。",
+    "选手可解题并提交代码。"
+  ],
+  "제출 가능": ["Submissions open", "提出可能", "可提交"],
+  "대회 목록 공개": [
+    "Listed publicly",
+    "コンテスト一覧に公開",
+    "在比赛列表中公开"
+  ],
+  "대회 설정 ↗": ["Contest settings ↗", "コンテスト設定 ↗", "比赛设置 ↗"],
+  "스코어보드 실시간 반영": [
+    "Live scoreboard updates",
+    "順位表をリアルタイム更新",
+    "榜单实时更新"
+  ],
+  "프리즈 시각부터 참가자 스코어보드의 이후 결과가 가려집니다.": [
+    "Results after the freeze are hidden from participants.",
+    "凍結後の結果は参加者の順位表に表示されません。",
+    "封榜后的成绩不会显示在选手榜单中。"
+  ],
+  "전체 참가팀": ["All teams", "全参加チーム", "全部参赛队伍"],
+  "전체 제출 수": ["Total submissions", "総提出数", "提交总数"],
+  "대기 채점": ["Judging queue", "採点待ち", "等待评测"],
+  "대기 중인 채점": ["Waiting for judging", "採点待ちの提出", "等待评测的提交"],
+  "등록된 유형": ["Registered categories", "登録済み区分", "已注册类别"],
+  "운영 작업": ["Staff tasks", "運営作業", "管理任务"],
+  "참가팀 관리": ["Manage teams", "参加チーム管理", "管理队伍"],
+  "제출 확인": ["Review submissions", "提出を確認", "查看提交"],
+  "공지 관리": ["Manage notices", "お知らせ管理", "管理公告"],
+  "게시글 관리": ["Manage posts", "投稿管理", "管理帖子"],
+  "대회 정보, 일정과 공개 범위를 조정합니다.": [
+    "Edit contest details, schedule and visibility.",
+    "コンテスト情報、日程、公開範囲を調整します。",
+    "调整比赛信息、日程和可见范围。"
+  ],
+  "대회 기본 정보와 공개 정책을 수정합니다.": [
+    "Edit basic information and visibility rules.",
+    "基本情報と公開設定を変更します。",
+    "修改基本信息和公开策略。"
+  ],
+  "필요한 항목을 펼쳐 수정하세요. 변경한 값만 저장되며, 화면 아래에서 언제든 저장할 수 있습니다.": [
+    "Expand a section to edit it. Use the button below to save at any time. Only changed values are saved.",
+    "項目を開いて編集してください。下部のボタンで変更した値だけをいつでも保存できます。",
+    "展开需要修改的项目，随时在页面底部保存。仅保存改动的值。"
+  ],
+  "대회가 진행 중이어서 기본 정보와 상태 변경은 잠겨 있습니다. 일정, 제출 언어, 공개 범위와 채점 진행률을 조정할 수 있습니다.": [
+    "During a contest, basic information and status are locked. You can adjust the schedule, submission languages, visibility and judging progress display.",
+    "開催中は基本情報と状態を変更できません。日程、提出言語、公開範囲、採点進捗の表示は調整できます。",
+    "比赛进行中，基本信息和状态已锁定。可调整日程、提交语言、公开范围和评测进度显示。"
+  ],
+  "대회 목록과 소개 화면에 표시할 정보를 입력합니다.": [
+    "Enter the information for the contest list and introduction.",
+    "一覧と紹介画面に表示する情報を入力します。",
+    "填写比赛列表和介绍页显示的信息。"
+  ],
+  "주관 기관": ["Organizer", "運営団体", "承办机构"],
+  "후원 기관": ["Sponsor", "協賛団体", "赞助机构"],
+  "대회 소개 본문": [
+    "Contest description",
+    "コンテストの紹介文",
+    "比赛介绍正文"
+  ],
+  "대회 소개를 입력하세요.": [
+    "Enter a contest description.",
+    "コンテストの紹介を入力してください。",
+    "请输入比赛介绍。"
+  ],
+  "진행 중인 대회의 기본 정보와 상태는 변경할 수 없습니다.": [
+    "Basic information and status cannot change during a contest.",
+    "開催中は基本情報と状態を変更できません。",
+    "比赛进行中不能更改基本信息和状态。"
+  ],
+  "채점 방식": ["Scoring format", "採点方式", "计分方式"],
+  "ICPC · 해결 수와 페널티": [
+    "ICPC · Solves and penalties",
+    "ICPC・正解数とペナルティ",
+    "ICPC · 通过题数和罚时"
+  ],
+  "참가자 제출·운영자 테스트·모의채점·참가자 미리보기 전에 채점 방식을 선택하세요.": [
+    "Choose scoring before any submission, staff test, practice run or participant preview.",
+    "参加者の提出、運営テスト、模擬採点、参加者プレビューの前に採点方式を選びます。",
+    "请在选手提交、工作人员测试、模拟评测或预览选手页面前选择计分方式。"
+  ],
+  "푼 문제 수가 많은 팀이 우선이며, 동점이면 기존 페널티 규칙을 적용합니다.": [
+    "Teams with more solves rank higher. Penalty rules break ties.",
+    "正解数の多いチームが上位になり、同数ならペナルティ規則を適用します。",
+    "通过题数较多的队伍优先，同题数按原罚时规则排名。"
+  ],
+  "IOI · 점수제": ["IOI · Points", "IOI・得点制", "IOI · 积分制"],
+  "문제당 100점입니다. 각 서브태스크에서 받은 최고점을 제출 간에 합산합니다. 총점이 같으면 공동 순위이며 시간·오답 페널티는 없습니다.": [
+    "Each problem is worth 100 points. The best score on each subtask across submissions counts toward the total. Ties share a rank. Time and wrong answers incur no penalties.",
+    "1問100点です。全提出のサブタスクごとの最高点を合計します。同点は同順位で、時間・誤答ペナルティはありません。",
+    "每题 100 分，累加多次提交中各子任务的最高分。同分并列，不计时间或错误提交罚时。"
+  ],
+  "서브태스크는 문제의 테스트케이스에서 설정합니다. 서브태스크가 없는 문제는 0점 또는 100점입니다.": [
+    "Configure subtasks under test cases. Problems without subtasks score either 0 or 100.",
+    "サブタスクはテストケースで設定します。未設定なら0点か100点です。",
+    "在测试用例中设置子任务。无子任务的题目得 0 分或 100 分。"
+  ],
+  "IOI 채점 규칙 ↗": [
+    "IOI scoring rules ↗",
+    "IOI 採点規則 ↗",
+    "IOI 计分规则 ↗"
+  ],
+  "허용 제출 언어": [
+    "Allowed submission languages",
+    "提出可能な言語",
+    "允许提交的语言"
+  ],
+  "참가자는 대회와 문제에서 모두 허용한 언어로 새 코드를 제출할 수 있습니다.": [
+    "New submissions must use languages allowed by both the contest and problem.",
+    "新しい提出にはコンテストと問題の両方で許可された言語を使えます。",
+    "新提交只能使用比赛和题目都允许的语言。"
+  ],
+  "플랫폼 기본값": [
+    "Platform defaults",
+    "プラットフォームの既定値",
+    "平台默认设置"
+  ],
+  "플랫폼이 지원하는 언어를 사용합니다.": [
+    "Use all languages supported by the platform.",
+    "プラットフォームが対応する言語を使用します。",
+    "使用平台支持的语言。"
+  ],
+  "언어 직접 선택": ["Choose languages", "言語を個別に選択", "自选语言"],
+  "대회에서 허용할 언어를 지정합니다.": [
+    "Choose which languages to allow in this contest.",
+    "コンテストで許可する言語を指定します。",
+    "指定比赛允许的语言。"
+  ],
+  "대회 허용 언어": [
+    "Contest languages",
+    "コンテストの許可言語",
+    "比赛允许的语言"
+  ],
+  "시작·프리즈·종료 시간을 설정합니다. 시간대: Asia/Seoul": [
+    "Set start, freeze and end times in Asia/Seoul.",
+    "開始・凍結・終了時刻を設定します（Asia/Seoul）。",
+    "设置开始、封榜和结束时间（Asia/Seoul）。"
+  ],
+  "변경한 일정은 화면 아래 ‘변경사항 저장’을 누르면 반영됩니다.": [
+    "Select Save changes below to apply the schedule.",
+    "下部の「変更を保存」で日程を適用します。",
+    "点击底部的“保存更改”后日程生效。"
+  ],
+  "빠른 일정 변경": [
+    "Quick schedule changes",
+    "日程の簡易変更",
+    "快速调整日程"
+  ],
+  "지금 시작 · 종료 연장 · 프리즈 시간 조정": [
+    "Start now · Extend contest · Adjust freeze",
+    "今すぐ開始・終了延長・凍結時刻の調整",
+    "立即开始 · 延长比赛 · 调整封榜时间"
+  ],
+  "현재 시각을 기준으로 시작·프리즈·종료 시간을 빠르게 입력합니다.": [
+    "Fill in start, freeze and end times relative to now.",
+    "現在時刻を基準に開始・凍結・終了時刻を入力します。",
+    "以当前时间为基准快速填写开始、封榜和结束时间。"
+  ],
+  "선택한 상태:": ["Selected status", "選択した状態", "已选状态"],
+  "지금 시작": ["Start now", "今すぐ開始", "立即开始"],
+  "지금부터 10분 뒤 종료": [
+    "End in 10 minutes",
+    "10分後に終了",
+    "10 分钟后结束"
+  ],
+  "지금부터 30분 뒤 종료": [
+    "End in 30 minutes",
+    "30分後に終了",
+    "30 分钟后结束"
+  ],
+  "지금 프리즈": ["Freeze now", "今すぐ凍結", "立即封榜"],
+  "지금부터 30분 뒤 프리즈": [
+    "Freeze in 30 minutes",
+    "30分後に凍結",
+    "30 分钟后封榜"
+  ],
+  "지금부터 60분 뒤 프리즈": [
+    "Freeze in 60 minutes",
+    "60分後に凍結",
+    "60 分钟后封榜"
+  ],
+  "버튼은 입력값만 바꿉니다. 화면 아래 ‘변경사항 저장’을 눌러야 실제 일정에 반영됩니다.": [
+    "These buttons only fill in the fields. Select Save changes below to update the schedule.",
+    "ボタンは入力値のみ変更します。下部の「変更を保存」で実際の日程に反映されます。",
+    "按钮仅修改输入值。点击底部的“保存更改”后才会更新日程。"
+  ],
+  "처음부터 끝까지, 운영의 순서": [
+    "Running a contest from start to finish",
+    "運営の全体の流れ",
+    "办赛全流程"
+  ],
+  "안내 링크 복사": ["Copy guide link", "ガイドリンクをコピー", "复制指南链接"],
+  "준비 → 점검 → 진행 → 발표 → 종료 후 공개. 먼저 전체 흐름을 익히고 담당 화면으로 이동하세요.": [
+    "Prepare → Check → Run → Announce → Publish. Review the workflow, then open the screen for your role.",
+    "準備 → 点検 → 進行 → 発表 → 終了後の公開。流れを確認し、担当画面に移動してください。",
+    "准备 → 检查 → 进行 → 揭榜 → 赛后公开。先了解流程，再前往负责的页面。"
+  ],
+  "실제": ["Open", "実際の", "打开"],
+  "화면 열기": ["screen", "画面を開く", "页面"],
+  "이 카테고리의 상세 안내": [
+    "Detailed instructions for this category",
+    "このカテゴリーの詳細ガイド",
+    "本分类详细指南"
+  ],
+  "이 페이지에서": ["On this page", "このページの内容", "本页内容"],
+  "처음 운영하는 대회 준비하기": [
+    "Prepare your first contest",
+    "初めてのコンテスト運営",
+    "筹备首场比赛"
+  ],
+  "참가자용 대회 링크 공유하기": [
+    "Share the contest link with participants",
+    "参加者用リンクを共有",
+    "分享选手比赛链接"
+  ],
+  "홈 대시보드로 운영 상태 확인하기": [
+    "Monitor the contest from the dashboard",
+    "ダッシュボードで運営状態を確認",
+    "在首页看板查看比赛运行情况"
+  ],
+  "새 버전으로 업데이트하기": [
+    "Update to a new version",
+    "新バージョンに更新",
+    "更新到新版本"
+  ],
+  "시작 전 리허설 체크리스트": [
+    "Pre-contest rehearsal checklist",
+    "開始前のリハーサル確認表",
+    "赛前彩排检查清单"
+  ],
+  "참가 유형을 먼저 만들면 참가팀과 문제를 올바른 그룹에 배치할 수 있습니다.": [
+    "Create divisions first to assign teams and problems to the right groups.",
+    "先に参加区分を作成すると、チームと問題を正しいグループに割り当てられます。",
+    "先创建参赛组别，便于将队伍和题目分配到正确的组别。"
+  ],
+  "이렇게 설정하세요": ["How to set it up", "設定方法", "设置步骤"],
+  "설정에서 대회명·주최 기관·소개와 일정을 입력하고 저장합니다. 준비 중에는 초안 또는 예정(비공개)을 사용합니다.": [
+    "Save the name, host, introduction and schedule in Settings. Use draft or private scheduled status during preparation.",
+    "設定で名称、主催、紹介、日程を入力して保存します。準備中は下書きまたは開催予定（非公開）にします。",
+    "在设置中填写并保存比赛名称、主办方、介绍和日程。准备期间使用草稿或未公开的预定状态。"
+  ],
+  "참가팀에서 초등부·중등부 등 참가 유형을 추가하고, 각 유형에 팀장과 팀원을 등록합니다.": [
+    "In Teams, add divisions such as elementary and middle school, then register captains and members in each.",
+    "参加チームで小学生・中学生などの区分を追加し、区分ごとにリーダーとメンバーを登録します。",
+    "在参赛队伍中添加小学组、初中组等组别，分别登记队长和队员。"
+  ],
+  "문제 관리에서 유형별 문제 본문·예제·제한·테스트케이스·채점 파일을 준비합니다.": [
+    "In problem management, prepare statements, examples, limits, test cases and judging files for each division.",
+    "問題管理で区分ごとの問題文、例、制限、テストケース、採点ファイルを用意します。",
+    "在题目管理中为各组准备题面、样例、限制、测试用例和评测文件。"
+  ],
+  "운영자 관리에서 역할을 나눠 주고, 검수 제출로 채점 결과를 확인한 뒤 참가자에게 공개합니다.": [
+    "Assign staff roles, check results with review submissions, then release to participants.",
+    "運営管理で役割を割り振り、検証提出で採点結果を確認してから参加者に公開します。",
+    "在人员管理中分配角色，提交验题代码核对结果后再向选手公开。"
+  ],
+  "설정하면 이렇게 달라져요": ["What changes", "設定後の動作", "设置效果"],
+  "참가 유형마다 문제와 순위가 구분됩니다. 유형 이름만 만든 상태에서는 참가팀이나 문제가 자동으로 생기지 않습니다.": [
+    "Each division has its own problems and standings. Naming a division does not create teams or problems automatically.",
+    "区分ごとに問題と順位が分かれます。区分名だけではチームや問題は自動作成されません。",
+    "各组题目和排名独立。仅创建组名不会自动生成队伍或题目。"
+  ],
+  "함께 알아두세요": ["Keep in mind", "補足", "注意事项"],
+  "대회 설정은 해당 관리 화면에서 저장하면 적용됩니다.": [
+    "Contest settings take effect when saved on the relevant management page.",
+    "コンテスト設定は該当する管理画面で保存すると反映されます。",
+    "在对应管理页面保存后设置生效。"
+  ],
+  "이 안내 링크 복사": [
+    "Copy link to this guide",
+    "このガイドのリンクをコピー",
+    "复制本指南链接"
+  ],
+  "운영 화면 상단에서 짧은 대회 링크를 복사해 전달합니다.": [
+    "Copy the short contest link from the top of the staff page to share it.",
+    "運営画面上部の短縮リンクをコピーして共有します。",
+    "从管理页面顶部复制并分享比赛短链接。"
+  ],
+  "참가팀, 제출, 채점 대기와 일정의 이상 징후를 빠르게 살펴봅니다.": [
+    "Check teams, submissions, judging queues and the schedule for issues.",
+    "チーム、提出、採点待ち、日程の異常を確認します。",
+    "快速检查队伍、提交、待评测任务和日程的异常情况。"
+  ],
+  "조회 중인 화면은 새 배포를 확인해 자동으로 최신 화면으로 전환합니다.": [
+    "The page checks for new releases and updates automatically.",
+    "表示中の画面は新しい配信を確認し、自動で最新版に切り替わります。",
+    "当前页面会检查新版本并自动切换。"
+  ],
+  "운영자 화면에서 보이는 것과 실제 참가자에게 보이는 것을 나눠 확인합니다.": [
+    "Check staff and participant views separately.",
+    "運営画面と実際の参加者画面の表示をそれぞれ確認します。",
+    "分别检查管理页面和选手实际看到的页面。"
+  ],
+  "마지막으로 확인하세요": ["Final checks", "最後の確認", "最后检查"],
+  "이 단계의 체크리스트": [
+    "Checklist for this step",
+    "この段階の確認表",
+    "当前步骤检查清单"
+  ],
+  "이 화면에서 점검 표시만 합니다.": [
+    "Checks apply to this screen only.",
+    "この画面だけで確認済みの印を付けます。",
+    "勾选仅在当前页面生效。"
+  ],
+  "대회 일정과 공개 범위 확인": [
+    "Check schedule and visibility",
+    "日程と公開範囲を確認",
+    "核对日程和公开范围"
+  ],
+  "참가 유형·팀·문제 준비": [
+    "Prepare divisions, teams and problems",
+    "参加区分・チーム・問題を準備",
+    "准备组别、队伍和题目"
+  ],
+  "출제진과 검수진의 실제 제출 점검": [
+    "Check actual submissions from setters and reviewers",
+    "作問者と検証者の実際の提出を確認",
+    "检查出题人和验题人的实际提交"
+  ],
+  "프리즈 횟수 표시와 발표 방식 사전 합의": [
+    "Agree on frozen submission counts and the reveal format",
+    "凍結後の回数表示と発表方法を事前確認",
+    "提前确定封榜后提交次数显示和揭榜方式"
+  ],
+  "가이드에서 스코어보드 공개 미리 체험": [
+    "Try revealing the scoreboard in the guide",
+    "ガイドで順位表の公開を体験",
+    "在指南中体验揭榜"
+  ],
+  "다음 가이드": ["Next guide", "次のガイド", "下一篇指南"],
+  "설정 변경 시 확인 사항": [
+    "Before changing settings",
+    "設定変更時の確認事項",
+    "更改设置前的检查事项"
+  ],
+  "설정 변경 전 영향 범위를 확인하고, 필요한 안내를 담당 운영진과 공유하세요.": [
+    "Review the impact before changing settings and share instructions with the staff involved.",
+    "変更の影響範囲を確認し、必要な案内を関係者と共有してください。",
+    "更改设置前核对影响范围，并向相关工作人员说明。"
+  ],
+  "이 대회를 운영할 구성원을 추가하고 이름, 이메일과 담당 권한을 관리합니다.": [
+    "Add staff and manage their names, emails and permissions.",
+    "運営メンバーを追加し、名前、メールアドレス、担当権限を管理します。",
+    "添加工作人员，管理姓名、邮箱及权限。"
+  ],
+  "대회 총괄": ["Contest director", "コンテスト統括", "比赛总负责人"],
+  "총괄은 대회마다 한 명이며, 모든 운영 권한을 가집니다. 현재 총괄이 위임하거나 서비스 마스터가 변경할 수 있습니다.": [
+    "Each contest has one director with all staff permissions. The director can transfer the role, or a service master can reassign it.",
+    "全運営権限を持つ統括は各コンテストに1人です。現統括が委譲するか、サービス統括管理者が変更できます。",
+    "每场比赛只有一名总负责人，拥有全部管理权限。现任负责人可移交，服务主管理员也可更换。"
+  ],
+  "등록된 총괄이 없습니다. 서비스 관리자가 첫 대회 마스터를 배정하면 총괄로 등록됩니다.": [
+    "No director is registered. The first contest master assigned by a service administrator becomes director.",
+    "統括は未登録です。サービス管理者が最初に割り当てたコンテストマスターが統括になります。",
+    "尚未登记总负责人。服务管理员指定的首位比赛主管将成为总负责人。"
+  ],
+  "운영자 추가 펼치기": [
+    "Expand Add staff",
+    "運営追加を展開",
+    "展开添加工作人员"
+  ],
+  "운영자와 담당 권한을 관리합니다. 이메일을 바꾸면 이 대회의 운영자 권한을 다른 계정으로 옮깁니다. 대회 총괄은 위의 총괄 변경 영역을 사용하세요.": [
+    "Manage staff and permissions. Changing an email transfers this contest's permissions to another account. Use the director section above to change the director.",
+    "運営と権限を管理します。メールアドレスを変更すると別アカウントへ権限が移ります。統括の変更は上の欄を使います。",
+    "管理工作人员及权限。修改邮箱会将本场管理权限转给其他账号。更换总负责人请使用上方专用区域。"
+  ],
+  "구성원의 담당 권한을 확인하고 필요한 정보를 수정하세요.": [
+    "Check each person's permissions and edit their details.",
+    "メンバーの権限を確認し、必要な情報を編集します。",
+    "检查成员权限并修改所需信息。"
+  ],
+  "대회 공지와 긴급공지를 확인합니다.": [
+    "Check contest notices and urgent announcements.",
+    "コンテストのお知らせと緊急告知を確認します。",
+    "查看比赛公告和紧急通知。"
+  ],
+  "현재 긴급공지": [
+    "Current urgent announcement",
+    "現在の緊急告知",
+    "当前紧急通知"
+  ],
+  "긴급공지 관리": [
+    "Manage urgent announcements",
+    "緊急告知の管理",
+    "管理紧急通知"
+  ],
+  "현재 표시 중인 긴급공지 문구가 없습니다.": [
+    "No urgent announcement is currently displayed.",
+    "表示中の緊急告知はありません。",
+    "当前没有显示紧急通知。"
+  ],
+  "등록된 공지가 없습니다.": [
+    "No notices yet.",
+    "登録済みのお知らせはありません。",
+    "暂无公告。"
+  ],
+  "참가자가 남긴 질문을 확인하고 운영자 답변을 등록합니다.": [
+    "Review participant questions and post staff replies.",
+    "参加者の質問を確認し運営の回答を投稿します。",
+    "查看选手提问并发布官方回复。"
+  ],
+  "질문 목록": ["Questions", "質問一覧", "问题列表"],
+  "운영자 답변이 없는 질문부터 표시합니다. 15초마다 새 질문을 확인합니다.": [
+    "Unanswered questions appear first. New questions are checked every 15 seconds.",
+    "運営の未回答質問を優先し、15秒ごとに新着を確認します。",
+    "优先显示工作人员尚未回答的问题。每 15 秒检查新提问。"
+  ],
+  "Discord 알림": ["Discord notifications", "Discord 通知", "Discord 通知"],
+  "답변 상태 필터": [
+    "Filter by answer status",
+    "回答状況で絞り込み",
+    "按回答状态筛选"
+  ],
+  "게시판 검색": ["Search board", "掲示板を検索", "搜索讨论区"],
+  "제목·내용·작성자·팀 검색": [
+    "Search title, body, author or team",
+    "タイトル・本文・投稿者・チームで検索",
+    "搜索标题、正文、作者或队伍"
+  ],
+  "질문 공개 범위 필터": [
+    "Filter by question visibility",
+    "質問の公開範囲で絞り込み",
+    "按提问可见范围筛选"
+  ],
+  "참가자 화면 미리보기 · 새 탭에서 열기": [
+    "Participant preview · Open in a new tab",
+    "参加者画面のプレビュー・新しいタブで開く",
+    "预览选手页面 · 在新标签页打开"
+  ],
+  "대회 종료 · 프리즈 유지 → 운영자가 전체 공개 → 전체 성적 실시간 반영": [
+    "Contest ends · Stay frozen → Staff release all results → Live updates",
+    "終了・凍結維持 → 運営が一括公開 → 全成績を随時更新",
+    "比赛结束 · 保持封榜 → 工作人员全部公布 → 实时更新全部成绩"
+  ],
+  "설정 · 일정과 공개": [
+    "Settings · Schedule and visibility",
+    "設定・日程と公開",
+    "设置 · 日程和公开"
+  ],
+  "운영자 · 역할과 권한": [
+    "Staff · Roles and permissions",
+    "運営・役割と権限",
+    "工作人员 · 角色与权限"
+  ],
+  "공지 · 긴급 전달": [
+    "Notices · Urgent alerts",
+    "お知らせ・緊急連絡",
+    "公告 · 紧急通知"
+  ],
+  "게시판 · 질문과 답변": [
+    "Board · Questions and answers",
+    "掲示板・質問と回答",
+    "讨论区 · 问答"
+  ],
+  "참가팀 · 유형과 세션": [
+    "Teams · Divisions and sessions",
+    "チーム・部門とセッション",
+    "队伍 · 组别和会话"
+  ],
+  "문제 관리 · 출제": [
+    "Manage problems · Problem setting",
+    "問題管理・作問",
+    "题目管理 · 出题"
+  ],
+  "문제 모아보기 · 검수": [
+    "All problems · Review",
+    "問題一覧・検証",
+    "全部题目 · 验题"
+  ],
+  "스코어보드 · 프리즈와 발표": [
+    "Scoreboard · Freeze and reveal",
+    "順位表・凍結と発表",
+    "榜单 · 封榜和揭榜"
+  ],
+  "등록된 운영자": ["Registered staff", "登録済み運営者", "已注册工作人员"],
+  "시작까지": ["Starts in", "開始まで", "距开始"],
+  "대회 시작까지": [
+    "Time until the contest starts",
+    "コンテスト開始まで",
+    "距比赛开始"
+  ],
+  "운영 화면": ["Staff view", "運営画面", "管理页面"],
+  "일정 확인 필요": ["Check schedule", "日程を要確認", "需确认日程"],
+  "시작하기 · 홈": [
+    "Getting started · Home",
+    "はじめに・ホーム",
+    "快速上手 · 首页"
+  ],
+  "제출 · 채점 결과": [
+    "Submissions · Results",
+    "提出・採点結果",
+    "提交 · 评测结果"
+  ],
+  "대회 종료": ["Contest ended", "コンテスト終了", "比赛结束"],
+  "문의 메일": ["Contact email", "問い合わせメール", "联系邮箱"],
+  "MLE를 실제로 재현하고 원인 찾기": [
+    "Reproduce and diagnose MLE",
+    "MLE の再現と原因の調査",
+    "复现并排查 MLE"
+  ],
+  "현재 22개 언어·6종 작업 CPU 단일 실측": [
+    "CPU measurements for 22 languages and 6 workloads",
+    "22言語・6種類の処理の CPU 単発実測",
+    "22 种语言、6 类任务的 CPU 单次实测"
+  ],
+  "최악의 입력에서 실제 작업 수를 계산하는 법": [
+    "Count operations for worst-case input",
+    "最悪入力の演算回数を求める",
+    "计算最坏输入下的实际操作次数"
+  ],
+  "검증 에이전트는 TLE를 어떻게 조사하나요?": [
+    "How does the verification agent investigate TLE?",
+    "検証エージェントは TLE をどう調べますか？",
+    "验证代理如何排查 TLE？"
+  ],
+  "단독 실행 예제 · 이전 채점 환경": [
+    "Single-run examples · Previous environment",
+    "単独実行例・旧採点環境",
+    "单次运行示例 · 旧评测环境"
+  ],
+  "내가 설정한 시간·메모리 제한은 어떻게 적용되나요?": [
+    "How are my time and memory limits applied?",
+    "設定した時間・メモリ制限の適用方法",
+    "如何应用设置的时间和内存限制？"
+  ],
+  "운영자가 실제 화면에서 시간·메모리 제한 정하기": [
+    "Set time and memory limits on the staff page",
+    "運営画面で時間・メモリ制限を設定",
+    "在管理页面设置时间和内存限制"
+  ],
+  "대기가 길거나 예상과 다른 판정이 나오면": [
+    "Long waits and unexpected verdicts",
+    "長い待ち時間と想定外の判定",
+    "排队过长或结果异常"
+  ],
+  "제출 처리 과정": ["Submission processing", "提出の処理手順", "提交流程"],
+  "C·C++ 헤더 대소문자 확인": [
+    "Check capitalization in C and C++ header names",
+    "C・C++ ヘッダーの大文字と小文字を確認",
+    "检查 C 和 C++ 头文件名的大小写"
+  ],
+  "시스템 에러 제출 재채점하기": [
+    "Rejudge submissions with system errors",
+    "システムエラーの提出を再採点",
+    "重测系统错误的提交"
+  ],
+  "개별·문제 전체 재채점과 결과 반영": [
+    "Rejudge one submission or an entire problem and apply results",
+    "単独・問題全体の再採点と結果の反映",
+    "单次提交或整题重测及应用结果"
+  ],
+  "제출 찾기와 상세 읽기": [
+    "Find submissions and read details",
+    "提出検索と詳細の見方",
+    "查找提交和查看详情"
+  ],
+  "채점 상태별 첫 확인 지점": [
+    "First checks for each judging status",
+    "採点状況別の確認ポイント",
+    "各评测状态的首要检查项"
+  ],
+  "채점 대기가 길어질 때": [
+    "Long judging queues",
+    "採点待ちが長いとき",
+    "评测排队过久"
+  ],
+  "채점은 계속, 공개는 계획대로": [
+    "Continue judging and release as scheduled",
+    "採点を続け予定どおり公開",
+    "继续评测，按计划公布"
+  ],
+  "ICPC 순위와 컴파일 오류 집계": [
+    "ICPC ranks and compile errors",
+    "ICPC 順位とコンパイルエラー集計",
+    "ICPC 排名和编译错误统计"
+  ],
+  "IOI 점수제와 서브태스크 배점": [
+    "IOI scoring and subtask points",
+    "IOI 得点制とサブタスク配点",
+    "IOI 计分与子任务分值"
+  ],
+  "스코어보드 공개 미리 체험하기": [
+    "Practice revealing the scoreboard",
+    "順位表の公開を事前体験",
+    "提前体验揭榜"
+  ],
+  "오토·라이브·프리즈의 차이": [
+    "Auto, Live and Frozen modes",
+    "自動・ライブ・凍結の違い",
+    "自动、实时和封榜模式"
+  ],
+  "종료 후 공개: 네 가지 방식": [
+    "Four ways to release results",
+    "終了後の4つの公開方式",
+    "赛后四种公布方式"
+  ],
+  "리졸버: 한 팀의 한 문제씩 공개하기": [
+    "Resolver · Reveal one problem for one team at a time",
+    "リゾルバー・1チーム1問ずつ公開",
+    "逐步揭榜 · 每次公布一队一题"
+  ],
+  "프레젠테이션과 발표 조작": [
+    "Presentation and reveal controls",
+    "プレゼンと発表操作",
+    "展示与揭榜操作"
+  ],
+  "발표 화면과 자동 스크롤 설정": [
+    "Presentation display and automatic scrolling",
+    "発表画面と自動スクロール設定",
+    "展示页面和自动滚动设置"
+  ],
+  "발표용 기기에서 전용 계정 사용하기": [
+    "Use a dedicated presentation account",
+    "発表端末で専用アカウントを使用",
+    "在展示设备使用专用账号"
+  ],
+  "전체 공개·되돌리기·다시 전체 공개": [
+    "Release all, undo and release again",
+    "一括公開・取り消し・再公開",
+    "全部公布、撤销和再次公布"
+  ],
+  "내부 순위와 공개 순위가 다를 때": [
+    "When internal and public standings differ",
+    "内部順位と公開順位が異なるとき",
+    "内部排名和公开排名不同时"
+  ],
+  "무슨 일이 있었는지 기록으로 확인하기": [
+    "Review activity in the logs",
+    "ログで操作履歴を確認",
+    "通过记录查看事件"
+  ],
+  "작업 로그·접속 로그·이메일 발송 로그": [
+    "Action, access and email logs",
+    "操作・アクセス・メール送信ログ",
+    "操作、访问和邮件发送日志"
+  ],
+  "로그인 실패나 메일 미수신 조사": [
+    "Investigate failed sign-ins or missing email",
+    "ログイン失敗やメール未着の調査",
+    "排查登录失败或未收到邮件"
+  ],
+  "기록 보관 기간과 자동 정리": [
+    "Log retention and automatic cleanup",
+    "記録の保管期間と自動整理",
+    "记录保存期限和自动清理"
+  ],
+  "증상에서 시작하는 해결 순서": [
+    "Troubleshoot by symptom",
+    "症状別の対処手順",
+    "按现象排查问题"
+  ],
+  "대회·문제·해설이 보이지 않아요": [
+    "Missing contests, problems or editorials",
+    "コンテスト・問題・解説が見えない",
+    "看不到比赛、题目或题解"
+  ],
+  "버튼이 잠기거나 저장에 실패해요": [
+    "Disabled buttons or failed saves",
+    "ボタンが無効、保存に失敗する",
+    "按钮被锁定或保存失败"
+  ],
+  "순위가 안 바뀌거나 발표를 시작할 수 없어요": [
+    "Standings are stuck or the reveal won't start",
+    "順位が変わらない、発表を開始できない",
+    "排名不变或无法开始揭榜"
+  ],
+  "직접 해결되지 않을 때 전달할 정보": [
+    "What to include when contacting support",
+    "解決しない場合に伝える情報",
+    "无法解决时需提供的信息"
+  ],
+  "운영 홈의 대회 링크 공유를 누릅니다. 참가자 화면 미리보기는 운영자가 점검할 때 사용하는 별도 기능입니다.": [
+    "Select Share contest link on the staff home page. Participant preview is a separate tool for staff checks.",
+    "運営ホームでコンテストリンクの共有を選びます。参加者プレビューは運営が確認するための別機能です。",
+    "在管理首页点击分享比赛链接。选手预览是供工作人员检查的独立功能。"
+  ],
+  "참가자용 대회 링크 창에서 링크 복사를 누릅니다. 주소는 zoj.kr/share/짧은코드 형태입니다.": [
+    "In the participant link window, select Copy link. The address has the form zoj.kr/share/shortcode.",
+    "参加者用リンク画面でリンクをコピーします。形式は zoj.kr/share/短縮コード です。",
+    "在选手链接窗口点击复制链接。格式为 zoj.kr/share/短码。"
+  ],
+  "대회 열기로 연결 대회를 확인한 뒤 참가자에게 전달합니다. 참가자는 대회에 등록된 이메일로 로그인합니다.": [
+    "Open the contest to check the link before sharing it. Participants sign in with their registered email addresses.",
+    "リンク先のコンテストを開いて確認し、参加者に送ります。参加者は登録済みのメールでログインします。",
+    "打开比赛确认链接指向正确后发给选手。选手使用登记的邮箱登录。"
+  ],
+  "로그인이 필요한 상태에서는 로그인 화면으로 이동하며, 로그인 완료 후 원래 대회로 돌아옵니다. 접근할 수 없다면 등록 이메일·참가 유형·대회 공개 범위를 확인합니다.": [
+    "If sign-in is required, users return to the contest after signing in. For access issues, check the registered email, division and contest visibility.",
+    "ログインが必要な場合は認証後に元のコンテストへ戻ります。開けない場合は登録メール、参加区分、公開範囲を確認してください。",
+    "如需登录，系统会在登录后返回原比赛。若无法访问，请检查登记邮箱、参赛组别和比赛可见范围。"
+  ],
+  "공유 링크는 해당 대회의 참가자 화면으로 연결됩니다. 링크를 안다는 이유만으로 참가 권한이나 운영 권한이 부여되지는 않습니다.": [
+    "The link opens the participant view. Knowing the link does not grant participation or staff permissions.",
+    "リンクは参加者画面を開きます。リンクを知っているだけでは参加・運営権限は付与されません。",
+    "链接打开选手页面。持有链接并不会获得参赛或管理权限。"
+  ],
+  "홈에서 현재 대회 상태와 시작·프리즈·종료 시각을 확인합니다.": [
+    "Check status, start, freeze and end times on the home page.",
+    "ホームで状態、開始・凍結・終了時刻を確認します。",
+    "在首页核对状态、开始、封榜和结束时间。"
+  ],
+  "참가팀 수와 제출 수가 예상과 맞는지 확인하고, 채점 대기가 계속 늘어나는지 관찰합니다.": [
+    "Compare team and submission counts with expectations. Watch for a growing queue.",
+    "チーム数と提出数が想定どおりか、採点待ちが増え続けていないか確認します。",
+    "检查队伍和提交数量是否符合预期，观察等待评测的任务是否持续增加。"
+  ],
+  "상세 원인은 참가팀·제출·스코어보드·운영로그 탭으로 이동해 확인합니다.": [
+    "Investigate in Teams, Submissions, Scoreboard and Staff log.",
+    "チーム、提出、順位表、運営ログのタブで原因を調べます。",
+    "在队伍、提交、榜单和管理日志中查找原因。"
+  ],
+  "홈은 운영 상황을 요약하는 화면입니다. 특정 팀의 소스나 전체 오류 메시지는 상세 관리 화면에서 확인할 수 있습니다.": [
+    "The home page summarizes the contest. Open the relevant management screen for a team's source code or full error messages.",
+    "ホームは概要を表示します。特定チームのソースコードやエラー全文は詳細画面で確認できます。",
+    "首页仅显示概况。查看具体队伍代码或完整报错请打开相应管理页面。"
+  ],
+  "역할에 따라 보이는 메뉴와 정보가 다릅니다. 메뉴가 없으면 운영자 관리에서 담당 권한을 먼저 확인하세요.": [
+    "Available menus and information depend on your role. Check your assigned staff permissions if a menu is missing.",
+    "役割ごとに表示が異なります。メニューがなければ運営管理で権限を確認してください。",
+    "可用菜单和信息因角色而异。缺少菜单时请在人员管理中检查权限。"
+  ],
+  "새 버전은 1분마다, 탭으로 돌아오거나 네트워크가 복구될 때 확인합니다.": [
+    "The site checks for updates every minute, when you return to the tab and when your connection recovers.",
+    "毎分、タブに戻ったとき、通信が回復したときに更新を確認します。",
+    "每分钟、返回标签页或网络恢复时检查更新。"
+  ],
+  "작성 중인 코드·설정·공지는 먼저 저장하세요. 업데이트 안내가 표시되면 업데이트를 눌러 최신 화면을 불러옵니다.": [
+    "Save code, settings and notices first. Select Update when prompted to load the latest version.",
+    "コード、設定、お知らせを先に保存し、案内が出たら更新を選び最新版を読み込みます。",
+    "先保存代码、设置和公告。出现更新提示后点击更新加载最新版本。"
+  ],
+  "제출·업로드·인증 등 진행 중인 작업이 있다면 끝날 때까지 기다립니다. 저장하지 않은 내용을 버리고 업데이트할 때는 확인창에서 다시 선택합니다.": [
+    "Wait for submissions, uploads and authentication to finish. To discard unsaved changes, confirm again when prompted.",
+    "提出、アップロード、認証の完了を待ちます。未保存の内容を破棄して更新する場合は確認画面で再度選択します。",
+    "等待提交、上传和验证等操作完成。如需丢弃未保存的内容并更新，请在确认窗口再次选择。"
+  ],
+  "프레젠테이션은 발표가 끊기지 않도록 자동 전환하지 않습니다. 발표를 마친 뒤 업데이트하고 전체화면과 효과음을 확인합니다.": [
+    "Presentation mode prevents automatic updates during the reveal. Update afterward and check full screen and sound.",
+    "発表を中断しないよう発表画面は自動更新しません。終了後に更新し全画面と効果音を確認してください。",
+    "展示页面不会自动切换版本，以免中断揭榜。结束后请更新并检查全屏及音效。"
+  ],
+  "새 버전을 확인하더라도 작성 중인 내용과 진행 중인 작업을 보호합니다.": [
+    "Updates preserve current drafts and ongoing tasks.",
+    "新しい版があっても編集中の内容と進行中の作業を保護します。",
+    "发现新版本时会保护正在编辑的内容和进行中的任务。"
+  ],
+  "이 기능이 적용되기 전부터 열어 둔 탭은 처음 한 번 직접 새로고침해야 합니다.": [
+    "Refresh tabs opened before this feature was introduced once manually.",
+    "この機能の導入前から開いていたタブは初回のみ手動更新してください。",
+    "此功能上线前已打开的标签页需手动刷新一次。"
+  ],
+  "각 참가 유형에 팀과 문제가 있는지, 이메일과 제한 시간이 올바른지 점검합니다.": [
+    "Check teams and problems in each division, along with emails and time limits.",
+    "各区分のチーム、問題、メールアドレス、時間制限を確認します。",
+    "检查各组的队伍、题目、邮箱和时间限制。"
+  ],
+  "출제·검수 계정으로 정답 코드와 의도한 오답 코드를 제출해 결과를 비교합니다.": [
+    "Submit correct and deliberately incorrect solutions as setters and reviewers. Compare the results.",
+    "作問・検証アカウントで正解と意図的な誤答を提出し判定を比較します。",
+    "使用出题和验题账号分别提交正确解法和故意写错的解法，对比结果。"
+  ],
+  "참가자 미리보기 권한을 선택하고 운영 메뉴의 참가자 화면 미리보기 탭으로 문제·제출·게시판을 점검합니다.": [
+    "Grant participant preview permission, then preview problems, submissions and the board from the staff menu.",
+    "参加者プレビュー権限を付与し、運営メニューのプレビューで問題、提出、掲示板を確認します。",
+    "授予选手预览权限，在管理菜单的选手预览页检查题目、提交和讨论区。"
+  ],
+  "스코어보드의 오토/라이브/프리즈와 종료 후 발표 방식을 정합니다. 설정 → 제출에서 프리즈 이후 제출 횟수 표시 여부도 확인합니다.": [
+    "Set the scoreboard to Auto, Live or Frozen and choose the reveal method. In Settings → Submissions, check post-freeze submission counts.",
+    "順位表を自動・ライブ・凍結から選び発表方式を決めます。設定 → 提出で凍結後の提出回数の表示も確認します。",
+    "选择自动、实时或封榜模式及赛后揭榜方式。在设置 → 提交中检查封榜后提交次数的显示设置。"
+  ],
+  "가이드 → 스코어보드에서 가상 대회의 순위별 공개와 리졸버를 직접 체험합니다. 실제 대회에서는 검수와 남은 채점을 먼저 마칩니다.": [
+    "Practice rank reveals and the resolver in Guide → Scoreboard. Finish reviewing and judging before revealing real results.",
+    "ガイド → 順位表で架空のコンテストの順位別公開とリゾルバーを試します。本番では検証と未完了の採点を先に済ませます。",
+    "在指南 → 榜单中用模拟比赛体验按名次公布和逐步揭榜。正式揭榜前先完成验题和待评测任务。"
+  ],
+  "발표할 참가 유형을 체크해 프레젠테이션을 엽니다. 발표용 화면에서 글자 크기·유형별 표의 스크롤·효과음을 확인하고, 공개·되돌리기 동작과 긴급 공지 문구를 사전에 점검합니다.": [
+    "Select divisions and open the presentation. Check font size, scrolling for each division, sounds, reveal, undo and emergency notices.",
+    "発表する区分を選び、発表画面で文字サイズ、各表のスクロール、効果音、公開と取り消し、緊急告知の文面を点検します。",
+    "选择需要展示的组别并打开展示页。预先检查字号、各组榜单滚动、音效、揭榜和撤销操作及紧急通知内容。"
+  ],
+  "권한·공개 범위·채점 데이터 문제를 대회 시작 전에 발견할 수 있습니다.": [
+    "Catch permission, visibility and judging data issues before the contest starts.",
+    "開始前に権限、公開範囲、採点データの問題を発見できます。",
+    "赛前发现权限、可见性及评测数据问题。"
+  ],
+  "참가자 미리보기는 다른 운영 권한과 함께 선택할 수 있습니다. 새 탭에서 열리며 실제 참가팀 기록과 분리됩니다.": [
+    "Participant preview can be combined with other staff permissions. It opens in a new tab and stays separate from actual team records.",
+    "参加者プレビューは他の運営権限と併用できます。新しいタブで開き、実際のチーム記録とは分離されます。",
+    "选手预览可与其他管理权限同时授予。预览在新标签页中打开，与实际队伍记录分开。"
+  ],
+  "대회 설정과 참가자 공개 범위": [
+    "Contest settings and participant access",
+    "コンテスト設定と参加者への公開範囲",
+    "比赛设置与选手可见范围"
+  ],
+  "기본 정보와 대회 상태": [
+    "Basic information and status",
+    "基本情報と状態",
+    "基本信息和状态"
+  ],
+  "대회와 문제의 허용 제출 언어": [
+    "Languages allowed by contest and problem",
+    "コンテストと問題の提出言語",
+    "比赛和题目允许提交的语言"
+  ],
+  "시작·프리즈·종료 시각과 빠른 설정": [
+    "Start, freeze, end and quick settings",
+    "開始・凍結・終了時刻と簡易設定",
+    "开始、封榜、结束时间和快捷设置"
+  ],
+  "대회 공개 범위와 종료 후 자료 공개 범위": [
+    "Contest visibility and access to materials afterward",
+    "コンテストと終了後の資料の公開範囲",
+    "比赛可见性和赛后资料公开范围"
+  ],
+  "종료 후 해설·게시판·모의채점": [
+    "Post-contest editorials, board and practice judging",
+    "終了後の解説・掲示板・模擬採点",
+    "赛后题解、讨论区和模拟评测"
+  ],
+  "프리즈 이후 제출 횟수 표시 (?n)": [
+    "Show post-freeze submission counts (?n)",
+    "凍結後の提出回数を表示（?n）",
+    "显示封榜后的提交次数（?n）"
+  ],
+  "채점 진행률과 종료 후 순위 공개 방식": [
+    "Judging progress and final standings release",
+    "採点進捗と終了後の順位公開方式",
+    "评测进度和赛后排名公布方式"
+  ],
+  "필요한 역할을 필요한 사람에게": [
+    "Assign the right roles",
+    "適切な役割の割り当て",
+    "分配合适的角色"
+  ],
+  "운영자 등록과 역할 조합": [
+    "Add staff and combine roles",
+    "運営の登録と役割の組み合わせ",
+    "添加工作人员和组合角色"
+  ],
+  "총괄·마스터·운영자 관리의 차이": [
+    "Director, master and staff management roles",
+    "統括・マスター・運営管理の違い",
+    "总负责人、主管和人员管理的区别"
+  ],
+  "메뉴나 버튼이 보이지 않을 때": [
+    "Missing menus or buttons",
+    "メニューやボタンが見えないとき",
+    "看不到菜单或按钮时"
+  ],
+  "평소의 안내와 지금 필요한 알림": [
+    "Regular notices and urgent alerts",
+    "通常のお知らせと緊急通知",
+    "常规公告和紧急提醒"
+  ],
+  "일반 공지 작성·수정·삭제": [
+    "Create, edit and delete notices",
+    "お知らせの作成・編集・削除",
+    "创建、修改和删除公告"
+  ],
+  "공개 범위·상단 고정·긴급 공지와 카운트다운": [
+    "Visibility, pinning, urgent notices and countdowns",
+    "公開範囲・固定・緊急告知・カウントダウン",
+    "可见范围、置顶、紧急公告和倒计时"
+  ],
+  "긴급 공지와 일정 안내": [
+    "Urgent announcements and schedule reminders",
+    "緊急告知と日程案内",
+    "紧急公告和日程提醒"
+  ],
+  "질문을 놓치지 않고 답변하기": [
+    "Keep up with participant questions",
+    "質問を見逃さず回答する",
+    "及时回答选手提问"
+  ],
+  "질문 확인과 답변 등록": [
+    "Review questions and post answers",
+    "質問の確認と回答の登録",
+    "查看问题并发布回复"
+  ],
+  "질문 공개 범위와 댓글 작성 범위 정하기": [
+    "Question visibility and comment permissions",
+    "質問の公開範囲とコメント権限",
+    "提问可见范围与评论权限"
+  ],
+  "종료 후 게시판이 읽기 전용일 때": [
+    "Read-only board after the contest",
+    "終了後に掲示板が閲覧専用のとき",
+    "赛后讨论区只读时"
+  ],
+  "참가 유형부터 로그인 문제까지": [
+    "From divisions to sign-in issues",
+    "参加区分からログイン問題まで",
+    "从组别到登录问题"
+  ],
+  "참가 유형 추가와 수정": [
+    "Add and edit divisions",
+    "参加区分の追加・編集",
+    "添加和修改组别"
+  ],
+  "팀장·팀원 등록, 수정과 참가 상태": [
+    "Register and edit captains and members, check status",
+    "リーダー・メンバーの登録と編集、参加状況",
+    "登记和修改队长、队员及参赛状态"
+  ],
+  "CSV·TSV로 참가팀 일괄 등록": [
+    "Register teams from CSV or TSV",
+    "CSV・TSV でチームを一括登録",
+    "使用 CSV 或 TSV 批量注册队伍"
+  ],
+  "접속 환경과 마지막 활동 확인": [
+    "Check connection details and last activity",
+    "接続環境と最終活動の確認",
+    "检查访问环境和最后活动"
+  ],
+  "문제와 채점 데이터를 완성하기": [
+    "Prepare problems and judging data",
+    "問題と採点データの準備",
+    "完成题目和评测数据准备"
+  ],
+  "기본 정보: 유형·번호·순서·자원 제한": [
+    "Division, number, order and resource limits",
+    "区分・番号・順序・リソース制限",
+    "组别、题号、顺序和资源限制"
+  ],
+  "문제·예제·해설과 전체 미리보기": [
+    "Problems, examples, editorials and full preview",
+    "問題・例・解説と全体プレビュー",
+    "题目、样例、题解和完整预览"
+  ],
+  "언어별 지문과 번역 관리": [
+    "Manage statements and translations by language",
+    "言語別の問題文と翻訳の管理",
+    "按语言管理题面和译文"
+  ],
+  "Polygon Linux 패키지를 대회에 등록하기": [
+    "Add a Polygon Linux package to a contest",
+    "Polygon Linux パッケージを登録",
+    "将 Polygon Linux 题包添加到比赛"
+  ],
+  "문제를 ZIP으로 내보내고 다시 가져오기": [
+    "Export and reimport a problem ZIP",
+    "問題 ZIP の出力と再インポート",
+    "导出和重新导入题目 ZIP 包"
+  ],
+  "테스트케이스와 채점 파일": [
+    "Test cases and judging files",
+    "テストケースと採点ファイル",
+    "测试用例与评测文件"
+  ],
+  "파일 이름으로 테스트케이스 짝 맞추기": [
+    "Pair test files by name",
+    "ファイル名でテストケースを対応付ける",
+    "按文件名匹配测试用例"
+  ],
+  "파일을 끌어 놓아 업로드하기": [
+    "Drag and drop files to upload",
+    "ドラッグ＆ドロップでアップロード",
+    "拖放上传文件"
+  ],
+  "기대 판정과 다를 때 AI 분석 사용하기": [
+    "Analyze unexpected verdicts with AI",
+    "想定外の判定を AI で分析",
+    "用 AI 分析非预期结果"
+  ],
+  "번들 실패와 출제 검증 제출": [
+    "Bundle failures and setter verification submissions",
+    "バンドル失敗と作問者の検証提出",
+    "打包失败和出题验证提交"
+  ],
+  "출제 화면과 다른 시선으로 검수하기": [
+    "Review from a different perspective",
+    "作問とは別の視点で検証",
+    "从另一角度验题"
+  ],
+  "문제 모아보기와 검수 코드 제출": [
+    "Review all problems and submit verification code",
+    "問題一覧と検証コードの提出",
+    "查看全部题目和提交验题代码"
+  ],
+  "정답 코드 한 번으로 끝내지 않는 검수": [
+    "Test more than one correct solution",
+    "正解コード1回で終わらない検証",
+    "不止验证一次正确代码"
+  ],
+  "ZOJ는 코드를 어디서, 어떻게 채점하나요?": [
+    "Where and how does ZOJ judge code?",
+    "ZOJ はどこでどう採点しますか？",
+    "ZOJ 在哪里、如何评测代码？"
+  ],
+  "현재 ZOJ가 제공하는 채점 환경": [
+    "Current ZOJ judging environment",
+    "現在の ZOJ 採点環境",
+    "当前 ZOJ 评测环境"
+  ],
+  "에이전트가 채점 큐에서 작업을 가져오는 방법": [
+    "How agents fetch jobs from the judging queue",
+    "エージェントがキューからジョブを取得する仕組み",
+    "代理如何从评测队列获取任务"
+  ],
+  "배정 뒤에는 어떤 순서로 실제 채점을 하나요?": [
+    "Judging steps after assignment",
+    "割り当て後の採点手順",
+    "分配后的评测顺序"
+  ],
+  "결과의 시간(ms)은 무엇을 측정한 값인가요?": [
+    "What does the reported time (ms) measure?",
+    "結果の時間（ms）は何を測っていますか？",
+    "结果中的时间（ms）衡量什么？"
+  ],
+  "메모리(KB)는 배열 크기인가요, 전체 서버 메모리인가요?": [
+    "Does memory (KB) refer to array size or server memory?",
+    "メモリ（KB）は配列のサイズですか、サーバー全体ですか？",
+    "内存（KB）是数组大小还是服务器总内存？"
+  ],
+  "22개 언어의 정수 배열 메모리 단일 실측": [
+    "Single-run integer array memory measurements in 22 languages",
+    "22言語の整数配列メモリ実測（単発）",
+    "22 种语言的整数数组内存单次实测"
+  ],
+  "전체 가이드 보기": ["View all guides", "ガイド一覧", "查看所有指南"],
+  "가이드 검색 결과": [
+    "Guide search results",
+    "ガイドの検索結果",
+    "指南搜索结果"
+  ],
+  "가이드 검색": ["Search guides", "ガイド検索", "搜索指南"],
+  "일치하는 안내가 없습니다": [
+    "No matching guides",
+    "一致するガイドがありません",
+    "没有匹配的指南"
+  ],
+  "제목, 설정 방법, 주의사항에서 찾았습니다.": [
+    "Results include titles, setup steps and notes.",
+    "タイトル、設定手順、注意事項を検索しました。",
+    "已搜索标题、设置方法和注意事项。"
+  ],
+  "“프리즈”, “공개”, “로그인”, “채점”처럼 짧은 단어로 찾아보세요.": [
+    "Try a short term such as “freeze”, “release”, “sign-in” or “judging”.",
+    "「凍結」「公開」「ログイン」「採点」など短い語で検索してください。",
+    "试试“封榜”“公开”“登录”“评测”等简短关键词。"
+  ],
+  "복사 완료": ["Copied", "コピー済み", "已复制"],
+  "가이드 링크를 복사했습니다.": [
+    "Guide link copied.",
+    "ガイドのリンクをコピーしました。",
+    "已复制指南链接。"
+  ],
+  "링크를 복사하지 못했습니다. 브라우저 주소창의 주소를 복사해 주세요.": [
+    "Copy failed. Copy the URL from your browser’s address bar.",
+    "コピーに失敗しました。アドレスバーから URL をコピーしてください。",
+    "复制失败，请从浏览器地址栏复制链接。"
+  ],
+  "해당 관리 화면을 열려면 담당 권한이 필요합니다.": [
+    "You need permission to open this page.",
+    "この管理画面には担当権限が必要です。",
+    "打开该管理页面需要相应权限。"
+  ],
+  "” 검색 결과": ["” · Results", "” の検索結果", "” 的搜索结果"],
+  "예시": ["Example", "例", "示例"],
+  "예를 들면": ["Example", "例", "示例"],
+  "참고 문서": ["References", "参考資料", "参考文档"],
+  "링크 복사 완료": ["Link copied", "リンクをコピーしました", "已复制链接"]
 }

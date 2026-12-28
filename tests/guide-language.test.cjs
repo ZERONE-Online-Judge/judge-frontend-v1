@@ -77,3 +77,30 @@ test('current and archived benchmark captions use the selected language', () => 
     }
   }
 });
+
+const { translateContest } = loadSource('contestLocale.ts');
+
+test('contest dates and durations preserve KST values in every locale', () => {
+  for (const language of ['en', 'ja', 'zh-CN']) {
+    const date = translateContest('2027년 1월 10일 일 22:00', language);
+    assert.match(date, /2027.*22:00/);
+    for (const label of [
+      '12일 19시간 49분 남음',
+      '남은 시간 308h 48m',
+      '등록된 운영자 · 12명',
+      '1개 유형 · Open',
+      '대회 설정과 참가자 공개 범위',
+    ]) {
+      const value = translateContest(label, language);
+      assert.ok(value, label);
+      assert.doesNotMatch(value, /[가-힣]/);
+    }
+    assert.ok(
+      translateContest('한글 제목 개요 화면', language).startsWith(
+        '한글 제목 ',
+      ),
+    );
+    assert.equal(translateContest('한글 제목', language), undefined);
+    assert.equal(translateContest('제출', 'ko'), undefined);
+  }
+});

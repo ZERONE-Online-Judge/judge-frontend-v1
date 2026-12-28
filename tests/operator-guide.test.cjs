@@ -721,3 +721,15 @@ test('current hardware download is the same verified configuration shown in the 
   assert.equal(config.host.clock_policy.target_mhz, 2200);
   assert.equal(config.agent_configuration.output_limit_bytes, 128 * 1024 ** 2);
 });
+
+test('operator search includes localized article titles and original keywords', () => {
+  const translate = (label) =>
+    label === '처음 운영하는 대회 준비하기' ? 'Your first contest' : label;
+  for (const q of ['first contest', '처음 운영하는']) {
+    assert.ok(
+      searchOperatorGuide(q, translate).some(
+        ({ article }) => article.id === 'first-contest',
+      ),
+    );
+  }
+});

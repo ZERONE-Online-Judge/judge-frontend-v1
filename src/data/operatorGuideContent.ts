@@ -1331,7 +1331,10 @@ export const operatorGuideCategories: GuideCategory[] = [
   },
 ];
 
-export function searchOperatorGuide(query: string) {
+export function searchOperatorGuide(
+  query: string,
+  translate?: (text: string) => string,
+) {
   const words = query
     .trim()
     .toLocaleLowerCase('ko')
@@ -1341,10 +1344,22 @@ export function searchOperatorGuide(query: string) {
   return operatorGuideCategories.flatMap((category) =>
     category.articles
       .filter((article) => {
-        const haystack =
-          `${category.label} ${JSON.stringify(article)}`.toLocaleLowerCase(
-            'ko',
-          );
+        const translated = translate
+          ? [
+              category.label,
+              article.title,
+              article.summary,
+              ...article.steps,
+              article.effect,
+              article.note,
+              article.example,
+            ]
+              .map((text) => (text ? translate(text) : ''))
+              .join(' ')
+          : '';
+        const haystack = [category.label, JSON.stringify(article), translated]
+          .join(' ')
+          .toLowerCase();
         return words.every((word) => haystack.includes(word));
       })
       .map((article) => ({ category, article })),

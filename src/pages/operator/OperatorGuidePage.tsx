@@ -1,5 +1,11 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import PageLayout from '@/components/common/PageLayout';
 import {
@@ -40,6 +46,11 @@ export default function OperatorGuidePage() {
   );
 }
 
+function subscribeLanguage(refresh: () => void) {
+  window.addEventListener('zoj:languagechange', refresh);
+  return () => window.removeEventListener('zoj:languagechange', refresh);
+}
+
 function GuideContent({
   contestId,
   session,
@@ -60,7 +71,17 @@ function GuideContent({
     operatorGuideCategories.find((item) => item.id === section) ??
     operatorGuideCategories[0];
   const categoryIndex = operatorGuideCategories.indexOf(category);
-  const results = searchOperatorGuide(query);
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    () => document.documentElement.lang,
+    () => 'ko',
+  );
+  const translate =
+    language && language !== 'ko'
+      ? (window as Window & { zojTranslate?: (text: string) => string })
+          .zojTranslate
+      : undefined;
+  const results = searchOperatorGuide(query, translate);
   const nextCategory = operatorGuideCategories[categoryIndex + 1];
   const canVisit =
     category.route !== undefined &&
@@ -174,7 +195,7 @@ function GuideContent({
               key={word}
               type="button"
               onClick={() => {
-                search(word);
+                search(translate?.(word) ?? word);
                 searchRef.current?.focus();
               }}
             >

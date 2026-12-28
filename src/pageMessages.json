@@ -2115,5 +2115,1514 @@
   "예시": ["Example", "例", "示例"],
   "예를 들면": ["Example", "例", "示例"],
   "참고 문서": ["References", "参考資料", "参考文档"],
-  "링크 복사 완료": ["Link copied", "リンクをコピーしました", "已复制链接"]
+  "링크 복사 완료": ["Link copied", "リンクをコピーしました", "已复制链接"],
+  "대회 자체의 공개, 종료 후 자료 열람, 순위 발표 방식은 서로 다른 설정입니다. 함께 맞춰야 원하는 화면이 보입니다.": [
+    "Set contest visibility, access to materials after the contest and how results are announced separately. Check all three settings together.",
+    "大会の公開範囲、終了後の資料閲覧、順位の発表方法は個別に設定します。意図した表示になるよう、3つを合わせて確認してください。",
+    "比赛可见性、赛后资料访问和排名公布方式分别设置。请一并检查这三项设置。"
+  ],
+  "변경 후 변경사항 저장": ["Save your changes", "変更内容を保存", "保存更改"],
+  "시작 ≤ 프리즈 ≤ 종료 확인": [
+    "Check that start ≤ freeze ≤ end",
+    "開始 ≤ 凍結 ≤ 終了を確認",
+    "确认开始时间 ≤ 封榜时间 ≤ 结束时间"
+  ],
+  "대회와 문제의 허용 제출 언어 확인": [
+    "Check the languages allowed for the contest and each problem",
+    "大会と各問題で提出可能な言語を確認",
+    "检查比赛和各题允许的提交语言"
+  ],
+  "종료 후 공개와 자료별 공개 함께 확인": [
+    "Check post-contest access and the visibility of each resource",
+    "終了後の公開設定と各資料の公開範囲を確認",
+    "检查赛后公开设置和各项资料的可见性"
+  ],
+  "프리즈 횟수 표시와 채점 진행률 구분": [
+    "Distinguish frozen submission counts from judging progress",
+    "凍結中の提出回数と採点の進捗を区別",
+    "区分封榜期间的提交次数和评测进度"
+  ],
+  "문제집 비공개 시 해설·모의채점도 확인": [
+    "If problems are private, check editorials and practice judging too",
+    "問題を非公開にする場合は解説と模擬採点も確認",
+    "题库不公开时，也要检查题解和模拟评测设置"
+  ],
+  "대회명·주최 기관·소개·상태를 설정합니다. 진행 중에는 기본 정보와 상태 변경이 잠깁니다.": [
+    "Set the contest name, organizer, description and status. Basic details and status are locked during the contest.",
+    "大会名、主催者、紹介文、ステータスを設定します。開催中は基本情報とステータスを変更できません。",
+    "设置比赛名称、主办方、简介和状态。比赛进行时，基本信息和状态将锁定。"
+  ],
+  "대회에서 제출 언어의 범위를 정하고, 개별 문제에서 허용 범위를 더 좁힐 수 있습니다.": [
+    "Choose submission languages for the contest. You can further restrict them for individual problems.",
+    "大会で提出可能な言語を選択し、各問題でさらに絞り込めます。",
+    "先设置比赛允许的提交语言，再按题目进一步限制。"
+  ],
+  "시각을 바꾼 뒤 저장해야 적용됩니다. 프리즈는 제출이나 채점을 중단하는 설정이 아닙니다.": [
+    "Save schedule changes to apply them. Submissions and judging continue during a freeze.",
+    "時刻の変更は保存すると反映されます。凍結中も提出と採点は続きます。",
+    "时间更改保存后生效。封榜期间仍可提交和评测。"
+  ],
+  "대회 페이지를 볼 수 있는 대상과, 종료 후 각 자료를 볼 수 있는 대상을 따로 정합니다.": [
+    "Choose who can see the contest page and who can access each resource after the contest.",
+    "大会ページの閲覧者と終了後の各資料の閲覧者を別々に設定します。",
+    "分别设置比赛页面和赛后各项资料的访问范围。"
+  ],
+  "종료 후 연습과 질문을 허용하려면 자료 열람 조건도 함께 열어야 합니다.": [
+    "To allow practice and questions after the contest, also grant access to the relevant materials.",
+    "終了後に練習や質問を受け付けるには、該当する資料の閲覧も許可してください。",
+    "如需允许赛后练习和提问，还要开放相关资料的访问权限。"
+  ],
+  "미공개 제출의 횟수와 채점 결과의 공개 여부를 따로 정합니다. 기본값은 끔입니다.": [
+    "Choose separately whether to show the number of hidden submissions and their verdicts. Both options are off by default.",
+    "未公開の提出回数と採点結果を表示するかどうかは別々に設定します。初期設定はどちらもオフです。",
+    "分别选择是否显示未公开的提交次数和评测结果。默认均关闭。"
+  ],
+  "제출 결과가 나오는 과정, 공개 순위가 바뀌는 시점, 누가 순위를 보는지는 별개입니다.": [
+    "Judging progress, when public standings change and who can view them are independent settings.",
+    "採点の進捗表示、公開順位の更新時期、順位を閲覧できる人は別々に設定します。",
+    "评测进度、公开排名的更新时间和可查看排名的用户范围互相独立。"
+  ],
+  "이름·이메일·역할을 관리합니다. 한 역할이 모든 메뉴를 여는 것은 아니며 조회와 관리 권한도 구분됩니다.": [
+    "Manage names, email addresses and roles. Each role grants access to specific menus, with separate permissions for viewing and managing them.",
+    "名前、メールアドレス、役割を管理します。役割によって使えるメニューが異なり、閲覧権限と管理権限も別です。",
+    "管理姓名、邮箱和角色。不同角色可使用的菜单不同，查看和管理权限也分别设置。"
+  ],
+  "로그인 이메일과 등록 이메일 일치": [
+    "Match the sign-in email to the registered address",
+    "ログイン用と登録済みのメールアドレスが一致するか確認",
+    "确认登录邮箱与注册邮箱一致"
+  ],
+  "조회 역할과 관리 역할 구분": [
+    "Distinguish viewing and management roles",
+    "閲覧と管理の役割を区別",
+    "区分查看和管理角色"
+  ],
+  "총괄 위임 대상과 권한 확인": [
+    "Verify the new contest lead and their permissions",
+    "統括権限の委譲先と権限を確認",
+    "确认接任比赛负责人的用户及其权限"
+  ],
+  "참가자 화면 미리보기 권한과 새 탭 열기 확인": [
+    "Check participant preview access and whether it opens in a new tab",
+    "参加者画面のプレビュー権限と新しいタブでの表示を確認",
+    "检查参赛者视图预览权限并确认可在新标签页中打开"
+  ],
+  "이메일로 운영자를 등록하고 담당 업무에 맞는 역할을 선택합니다.": [
+    "Add an operator by email and choose a role that fits their responsibilities.",
+    "メールアドレスで運営者を登録し、担当業務に合った役割を選びます。",
+    "通过邮箱添加管理员，并按职责分配角色。"
+  ],
+  "일반 역할 편집으로 대회 총괄을 바꾸지는 않습니다.": [
+    "Editing standard roles does not change the contest lead.",
+    "通常の役割を編集しても大会の統括責任者は変わりません。",
+    "编辑普通角色不会更换比赛负责人。"
+  ],
+  "권한, 현재 대회, 로그인 계정을 이 순서로 확인합니다.": [
+    "Check your permissions, the current contest and your signed-in account, in that order.",
+    "権限、現在の大会、ログイン中のアカウントの順に確認します。",
+    "依次检查权限、当前比赛和已登录的账号。"
+  ],
+  "일반 공지는 목록에, 긴급 공지는 참가자 화면 상단에 전달됩니다. 일정 안내와 수동 안내의 차이를 확인하세요.": [
+    "Regular notices appear in the list. Urgent notices appear at the top of the participant screen. Check how scheduled and manual messages differ.",
+    "通常のお知らせは一覧に、緊急のお知らせは参加者画面の上部に表示されます。日程に基づく案内と手動の案内の違いを確認してください。",
+    "普通公告显示在列表中，紧急公告显示在参赛者页面顶部。请确认日程提醒和手动通知的区别。"
+  ],
+  "내용과 게시 시각 점검": [
+    "Check the content and publication time",
+    "内容と掲載時刻を確認",
+    "检查内容和发布时间"
+  ],
+  "긴급 알림을 실제 참가자 화면에서 확인": [
+    "Verify urgent alerts in the participant view",
+    "参加者画面で緊急通知の表示を確認",
+    "在参赛者页面确认紧急通知"
+  ],
+  "해결된 긴급 공지는 해제": [
+    "Clear urgent notices when the issue is resolved",
+    "解決済みの緊急通知を解除",
+    "问题解决后解除紧急公告"
+  ],
+  "일정 변경 시 안내 내용 재확인": [
+    "Review notices after schedule changes",
+    "日程変更後に案内を再確認",
+    "日程变更后重新检查通知内容"
+  ],
+  "대회 안내, 유의사항, 정정 내용을 공지 목록으로 전달합니다.": [
+    "Use the notice list to share contest information, reminders and corrections.",
+    "お知らせ一覧で大会の案内、注意事項、訂正を伝えます。",
+    "通过公告列表发布比赛信息、注意事项和更正内容。"
+  ],
+  "각 옵션은 서로 다른 표시를 제어합니다. 일반 공지를 긴급으로 저장하면 전광판 문구도 바뀝니다.": [
+    "Each option controls a separate display. Marking a regular notice as urgent also changes the banner text.",
+    "各オプションで表示を個別に切り替えます。通常のお知らせを緊急として保存すると、電光掲示板の文言も変わります。",
+    "各选项分别控制不同的显示内容。将普通公告保存为紧急公告时，滚动横幅的文字也会更新。"
+  ],
+  "참가자가 즉시 알아야 하는 장애·시간 변경·정정 사항을 눈에 띄게 전달합니다.": [
+    "Highlight outages, schedule changes or corrections that need immediate attention.",
+    "障害、時刻変更、訂正など、すぐに知らせるべき内容を目立つ形で表示します。",
+    "醒目地展示需要立即通知参赛者的故障、时间变更或更正信息。"
+  ],
+  "질문 상세에서 답변을 관리하고, 공통으로 전달할 정정 사항은 공지에도 남겨 혼선을 줄입니다.": [
+    "Manage replies on the question page. Post corrections that affect everyone in the notices as well.",
+    "質問の詳細画面で回答を管理します。全員に関わる訂正は混乱を避けるため、お知らせにも掲載してください。",
+    "在问题详情中管理回复。涉及所有人的更正也请发布公告，以免引起误解。"
+  ],
+  "답변 없는 질문 우선 확인": [
+    "Review unanswered questions first",
+    "未回答の質問を優先して確認",
+    "优先查看未回复的问题"
+  ],
+  "질문 대상 문제·팀 확인": [
+    "Check the relevant problem and team",
+    "対象の問題とチームを確認",
+    "确认提问涉及的题目和队伍"
+  ],
+  "답변 저장 결과 확인": [
+    "Make sure the reply was saved",
+    "回答が保存されたことを確認",
+    "确认回复已保存"
+  ],
+  "종료 후 열람과 작성 허용 구분": [
+    "Check post-contest reading and posting permissions separately",
+    "終了後の閲覧と投稿の権限を別々に確認",
+    "分别检查赛后阅读和发帖权限"
+  ],
+  "답변이 필요한 질문부터 읽고 구체적으로 안내합니다.": [
+    "Read questions that need a reply first and give specific answers.",
+    "回答が必要な質問から読み、具体的に案内します。",
+    "优先阅读需要回复的问题并给出具体答复。"
+  ],
+  "누가 글을 보는지와 누가 댓글을 쓰는지는 별도 정책입니다.": [
+    "Who can read posts and who can comment are governed by separate policies.",
+    "投稿を読める人とコメントを書ける人は別々に設定します。",
+    "查看帖子和发表评论分别由不同的规则控制。"
+  ],
+  "열람 공개와 작성 허용은 두 개의 조건입니다.": [
+    "Public access and permission to post are separate settings.",
+    "閲覧範囲と投稿許可は別々に設定します。",
+    "公开阅读和允许发帖是两个独立的条件。"
+  ],
+  "참가 유형은 참가팀 탭에서 관리합니다. 팀원별 접속 환경과 마지막 활동을 확인할 수 있습니다.": [
+    "Manage divisions on the Teams tab. Check each member’s sign-in environment and last activity.",
+    "「参加チーム」タブで参加区分を管理します。メンバーごとの接続環境と最終アクティビティを確認できます。",
+    "在参赛队伍选项卡中管理组别。可查看各成员的登录环境和最近活动。"
+  ],
+  "참가 유형부터 생성": [
+    "Create divisions first",
+    "最初に参加区分を作成",
+    "先创建参赛组别"
+  ],
+  "팀장·팀원 이메일 검증": [
+    "Verify the captain’s and team members’ email addresses",
+    "リーダーとメンバーのメールアドレスを確認",
+    "核对队长和队员的邮箱"
+  ],
+  "CSV 등록 결과 확인": [
+    "Check CSV import results",
+    "CSV 登録結果を確認",
+    "检查 CSV 导入结果"
+  ],
+  "접속 상태와 마지막 활동 확인": [
+    "Check connection status and last activity",
+    "接続状況と最終アクティビティを確認",
+    "检查连接状态和最近活动"
+  ],
+  "초등부·중등부처럼 참가팀, 문제, 순위를 나누는 기준입니다.": [
+    "Divisions such as elementary and middle school separate teams, problems and standings.",
+    "小学生部門、中学生部門など、チーム、問題、順位を分けるための区分です。",
+    "按小学组、初中组等组别划分队伍、题目和排名。"
+  ],
+  "팀명과 유형을 정하고 실제 로그인에 사용할 이메일을 등록합니다.": [
+    "Choose the team name and division, then register the email addresses members will use to sign in.",
+    "チーム名と参加区分を決め、実際にログインで使うメールアドレスを登録します。",
+    "确定队名和参赛组别，并登记实际登录时使用的邮箱。"
+  ],
+  "등록 전 확인창에서 보정된 내용과 팀원 정보를 확인하고 수정합니다.": [
+    "Review and edit the corrected data and team members’ details in the confirmation dialog before registering.",
+    "登録前の確認画面で、補正された内容とメンバー情報を確認し、必要に応じて修正します。",
+    "注册前，在确认窗口中检查并修改自动修正的内容和队员信息。"
+  ],
+  "팀원별 활성 세션과 마지막 사용 시각을 확인합니다.": [
+    "Review active sessions and the last activity time for each member.",
+    "メンバーごとに有効なセッションと最終利用時刻を確認します。",
+    "查看每位队员的活跃会话和上次使用时间。"
+  ],
+  "기본 정보 → 문제·예제 → 해설 → 테스트케이스 → 미리보기. 문제 저장과 파일 작업의 적용 시점도 다릅니다.": [
+    "Start with basic information, then add the statement, examples, editorial and tests before previewing the problem. File changes and problem edits take effect at different times.",
+    "基本情報 → 問題文と入出力例 → 解説 → テストケース → プレビューの順に進めます。問題の保存とファイル操作では反映のタイミングが異なります。",
+    "按基本信息、题面和样例、题解、测试用例、预览的顺序操作。保存题目和操作文件的生效时间不同。"
+  ],
+  "올바른 참가 유형 선택": [
+    "Select the correct division",
+    "正しい参加区分を選択",
+    "选择正确的参赛组别"
+  ],
+  "시간·메모리 제한과 언어별 설정 확인": [
+    "Review time and memory limits and language overrides",
+    "時間・メモリ制限と言語別の設定を確認",
+    "检查时间、内存限制及各语言的单独设置"
+  ],
+  "입력·출력 쌍 및 활성 세트 확인": [
+    "Check input and output pairs and the active test set",
+    "入出力のペアと有効なテストセットを確認",
+    "检查输入输出配对和当前启用的测试集"
+  ],
+  "채점 번들 준비 후 검증 제출": [
+    "Prepare the judging bundle, then submit a verification solution",
+    "採点用ファイル一式の準備後に検証用コードを提出",
+    "准备好评测包后提交验证代码"
+  ],
+  "문제의 식별 정보와 실행 조건을 정합니다.": [
+    "Set the problem identifiers and execution limits.",
+    "問題の識別情報と実行条件を設定します。",
+    "设置题目标识信息和运行条件。"
+  ],
+  "본문과 해설을 작성하고 참가자가 읽을 화면으로 검토합니다.": [
+    "Write the statement and editorial, then review them in the participant view.",
+    "問題文と解説を作成し、参加者画面で確認します。",
+    "编写题面和题解，并在参赛者视图中检查。"
+  ],
+  "한 문제에 여러 언어의 지문을 저장하고 참가자가 선택하게 합니다.": [
+    "Save statements in multiple languages for one problem and let participants choose a language.",
+    "1問に複数言語の問題文を保存し、参加者が選べるようにします。",
+    "为同一道题保存多种语言的题面，供参赛者选择。"
+  ],
+  "Polygon Linux ZIP은 Editor에서 가져온 뒤 ZOJ 대회로 연결합니다.": [
+    "Import the Polygon Linux ZIP in the editor, then link it to a ZOJ contest.",
+    "Polygon Linux ZIP をエディタに取り込んでから、ZOJ の大会に連携します。",
+    "先在编辑器中导入 Polygon Linux ZIP，再关联到 ZOJ 比赛。"
+  ],
+  "지문·예제·해설·첨부 파일·검증 코드와 모든 테스트케이스 버전을 함께 보관합니다.": [
+    "Keep the statement, examples, editorial, attachments and verification code together with every test case version.",
+    "問題文、入出力例、解説、添付ファイル、検証コードとすべてのテストケースのバージョンをまとめて保管します。",
+    "一并保存题面、样例、题解、附件、验证代码和所有版本的测试用例。"
+  ],
+  "입력 파일과 기대 출력의 짝을 맞추고 실제로 활성화된 세트를 확인합니다.": [
+    "Match each input file with its expected output and check which test set is active.",
+    "入力ファイルと期待出力を対応付け、有効なテストセットを確認します。",
+    "将输入文件与预期输出配对，并检查当前启用的测试集。"
+  ],
+  "같은 이름의 .in과 .out을 함께 선택하거나 드롭합니다.": [
+    "Select or drop the .in and .out files with the same base name together.",
+    "拡張子以外が同名の .in と .out を一緒に選択するか、ドラッグ＆ドロップします。",
+    "同时选择或拖入同名的 .in 和 .out 文件。"
+  ],
+  "ZIP·참가팀 명단·해설 PDF·채점 파일·검증 코드·지문 이미지를 해당 업로드 영역에 끌어 놓습니다.": [
+    "Drop ZIP files, team rosters, editorial PDFs, judging files, verification code and statement images into their respective upload areas.",
+    "ZIP、チーム名簿、解説 PDF、採点ファイル、検証コード、問題文の画像をそれぞれのアップロード欄にドロップします。",
+    "将 ZIP、队伍名单、题解 PDF、评测文件、验证代码和题面图片拖到各自的上传区域。"
+  ],
+  "판정이 기대와 달라도 AI 분석은 자동 시작하지 않습니다. 운영자가 AI 분석하기 버튼으로 요청합니다.": [
+    "Unexpected verdicts do not trigger AI analysis automatically. An operator must select Analyze with AI.",
+    "判定が想定と異なる場合も AI 分析は自動で始まりません。運営者が「AI で分析」を選択して依頼します。",
+    "即使评测结果与预期不符，AI 分析也不会自动启动。管理员需点击“AI 分析”发起请求。"
+  ],
+  "테스트 데이터가 준비됐는지 확인한 후 검증 코드를 실행합니다.": [
+    "Make sure the test data is ready before running verification code.",
+    "テストデータの準備ができてから検証コードを実行します。",
+    "确认测试数据就绪后运行验证代码。"
+  ],
+  "문제 확인 권한으로 지문·예제·첨부 이미지를 읽습니다. 검수진·출제진은 문제 확인 권한을 포함하며 자신의 검수 코드도 제출할 수 있습니다.": [
+    "Problem viewing permission lets you read statements, examples and attached images. Reviewers and authors also have this permission and can submit their own review code.",
+    "問題の閲覧権限で問題文、入出力例、添付画像を確認できます。検証担当者と作問者にはこの権限があり、自分の検証コードも提出できます。",
+    "拥有题目查看权限即可阅读题面、样例和附图。审题人和出题人均有此权限，也可提交自己的审题代码。"
+  ],
+  "유형별 문제 누락 확인": [
+    "Check for missing problems in each division",
+    "参加区分ごとに問題の抜けを確認",
+    "检查各组别是否缺题"
+  ],
+  "모호한 조건과 예제 오류 점검": [
+    "Look for ambiguous constraints and incorrect examples",
+    "曖昧な条件と入出力例の誤りを確認",
+    "检查条件歧义和样例错误"
+  ],
+  "자신의 검수 제출 결과 확인": [
+    "Check your own review submissions",
+    "自分の検証用提出の結果を確認",
+    "查看自己的审题提交结果"
+  ],
+  "발견한 오류는 출제진과 공유": [
+    "Share any errors with the authors",
+    "見つけた誤りを作問者に共有",
+    "向出题人反馈发现的错误"
+  ],
+  "참가자의 관점으로 문제를 읽고 실제 풀이를 실행해 봅니다.": [
+    "Read the problem from a participant’s perspective and run a solution.",
+    "参加者の視点で問題を読み、実際に解答コードを実行します。",
+    "从参赛者的角度阅读题目，并实际运行解法。"
+  ],
+  "정상·경계·실패 조건을 나눠 확인합니다.": [
+    "Check normal, boundary and failure cases separately.",
+    "通常、境界、失敗の各ケースを分けて確認します。",
+    "分别检查正常、边界和失败情况。"
+  ],
+  "ZOJ가 제공하는 실제 채점 환경, 예제 코드의 시간·메모리 실측, 대기열부터 판정 저장까지의 과정을 안내합니다. 운영자가 직접 설정하는 문제 제한·테스트·검증 작업과 연결해 읽어 보세요.": [
+    "Review ZOJ’s judging environment, measured time and memory for sample programs, and the steps from queueing to storing a verdict. Use these details when setting problem limits, tests and verification tasks.",
+    "ZOJ の採点環境、サンプルコードの時間とメモリの実測値、待ち行列から判定の保存までの流れを説明します。問題の制限、テスト、検証作業の設定に役立ててください。",
+    "了解 ZOJ 的评测环境、示例代码的时间和内存实测数据，以及从排队到保存结果的流程。请结合题目限制、测试和验证设置阅读。"
+  ],
+  "현재 CPU 시간과 전체 채점 경과 시간·과거 측정 기록을 구분": [
+    "Distinguish current CPU time, total elapsed judging time and historical measurements",
+    "現在の CPU 時間、採点全体の経過時間、過去の測定記録を区別",
+    "区分当前 CPU 时间、评测总耗时和历史测量记录"
+  ],
+  "사용할 언어의 정답·느린 풀이를 전체 테스트로 검증": [
+    "Run correct and slow solutions on all tests in each language you plan to use",
+    "使用予定の言語で正解と低速な解答を全テストで検証",
+    "用计划使用的语言对正确解法和慢速解法运行全部测试"
+  ],
+  "기본·언어별·테스트별로 적용되는 제한 확인": [
+    "Check default, per-language and per-test limits",
+    "既定、言語別、テスト別の制限を確認",
+    "检查默认限制以及各语言和各测试的限制"
+  ],
+  "이상 시 제출 ID·시각·판정·메시지와 함께 서비스에 문의": [
+    "Report issues with the submission ID, time, verdict and message",
+    "異常があれば提出 ID、時刻、判定、メッセージを添えて問い合わせ",
+    "如有异常，联系支持人员并提供提交 ID、时间、评测结果和消息"
+  ],
+  "운영 기준은 채점 VM 8대이며, 각 VM에 8 vCPU·14GiB를 할당합니다.": [
+    "The standard setup uses 8 judging VMs, each with 8 vCPUs and 14 GiB of memory.",
+    "標準構成は採点用 VM 8 台で、各 VM に 8 vCPU と 14 GiB のメモリを割り当てます。",
+    "标准配置为 8 台评测虚拟机，每台分配 8 个 vCPU 和 14 GiB 内存。"
+  ],
+  "빈 슬롯이 있는 에이전트가 요청하고, ZOJ 서버가 한 작업을 한 에이전트에 배정합니다.": [
+    "Agents with free slots request work. ZOJ assigns each job to one agent.",
+    "空きスロットのあるエージェントが要求を送り、ZOJ サーバーが各ジョブを 1 つのエージェントに割り当てます。",
+    "有空闲槽位的代理会请求任务，ZOJ 服务器将每个任务分配给一个代理。"
+  ],
+  "자료 준비 → 컴파일 → 테스트별 실행 → 출력 검사 → 결과 보고 순서입니다.": [
+    "Prepare files → compile → run each test → check output → report results.",
+    "資料の準備 → コンパイル → テストごとの実行 → 出力の検査 → 結果の報告の順に進みます。",
+    "准备资料 → 编译 → 逐个运行测试 → 检查输出 → 报告结果。"
+  ],
+  "현재 표시값은 isolate가 기록한 테스트 프로그램의 CPU 시간입니다. 큐에서 기다리거나 CPU 배정을 기다린 시간은 포함하지 않습니다.": [
+    "The displayed value is the test program’s CPU time recorded by isolate. It excludes time in the queue and time waiting for CPU allocation.",
+    "表示値は isolate が記録したテストプログラムの CPU 時間です。キューでの待ち時間や CPU の割り当て待ちは含みません。",
+    "当前显示的是 isolate 记录的测试程序 CPU 时间，不含排队和等待分配 CPU 的时间。"
+  ],
+  "채점기가 보고한 테스트 실행의 메모리 값입니다. VM 전체 RAM이나 코드 파일 크기가 아닙니다.": [
+    "The judge reports memory used during a test run. This value excludes total VM capacity and source file size.",
+    "採点システムが報告したテスト実行時のメモリ使用量です。VM 全体の RAM 容量やソースファイルのサイズとは異なります。",
+    "该值是评测机报告的测试运行内存用量，与虚拟机总内存和代码文件大小无关。"
+  ],
+  "22개 언어로 같은 수를 저장하고 합산한 결과입니다. 조건별로 3회씩 실행했습니다. 정상 측정 198회는 모두 정답이었고, 제한을 낮춘 66회는 실제 판정을 기록했습니다.": [
+    "Programs in 22 languages stored and summed the same numbers three times per setting. All 198 standard runs passed. We recorded the actual verdicts for 66 runs with lower limits.",
+    "22 言語で同じ数値を保存して合計し、条件ごとに 3 回実行しました。通常の 198 回はすべて正解で、制限を下げた 66 回は実際の判定を記録しました。",
+    "用 22 种语言存储并累加相同的数，每组条件运行 3 次。常规测试 198 次全部通过，降低限制后的 66 次记录了实际评测结果。"
+  ],
+  "낮은 메모리 제한에서 66회 실행해 AC 6회·MLE 60회를 확인했습니다. 표시 메모리와 제한 숫자만으로 원인을 단정하지 않습니다.": [
+    "Of 66 runs with low memory limits, 6 received AC and 60 received MLE. Investigate beyond the displayed memory usage and limit before drawing conclusions.",
+    "メモリ制限を下げた 66 回のうち AC が 6 回、MLE が 60 回でした。表示された使用量と上限だけで原因を断定しないでください。",
+    "在低内存限制下运行 66 次，得到 6 次 AC 和 60 次 MLE。请勿仅根据显示的内存用量和限制值判断原因。"
+  ],
+  "현재 지원하는 22개 언어로 단순 계산·의존 산술·연속 및 무작위 메모리 접근·이진 탐색·분기 연산을 각각 3회, 총 396회 측정했습니다. 표에는 평균과 관측 최댓값을 표시합니다.": [
+    "We measured simple calculations, dependent arithmetic, sequential and random memory access, binary search and branching three times each in 22 languages, for 396 runs. The table shows means and observed maxima.",
+    "22 言語で単純計算、依存関係のある演算、連続・ランダムメモリアクセス、二分探索、分岐処理を各 3 回、計 396 回測定しました。表には平均と実測最大値を示します。",
+    "在 22 种语言中分别测试简单计算、具有依赖关系的算术运算、顺序和随机内存访问、二分查找及分支运算。每项运行 3 次，共 396 次。表中列出平均值和实测最大值。"
+  ],
+  "시간복잡도 기호를 초로 바로 바꾸지 않습니다. 최대 크기·반복문 범위·반복 안에서 하는 작업을 함께 셉니다.": [
+    "Complexity notation alone cannot predict seconds. Count the maximum input size, loop iterations and work per iteration.",
+    "計算量の記号だけから秒数は求められません。最大入力サイズ、ループの範囲、各反復の処理量を合わせて見積もります。",
+    "不能将复杂度符号直接换算成秒数。请结合最大输入规模、循环次数和每次循环的工作量估算。"
+  ],
+  "서버 구성·실측 기준과 실제 제한을 도구로 조회한 뒤, 복잡도 계산 가설을 실제 채점으로 확인합니다.": [
+    "Use the tools to inspect server settings, benchmark conditions and effective limits, then test your complexity estimate with a real run.",
+    "ツールでサーバー構成、測定条件、実際の制限を確認し、実際の採点で計算量の見積もりを検証します。",
+    "用工具查看服务器配置、实测条件和实际限制，再通过真实评测验证复杂度估算。"
+  ],
+  "2026-12-04에 이전 장비(2.0GHz)에서 원본 출력·500만 회 연산·배열·sleep 예제를 각각 3회 단독 실행하고 Isolate CPU 시간을 기록했습니다.": [
+    "On 2026-12-04 we ran the original output, five million operations, array and sleep examples individually three times each on older 2.0 GHz hardware and recorded isolate CPU time.",
+    "2026 年 12 月 4 日に旧機材（2.0 GHz）で元の出力、500 万回の演算、配列、sleep の例をそれぞれ単独で 3 回実行し、isolate の CPU 時間を記録しました。",
+    "2026 年 12 月 4 日，在旧设备（2.0 GHz）上分别独立运行原始输出、500 万次运算、数组和 sleep 示例，每项 3 次，并记录 isolate 的 CPU 时间。"
+  ],
+  "테스트별 지정 → 언어별 지정 → 문제 기본값과 언어 보정 순으로 적용됩니다.": [
+    "Per-test overrides take priority, followed by per-language settings, then the problem defaults with language adjustments.",
+    "テスト別の指定、言語別の指定、問題の既定値と言語補正の順に適用されます。",
+    "按测试单独设置、语言单独设置、题目默认值与语言修正的优先顺序应用。"
+  ],
+  "서버 설정 대신 문제 관리의 검증 코드와 전체 테스트 결과를 기준으로 조정합니다.": [
+    "Adjust limits using verification code and full test results in problem management. Leave server settings unchanged.",
+    "サーバー設定は変更せず、問題管理の検証コードと全テスト結果を基に調整します。",
+    "请根据题目管理中的验证代码和全部测试结果调整限制，保留服务器设置。"
+  ],
+  "운영자가 확인할 항목과 ZOJ에 전달할 정보를 증상별로 구분합니다.": [
+    "For each symptom, check what operators should investigate and what to report to ZOJ.",
+    "症状ごとに運営者の確認事項と ZOJ に伝える情報を整理します。",
+    "按症状区分管理员应检查的事项和应向 ZOJ 提供的信息。"
+  ],
+  "필터로 대상을 좁히고, 상세에서 결과·소스·로그를 확인합니다. 지연과 오답은 서로 다른 문제입니다.": [
+    "Use filters to narrow down submissions, then open the details to check verdicts, code and logs. Investigate delays and wrong answers separately.",
+    "フィルターで提出を絞り込み、詳細で判定、ソース、ログを確認します。遅延と不正解は別々に調査します。",
+    "通过筛选缩小范围，再打开详情查看结果、源代码和日志。延迟和答案错误需分别排查。"
+  ],
+  "대회·유형·팀·문제 필터 확인": [
+    "Check contest, division, team and problem filters",
+    "大会、参加区分、チーム、問題のフィルターを確認",
+    "检查比赛、组别、队伍和题目筛选条件"
+  ],
+  "제출 시각과 현재 상태 확인": [
+    "Check submission time and current status",
+    "提出時刻と現在の状態を確認",
+    "检查提交时间和当前状态"
+  ],
+  "전체 오류 메시지 확인": [
+    "Read the full error message",
+    "エラーメッセージ全文を確認",
+    "查看完整的错误信息"
+  ],
+  "여러 제출의 공통 증상 비교": [
+    "Compare symptoms across submissions",
+    "複数の提出に共通する症状を比較",
+    "比较多次提交的共同症状"
+  ],
+  "표준 헤더의 대소문자가 다르면 제출 전에 안내합니다.": [
+    "A warning appears before submission if the capitalization of a standard header is incorrect.",
+    "標準ヘッダー名の大文字と小文字が正しくない場合は提出前に通知します。",
+    "如果标准头文件名的大小写有误，提交前会显示提示。"
+  ],
+  "제출 목록의 시스템 에러 아래 또는 상세 창에서 재채점을 요청합니다.": [
+    "Request a rejudge below System Error in the submission list or in the details dialog.",
+    "提出一覧のシステムエラーの下、または詳細画面から再採点を依頼します。",
+    "在提交列表的系统错误下方或详情窗口中请求重新评测。"
+  ],
+  "완료된 제출을 다시 실행하고 이전 결과와 비교한 뒤 반영하거나 취소합니다.": [
+    "Rerun a completed submission, compare the results and then apply or discard the new result.",
+    "完了した提出を再実行し、前回の結果と比較してから新しい結果を適用または破棄します。",
+    "重新运行已完成的提交，与上次结果比较后选择应用或取消。"
+  ],
+  "팀·문제·상태를 이용해 대상 제출을 찾습니다.": [
+    "Find a submission by team, problem and status.",
+    "チーム、問題、状態で提出を探します。",
+    "按队伍、题目和状态查找提交。"
+  ],
+  "상태에 따라 확인해야 하는 정보가 달라집니다.": [
+    "The information to check depends on the submission status.",
+    "提出の状態によって確認する内容が異なります。",
+    "需要检查的信息取决于提交状态。"
+  ],
+  "한 건만 늦는지 전체가 늦는지부터 나눕니다.": [
+    "First determine whether one submission or all submissions are delayed.",
+    "まず 1 件だけが遅いのか、全体が遅れているのかを確認します。",
+    "先区分是单次提交延迟还是所有提交都出现延迟。"
+  ],
+  "대회 시작 후 운영자는 참가자 순위를 볼 수 있습니다. 스코어보드 보기 권한이 있으면 프리즈를 무시한 내부 실제 순위를 확인합니다.": [
+    "Once a contest starts, operators can view participant standings. Those with scoreboard access can also see live internal standings during a freeze.",
+    "大会開始後は運営者が参加者の順位を確認できます。スコアボードの閲覧権限があれば、凍結中も内部の実際の順位を確認できます。",
+    "比赛开始后，管理员可查看参赛者排名。拥有榜单查看权限的管理员在封榜期间也能查看内部实时排名。"
+  ],
+  "현재 표시 모드 확인": [
+    "Check the current display mode",
+    "現在の表示モードを確認",
+    "检查当前显示模式"
+  ],
+  "유형별 순위와 남은 채점 확인": [
+    "Check standings and pending submissions by division",
+    "参加区分別の順位と未採点の提出を確認",
+    "检查各组别的排名和待评测提交"
+  ],
+  "발표 방식·횟수 표시·열람 범위 함께 확인": [
+    "Check the reveal method, count display and visibility together",
+    "発表方法、回数表示、閲覧範囲をまとめて確認",
+    "一并检查揭榜方式、次数显示和可见范围"
+  ],
+  "가상 대회로 공개·되돌리기 미리 체험": [
+    "Practice revealing and undoing results in a simulated contest",
+    "模擬大会で結果の公開と取り消しを練習",
+    "在模拟比赛中练习揭榜和撤销"
+  ],
+  "프레젠테이션에서 실제 표시 점검": [
+    "Verify what appears on the presentation screen",
+    "発表画面で実際の表示を確認",
+    "检查演示屏幕上的实际显示"
+  ],
+  "해결 문제 수, 총시간, 마지막 정답 제출 시각 순서로 비교합니다.": [
+    "Compare teams by problems solved, then total time, then the time of the last accepted submission.",
+    "正解した問題数、合計時間、最後に正解した提出の時刻の順に比較します。",
+    "依次比较解题数、总用时和最后一次通过的提交时间。"
+  ],
+  "서브태스크별 최고점 합산, 만점 문제, 공동 순위와 프리즈 동작을 확인합니다.": [
+    "Check how best subtask scores are added, which problems have full marks, how ties work and how standings freeze.",
+    "各サブタスクの最高点の合計、満点の問題、同順位、順位凍結の仕組みを確認します。",
+    "检查各子任务最高分的累加方式、满分题目、并列排名和封榜规则。"
+  ],
+  "가상 팀과 문제를 직접 공개해 보고, 발표 방식마다 달라지는 순위와 기록을 확인하세요.": [
+    "Reveal results for simulated teams and problems to see how each method affects standings and records.",
+    "架空のチームと問題の結果を公開し、発表方法による順位と記録の違いを確認してください。",
+    "尝试揭晓模拟队伍和题目的结果，查看不同揭榜方式下排名和记录的变化。"
+  ],
+  "공개 스코어보드에 어떤 시점의 결과를 보여 줄지 선택합니다.": [
+    "Choose the point in time that the public scoreboard should reflect.",
+    "公開スコアボードにどの時点の結果を表示するか選びます。",
+    "选择公开榜单显示哪个时间点的结果。"
+  ],
+  "설정에서 방식을 선택하고 실제 발표는 스코어보드에서 유형별로 진행합니다.": [
+    "Select the reveal method in Settings, then reveal results by division on the scoreboard.",
+    "設定で発表方法を選び、スコアボードで参加区分ごとに結果を発表します。",
+    "在设置中选择揭榜方式，然后在榜单上按组别揭晓结果。"
+  ],
+  "다음 문제 공개 한 번은 제출 한 건이 아니라 팀·문제 한 칸을 공개하는 동작입니다.": [
+    "Each use of Reveal next problem reveals one cell for a team and problem, including the submissions in that cell.",
+    "「次の問題を公開」を 1 回押すと、チームと問題の組み合わせ 1 マス分の提出がまとめて公開されます。",
+    "每次点击“揭晓下一题”将公开某支队伍某道题的整个单元格，其中可能包含多次提交。"
+  ],
+  "조작은 운영자 화면에서, 발표 화면은 결과를 보여 주는 용도로 사용합니다.": [
+    "Use the operator screen for controls and the presentation screen to display results.",
+    "操作は運営者画面で行い、発表画面には結果を表示します。",
+    "在管理页面进行操作，演示页面用于展示结果。"
+  ],
+  "화면은 고정하고 유형별 표 안에서 긴 명단과 많은 문제를 확인합니다.": [
+    "Keep the page in place and scroll within each division’s table to view long rosters and many problems.",
+    "画面を固定したまま、区分別の表内で長い名簿や多数の問題を確認できます。",
+    "保持页面固定，在各组别的表格内滚动查看较长的名单和大量题目。"
+  ],
+  "운영자 계정을 공유하지 않고 해당 대회의 발표 화면만 엽니다.": [
+    "Open just the presentation screen for this contest without sharing an operator account.",
+    "運営者アカウントを共有せずに、その大会の発表画面だけを開けます。",
+    "无需共享管理员账号即可单独打开该比赛的演示页面。"
+  ],
+  "공개 범위를 되돌리는 기능이며, 이미 관객이 본 내용을 지울 수는 없습니다.": [
+    "Undo changes which results are visible. It cannot retract information the audience has already seen.",
+    "公開範囲を元に戻す機能です。観客がすでに見た内容は取り消せません。",
+    "撤销功能可恢复之前的公开范围，但无法收回观众已看到的信息。"
+  ],
+  "프리즈와 발표 단계 때문에 생긴 정상적인 차이인지 확인합니다.": [
+    "Check whether the difference is expected given the freeze and the current reveal stage.",
+    "凍結や発表の進行状況に伴う正常な差かどうかを確認します。",
+    "检查差异是否由封榜和当前揭榜阶段正常产生。"
+  ],
+  "작업·접속·이메일 발송 로그를 목적에 맞게 선택합니다. 단일 기록보다 같은 시간대의 흐름을 함께 봅니다.": [
+    "Choose activity, access or email logs as needed. Review related events around the same time to understand what happened.",
+    "目的に応じて操作、アクセス、メール送信のログを選び、同じ時間帯の記録をまとめて確認します。",
+    "按需选择操作、访问或邮件发送日志，并结合相同时段的记录查看事件经过。"
+  ],
+  "현재 로그 종류 확인": [
+    "Check the current log type",
+    "現在のログの種類を確認",
+    "确认当前日志类型"
+  ],
+  "계정·시간·동작으로 범위 축소": [
+    "Filter by account, time and action",
+    "アカウント、時刻、操作で絞り込み",
+    "按账号、时间和操作筛选"
+  ],
+  "실패 상세와 요청 식별 정보 확인": [
+    "Check failure details and request identifiers",
+    "失敗の詳細とリクエスト識別情報を確認",
+    "检查失败详情和请求标识"
+  ],
+  "필요한 기록은 보관 기간 안에 확인": [
+    "Check relevant records before the retention period ends",
+    "保存期間内に必要な記録を確認",
+    "在保留期内检查所需记录"
+  ],
+  "수정 이력, 로그인 문제, 메일 전달 문제는 확인할 탭이 다릅니다.": [
+    "Use separate tabs to investigate edit history, sign-in issues and email delivery problems.",
+    "編集履歴、ログインの問題、メール配信の問題はそれぞれ別のタブで確認します。",
+    "分别在相应的选项卡中检查修改历史、登录问题和邮件投递问题。"
+  ],
+  "사용자의 설명과 기록의 시각·이메일을 맞춥니다.": [
+    "Match the reported time and email address against the logs.",
+    "ユーザーの説明とログの時刻、メールアドレスを照合します。",
+    "将用户描述的时间和邮箱与记录核对。"
+  ],
+  "무한히 쌓이지 않도록 오래된 기록을 자동으로 정리합니다.": [
+    "Older records are removed automatically to keep the log size manageable.",
+    "ログが増え続けないよう古い記録を自動的に削除します。",
+    "系统会自动清理旧记录，避免日志无限增长。"
+  ],
+  "권한 → 대회 단계 → 공개 정책 → 관련 기록 순서로 확인하면 원인을 좁힐 수 있습니다.": [
+    "To narrow down the cause, check permissions, the contest phase, visibility settings and relevant logs in that order.",
+    "権限、大会の段階、公開設定、関連ログの順に確認すると原因を絞り込めます。",
+    "依次检查权限、比赛阶段、公开策略和相关日志，以缩小排查范围。"
+  ],
+  "문제 발생 계정과 시각 기록": [
+    "Record the affected account and time",
+    "問題が起きたアカウントと時刻を記録",
+    "记录发生问题的账号和时间"
+  ],
+  "운영자와 참가자 화면 구분": [
+    "Distinguish operator and participant views",
+    "運営者画面と参加者画面を区別",
+    "区分管理员和参赛者视图"
+  ],
+  "오류 문구 그대로 확인": [
+    "Check the exact error message",
+    "エラーの文面をそのまま確認",
+    "确认错误消息原文"
+  ],
+  "변경은 한 번에 하나씩 확인": [
+    "Check one change at a time",
+    "変更を 1 つずつ確認",
+    "每次检查一项更改"
+  ],
+  "같은 URL이어도 사용자 권한과 대회 단계에 따라 화면이 달라집니다.": [
+    "The same URL can show different screens depending on permissions and the contest phase.",
+    "同じ URL でもユーザーの権限と大会の段階によって表示が変わります。",
+    "即使网址相同，页面也会随用户权限和比赛阶段而变化。"
+  ],
+  "권한 부족·진행 중 잠금·입력 오류·동시 변경을 구분합니다.": [
+    "Check for missing permissions, locks during the contest, invalid input and concurrent edits.",
+    "権限不足、開催中のロック、入力エラー、同時編集のどれに該当するか確認します。",
+    "区分权限不足、比赛期间锁定、输入错误和并发修改。"
+  ],
+  "채점 완료와 결과 공개는 별개의 단계입니다.": [
+    "Judging a submission and publishing its verdict are separate steps.",
+    "採点の完了と結果の公開は別の段階です。",
+    "完成评测和公布结果是两个不同的阶段。"
+  ],
+  "재현에 필요한 정보만 모으면 담당자가 더 빨리 확인할 수 있습니다.": [
+    "Providing just the information needed to reproduce the issue helps staff investigate faster.",
+    "再現に必要な情報に絞って伝えると、担当者がスムーズに調査できます。",
+    "只收集复现问题所需的信息，有助于工作人员更快地排查。"
+  ],
+  "설정 → 기본 정보에서 대회명과 주최 기관을 입력하고 소개를 작성합니다.": [
+    "Under Settings → Basic information, enter the contest name, organizer and description.",
+    "設定 → 基本情報で大会名、主催者、紹介文を入力します。",
+    "在设置 → 基本信息中填写比赛名称、主办方和简介。"
+  ],
+  "초안, 예정(비공개), 예정(공개), 진행중, 종료 중 현재 운영 단계에 맞는 상태를 선택합니다.": [
+    "Choose Draft, Upcoming (private), Upcoming (public), Live or Ended to match the current phase.",
+    "現在の段階に合わせて、下書き、開催予定（非公開）、開催予定（公開）、開催中、終了から選びます。",
+    "根据当前阶段选择草稿、即将开始（私密）、即将开始（公开）、进行中或已结束。"
+  ],
+  "기본 정보·일정·공개 범위 등 필요한 항목을 펼쳐 수정합니다. 화면 아래 고정된 변경사항 저장을 누르고 완료 메시지를 확인합니다. 변경한 값만 저장되며 되돌리기로 저장 전 변경을 취소할 수 있습니다.": [
+    "Expand the sections you need and edit the basic details, schedule or visibility. Select Save changes at the bottom and confirm success. Only changed values are saved. Use Undo to discard unsaved changes.",
+    "基本情報、日程、公開範囲など必要な項目を開いて編集します。画面下部の「変更を保存」を押し、完了の表示を確認します。変更した値だけが保存され、保存前は「元に戻す」で取り消せます。",
+    "展开基本信息、日程或可见范围等项目进行修改。点击页面底部的“保存更改”并确认成功提示。仅保存改动的值，保存前可撤销修改。"
+  ],
+  "기본 정보는 대회 목록과 소개에 반영됩니다. 초안·예정(비공개)은 준비용 상태로 일반 공개 목록에 표시되지 않습니다.": [
+    "Details appear in the contest list and introduction. Drafts and private upcoming contests stay off the public list.",
+    "基本情報は大会一覧と紹介に反映されます。下書きと開催予定（非公開）の大会は公開一覧に表示されません。",
+    "基本信息会显示在比赛列表和简介中。草稿和即将开始的私密比赛不出现在公开列表中。"
+  ],
+  "상태": ["Status", "状態", "状态"],
+  "운영 시 의미": [
+    "What it means for organizers",
+    "運営上の意味",
+    "对比赛管理的影响"
+  ],
+  "초안": ["Draft", "下書き", "草稿"],
+  "일정 미정으로 준비합니다. 일정 입력은 초안 해제 후 진행합니다.": [
+    "Prepare without a schedule. Set the dates after leaving draft mode.",
+    "日程未定のまま準備します。下書き状態を解除してから日程を入力します。",
+    "可暂不确定日程，退出草稿状态后再填写时间。"
+  ],
+  "예정(비공개)": [
+    "Upcoming (private)",
+    "開催予定（非公開）",
+    "即将开始（私密）"
+  ],
+  "일정을 준비하면서 일반 공개를 보류합니다.": [
+    "Prepare the schedule before making it public.",
+    "公開を保留したまま日程を準備します。",
+    "在不公开比赛的情况下准备日程。"
+  ],
+  "예정(공개)": ["Upcoming (public)", "開催予定（公開）", "即将开始（公开）"],
+  "공개 준비가 된 상태입니다. 대회 공개 범위도 함께 확인합니다.": [
+    "Ready to publish. Check contest visibility as well.",
+    "公開準備が整った状態です。大会の公開範囲も確認してください。",
+    "已准备好公开。请同时检查比赛的可见范围。"
+  ],
+  "진행중": ["Live", "開催中", "进行中"],
+  "운영 변경 제한이 적용됩니다. 기본 정보·상태 수정이 잠깁니다.": [
+    "Editing is restricted. Basic information and status are locked.",
+    "運営上の変更が制限され、基本情報と状態の編集がロックされます。",
+    "部分修改受限，基本信息和状态已锁定。"
+  ],
+  "종료": ["Ended", "終了", "已结束"],
+  "종료 후 자료 공개와 순위 발표 정책이 적용됩니다.": [
+    "Post-contest access and ranking release policies apply.",
+    "終了後の資料公開と順位発表の設定が適用されます。",
+    "赛后资料访问和排名公布规则生效。"
+  ],
+  "상태 이름만 보지 말고 실제 시작·종료 시각도 확인하세요. 서버는 시간 구간을 함께 판단합니다.": [
+    "Check the actual start and end times too. The server considers the schedule as well as the status.",
+    "状態名に加え、実際の開始・終了時刻も確認してください。サーバーは時間帯も考慮します。",
+    "请同时检查实际开始和结束时间。服务器也会根据时间段判断比赛状态。"
+  ],
+  "운영자 탭에서 ‘운영자 추가’를 펼치고 이름과 이메일을 입력합니다.": [
+    "On the Operators tab, expand Add operator and enter a name and email address.",
+    "運営者タブで「運営者を追加」を開き、名前とメールアドレスを入力します。",
+    "在管理员选项卡中展开“添加管理员”，填写姓名和邮箱。"
+  ],
+  "설정·참가자·게시판·공지·제출·스코어보드 등 맡길 역할을 선택합니다. 일반 업무 역할은 여러 개 조합할 수 있습니다.": [
+    "Choose roles for settings, participants, the board, notices, submissions or the scoreboard. You can combine several standard roles.",
+    "設定、参加者、掲示板、お知らせ、提出、スコアボードなどの担当を選びます。通常の役割は複数組み合わせられます。",
+    "选择设置、参赛者、讨论区、公告、提交或榜单等职责。可组合多个普通角色。"
+  ],
+  "문제 확인만 맡길 때는 ‘대회 운영진 · 문제 확인’을 선택합니다. 검수진을 선택하면 문제 확인이, 출제진을 선택하면 검수진과 문제 확인이 자동 선택됩니다.": [
+    "For read-only access choose Contest staff · View problems. Reviewers automatically get viewing access, and authors get both review and viewing access.",
+    "閲覧だけを任せる場合は「大会スタッフ・問題閲覧」を選びます。検証担当者には閲覧権限が、作問者には検証と閲覧の両方が自動で付きます。",
+    "仅查看题目时选择“比赛工作人员 · 查看题目”。审题人自动获得查看权限，出题人自动获得审题和查看权限。"
+  ],
+  "저장 후 해당 운영자가 동일한 이메일로 로그인해 메뉴가 나타나는지 확인합니다.": [
+    "After saving, have the operator sign in with the same email and check that the menus appear.",
+    "保存後、運営者が同じメールアドレスでログインしてメニューが表示されるか確認します。",
+    "保存后，请管理员使用同一邮箱登录并确认菜单已显示。"
+  ],
+  "메뉴와 버튼은 부여한 권한에 따라 달라집니다. 가이드 열람만으로 실제 관리 권한이 추가되지는 않습니다.": [
+    "Menus and buttons depend on assigned permissions. Reading the guide grants no additional access.",
+    "メニューとボタンは権限に応じて変わります。ガイドを閲覧しても管理権限は追加されません。",
+    "菜单和按钮取决于已分配的权限。阅读指南不会增加管理权限。"
+  ],
+  "역할": ["Role", "役割", "角色"],
+  "할 수 있는 일": ["Available actions", "可能な操作", "可执行操作"],
+  "설정 관리": ["Manage settings", "設定管理", "管理设置"],
+  "기본 정보·일정·공개 정책": [
+    "Basic details, schedule and visibility",
+    "基本情報、日程、公開設定",
+    "基本信息、日程和公开策略"
+  ],
+  "참가자 관리": ["Manage participants", "参加者管理", "管理参赛者"],
+  "참가 유형·팀·멤버, 로그아웃, 접속 기록": [
+    "Divisions, teams, members, sign-out and access logs",
+    "参加区分、チーム、メンバー、ログアウト、アクセス履歴",
+    "组别、队伍、成员、退出登录和访问记录"
+  ],
+  "게시판 관리 / 공지 작성": [
+    "Manage board / Post notices",
+    "掲示板管理 / お知らせの作成",
+    "管理讨论区 / 发布公告"
+  ],
+  "질문 답변 / 일반·긴급 공지": [
+    "Answer questions / Post regular and urgent notices",
+    "質問への回答 / 通常・緊急のお知らせ",
+    "回复提问 / 发布普通和紧急公告"
+  ],
+  "문제 확인": ["View problems", "問題閲覧", "查看题目"],
+  "문제 지문·예제·첨부 이미지 조회": [
+    "Read statements and examples and view attached images",
+    "問題文、入出力例、添付画像の閲覧",
+    "查看题面、样例和附图"
+  ],
+  "제출·소스 코드·채점 결과 조회": [
+    "View submissions, source code and verdicts",
+    "提出、ソースコード、判定の閲覧",
+    "查看提交、源代码和评测结果"
+  ],
+  "스코어보드 확인 / 관리": [
+    "View / Manage scoreboard",
+    "スコアボード閲覧 / 管理",
+    "查看 / 管理榜单"
+  ],
+  "순위 조회 / 프리즈와 발표 조작": [
+    "View standings / Control freezes and reveals",
+    "順位の閲覧 / 凍結と発表の操作",
+    "查看排名 / 控制封榜和揭榜"
+  ],
+  "출제진 / 검수진": [
+    "Authors / Reviewers",
+    "作問者 / 検証担当者",
+    "出题人 / 审题人"
+  ],
+  "문제·테스트 데이터 관리 / 문제 검수 제출": [
+    "Manage problems and test data / Submit review solutions",
+    "問題とテストデータの管理 / 検証用コードの提出",
+    "管理题目和测试数据 / 提交审题代码"
+  ],
+  "운영로그 보기": ["View operations logs", "運営ログの閲覧", "查看操作日志"],
+  "작업 기록·접속 기록 확인": [
+    "Review activity and access logs",
+    "操作履歴とアクセス履歴の確認",
+    "查看操作记录和访问记录"
+  ],
+  "공지 탭에서 일반 공지 작성 화면을 선택합니다.": [
+    "Open the regular notice form on the Notices tab.",
+    "お知らせタブから通常のお知らせの作成画面を開きます。",
+    "在公告选项卡打开普通公告编辑页面。"
+  ],
+  "제목과 본문을 입력하고 제공되는 게시 옵션을 확인한 뒤 저장합니다.": [
+    "Enter the title and text, check the publishing options and save.",
+    "タイトルと本文を入力し、掲載オプションを確認して保存します。",
+    "输入标题和正文，检查发布选项后保存。"
+  ],
+  "수정은 기존 공지를 불러와 저장하고, 삭제는 대상과 확인 메시지를 읽은 뒤 진행합니다.": [
+    "To edit, open the existing notice and save your changes. Before deleting, check the notice and the confirmation message.",
+    "編集時は既存のお知らせを開いて保存します。削除時は対象と確認メッセージを確認してから進めます。",
+    "编辑时打开已有公告并保存更改。删除前请核对公告和确认提示。"
+  ],
+  "저장된 공지는 참가자 공지 화면에 반영됩니다. 종료 후 열람 대상은 설정의 공지 공개 범위를 따릅니다.": [
+    "Saved notices appear on the participant notices page. The notice visibility setting determines who can read them after the contest.",
+    "保存したお知らせは参加者のお知らせ画面に反映されます。終了後の閲覧者はお知らせの公開設定で決まります。",
+    "保存的公告会显示在参赛者公告页面。赛后谁可查看取决于公告的可见范围设置。"
+  ],
+  "운영자에게 목록이 보인다는 이유만으로 비로그인 사용자에게도 보이는 것은 아닙니다.": [
+    "Operators may see notices that signed-out visitors cannot see.",
+    "運営者が見られる一覧でも、未ログインのユーザーには表示されない場合があります。",
+    "管理员能看到的公告列表，未登录的用户不一定能看到。"
+  ],
+  "게시판에서 ‘답변 필요’ 필터로 운영자 답변이 없는 질문을 확인합니다. 참가자 댓글만 있는 질문도 포함됩니다.": [
+    "On the board, filter by Needs reply to find questions without an operator response, including those with participant comments only.",
+    "掲示板の「要回答」で運営者が未回答の質問を確認します。参加者のコメントしかない質問も含まれます。",
+    "在讨论区按“待回复”筛选尚无管理员答复的问题，其中包括只有参赛者评论的问题。"
+  ],
+  "검색과 공개 범위 필터로 질문을 찾고, 질문을 펼쳐 ‘답변 작성’을 선택합니다. 작성 창은 답변 내역 위에 표시됩니다.": [
+    "Search and filter by visibility, expand the question and select Write reply. The form appears above the reply history.",
+    "検索と公開範囲で絞り込み、質問を開いて「回答を書く」を選択します。回答履歴の上に入力欄が表示されます。",
+    "使用搜索和可见范围筛选找到问题，展开后选择“撰写回复”。输入框会出现在回复历史上方。"
+  ],
+  "답변 저장 후 질문 상세에 반영됐는지 확인합니다.": [
+    "Save your reply and check it on the question page.",
+    "回答を保存し、質問詳細に反映されたことを確認します。",
+    "保存回复并确认其已显示在问题详情中。"
+  ],
+  "모든 참가자에게 필요한 규정 정정은 공지에도 같은 내용으로 안내합니다.": [
+    "Post any rule corrections affecting all participants in the notices too.",
+    "全員に関わるルールの訂正はお知らせにも同じ内容を掲載します。",
+    "影响所有参赛者的规则更正也要以相同内容发布公告。"
+  ],
+  "답변이 질문 상세에 연결됩니다. 글과 답변 관리 버튼은 게시판 관리 권한에 따라 표시됩니다.": [
+    "Replies appear on the question page. Board permissions determine which post and reply controls appear.",
+    "回答は質問詳細に表示されます。投稿と回答の管理ボタンは掲示板の管理権限に応じて表示されます。",
+    "回复会关联到问题详情。帖子和回复的管理按钮按讨论区管理权限显示。"
+  ],
+  "질문에 대한 답변이 모든 사용자에게 전달되는 긴급 공지와 같지는 않습니다. 전달 대상에 맞는 기능을 선택하세요.": [
+    "Replies do not alert everyone. Choose an urgent notice if all users need to know.",
+    "質問への回答では全員に通知されません。全員にすぐ伝える必要がある場合は緊急のお知らせを使います。",
+    "回复问题不会通知所有用户。需要立即通知所有人时请使用紧急公告。"
+  ],
+  "참가팀 → 참가 유형 관리에서 이름과 설명을 입력하고 유형 추가를 누릅니다.": [
+    "Under Teams → Manage divisions, enter a name and description and select Add division.",
+    "参加チーム → 参加区分管理で名前と説明を入力し、「区分を追加」を押します。",
+    "在参赛队伍 → 组别管理中输入名称和说明，点击“添加组别”。"
+  ],
+  "기존 유형을 선택하면 이름과 설명을 수정할 수 있습니다. 변경사항 저장을 누릅니다.": [
+    "Select an existing division to edit its name and description, then save the changes.",
+    "既存の区分を選択して名前と説明を編集し、「変更を保存」を押します。",
+    "选择已有组别以修改名称和说明，然后保存更改。"
+  ],
+  "참가팀 등록과 문제 등록에서 해당 유형을 선택합니다.": [
+    "Select this division when registering teams and problems.",
+    "チームや問題の登録時にその区分を選択します。",
+    "注册队伍和添加题目时选择该组别。"
+  ],
+  "유형별 문제와 스코어보드를 운영할 수 있습니다. 유형 이름 변경과 팀의 유형 이동은 다른 작업입니다.": [
+    "Each division can have its own problems and scoreboard. Renaming a division and moving a team are separate actions.",
+    "区分ごとに問題とスコアボードを管理できます。区分の名前の変更とチームの区分の移動は別の操作です。",
+    "各组别可独立管理题目和榜单。重命名组别与将队伍移至其他组别是不同的操作。"
+  ],
+  "유형을 선택한 뒤 ‘유형 삭제’로 제거할 수 있습니다. 연결된 참가팀·문제·제출·발표 기록이 있는 유형은 삭제할 수 없습니다. 진행 중에는 추가·수정·삭제가 잠깁니다. 권한은 설정 관리가 아닌 참가자 관리에 포함됩니다.": [
+    "Select a division and choose Delete division. Divisions with linked teams, problems, submissions or reveal records cannot be deleted. Creation, editing and deletion are locked during the contest. These actions require participant management permission.",
+    "区分を選んで「区分を削除」を押します。チーム、問題、提出、発表履歴が紐付く区分は削除できません。開催中は追加、編集、削除がロックされます。これらの操作には参加者管理権限が必要です。",
+    "选中组别后点击“删除组别”。关联了队伍、题目、提交或揭榜记录的组别无法删除。比赛期间禁止增删改。此权限属于参赛者管理，设置管理权限不包含该权限。"
+  ],
+  "문제 관리에서 참가 유형을 선택한 뒤 새 문제를 누릅니다.": [
+    "In problem management, select a division and choose New problem.",
+    "問題管理で参加区分を選び、「新しい問題」を押します。",
+    "在题目管理中选择参赛组别，然后点击“新建题目”。"
+  ],
+  "기본 정보에서 문제 번호·제목과 표시 순서, 시간·메모리 제한을 입력합니다.": [
+    "Enter the problem number, title, display order and time and memory limits under Basic information.",
+    "基本情報で問題番号、タイトル、表示順、時間・メモリ制限を入力します。",
+    "在基本信息中填写题号、标题、显示顺序、时间和内存限制。"
+  ],
+  "문제 번호는 영문·숫자 1~16자로 입력합니다. 영문 소문자는 대문자로 자동 변환됩니다. 예: A, A1, 2026. 같은 규칙이 ZIP·Editor 가져오기와 복사에도 적용됩니다.": [
+    "Use 1–16 letters or digits for the problem number, such as A, A1 or 2026. Lowercase letters become uppercase. The same rule applies to ZIP imports, editor imports and copies.",
+    "問題番号は A、A1、2026 など、半角英数字 1～16 文字で入力します。小文字は大文字に変換されます。ZIP やエディタからの取り込み、コピーも同じ規則です。",
+    "题号使用 1 至 16 个英文字母或数字，例如 A、A1、2026。小写字母自动转为大写。ZIP 导入、编辑器导入和复制也遵循相同规则。"
+  ],
+  "언어별 자원 제한을 사용할 경우 기본값과 언어별 값을 함께 확인합니다.": [
+    "If using language-specific limits, check both the defaults and the values for each language.",
+    "言語別の制限を使う場合は既定値と各言語の値を確認します。",
+    "使用各语言独立的资源限制时，请同时检查默认值和各语言的值。"
+  ],
+  "문제를 저장한 뒤 목록의 유형과 순서가 올바른지 확인합니다.": [
+    "Save the problem and check its division and position in the list.",
+    "問題を保存し、一覧で区分と順序を確認します。",
+    "保存题目后，在列表中检查组别和顺序。"
+  ],
+  "제한 시간과 메모리는 코드 실행에 적용됩니다. 문제를 다른 유형으로 복사했다면 복사본의 설정과 채점 데이터도 별도로 확인해야 합니다.": [
+    "Time and memory limits apply when running code. If you copy a problem to another division, check the copy’s settings and judging data separately.",
+    "時間とメモリの制限はコード実行時に適用されます。別の区分にコピーした場合はコピー先の設定と採点データも確認してください。",
+    "时间和内存限制在代码运行时生效。将题目复制到其他组别后，请另行检查副本的设置和评测数据。"
+  ],
+  "진행 중에는 공정성에 영향을 주는 문제·테스트 데이터 변경이 제한됩니다. 수정 가능 여부를 시작 전에 확인하세요.": [
+    "Changes to problems and test data that affect fairness are restricted during a contest. Check what you can edit before it starts.",
+    "開催中は公平性に影響する問題やテストデータの変更が制限されます。開始前に編集できる範囲を確認してください。",
+    "比赛中会限制可能影响公平性的题目和测试数据修改。请在赛前确认可编辑范围。"
+  ],
+  "문제 모아보기에서 참가 유형과 문제를 선택합니다.": [
+    "Select a division and problem in the problem review view.",
+    "問題一覧の確認画面で参加区分と問題を選択します。",
+    "在题目总览中选择参赛组别和题目。"
+  ],
+  "조건·입출력 설명·예제를 읽고 경계 조건과 모호한 표현을 점검합니다.": [
+    "Read the constraints, input and output descriptions and examples. Check edge cases and ambiguous wording.",
+    "条件、入出力の説明、例を読み、境界条件や曖昧な表現を確認します。",
+    "阅读约束、输入输出说明和样例，检查边界条件与有歧义的表述。"
+  ],
+  "문제 확인 권한만 있으면 읽기 화면을 사용합니다. 코드 제출은 검수진 또는 출제진 권한이 있을 때 표시됩니다.": [
+    "Users with viewing access can read problems. Code submission appears for reviewers and authors.",
+    "閲覧権限だけの場合は読み取り専用です。コード提出は検証担当者と作問者に表示されます。",
+    "仅有查看权限时可阅读题面。拥有审题或出题权限时才会显示代码提交入口。"
+  ],
+  "지원 언어를 선택해 자신의 검수 코드를 제출합니다.": [
+    "Choose a supported language and submit your own review code.",
+    "対応言語を選び、自分の検証コードを提出します。",
+    "选择支持的语言并提交自己的审题代码。"
+  ],
+  "채점 결과와 실패 정보를 확인하고, 데이터나 문구 문제가 있으면 출제진에게 전달합니다.": [
+    "Check the verdict and failure details. Report issues with the data or wording to the authors.",
+    "判定と失敗の詳細を確認し、データや文面に問題があれば作問者に伝えます。",
+    "检查评测结果与失败详情。如发现数据或表述问题，请反馈给出题人。"
+  ],
+  "검수진은 문제 편집 권한 없이도 문제를 확인하고 검수 제출을 할 수 있습니다. 다른 사람의 제출 전체를 열람하는 권한과는 구분됩니다.": [
+    "Reviewers can read problems and submit tests without editing rights. Viewing all submissions by others requires separate permission.",
+    "検証担当者は編集権限がなくても問題を閲覧し検証用の提出ができます。他の人の全提出を見るには別の権限が必要です。",
+    "审题人无需编辑权限即可查看题目并提交审题代码。查看其他人的全部提交需要单独的权限。"
+  ],
+  "검수 결과를 실제 참가팀 성적으로 해석하지 마세요. 운영자용 시험 제출과 대회 참가 제출은 용도가 다릅니다.": [
+    "Review results do not represent team scores. Operator tests and contest submissions serve different purposes.",
+    "検証結果は参加チームの成績を表しません。運営者のテスト提出と参加者の大会提出は用途が異なります。",
+    "审题结果不代表参赛队伍的成绩。管理员测试提交和正式参赛提交用途不同。"
+  ],
+  "참가자 제출·운영자 테스트·검수 제출·참가자 미리보기에서 C 또는 C++ 코드를 제출하면 표준 헤더 이름을 확인합니다.": [
+    "ZOJ checks standard header names in C and C++ submissions from participants, operator tests, reviews and participant previews.",
+    "参加者の提出、運営者テスト、検証提出、参加者プレビューで C または C++ を提出すると標準ヘッダー名を確認します。",
+    "参赛者提交、管理员测试、审题提交和参赛者预览中提交 C 或 C++ 代码时，系统都会检查标准头文件名。"
+  ],
+  "String 대신 string, STDIO.H 대신 stdio.h처럼 바꿔야 할 표기와 코드의 행 번호를 확인합니다. 리눅스 채점 환경에서는 파일명의 대소문자를 구분합니다.": [
+    "Check the flagged lines and spelling, such as string instead of String and stdio.h instead of STDIO.H. Linux file names are case-sensitive.",
+    "指摘された行番号と表記を確認します。String は string、STDIO.H は stdio.h とします。Linux の採点環境ではファイル名の大文字と小文字が区別されます。",
+    "检查提示的行号和拼写，例如将 String 改为 string、STDIO.H 改为 stdio.h。Linux 评测环境中的文件名区分大小写。"
+  ],
+  "코드 수정을 누르면 제출하지 않고 편집기로 돌아갑니다. 직접 확인한 코드라면 그대로 제출로 계속할 수 있습니다.": [
+    "Edit code returns to the editor without submitting. If you have checked the code, select Submit as is to proceed.",
+    "「コードを修正」を押すと提出せずにエディタに戻ります。確認済みの場合は「そのまま提出」で進めます。",
+    "点击“修改代码”会返回编辑器且不提交。已确认代码无误时可选择“直接提交”继续。"
+  ],
+  "확인이 필요한 경우에만 안내하며 코드는 자동으로 바꾸지 않습니다. 정상 코드는 확인창 없이 기존대로 제출합니다.": [
+    "A prompt appears only when a check is needed. ZOJ never edits your code automatically. Other submissions proceed without a prompt.",
+    "確認が必要な場合だけ案内し、コードは自動変更しません。問題がなければ確認画面を出さずに提出します。",
+    "仅在需要检查时提示，不会自动修改代码。正常代码会直接提交，无需确认。"
+  ],
+  "주석·문자열·큰따옴표로 포함한 사용자 정의 헤더는 검사하지 않습니다. 이 안내는 표준 헤더 표기 검사이며 실제 컴파일 성공을 보장하지 않습니다.": [
+    "This check skips comments, strings and custom headers in double quotes. It checks standard header spelling and cannot guarantee successful compilation.",
+    "コメント、文字列、二重引用符で囲んだ独自ヘッダーは対象外です。標準ヘッダーの表記だけを確認するため、コンパイルの成功は保証されません。",
+    "不检查注释、字符串和双引号引用的自定义头文件。此检查仅针对标准头文件拼写，不能保证编译成功。"
+  ],
+  "해결한 문제가 많은 팀이 앞섭니다. 해결 수가 같으면 해결한 문제들의 총시간이 적은 팀이 앞섭니다.": [
+    "Teams with more solved problems rank higher. If tied, the lower total time wins.",
+    "正解数が多いチームが上位です。正解数が同じなら、合計時間が短いチームが上位です。",
+    "解题数多的队伍排名靠前，解题数相同时总用时较短的队伍优先。"
+  ],
+  "문제별 시간은 첫 정답 제출까지의 대회 경과 시간에 정답 전 실패 1회당 20분을 더합니다. 컴파일 오류·시스템 오류·채점 중인 제출은 실패 횟수와 오답 페널티에서 제외합니다.": [
+    "For each solved problem, add 20 minutes per failed attempt before the first accepted submission to the time elapsed since the contest started. Compile errors, system errors and pending submissions do not count as failures or penalties.",
+    "各正解問題の時間は開始から最初の正解までの経過時間に、それ以前の失敗 1 回につき 20 分を加えます。コンパイルエラー、システムエラー、採点中の提出は失敗回数とペナルティから除きます。",
+    "每道已解题的用时为比赛开始到首次通过的时间，加上通过前每次失败的 20 分钟罚时。编译错误、系统错误和评测中的提交均不计入失败次数或罚时。"
+  ],
+  "해결 수와 총시간이 모두 같으면 마지막 정답 제출 시각이 빠른 팀이 앞섭니다. 이 시각까지 같으면 공동 순위입니다. 미해결 문제의 실패 횟수는 총시간과 동점 순위에 영향을 주지 않습니다.": [
+    "If solved counts and total time tie, the earlier last accepted submission wins. If those times also match, teams share the rank. Failed attempts on unsolved problems do not affect total time or tiebreaks.",
+    "正解数と合計時間が同じなら最後の正解提出が早いチームが上位です。その時刻も同じなら同順位です。未解決問題の失敗回数は合計時間や同点時の順位に影響しません。",
+    "解题数和总用时均相同时，最后一次通过较早的队伍优先。若该时间也相同则并列。未解题的失败次数不影响总用时或同分排名。"
+  ],
+  "컴파일 오류도 제출 이력과 전체 제출 수에는 남습니다. 프리즈의 ?n은 판정과 관계없는 미공개 제출 수이므로 오답 횟수와 구분합니다.": [
+    "Compile errors remain in submission history and counts. During a freeze, ?n counts hidden submissions regardless of verdict and can differ from the number of wrong answers.",
+    "コンパイルエラーも提出履歴と提出総数には残ります。凍結中の ?n は判定を問わない未公開提出数で、不正解数とは異なります。",
+    "编译错误仍会保留在提交历史和总提交数中。封榜时的 ?n 包含所有未公开提交，与结果无关，请与答错次数区分。"
+  ],
+  "공개·운영·발표 순위와 가이드 체험에 같은 ICPC 순위 규칙을 적용합니다. IOI 점수제는 총점이 같으면 공동 순위입니다.": [
+    "Public, operator, presentation and practice scoreboards use the same ICPC ranking rules. In IOI mode, equal total scores share a rank.",
+    "公開、運営、発表、ガイドの練習では同じ ICPC 順位規則を使います。IOI 方式では合計点が同じなら同順位です。",
+    "公开榜单、管理榜单、演示和指南练习使用相同的 ICPC 排名规则。IOI 计分制中，总分相同则并列。"
+  ],
+  "작업 로그에서 실제 변경된 항목을 확인하고 상세 기록에서 변경 전후를 비교합니다. 반복 파일·테스트케이스 작업은 건수로 접혀 있으며 개별 기록을 펼칠 수 있습니다.": [
+    "Check the activity log for changes and compare the before and after values in the details. Repeated file and test case operations are grouped by count. Expand a group to see individual records.",
+    "操作ログで変更項目を確認し、詳細で変更前後を比較します。繰り返したファイルやテストケースの操作は件数でまとめられ、展開すると個別の記録を確認できます。",
+    "在操作日志中查看变更项，并在详情中比较修改前后的值。重复的文件和测试用例操作按次数折叠，可展开查看单条记录。"
+  ],
+  "로그인·세션 문제는 접속 로그에서 이메일과 이벤트를 확인합니다. 운영자의 대회 접속도 기록되며 동일 세션·IP의 반복 요청은 30분 단위로 기록합니다.": [
+    "For sign-in or session issues, check email addresses and events in the access log. Operator visits are logged too. Repeated requests from the same session and IP are recorded at 30-minute intervals.",
+    "ログインやセッションの問題はアクセスログのメールアドレスとイベントを確認します。運営者のアクセスも記録され、同一セッションと IP からの繰り返しの要求は 30 分単位で記録されます。",
+    "登录或会话问题请检查访问日志中的邮箱和事件。管理员访问比赛也会记录，同一会话和 IP 的重复请求每 30 分钟记录一次。"
+  ],
+  "이메일 발송 로그에서 수신자·제목·상태·시각과 본문 미리보기를 확인합니다. 이메일 내용 보기를 누르면 저장된 텍스트 본문을 볼 수 있습니다. 인증번호 메일은 미리보기가 제한됩니다.": [
+    "The email log shows recipients, subjects, status, timestamps and previews. Select View email to read the saved text. Previews of verification emails are restricted.",
+    "メール送信ログで宛先、件名、状態、時刻、本文のプレビューを確認します。「メール内容を表示」で保存された本文を読めます。認証コードを含むメールのプレビューは制限されます。",
+    "邮件发送日志提供收件人、主题、状态、时间和正文预览。点击“查看邮件”可阅读已保存的文本正文。验证码邮件的预览受限。"
+  ],
+  "필터와 페이지 이동을 사용하고, 필요한 기록의 상세 내용을 엽니다.": [
+    "Use filters and page controls to find the record and open its details.",
+    "フィルターとページ移動を使って目的の記録を探し、詳細を開きます。",
+    "使用筛选和翻页功能找到所需记录并打开详情。"
+  ],
+  "대회에 연결된 기록을 권한 범위 안에서 확인합니다. 참가자 관리 역할은 접속 기록을 볼 수 있지만 모든 운영 작업 기록 권한이 자동으로 생기지는 않습니다.": [
+    "Permissions determine which contest records you can view. Participant managers can view access logs but need separate access to all operations logs.",
+    "権限の範囲内で大会の記録を確認できます。参加者管理の担当者はアクセスログを閲覧できますが、全操作ログの閲覧には別の権限が必要です。",
+    "可按权限查看比赛关联记录。参赛者管理员能查看访问记录，但查看全部操作日志需要另行授权。"
+  ],
+  "로그": ["Log", "ログ", "日志"],
+  "찾을 수 있는 단서": ["What to look for", "確認できる情報", "可查信息"],
+  "작업": ["Activity", "操作", "操作"],
+  "누가·언제·어떤 관리 요청을 했는지와 응답 상태": [
+    "Who made each administrative request, when, and the response status",
+    "管理操作の実行者、時刻、要求内容、応答状態",
+    "管理请求的发起人、时间、内容和响应状态"
+  ],
+  "접속": ["Access", "アクセス", "访问"],
+  "로그인 성공·실패, 세션 충돌·확인 등 계정 이벤트": [
+    "Account events such as successful and failed sign-ins, session conflicts and checks",
+    "ログインの成功・失敗、セッションの競合や確認などのアカウントイベント",
+    "登录成功或失败、会话冲突和检查等账号事件"
+  ],
+  "이메일 발송": ["Email delivery", "メール送信", "邮件发送"],
+  "수신자, 메일 종류·제목, 대기·발송·실패 상태와 시각": [
+    "Recipient, message type and subject, delivery status and timestamps for queued, sent or failed messages",
+    "宛先、メールの種類と件名、待機中・送信済み・失敗の状態と時刻",
+    "收件人、邮件类型和主题，以及待发送、已发送或失败的状态与时间"
+  ],
+  "초안·예정(비공개)인지 확인하고, 공개할 대회라면 상태와 대회 공개 범위를 함께 점검합니다.": [
+    "Check whether the contest is a draft or a private upcoming contest. To make it public, check both the status and visibility.",
+    "下書きや開催予定（非公開）になっていないか確認します。公開する場合は状態と公開範囲の両方を確認します。",
+    "检查比赛是否为草稿或即将开始的私密比赛。如需公开，请同时检查状态和可见范围。"
+  ],
+  "참가자의 이메일과 참가 유형, 현재 로그인 계정이 일치하는지 확인합니다.": [
+    "Check that the signed-in account matches the participant’s email and division.",
+    "参加者のメールアドレスと参加区分がログイン中のアカウントと一致するか確認します。",
+    "确认参赛者的邮箱、参赛组别和当前登录账号相符。"
+  ],
+  "문제가 해당 유형에 등록되어 있는지 확인합니다.": [
+    "Check whether the problem is registered for that division.",
+    "対象の区分に問題が登録されているか確認します。",
+    "检查该组别是否已添加该题。"
+  ],
+  "종료 후라면 문제집·해설 공개 범위를 확인합니다. 문제집이 비공개이면 해설도 닫힙니다.": [
+    "After the contest, check access to problems and editorials. Private problems also keep their editorials hidden.",
+    "終了後は問題集と解説の公開範囲を確認します。問題集が非公開なら解説も閉じられます。",
+    "赛后请检查题库和题解的公开范围。题库不公开时，题解也会关闭。"
+  ],
+  "등록 누락, 유형 불일치, 공개 정책 문제를 구분할 수 있습니다.": [
+    "This helps distinguish missing registrations, division mismatches and visibility issues.",
+    "登録漏れ、参加区分の不一致、公開設定の問題を切り分けられます。",
+    "这有助于区分漏注册、组别不符和公开策略问题。"
+  ],
+  "운영자는 비공개 자료를 볼 수 있으므로 반드시 문제가 발생한 사용자 관점으로도 확인하세요.": [
+    "Operators can see private materials. Always check what the affected user sees too.",
+    "運営者には非公開資料も見えるため、問題が起きたユーザーの視点でも必ず確認してください。",
+    "管理员可以访问非公开资料，请务必从受影响用户的视角再次检查。"
+  ],
+  "ZOJ가 제공하는 채점 환경": [
+    "ZOJ judging environment",
+    "ZOJ の採点環境",
+    "ZOJ 评测环境"
+  ],
+  "채점 장비와 이전 환경의 단독 실행 기록": [
+    "Judging hardware and single-run records from the previous environment",
+    "採点機材と旧環境での単独実行記録",
+    "评测硬件与旧环境的单独运行记录"
+  ],
+  "구성": ["configuration", "時点の構成", "配置"],
+  "아래 예제는": [
+    "The examples below were measured on",
+    "以下の例は",
+    "以下示例记录于"
+  ],
+  "이전 실행 환경의 CPU 시간 기록입니다. 언어·컴파일러·런타임이 바뀌면 실행 시간도 달라지므로 현재 환경의 성능으로 사용하지 마세요.": [
+    "in the previous environment. Language, compiler and runtime changes affect CPU time. These measurements do not predict current performance.",
+    "に旧環境で測定した CPU 時間です。言語、コンパイラ、ランタイムにより実行時間が変わるため、現在の性能の目安には使えません。",
+    "的旧运行环境，显示的是 CPU 时间。语言、编译器和运行时会影响耗时，不能据此推断当前性能。"
+  ],
+  "2026-12-04 이전 실행 환경에서 원본 코드와 입력을 각각 3회 단독 실행한 CPU 시간입니다. 현재 언어·버전의 성능으로 환산하지 않습니다.": [
+    "Each original program ran three times in isolation with its input on the previous system on 2026-12-04. These CPU times do not predict performance for current versions.",
+    "2026 年 12 月 4 日に旧環境で元のコードと入力を使い、それぞれ 3 回単独実行した CPU 時間です。現在の言語やバージョンの性能には換算できません。",
+    "2026 年 12 月 4 日在旧环境中用原始代码和输入各单独运行 3 次，记录 CPU 时间。不能据此推算当前语言版本的性能。"
+  ],
+  "확인할 코드": ["Choose a program", "確認するコード", "选择代码"],
+  "저장된 단독 실행 조건": [
+    "Recorded run conditions",
+    "記録された単独実行条件",
+    "已记录的单独运行条件"
+  ],
+  "단독 1건": ["One isolated run", "単独 1 件", "单独运行 1 次"],
+  "× 3회 · 총": ["× 3 runs ·", "× 3 回・計", "× 3 轮 · 共"],
+  "건의 저장된 실행 기록": ["saved runs", "件の実行記録", "条运行记录"],
+  "코드 CPU 시간 평균": ["Mean CPU time", "平均 CPU 時間", "平均 CPU 时间"],
+  "표준편차": ["Standard deviation", "標準偏差", "标准差"],
+  "ms · 범위": ["ms · range", "ms・範囲", "ms · 范围"],
+  "메모리 최댓값": ["Peak memory", "最大メモリ使用量", "峰值内存"],
+  "모두 정답": ["All accepted", "すべて正解", "全部通过"],
+  "제출 하나마다 테스트 1개 실행": [
+    "One test per submission",
+    "提出ごとにテストを 1 件実行",
+    "每次提交运行 1 个测试"
+  ],
+  "CPU 시간 최솟값": ["Minimum CPU time", "最小 CPU 時間", "最短 CPU 时间"],
+  "측정한 3회 중 가장 빠른 실행": [
+    "Fastest of three runs",
+    "3 回のうち最速の実行",
+    "3 次运行中最快的一次"
+  ],
+  "CPU 시간 최댓값": ["Maximum CPU time", "最大 CPU 時間", "最长 CPU 时间"],
+  "측정한 3회 중 가장 느린 실행": [
+    "Slowest of three runs",
+    "3 回のうち最も遅い実行",
+    "3 次运行中最慢的一次"
+  ],
+  "CPU 시간 표준편차": [
+    "CPU time standard deviation",
+    "CPU 時間の標準偏差",
+    "CPU 时间标准差"
+  ],
+  "표본 3회의 표준편차": [
+    "Standard deviation across three samples",
+    "3 標本の標準偏差",
+    "3 个样本的标准差"
+  ],
+  "같은 코드의 단독 실행 기록": [
+    "Isolated runs of the same program",
+    "同じコードの単独実行記録",
+    "相同代码的单独运行记录"
+  ],
+  "실행 조건": ["Run conditions", "実行条件", "运行条件"],
+  "CPU 평균": ["Mean CPU time", "CPU 平均", "CPU 平均值"],
+  "CPU 최솟값": ["Minimum CPU time", "CPU 最小値", "CPU 最小值"],
+  "CPU 최댓값": ["Maximum CPU time", "CPU 最大値", "CPU 最大值"],
+  "3회 산술평균": [
+    "Mean of three runs",
+    "3 回の算術平均",
+    "3 次运行的算术平均值"
+  ],
+  "평균·최솟값·최댓값·표준편차는 실제 3회 CPU 시간으로 계산했습니다. 측정한 입력 이외의 실행 시간을 보장하지 않습니다.": [
+    "The mean, minimum, maximum and standard deviation use three measured CPU times. Actual times for other inputs may vary.",
+    "平均、最小、最大、標準偏差は 3 回の CPU 時間から計算しました。他の入力での実行時間は保証されません。",
+    "平均值、最小值、最大值和标准差根据 3 次实测 CPU 时间计算。其他输入的运行时间可能不同。"
+  ],
+  "한 번에 한 제출·한 테스트를 실행했습니다. CPU 시간은 대기·준비·컴파일을 포함한 전체 경과 시간과 구분합니다.": [
+    "Each run used one submission and one test. Total elapsed time also includes waiting, preparation and compilation, which CPU time excludes.",
+    "1 回に 1 提出、1 テストを実行しました。CPU 時間と、待機、準備、コンパイルを含む総経過時間は異なります。",
+    "每次仅运行一次提交的一个测试。总耗时还包括等待、准备和编译，CPU 时间不包含这些阶段。"
+  ],
+  "선택 조건의 3회차 기록과 측정 방식": [
+    "Three runs and measurement method for the selected conditions",
+    "選択した条件での 3 回の記録と測定方法",
+    "所选条件下的 3 次运行记录及测量方法"
+  ],
+  "실행한 코드": ["Program source", "実行したコード", "运行的代码"],
+  "컴파일러가 -O2로 최적화한 나머지 연산 반복입니다. 다른 연산·메모리 접근·입출력까지 모두 같은 속도로 처리한다는 뜻은 아닙니다.": [
+    "The compiler optimized this loop of remainder operations with -O2. Other operations, memory access and I/O may run at different speeds.",
+    "-O2 で最適化した剰余演算のループです。他の演算、メモリアクセス、入出力も同じ速度になるとは限りません。",
+    "这是编译器用 -O2 优化的取模运算循环。其他运算、内存访问和输入输出的速度可能不同。"
+  ],
+  "예제 8종 · 소스와 측정 요약 다운로드": [
+    "Download source and results for 8 examples",
+    "8 例のソースと測定概要をダウンロード",
+    "下载 8 个示例的源代码和测量摘要"
+  ],
+  "건 전체 실행 기록 다운로드": [
+    "run records · Download all",
+    "件の全実行記録をダウンロード",
+    "条运行记录 · 全部下载"
+  ],
+  "서버 설치·자원 배정·채점기 운영은 ZOJ가 담당합니다. 운영자는 문제의 제한·테스트·검증 코드를 관리합니다. 제공 구성은": [
+    "ZOJ sets up the servers, allocates resources and runs the judge. Organizers manage problem limits, tests and verification code. Configuration as of",
+    "ZOJ がサーバーの設置、リソース配分、採点システムの運用を担当します。運営者は問題の制限、テスト、検証コードを管理します。構成は",
+    "ZOJ 负责服务器部署、资源分配和评测系统运维。比赛管理员负责题目限制、测试和验证代码。配置日期为"
+  ],
+  "기준이며, 현재 연결 상태는 채점 현황에 표시됩니다.": [
+    ". See judging status for live connectivity.",
+    "時点のものです。現在の接続状況は採点状況に表示されます。",
+    "。当前连接状态可在评测状态页面查看。"
+  ],
+  "제공 환경을 이렇게 이해하세요": [
+    "How to read these specifications",
+    "環境の見方",
+    "如何理解评测环境"
+  ],
+  "채점 서버 설치·VM 자원 배정·에이전트 연결과 업데이트는 ZOJ가 담당합니다. 대회 운영자가 서버 사양을 직접 맞추거나 VM을 구성할 필요는 없습니다.": [
+    "ZOJ installs judging servers, allocates VM resources and connects and updates agents. Contest organizers do not need to configure servers or VMs.",
+    "採点サーバーの設置、VM のリソース配分、エージェントの接続と更新は ZOJ が担当します。運営者がサーバーや VM を構成する必要はありません。",
+    "ZOJ 负责安装评测服务器、分配虚拟机资源、连接和更新代理。比赛管理员无需自行配置服务器或虚拟机。"
+  ],
+  "Intel Xeon E5-2698 v4 2개의 물리 코어 총 40개 중 32개를 채점 전용으로 사용합니다. 채점 전용 코어는 2.2GHz로 고정하고 부스트를 끕니다. VM마다 물리 코어 4개와 그 코어의 하드웨어 스레드 8개를 배정합니다.": [
+    "ZOJ reserves 32 of the 40 physical cores on two Intel Xeon E5-2698 v4 processors for judging. They run at 2.2 GHz with boost disabled. Each VM receives four physical cores and their eight hardware threads.",
+    "Intel Xeon E5-2698 v4 2 基の物理 40 コア中 32 コアを採点専用にし、2.2 GHz 固定でブーストを無効にしています。各 VM に物理 4 コアとその 8 スレッドを割り当てます。",
+    "两颗 Intel Xeon E5-2698 v4 共 40 个物理核心，评测专用 32 个，固定为 2.2 GHz 并关闭睿频。每台虚拟机分配 4 个物理核心及其 8 个硬件线程。"
+  ],
+  "채점 VM 8대의 제출 슬롯은 각 1개, 합계 8개입니다. 슬롯은 동시에 맡을 제출 수입니다. vCPU 수로 단일 스레드 풀이의 실행 시간을 나누지 않습니다.": [
+    "Each of 8 judging VMs has one submission slot, allowing 8 concurrent submissions. Do not divide a single-threaded solution’s runtime by the vCPU count.",
+    "8 台の採点 VM に各 1 枠、計 8 枠あり、同時に 8 提出を処理できます。シングルスレッドの実行時間を vCPU 数で割ることはできません。",
+    "8 台评测虚拟机各有 1 个提交槽位，共可同时处理 8 次提交。单线程解法的运行时间不能除以 vCPU 数量。"
+  ],
+  "현재 지원 언어 22종은 공통 언어 카탈로그의 버전·명령·보정식을 사용합니다. Python·Java·Kotlin의 버전별 프로필은 서로 구분하며 각 테스트에는 게스트 논리 CPU 하나를 배정합니다. 아래 연산·메모리 표는 현재 지원 언어의 실측값입니다. 이전 환경의 자료는 과거 측정으로 구분합니다.": [
+    "The 22 supported languages use versions, commands and adjustments from the shared catalog. Python, Java and Kotlin have separate version profiles. Each test gets one guest logical CPU. The tables show current measurements, with older records labeled separately.",
+    "対応する 22 言語は共通カタログのバージョン、コマンド、補正式を使います。Python、Java、Kotlin はバージョン別に設定し、各テストにゲストの論理 CPU を 1 つ割り当てます。演算とメモリの表は現環境の実測値で、旧環境の記録は区別しています。",
+    "支持的 22 种语言使用统一目录中的版本、命令和修正公式。Python、Java 和 Kotlin 按版本区分配置。每个测试分配一个虚拟机逻辑 CPU。运算和内存表列出当前实测值，旧环境数据单独标注。"
+  ],
+  "각 에이전트는 제출당 테스트를 최대 3개 병렬 실행하는 정책입니다. 노드당 테스트 작업은 최대 3개이며 실제 개수는 테스트 수와 준비 상태에 따라 다릅니다. 연산별 시간은 VM 4대에서 각 VM당 한 번에 테스트 하나씩 실행해 측정했습니다.": [
+    "Each agent runs up to three tests per submission in parallel, with at most three per node. Actual concurrency depends on the number of ready tests. Operation timings used four VMs with one test at a time per VM.",
+    "各エージェントは 1 提出につき最大 3 テストを並列実行し、ノードあたりの上限も 3 件です。実際の数はテスト数と準備状況によります。演算時間は 4 台の VM で各 1 テストずつ測定しました。",
+    "每个代理对单次提交最多并行运行 3 个测试，每个节点也最多 3 个。实际数量取决于测试数量和就绪状态。运算耗时在 4 台虚拟机上测量，每台同时只运行一个测试。"
+  ],
+  "같은 코드도 서버 성능과 실행 환경에 따라 시간이 달라집니다. 출제자 PC의 측정값을 그대로 시간 제한으로 옮기기보다 아래 실측 예제를 참고하고, 본인의 문제는 ZOJ 검증 코드 채점으로 확인하세요.": [
+    "Runtime varies by server and environment. Use these examples as a reference, then verify your time limit by running verification code on ZOJ.",
+    "同じコードでも環境により時間が変わります。手元の測定値をそのまま使わず、以下の例を参考に ZOJ で検証コードを採点して制限を確認してください。",
+    "相同代码的耗时因服务器和运行环境而异。请参考以下实测示例，并在 ZOJ 上运行验证代码来确定时限，避免直接套用本机结果。"
+  ],
+  "대회 운영자가 관리하는 범위": [
+    "What contest organizers manage",
+    "大会運営者の管理範囲",
+    "比赛管理员的管理范围"
+  ],
+  "운영자는 문제 관리에서 시간·메모리 제한, 언어별 제한, 테스트케이스, checker·validator와 검증 코드를 준비합니다. 채점 노드 선택이나 CPU 성능 보정값을 직접 설정하는 기능은 없습니다.": [
+    "In problem management, set time, memory and language limits and prepare tests, checkers, validators and verification code. ZOJ manages node selection and CPU adjustments.",
+    "運営者は問題管理で時間・メモリ・言語別制限、テストケース、チェッカー、バリデーター、検証コードを用意します。ノードの選択と CPU の性能補正は ZOJ が管理します。",
+    "管理员在题目管理中设置时间、内存和语言限制，准备测试用例、检查器、验证器和验证代码。评测节点和 CPU 性能修正由 ZOJ 管理。"
+  ],
+  "제공 구성": ["Configuration", "提供構成", "配置"],
+  "적용 범위": ["Scope", "適用範囲", "适用范围"],
+  "채점 에이전트": ["Judge agents", "採点エージェント", "评测代理"],
+  "8대 · 각 물리 코어 4개 / 8 vCPU / 14GiB": [
+    "8 agents · 4 physical cores, 8 vCPUs and 14 GiB each",
+    "8 台・各物理 4 コア / 8 vCPU / 14 GiB",
+    "8 台 · 每台 4 个物理核心 / 8 vCPU / 14 GiB"
+  ],
+  "운영 구성 · 실제 연결 상태는 실시간 조회": [
+    "Production setup · Check live connection status",
+    "運用構成・接続状況はリアルタイムで確認",
+    "生产配置 · 实时查看连接状态"
+  ],
+  "제출 슬롯": ["Submission slots", "提出処理枠", "提交槽位"],
+  "각 1개 · 합계 8개": [
+    "1 each · 8 total",
+    "各 1 枠・計 8 枠",
+    "每台 1 个 · 共 8 个"
+  ],
+  "각 에이전트가 동시에 맡는 제출 수": [
+    "Concurrent submissions per agent",
+    "各エージェントの同時処理可能な提出数",
+    "每个代理可同时处理的提交数"
+  ],
+  "Intel Xeon E5-2698 v4 × 2 · 물리 코어 40개 중 32개": [
+    "Intel Xeon E5-2698 v4 × 2 · 32 of 40 physical cores",
+    "Intel Xeon E5-2698 v4 × 2・物理 40 コア中 32 コア",
+    "Intel Xeon E5-2698 v4 × 2 · 40 个物理核心中的 32 个"
+  ],
+  "2.2GHz 고정 · 부스트 비활성화": [
+    "Fixed at 2.2 GHz · Boost disabled",
+    "2.2 GHz 固定・ブースト無効",
+    "固定 2.2 GHz · 睿频关闭"
+  ],
+  "VM별 자원": ["Resources per VM", "VM ごとのリソース", "每台虚拟机的资源"],
+  "VM 할당량 · 제출별 시간·메모리 제한과 구분": [
+    "VM allocation, separate from submission time and memory limits",
+    "VM 割り当て量。提出ごとの時間・メモリ制限とは別",
+    "虚拟机配额，独立于每次提交的时间和内存限制"
+  ],
+  "테스트 병렬 실행": ["Parallel tests", "テストの並列実行", "并行测试"],
+  "제출당 최대 3개 · 노드당 최대 3개": [
+    "Up to 3 per submission and 3 per node",
+    "1 提出あたり最大 3 件・1 ノードあたり最大 3 件",
+    "每次提交最多 3 个 · 每个节点最多 3 个"
+  ],
+  "제출 슬롯 1개 × 테스트 병렬 3개": [
+    "1 submission slot × 3 parallel tests",
+    "提出枠 1 件 × 並列テスト 3 件",
+    "1 个提交槽位 × 3 个并行测试"
+  ],
+  "격리 기본값": ["Sandbox defaults", "隔離環境の既定値", "沙箱默认值"],
+  "문제·언어·테스트 제한이 없을 때의 fallback": [
+    "Used when no problem, language or test limit is set",
+    "問題、言語、テストに制限の指定がない場合に使用",
+    "题目、语言和测试均未设限制时使用"
+  ],
+  "출력 상한": ["Output cap", "出力上限", "输出上限"],
+  "테스트케이스마다 표준출력과 표준오류에 각각 적용": [
+    "Applies separately to stdout and stderr for each test case",
+    "テストごとに標準出力と標準エラー出力に個別適用",
+    "每个测试用例对标准输出和标准错误分别应用"
+  ],
+  "Java·Kotlin 실행 설정": [
+    "Java and Kotlin runtime settings",
+    "Java・Kotlin の実行設定",
+    "Java 和 Kotlin 运行设置"
+  ],
+  "SerialGC · UTF-8 · 스택 512MiB · CPU 1개": [
+    "SerialGC · UTF-8 · 512 MiB stack · 1 CPU",
+    "SerialGC・UTF-8・スタック 512 MiB・CPU 1 個",
+    "SerialGC · UTF-8 · 栈 512 MiB · 1 个 CPU"
+  ],
+  "JVM 힙은 유효 메모리 제한에 맞춰 동적으로 계산": [
+    "JVM heap size is calculated from the effective memory limit",
+    "有効なメモリ制限に応じて JVM ヒープを動的に計算",
+    "根据实际内存限制动态计算 JVM 堆大小"
+  ],
+  "격리와 제한": ["Isolation and limits", "隔離と制限", "隔离与限制"],
+  "isolate · 테스트별 시간·메모리·출력 제한": [
+    "isolate · Per-test time, memory and output limits",
+    "isolate・テスト別の時間、メモリ、出力制限",
+    "isolate · 逐个测试限制时间、内存和输出"
+  ],
+  "프로그램·checker 실행 환경을 분리": [
+    "Programs and checkers run in separate environments",
+    "プログラムとチェッカーの実行環境を分離",
+    "程序和检查器在独立环境中运行"
+  ],
+  "2026-12-15 기준입니다. 실제 가동 대수는 채점 현황에서 확인하세요. 연산·메모리 표는 현재 장비의 실측값이고, 단독 실행 예제 8종은 2026-12-04에 이전 장비에서 측정한 기록입니다.": [
+    "As of 2026-12-15. Check judging status for the number of active machines. The operation and memory tables use current hardware. The eight isolated examples were measured on older hardware on 2026-12-04.",
+    "2026 年 12 月 15 日時点の構成です。稼働台数は採点状況で確認できます。演算とメモリの表は現機材、単独実行の 8 例は 2026 年 12 月 4 日の旧機材の測定値です。",
+    "配置截至 2026 年 12 月 15 日。实际运行台数见评测状态。运算和内存表采用当前设备的实测值，8 个单独运行示例于 2026 年 12 月 4 日在旧设备上测得。"
+  ],
+  "현재 채점 현황": ["Live judging status", "現在の採点状況", "当前评测状态"],
+  "채점기 구현 · 언어별 실행 준비": [
+    "Judge implementation · Language setup",
+    "採点システムの実装・言語別の実行準備",
+    "评测机实现 · 各语言运行准备"
+  ],
+  "운영로그": ["Operations log", "運営ログ", "操作日志"],
+  "채점 성능 측정 자료": [
+    "Judge benchmark data",
+    "採点の性能測定資料",
+    "评测性能数据"
+  ],
+  "채점 성능 측정 기록": [
+    "Judge benchmark records",
+    "採点の性能測定記録",
+    "评测性能记录"
+  ],
+  "단독 채점 요청 수": [
+    "Isolated judging requests",
+    "単独採点の要求数",
+    "单独评测请求数"
+  ],
+  "단독 실행 측정 요약": [
+    "Single-run summary",
+    "単独実行の測定概要",
+    "单独运行测量摘要"
+  ],
+  "단독 측정값 요약표": [
+    "Summary of isolated runs",
+    "単独実行の測定結果一覧",
+    "单独测量结果汇总表"
+  ],
+  "회차별 단독 실행 기록": ["Records by run", "各回の実行記録", "各轮运行记录"],
+  "회차": ["Run", "回", "轮次"],
+  "정답 / 요청": ["Accepted / Requested", "正解 / 要求", "通过 / 请求"],
+  "CPU 시간": ["CPU time", "CPU 時間", "CPU 时间"],
+  "실행 언어": ["Programming language", "実行言語", "运行语言"],
+  "사용 채점기": ["Judge used", "使用した採点機", "使用的评测机"],
+  "실행한 소스 코드": [
+    "Source code used",
+    "実行したソースコード",
+    "运行的源代码"
+  ],
+  "각 회차의 실제 CPU 시간과 메모리·판정을 표시합니다. 같은 소스와 입력을 유지한 단독 실행 결과이며, 버튼은 저장된 기록만 전환합니다.": [
+    "Each record shows CPU time, memory and verdict for an isolated run with the same source and input. The buttons switch between saved records.",
+    "同じソースと入力を使った各回の CPU 時間、メモリ、判定を表示します。ボタンで保存済みの記録を切り替えます。",
+    "各轮均使用相同的源代码和输入单独运行，显示实际 CPU 时间、内存和评测结果。按钮仅用于切换已保存的记录。"
+  ],
+  "(입력 없음)": ["(No input)", "（入力なし）", "（无输入）"],
+  "기대 출력": ["Expected output", "期待出力", "预期输出"],
+  "42 출력": ["Print 42", "42 を出力", "输出 42"],
+  "42 출력 · Python 3.13": [
+    "Print 42 · Python 3.13",
+    "42 を出力 · Python 3.13",
+    "输出 42 · Python 3.13"
+  ],
+  "42 출력 · C++17": [
+    "Print 42 · C++17",
+    "42 を出力 · C++17",
+    "输出 42 · C++17"
+  ],
+  "42 출력 · Java 8 compatible": [
+    "Print 42 · Java 8 compatible",
+    "42 を出力 · Java 8 compatible",
+    "输出 42 · Java 8 compatible"
+  ],
+  "나머지 연산 500만 회": [
+    "5 million remainder operations",
+    "剰余演算 500 万回",
+    "500 万次取模运算"
+  ],
+  "나머지 연산 500만 회 · Python 3.13": [
+    "5 million remainder operations · Python 3.13",
+    "剰余演算 500 万回 · Python 3.13",
+    "500 万次取模运算 · Python 3.13"
+  ],
+  "나머지 연산 500만 회 · C++17": [
+    "5 million remainder operations · C++17",
+    "剰余演算 500 万回 · C++17",
+    "500 万次取模运算 · C++17"
+  ],
+  "나머지 연산 500만 회 · Java 8 compatible": [
+    "5 million remainder operations · Java 8 compatible",
+    "剰余演算 500 万回 · Java 8 compatible",
+    "500 万次取模运算 · Java 8 compatible"
+  ],
+  "정수 100만 개 저장·합산": [
+    "Store and sum 1 million integers",
+    "整数 100 万個を保存して合計",
+    "存储并累加 100 万个整数"
+  ],
+  "정수 100만 개 저장·합산 · Python 3.13": [
+    "Store and sum 1 million integers · Python 3.13",
+    "整数 100 万個を保存して合計 · Python 3.13",
+    "存储并累加 100 万个整数 · Python 3.13"
+  ],
+  "정수 100만 개 저장·합산 · C++17": [
+    "Store and sum 1 million integers · C++17",
+    "整数 100 万個を保存して合計 · C++17",
+    "存储并累加 100 万个整数 · C++17"
+  ],
+  "정수 100만 개 저장·합산 · Java 8 compatible": [
+    "Store and sum 1 million integers · Java 8 compatible",
+    "整数 100 万個を保存して合計 · Java 8 compatible",
+    "存储并累加 100 万个整数 · Java 8 compatible"
+  ],
+  "0.2초 기다린 뒤 출력": [
+    "Wait 0.2 s and print",
+    "0.2 秒待って出力",
+    "等待 0.2 秒后输出"
+  ],
+  "0.2초 기다린 뒤 출력 · Python 3.13": [
+    "Wait 0.2 s and print · Python 3.13",
+    "0.2 秒待って出力 · Python 3.13",
+    "等待 0.2 秒后输出 · Python 3.13"
+  ],
+  "0.2초 기다린 뒤 출력 · C++17": [
+    "Wait 0.2 s and print · C++17",
+    "0.2 秒待って出力 · C++17",
+    "等待 0.2 秒后输出 · C++17"
+  ],
+  "0.2초 기다린 뒤 출력 · Java 8 compatible": [
+    "Wait 0.2 s and print · Java 8 compatible",
+    "0.2 秒待って出力 · Java 8 compatible",
+    "等待 0.2 秒后输出 · Java 8 compatible"
+  ],
+  "단순 출력에도 프로그램 자체의 시작 CPU 비용이 들어갑니다. 격리 준비는 이 CPU 시간에 포함하지 않습니다. 짧은 코드의 몇 ms 차이를 일반적인 알고리즘 성능으로 해석하지 마세요.": [
+    "Even a simple print uses CPU time to start the program. Sandbox setup is excluded. Differences of a few milliseconds in short programs may not generalize.",
+    "単純な出力にもプログラムの起動時間が含まれます。隔離の準備は含みません。短いコードの数ミリ秒の差は一般化できません。",
+    "即使简单输出也有程序启动的 CPU 开销，不含隔离准备。短程序几毫秒的差异不能代表普遍性能。"
+  ],
+  "Python 인터프리터가 시작한 뒤 출력합니다. 같은 출력 코드라도 C++ 실행 파일과 시작 비용이 다릅니다.": [
+    "Python starts the interpreter before printing. Its startup cost differs from that of a compiled C++ program.",
+    "Python はインタープリター起動後に出力します。同じ出力でも C++ の実行ファイルとは起動コストが異なります。",
+    "Python 启动解释器后才输出。即使输出相同，启动开销也与 C++ 可执行文件不同。"
+  ],
+  "JVM을 시작하고 Main을 실행합니다. 언어 선택의 java8은 Java 8 호환 빌드 대상이며, 서버의 실제 JVM 버전과 같은 의미는 아닙니다.": [
+    "The JVM starts and runs Main. The java8 option targets Java 8 compatibility. The JVM version on the server may differ.",
+    "JVM を起動し Main を実行します。java8 は Java 8 互換のビルド指定で、サーバー上の JVM バージョンとは異なる場合があります。",
+    "启动 JVM 并运行 Main。java8 指以兼容 Java 8 为构建目标，服务器实际 JVM 版本可能不同。"
+  ],
+  "C++ 예제와 같은 반복 횟수·출력입니다. 이 코드에서는 언어 실행 방식의 차이가 크게 나타납니다. 언어별 제한은 해당 언어의 실제 풀이로 정하세요.": [
+    "This example uses the same loop count and output as C++. The runtime difference is substantial here. Set limits using real solutions in each language.",
+    "C++ の例と反復回数、出力は同じですが、言語の実行方式の差が大きく表れます。各言語の実際の解答で制限を決めてください。",
+    "循环次数和输出与 C++ 示例相同。此处运行方式对性能影响很大，请使用各语言的实际解法确定限制。"
+  ],
+  "vector<int> 원소 자체는 약 3.8MiB입니다. 표의 값은 원소 크기의 단순 합계가 아니라 격리 실행에서 보고된 메모리입니다.": [
+    "The vector<int> elements occupy about 3.8 MiB. The table shows memory reported by the sandbox for the entire run.",
+    "vector<int> の要素は約 3.8 MiB です。表は隔離実行全体で報告されたメモリ使用量を示します。",
+    "vector<int> 元素本身约占 3.8 MiB。表中数值是隔离环境报告的整体运行内存。"
+  ],
+  "list(range(n))은 정수 객체와 목록을 함께 만듭니다. C++ int 배열과 같은 원소 수여도 메모리가 같지 않습니다.": [
+    "list(range(n)) creates a list and integer objects. An equally long C++ int array uses a different amount of memory.",
+    "list(range(n)) はリストと整数オブジェクトを作ります。同じ要素数でも C++ の int 配列とは使用量が異なります。",
+    "list(range(n)) 同时创建列表和整数对象。即使元素数相同，内存用量也与 C++ int 数组不同。"
+  ],
+  "0.2초의 sleep은 경과 시간에 포함되지만 Isolate CPU 시간에는 포함되지 않습니다. 여기에 표시하는 값은 인터프리터 시작과 코드가 사용한 CPU 시간입니다.": [
+    "The 0.2 s sleep counts toward elapsed time but is excluded from isolate CPU time. The displayed time covers interpreter startup and code execution.",
+    "0.2 秒の sleep は経過時間に含まれますが、isolate の CPU 時間からは除かれます。表示値はインタープリター起動とコード実行の CPU 時間です。",
+    "0.2 秒的 sleep 计入总耗时，但不计入 isolate 的 CPU 时间。显示值包含解释器启动和代码执行占用的 CPU 时间。"
+  ]
 }

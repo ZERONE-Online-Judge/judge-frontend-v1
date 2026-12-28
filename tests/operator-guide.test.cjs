@@ -611,6 +611,7 @@ test('original execution example controls use current single-only values', async
   const example = source('data/judgeBenchmark.ts').judgeBenchmark.cases.find(
     (item) => item.id === 'array-python',
   );
+  assert.equal(require('../src/pageMessages.json')[example.note]?.length, 3);
   assert.match(
     host.querySelector('.og-benchmark-metrics').textContent,
     /CPU 시간 평균/,
@@ -731,5 +732,32 @@ test('operator search includes localized article titles and original keywords', 
         ({ article }) => article.id === 'first-contest',
       ),
     );
+  }
+});
+
+test('all guide chapters have translated summaries, checklists and opening instructions', () => {
+  const messages = require('../src/pageMessages.json');
+  for (const chapter of operatorGuideCategories) {
+    const opening = chapter.articles[0];
+    const labels = [
+      chapter.label,
+      chapter.title,
+      chapter.description,
+      ...chapter.checklist,
+      ...chapter.articles.flatMap((article) => [
+        article.title,
+        article.summary,
+      ]),
+      ...opening.steps,
+      opening.effect,
+    ];
+    for (const label of labels) {
+      const translations = messages[label];
+      assert.equal(translations?.length, 3, label);
+      for (const translation of translations) {
+        assert.ok(translation.trim(), label);
+        assert.doesNotMatch(translation, /[가-힣]/u, label);
+      }
+    }
   }
 });

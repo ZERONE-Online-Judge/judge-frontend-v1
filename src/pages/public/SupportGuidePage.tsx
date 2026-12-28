@@ -1,9 +1,9 @@
 import usePublicMotion from '@/shared/hooks/usePublicMotion';
 import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { ContestRankingGuide } from '@/components/public/JudgeParticipantExperience';
+import ContestRules from './ContestRules';
 import PortalRedirectPage from '@/pages/public/PortalRedirectPage';
-import { createElement, useEffect, useState } from 'react';
+import { createElement, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   ExperienceArrow,
@@ -25,14 +25,6 @@ const supportHero = {
     detail: '로그인 · 대회 참가 · 코드 제출',
     topics: ['참가', '제출', '채점'],
     caption: '대회를 더 편리하게',
-  },
-  rules: {
-    title: '대회 규칙',
-    action: '규칙 살펴보기',
-    icon: 'check',
-    detail: '참가 권한 · 순위 · 자료 공개',
-    topics: ['ICPC', 'IOI', '프리즈'],
-    caption: '대회 기준을 한눈에',
   },
   help: {
     title: '대회 도움말',
@@ -72,7 +64,6 @@ export default function SupportGuidePage() {
     dirty: false,
     pending: false,
   });
-  const hero = supportHero[activeTab];
   const activeSection =
     supportSections.find((section) => section.id === activeTab) ??
     supportSections[0];
@@ -81,14 +72,6 @@ export default function SupportGuidePage() {
     activeTab === 'contact' && contactState.pending,
     'operation',
   );
-
-  useEffect(() => {
-    if (activeTab !== 'rules' || !location.hash.startsWith('#judge-scoreboard'))
-      return;
-    document
-      .getElementById(location.hash.slice(1))
-      ?.scrollIntoView({ block: 'start' });
-  }, [activeTab, location.hash]);
 
   if (!pathTab && requestedTab === 'privacy') return <PortalRedirectPage />;
 
@@ -105,6 +88,10 @@ export default function SupportGuidePage() {
         }}
       />
     );
+  }
+
+  if (activeTab === 'rules') {
+    return <ContestRules section={activeSection} />;
   }
 
   if (activeTab === 'help') {
@@ -128,7 +115,7 @@ export default function SupportGuidePage() {
       className="public-experience judge-experience support-experience"
     >
       <header className="zs-guide-heading">
-        <h1>{hosting ? '대회 개최 문의' : hero.title}</h1>
+        <h1>{hosting ? '대회 개최 문의' : supportHero[activeTab].title}</h1>
         {hosting && (
           <ol className="zs-steps">
             <li>
@@ -181,7 +168,7 @@ export default function SupportGuidePage() {
                   event: CustomEvent<{ dirty: boolean; pending: boolean }>,
                 ) => setContactState(event.detail),
               })
-            ) : activeTab === 'guide' ? (
+            ) : (
               <>
                 <ol className="support-steps">
                   {activeSection.groups.map((group, i) => (
@@ -256,40 +243,10 @@ export default function SupportGuidePage() {
                   </p>
                 </div>
               </>
-            ) : (
-              <>
-                <div className="support-rules">
-                  {activeSection.groups.map((group, i) => (
-                    <section key={group.title}>
-                      <span className="support-rule-index">0{i + 1} /</span>
-                      <div className="support-rule-art" aria-hidden="true">
-                        <InterfaceIcon
-                          name={
-                            (['exchange', 'clock', 'arrowUpRight'] as const)[i]
-                          }
-                        />
-                      </div>
-                      <h3>{group.title}</h3>
-                      {group.items.map((item) => (
-                        <p key={item}>{item}</p>
-                      ))}
-                    </section>
-                  ))}
-                </div>
-                <div className="support-inline-note">
-                  <strong>대회별 안내도 꼭 확인해 주세요.</strong>
-                  <p>
-                    참가 자격, 허용 자료, 순위 산정 등 세부 규정은 대회마다 다를
-                    수 있습니다. 해당 대회 공지와 운영진 안내를 함께 확인해
-                    주세요.
-                  </p>
-                </div>
-              </>
             )}
           </ExperienceReveal>
         </div>
       </article>
-      {activeTab === 'rules' && <ContestRankingGuide />}
       {activeTab !== 'contact' && (
         <section className="experience-soft-section">
           <div className="experience-container support-bottom">

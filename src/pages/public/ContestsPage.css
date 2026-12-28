@@ -210,25 +210,6 @@
   display: grid;
   gap: 48px;
 }
-.contest-directory .directory-section > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-.contest-directory .directory-section > header h2 {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-.contest-directory .directory-section > header p {
-  margin: 7px 0 0;
-  font-size: 13px;
-  color: var(--zt-muted, #7c808d);
-  line-height: 1.6;
-}
 .contest-directory .directory-section > header > span {
   font-size: 12px;
   color: var(--zt-muted, #7c808d);
@@ -916,12 +897,6 @@
   }
   .contest-directory .directory-organization {
     font-size: 13px;
-  }
-  .contest-directory .directory-section > header h2 {
-    font-size: 19px;
-  }
-  .contest-directory .directory-section > header p {
-    font-size: 12px;
   }
   .contest-directory .directory-guide-inner {
     align-items: flex-start;

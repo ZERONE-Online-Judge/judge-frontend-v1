@@ -4,7 +4,6 @@ import JudgeMemoryReference from '@/components/public/JudgeMemoryReference';
 import JudgeLanguageReference from '@/components/public/JudgeLanguageReference';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExperienceReveal } from '@/components/common/PublicExperience';
 import ContestScoreboardProblemCell from '@/components/contest/scoreboard/ContestScoreboardProblemCell';
 import JudgeTimeReference from '@/components/public/JudgeTimeReference';
 import { JudgeVerdictReference } from '@zoj/judge-guide-ui';
@@ -130,7 +129,7 @@ function IcpcRanking() {
           </div>
           <button
             type="button"
-            className={`experience-button ${solved ? 'is-dark' : 'is-lime'}`}
+            className="judge-score-toggle"
             onClick={() => setSolved(!solved)}
           >
             {solved ? (
@@ -260,16 +259,10 @@ function IoiRanking() {
 
 export function ContestRankingGuide() {
   return (
-    <section
-      className="experience-container experience-section"
-      id="judge-scoreboard"
-    >
-      <ExperienceReveal>
-        <div className="experience-section-heading">
-          <div>
-            <p className="experience-eyebrow">스코어보드</p>
-            <h2>순위 산정 방식</h2>
-          </div>
+    <section className="judge-experience judge-ranking" id="judge-scoreboard">
+      <header className="contest-public-section-heading">
+        <div>
+          <h2>순위 산정 방식</h2>
           <p>대회 설정에 따라 ICPC 또는 IOI 방식으로 순위를 매겨요.</p>
         </div>
         <nav
@@ -277,26 +270,26 @@ export function ContestRankingGuide() {
           aria-label="순위 산정 방식 바로가기"
         >
           <a href="#judge-scoreboard-icpc">
-            ICPC <InterfaceIcon name="arrowUpRight" />
+            ICPC <InterfaceIcon name="arrowDown" />
           </a>
           <a href="#judge-scoreboard-ioi">
-            IOI <InterfaceIcon name="arrowUpRight" />
+            IOI <InterfaceIcon name="arrowDown" />
           </a>
         </nav>
-        <IcpcRanking />
-        <IoiRanking />
-        <details className="judge-inline-details judge-ranking-note">
-          <summary>제출했는데 스코어보드가 멈춰 있나요?</summary>
-          <div>
-            <p>
-              대회에 프리즈가 설정되어 있으면 기준 시각 이후 제출의 결과는 공개
-              스코어보드에 바로 반영되지 않아요. 제출과 채점은 계속되며, 대회의
-              결과 공개 방식에 따라 나중에 반영됩니다.
-            </p>
-            <p>공개 순위표에서 총시간을 숨겨도 ICPC 순위 계산에는 반영돼요.</p>
-          </div>
-        </details>
-      </ExperienceReveal>
+      </header>
+      <IcpcRanking />
+      <IoiRanking />
+      <details className="judge-inline-details judge-ranking-note">
+        <summary>제출했는데 스코어보드가 멈춰 있나요?</summary>
+        <div>
+          <p>
+            대회에 프리즈가 설정되어 있으면 기준 시각 이후 제출의 결과는 공개
+            스코어보드에 바로 반영되지 않아요. 제출과 채점은 계속되며, 대회의
+            결과 공개 방식에 따라 나중에 반영됩니다.
+          </p>
+          <p>공개 순위표에서 총시간을 숨겨도 ICPC 순위 계산에는 반영돼요.</p>
+        </div>
+      </details>
     </section>
   );
 }

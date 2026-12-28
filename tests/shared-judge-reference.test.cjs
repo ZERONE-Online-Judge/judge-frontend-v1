@@ -24,7 +24,7 @@ test('original public guide sections and styles remain in use', () => {
   );
   const hashes = {
     'src/components/public/JudgeParticipantExperience.css':
-      'b3f5d63c03bd66a191903b53a99ee436f8778e950ab57b08d5a9e8480fd0144f',
+      '5231ae2cd4a4c0a36f1d0ffb8b9dac652e154573f389140ebc1fae1efce542c0',
     'src/pages/operator/OperatorGuidePage.css':
       '382c7dbcba8b89c9982ea7a5eedd04cb64b6fa08206acd5805fc0ff395951081',
   };

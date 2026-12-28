@@ -101,10 +101,7 @@
   background: var(--zt-panel, #fff);
 }
 .zoj-product .contest-public-page-content {
-  padding-top: 40px;
-}
-.zoj-product .contest-directory .directory-content {
-  padding-bottom: 64px;
+  padding-block: 40px 64px;
 }
 .zoj-product .contest-public-page-heading {
   display: flex;
@@ -126,6 +123,33 @@
   color: var(--product-quiet);
   font-size: 14px;
   line-height: 1.7;
+}
+.zoj-product .contest-public-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.zoj-product .contest-public-section-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.zoj-product .contest-public-section-heading p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: var(--zt-muted, #7c808d);
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .zoj-product .contest-public-section-heading h2 {
+    font-size: 19px;
+  }
+  .zoj-product .contest-public-section-heading p {
+    font-size: 12px;
+  }
 }
 .zoj-product .directory-total {
   color: var(--product-quiet);
@@ -194,10 +218,7 @@
 }
 @media (max-width: 767px) {
   .zoj-product .contest-public-page-content {
-    padding-top: 30px;
-  }
-  .zoj-product .contest-directory .directory-content {
-    padding-bottom: 40px;
+    padding-block: 30px 40px;
   }
   .zoj-product .contest-public-page-heading {
     align-items: start;

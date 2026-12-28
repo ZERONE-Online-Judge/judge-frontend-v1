@@ -334,7 +334,7 @@ export default function ContestsPage() {
                     className={`directory-section is-${section.key}`}
                     key={section.key}
                   >
-                    <header>
+                    <header className="contest-public-section-heading">
                       <div>
                         <h2>{section.title}</h2>
                         <p>{section.description}</p>

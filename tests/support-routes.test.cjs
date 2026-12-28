@@ -157,9 +157,24 @@ test('legacy support links resolve to the header destination and preserve other 
   assert.equal(host.querySelectorAll('[role="tablist"]').length, 0);
 });
 
+test('contest rules show all participation policies in a single list', async () => {
+  await render('/support/rules');
+  assert.equal(
+    host.querySelector('.contest-public-page-heading h1').textContent,
+    '대회 규칙',
+  );
+  const rules = host.querySelector('#support-panel-rules dl');
+  assert.equal(rules.querySelectorAll('dt').length, 3);
+  assert.equal(rules.querySelectorAll('dd p').length, 6);
+  assert.ok(host.querySelector('a[href="/support/contact"]'));
+});
+
 test('ranking rules live only in contest rules and preserve both scoring modes', async () => {
   await render('/support/rules');
   assert.ok(host.querySelector('#judge-scoreboard'));
+  for (const mode of ['icpc', 'ioi']) {
+    assert.ok(host.querySelector(`a[href="#judge-scoreboard-${mode}"]`));
+  }
   assert.match(
     host.querySelector('#judge-scoreboard-icpc').textContent,
     /마지막으로 푼 시각/,

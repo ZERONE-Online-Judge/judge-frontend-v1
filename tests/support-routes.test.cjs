@@ -221,3 +221,42 @@ test('certification guide links criteria and deadlines to an opt-in application'
   assert.equal(article.querySelectorAll('tbody tr').length, 4);
   assert.ok(article.querySelector('a[href="/support/host?certification=1"]'));
 });
+
+test('certification example follows the site language and theme and links to HEPC', async () => {
+  await render('/support/certification');
+  const example = host.querySelector('.cert-example');
+  const image = example.querySelector('img');
+  const mobile = example.querySelector('source');
+  assert.match(image.alt, /2026 HEPC.*체크 마크/);
+  assert.equal(
+    example.querySelector('a').getAttribute('href'),
+    '/contests/33c0009c-9219-4bb8-93ad-0b7dd092fe70',
+  );
+  assert.match(image.src, /hepc-2026-ko-light-wide\.png$/);
+  const html = document.documentElement;
+  try {
+    for (const lang of ['ko', 'en', 'ja', 'zh-CN']) {
+      for (const theme of ['light', 'dark']) {
+        await act(async () => {
+          html.lang = lang;
+          html.dataset.zojTheme = theme;
+        });
+        const base = `/guides/certification/hepc-2026-${lang}-${theme}`;
+        assert.equal(image.getAttribute('src'), base + '-wide.png');
+        assert.equal(mobile.getAttribute('srcset'), base + '-narrow.png');
+        for (const size of ['wide', 'narrow']) {
+          assert.ok(
+            fs.existsSync(
+              path.join(__dirname, '../public', base + '-' + size + '.png'),
+            ),
+          );
+        }
+      }
+    }
+  } finally {
+    await act(async () => {
+      html.removeAttribute('lang');
+      html.removeAttribute('data-zoj-theme');
+    });
+  }
+});

@@ -32,6 +32,55 @@
 .cert-guide section p {
   color: var(--xp-muted);
 }
+.cert-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(59%, 724px);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.cert-example p {
+  max-width: 52ch;
+}
+.cert-example p + p {
+  margin-top: 8px;
+}
+.cert-example a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 36px;
+  font-weight: 650;
+  color: var(--zoj-accent);
+}
+.cert-example a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cert-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+@media (max-width: 1023px) {
+  .cert-example {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .cert-example p {
+    max-width: none;
+  }
+  .cert-example picture {
+    width: min(100%, 724px);
+    justify-self: center;
+  }
+}
+@media (max-width: 639px) {
+  .cert-example picture {
+    max-width: 385px;
+  }
+}
 .cert-timeline {
   list-style: none;
   padding: 0;

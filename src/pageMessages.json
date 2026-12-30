@@ -1,4 +1,29 @@
 {
+  "인증 대회 표시 예시": [
+    "How to spot a certified contest",
+    "認定コンテストの表示例",
+    "认证比赛展示示例"
+  ],
+  "대회 목록과 상세 화면에서 인증 대회 이름 오른쪽에 보라색 체크 마크가 표시됩니다.": [
+    "A purple check mark appears to the right of the contest name in the contest list and on the contest page.",
+    "コンテスト一覧と詳細ページでは、認定されたコンテスト名の右側に紫色のチェックマークが表示されます。",
+    "在比赛列表和详情页中，已获认证的比赛名称右侧会显示紫色勾选标志。"
+  ],
+  "마크에 마우스를 올리거나 키보드로 초점을 맞추면 ‘ZOJ 인증 대회’라는 안내가 뜹니다. 마크를 누르면 이 페이지가 열립니다.": [
+    "Hover over the mark or focus it with the keyboard to see “ZOJ Certified Contest”. Select the mark to open this page.",
+    "マークにカーソルを合わせるか、キーボードでフォーカスすると「ZOJ 認定コンテスト」と表示されます。マークを選択するとこのページが開きます。",
+    "将鼠标悬停在标志上，或用键盘将焦点移到标志上，即可看到“ZOJ 认证比赛”提示。点击标志即可打开本页。"
+  ],
+  "2026 HEPC 대회 보기": [
+    "View 2026 HEPC",
+    "2026 HEPC を見る",
+    "查看 2026 HEPC"
+  ],
+  "2026 HEPC 이름 옆에 보라색 체크 마크와 ‘ZOJ 인증 대회’ 안내가 보이는 대회 목록 화면": [
+    "Contest list showing the purple check mark and “ZOJ Certified Contest” tooltip next to 2026 HEPC.",
+    "コンテスト一覧で 2026 HEPC の横に紫色のチェックマークと「ZOJ 認定コンテスト」の説明が表示されている様子。",
+    "比赛列表中 2026 HEPC 名称旁的紫色勾选标志和“ZOJ 认证比赛”提示。"
+  ],
   "시작 14일 전까지": [
     "At least 14 days before",
     "開始14日前まで",

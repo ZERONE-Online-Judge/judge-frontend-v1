@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHeading';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
@@ -45,6 +46,62 @@ const questions = [
   ],
 ];
 
+function subscribeAppearance(refresh: () => void) {
+  const observer = new window.MutationObserver(refresh);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['lang', 'data-zoj-theme'],
+  });
+  return () => observer.disconnect();
+}
+
+function exampleVersion() {
+  const { lang, dataset } = document.documentElement;
+  const locale = ['en', 'ja', 'zh-CN'].includes(lang) ? lang : 'ko';
+  return locale + (dataset.zojTheme === 'dark' ? '-dark' : '-light');
+}
+
+function CertificationExample() {
+  const version = useSyncExternalStore(
+    subscribeAppearance,
+    exampleVersion,
+    () => 'ko-light',
+  );
+  const capture = `/guides/certification/hepc-2026-${version}`;
+
+  return (
+    <section className="cert-example" aria-labelledby="cert-example-title">
+      <div>
+        <h2 id="cert-example-title">인증 대회 표시 예시</h2>
+        <p>
+          대회 목록과 상세 화면에서 인증 대회 이름 오른쪽에 보라색 체크 마크가
+          표시됩니다.
+        </p>
+        <p>
+          마크에 마우스를 올리거나 키보드로 초점을 맞추면 ‘ZOJ 인증 대회’라는
+          안내가 뜹니다. 마크를 누르면 이 페이지가 열립니다.
+        </p>
+        <Link to="/contests/33c0009c-9219-4bb8-93ad-0b7dd092fe70">
+          2026 HEPC 대회 보기 <InterfaceIcon name="arrowRight" />
+        </Link>
+      </div>
+      <picture>
+        <source
+          media="(max-width: 639px)"
+          srcSet={`${capture}-narrow.png`}
+          width="385"
+          height="349"
+        />
+        <img
+          src={`${capture}-wide.png`}
+          width="724"
+          height="249"
+          alt="2026 HEPC 이름 옆에 보라색 체크 마크와 ‘ZOJ 인증 대회’ 안내가 보이는 대회 목록 화면"
+        />
+      </picture>
+    </section>
+  );
+}
+
 export default function ContestCertificationGuide() {
   return (
     <div className="public-experience contest-rules">
@@ -60,6 +117,7 @@ export default function ContestCertificationGuide() {
             인증 대회 신청하기 <InterfaceIcon name="arrowRight" />
           </Link>
         </ContestPublicPageHeading>
+        <CertificationExample />
         <section>
           <h2>신청부터 승인까지</h2>
           <ol className="cert-timeline">

@@ -16,14 +16,6 @@ export type PageMetadata = {
 
 const PUBLIC_PAGES: Record<string, [string, string]> = {
   '/': ['', SITE_DESCRIPTION],
-  '/about': [
-    'ZOJ 소개',
-    'ZOJ의 문제·테스트 검증, 참가자 관리, 자동 채점, 스코어보드와 결과 공개 기능을 소개합니다.',
-  ],
-  '/editor': [
-    'Editor 소개',
-    'ZOJ Editor는 지문·테스트·풀이와 검수 기록을 관리하는 문제 제작 도구입니다. ZOJ 채점기 검증, 대회 문제 등록과 패키지 내보내기를 지원합니다.',
-  ],
   '/contests': [
     '대회 목록',
     'ZOJ에서 열리는 프로그래밍 대회를 찾아보세요. 대회 소개와 주최, 진행 일정, 참가 현황 및 종료된 대회의 공개 자료를 확인할 수 있습니다.',

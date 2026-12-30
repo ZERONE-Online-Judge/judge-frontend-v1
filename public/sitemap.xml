@@ -2,7 +2,6 @@
 <!-- Static preview fallback. Production serves the live database-backed sitemap. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zoj.kr/</loc></url>
-  <url><loc>https://zoj.kr/about</loc></url>
   <url><loc>https://zoj.kr/contests</loc></url>
   <url><loc>https://zoj.kr/notices</loc></url>
   <url><loc>https://zoj.kr/judge-status</loc></url>

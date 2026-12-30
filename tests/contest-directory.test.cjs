@@ -252,6 +252,12 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   window.scrollTo = (options) => {
     scrolled = options;
   };
+  window.eval(
+    fs.readFileSync(
+      path.resolve(__dirname, '../public/assets/zoj-shared/v15/zoj-navigation.js'),
+      'utf8',
+    ),
+  );
   const footerModule = '/assets/zoj-shared/v13/zoj-site-footer.js';
   const footerSource = fs.readFileSync(
     path.resolve(__dirname, '../public' + footerModule),
@@ -267,6 +273,19 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   const footerElement = host.querySelector('zoj-site-footer');
   assert.equal(footerElement.getAttribute('product'), 'contest');
   const footer = footerElement.shadowRoot;
+  const links = (root, selector) =>
+    Array.from(root.querySelectorAll(selector), (a) => [a.textContent, a.href]);
+  for (const product of ['home', 'editor', 'problems', 'contest']) {
+    const header = document.createElement('zoj-site-nav');
+    header.setAttribute('product', product);
+    document.body.append(header);
+    footerElement.setAttribute('product', product);
+    const tabs = links(header, product === 'home' ? '.zs-global a' : '.zs-tabs a');
+    assert.ok(tabs.length > 0);
+    assert.deepEqual(links(footer, 'zoj-explore-links a'), tabs);
+    assert.ok(tabs.every(([, href]) => !/zoj\.kr\/(about|services)\//.test(href)));
+    header.remove();
+  }
   const services = footer.querySelector('.zoj-footer-service-links');
   const developer = services.querySelector(
     'a[href="https://developer.zoj.kr/"]',

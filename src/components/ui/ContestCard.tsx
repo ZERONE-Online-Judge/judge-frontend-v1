@@ -131,45 +131,39 @@ export default function ContestCard({
   );
 
   return (
-    <li className={cardClassName}>
+    <li className={`relative ${cardClassName}`}>
       {cardHref ? (
-        <Link className="-m-8 block h-[calc(100%+4rem)] p-8" to={cardHref}>
-          {cardContent}
-        </Link>
-      ) : !canOpenContest ? (
-        <>
-          <button
-            aria-haspopup="dialog"
-            className="-m-8 block h-[calc(100%+4rem)] w-[calc(100%+4rem)] cursor-pointer p-8 text-left"
-            onClick={() => setIsAccessDeniedOpen(true)}
-            type="button"
-          >
-            {cardContent}
-          </button>
-          {isAccessDeniedOpen ? (
-            <ContestAccessDeniedModal
-              onClose={() => setIsAccessDeniedOpen(false)}
-            />
-          ) : null}
-        </>
-      ) : canShowUnavailableMessage ? (
-        <button
-          className="-m-8 block h-[calc(100%+4rem)] w-[calc(100%+4rem)] p-8 text-left"
-          onClick={() => setIsUnavailableMessageVisible(true)}
-          type="button"
-        >
-          {cardContent}
-          {isUnavailableMessageVisible ? (
-            <p
-              className="mt-5 rounded border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800"
-              role="alert"
-            >
-              {contestListItemText.unavailableMessage}
-            </p>
-          ) : null}
-        </button>
+        <Link
+          className="absolute inset-0 z-[2] rounded-[inherit]"
+          aria-label={title}
+          to={cardHref}
+        />
       ) : (
-        cardContent
+        <button
+          aria-label={title}
+          aria-haspopup={!canOpenContest ? 'dialog' : undefined}
+          className="absolute inset-0 z-[2] cursor-pointer rounded-[inherit]"
+          onClick={() =>
+            canOpenContest
+              ? setIsUnavailableMessageVisible(true)
+              : setIsAccessDeniedOpen(true)
+          }
+          type="button"
+        />
+      )}
+      {cardContent}
+      {isAccessDeniedOpen && (
+        <ContestAccessDeniedModal
+          onClose={() => setIsAccessDeniedOpen(false)}
+        />
+      )}
+      {canShowUnavailableMessage && isUnavailableMessageVisible && (
+        <p
+          className="mt-5 rounded border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800"
+          role="alert"
+        >
+          {contestListItemText.unavailableMessage}
+        </p>
       )}
     </li>
   );

@@ -526,10 +526,15 @@ test('only certified contests carry the mark beside the contest name', async () 
   publicQuery.data.find((item) => item.contest_id === 'past').zoj_certified =
     true;
   await render();
-  const marks = host.querySelectorAll(
-    '[role="img"][aria-label="ZOJ 인증 대회"]',
-  );
+  const marks = host.querySelectorAll('a[aria-label="ZOJ 인증 대회"]');
   assert.equal(marks.length, 1);
   assert.equal(marks[0].closest('h3').textContent, 'past');
   assert.ok(marks[0].querySelector('svg'));
+  assert.equal(marks[0].getAttribute('href'), '/support/certification');
+  assert.equal(marks[0].parentElement.closest('a,button'), null);
+  assert.ok(
+    marks[0]
+      .closest('.directory-card')
+      .querySelector('a[href="/contests/past"]'),
+  );
 });

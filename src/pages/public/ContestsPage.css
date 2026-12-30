@@ -381,7 +381,7 @@
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
-.contest-directory .directory-card-info h3,
+.contest-directory .directory-card-info h3:not(:has(.contest-certified-title)),
 .contest-directory .contest-certified-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;

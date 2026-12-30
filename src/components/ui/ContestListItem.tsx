@@ -159,8 +159,15 @@ export default function ContestListItem({
           ].join(' ')}
         />
       ) : null}
-      {operatorActions ? (
+      {operatorActions || certified ? (
         <div className={`directory-card-inner ${contentClassName}`}>
+          {!operatorActions && (
+            <Link
+              aria-label={title}
+              className="absolute inset-0 z-[2] rounded-[inherit] focus-visible:-outline-offset-2"
+              to={itemHref}
+            />
+          )}
           {content}
         </div>
       ) : (

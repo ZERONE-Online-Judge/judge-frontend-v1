@@ -138,7 +138,7 @@ export default function ContestDirectoryCardContent({
           <span>{hasDate ? start.getFullYear() : '미정'}</span>
         </div>
         <div className="directory-card-info">
-          <h3 title={title}>
+          <h3 title={certified ? undefined : title}>
             <ContestName title={title} certified={certified} />
           </h3>
           <span

@@ -20,7 +20,7 @@
   outline: none;
 }
 .zoj-dialog::backdrop {
-  background: rgb(15 23 42 / 0.45);
+  background: var(--zt-overlay, rgb(15 23 42 / 0.45));
   backdrop-filter: blur(3px);
 }
 .zoj-modal-backdrop {

@@ -852,7 +852,7 @@
 }
 
 .zoj-dialog:has(.operator-menu-drawer)::backdrop {
-  background: rgb(15 23 42 / 0.3);
+  background: rgb(var(--zt-shadow-rgb, 15 23 42) / 0.3);
   backdrop-filter: none;
   animation: operator-menu-backdrop-in 180ms ease-out;
 }
@@ -927,12 +927,12 @@
     background-color: rgb(15 23 42 / 0);
   }
   to {
-    background-color: rgb(15 23 42 / 0.3);
+    background-color: rgb(var(--zt-shadow-rgb, 15 23 42) / 0.3);
   }
 }
 @keyframes operator-menu-backdrop-out {
   from {
-    background-color: rgb(15 23 42 / 0.3);
+    background-color: rgb(var(--zt-shadow-rgb, 15 23 42) / 0.3);
   }
   to {
     background-color: rgb(15 23 42 / 0);

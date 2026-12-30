@@ -6,7 +6,7 @@
   border-start-start-radius: calc(var(--zoj-radius-card) - 1px);
   border-start-end-radius: calc(var(--zoj-radius-card) - 1px);
   background:
-    radial-gradient(ellipse at 105% 20%, #454074 0%, transparent 60%), #171c30;
+    radial-gradient(ellipse at 105% 20%, var(--zt-hover, #454074) 0%, transparent 60%), var(--zt-panel, #171c30);
   color: #fff;
 }
 
@@ -35,7 +35,7 @@
   border: 1px solid #ffffff25;
   border-radius: 99px;
   background: #ffffff0c;
-  color: #e9e6ff;
+  color: var(--zt-ink, #e9e6ff);
   font-size: 11px;
   font-weight: 500;
 }
@@ -57,7 +57,7 @@
   padding: 42px 0 44px;
 }
 .contest-public-organization {
-  color: #c7b9ff;
+  color: var(--zt-text, #c7b9ff);
   font-size: 14px;
 }
 .contest-public-hero .contest-public-hero-title {
@@ -72,13 +72,13 @@
 }
 .contest-public-hero .contest-public-hero-title .contest-certification-mark {
   font-size: inherit;
-  color: #7965ff;
+  color: var(--zt-accent, #7965ff);
 }
 .contest-public-hero .contest-public-intro {
-  --contest-introduction-link: #e0dcff;
+  --contest-introduction-link: var(--zt-text, #e0dcff);
   max-width: 70ch;
   margin-top: 20px;
-  color: #b6bbcc;
+  color: var(--zt-secondary, #b6bbcc);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -110,7 +110,7 @@
 }
 .contest-banner-affiliations dd {
   margin: 0;
-  color: #f2f1ff;
+  color: var(--zt-ink, #f2f1ff);
   font-size: 0.75rem;
   overflow-wrap: anywhere;
 }

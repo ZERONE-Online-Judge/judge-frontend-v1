@@ -64,7 +64,7 @@
   line-height: 1.5;
 }
 .editor-about-entry-copy > span {
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   font-size: 12px;
   line-height: 1.6;
   word-break: keep-all;
@@ -78,7 +78,7 @@
   min-width: 0;
 }
 .editor-about-preview-caption {
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   font-size: 11px;
   line-height: 1.8;
   padding: 16px 4px 0;
@@ -396,14 +396,14 @@
   isolation: isolate;
   overflow: hidden;
   padding: 90px 0 120px;
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: #fff;
 }
 .editor-about-cta .experience-eyebrow {
-  color: #b8b0e3;
+  color: var(--zt-text, #b8b0e3);
 }
 .editor-about-cta p:not(.experience-eyebrow) {
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   font-size: 15px;
   line-height: 1.9;
   margin: 22px 0 30px;

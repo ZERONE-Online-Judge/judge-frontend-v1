@@ -484,7 +484,7 @@
 }
 .og-checklist input {
   margin-top: 4px;
-  accent-color: #4f46e5;
+  accent-color: var(--zt-accent, #4f46e5);
 }
 .og-checklist > p {
   font-size: 11px;
@@ -725,8 +725,8 @@
   color: var(--zt-text, #334155);
 }
 .og-benchmark-code pre {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--zt-page, #0f172a);
+  color: var(--zt-text, #e2e8f0);
   font-size: 12px;
   line-height: 1.8;
   padding: 18px;

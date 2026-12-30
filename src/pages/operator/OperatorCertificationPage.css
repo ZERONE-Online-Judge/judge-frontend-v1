@@ -107,7 +107,7 @@
 }
 .cert-stages [aria-current] b {
   color: white;
-  background: var(--accent);
+  background: var(--zt-primary, var(--accent));
   border-color: transparent;
 }
 .cert-fields,
@@ -236,7 +236,7 @@
 .cert-actions button[aria-pressed='true'],
 .cert-actions .cert-confirm,
 .cert-actions .cert-save {
-  background: var(--accent);
+  background: var(--zt-primary, var(--accent));
   color: white;
   border-color: var(--accent);
 }

@@ -223,7 +223,7 @@
   padding-inline: 17px;
   border: 0;
   border-radius: 10px;
-  background: #756187;
+  background: var(--zt-primary, #756187);
   color: #fff;
   font-size: 12px;
   cursor: pointer;
@@ -233,7 +233,7 @@
   height: 14px;
 }
 .cafe-answer-row button:hover:not(:disabled) {
-  background: #624b77;
+  background: var(--zt-primary-hover, #624b77);
 }
 .cafe-answer-row button:focus-visible {
   outline: 2px solid var(--zt-accent-edge, #a68bbf);

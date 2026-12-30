@@ -203,7 +203,7 @@
   background: var(--zt-inset, #f4f5f8);
 }
 .zoj-product .contest-public-hero {
-  background: #202333;
+  background: var(--zt-panel, #202333);
   border-color: var(--zt-edge, #2a2e40);
   box-shadow: 0 8px 32px #11182708;
 }

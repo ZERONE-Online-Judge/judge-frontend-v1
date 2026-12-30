@@ -565,6 +565,8 @@
 /* Keep utility foregrounds separate from fills such as white labels on primary buttons. */
 @theme inline {
   --background-color-white: var(--zt-panel, white);
+  --background-color-zoj-blue: var(--zt-primary, var(--zoj-accent));
+  --background-color-blue-700: var(--zt-primary-hover, var(--color-blue-700));
   --background-color-indigo-600: var(--zt-primary, #4f46e5);
   --background-color-indigo-700: var(--zt-primary-hover, #4338ca);
   --background-color-zoj-blue: var(--zt-primary, #4f46e5);

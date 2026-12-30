@@ -215,7 +215,7 @@
   overflow-wrap: anywhere;
   padding: 14px;
   border-radius: 8px;
-  background: #101528;
+  background: var(--zt-page, #101528);
   font:
     11px/1.8 ui-monospace,
     monospace;
@@ -660,7 +660,7 @@
   padding: 24px;
 }
 .judge-speed-card.is-cpp {
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: #fff;
 }
 .judge-speed-card.is-python {
@@ -698,7 +698,7 @@
   line-height: 1.8;
 }
 .judge-speed-card.is-cpp small {
-  color: #c4c8d8;
+  color: var(--zt-text, #c4c8d8);
 }
 .judge-speed-example {
   margin-top: 26px;
@@ -766,7 +766,7 @@
 }
 .judge-memory-options button[aria-pressed='true'] {
   color: white;
-  background: #39335c;
+  background: var(--zt-hover, #39335c);
   border-color: var(--zt-accent, #39335c);
 }
 .judge-memory-options button:focus-visible {
@@ -783,7 +783,7 @@
 .judge-memory-meter i {
   display: block;
   height: 100%;
-  background: #8777ef;
+  background: var(--zt-text, #8777ef);
   transition: width 0.4s ease;
 }
 .judge-memory-table {

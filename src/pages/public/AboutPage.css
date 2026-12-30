@@ -112,7 +112,7 @@
 }
 
 .about-hero {
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: white;
   position: relative;
   isolation: isolate;
@@ -162,7 +162,7 @@
 .about-hero .about-lead {
   font-size: 16px;
   line-height: 1.9;
-  color: #aeb5ca;
+  color: var(--zt-secondary, #aeb5ca);
   margin: 25px 0 30px;
 }
 .about-hero-proof {
@@ -173,7 +173,7 @@
 }
 .about-proof-mark {
   font-weight: 800;
-  color: #cad0e1;
+  color: var(--zt-text, #cad0e1);
   display: grid;
   place-items: center;
   width: 35px;
@@ -190,7 +190,7 @@
 .about-hero-proof strong {
   font-size: 11px;
   font-weight: 500;
-  color: #d1d5e1;
+  color: var(--zt-text, #d1d5e1);
 }
 
 .about-orbit {
@@ -217,7 +217,7 @@
 .about-window {
   border: 1px solid #ffffff22;
   border-radius: 13px;
-  background: #21263c;
+  background: var(--zt-inset, #21263c);
   box-shadow: 0 26px 64px #080d225c;
   transform: perspective(1200px) rotateY(-8deg) rotateX(4deg) rotateZ(2deg);
   animation: about-float 8s ease-in-out infinite;
@@ -244,7 +244,7 @@
   background: var(--zt-edge, #68708a);
 }
 .about-window-dots i:first-child {
-  background: #b996cb;
+  background: var(--zt-secondary, #b996cb);
 }
 .about-floating-result {
   display: flex;
@@ -296,10 +296,10 @@
 }
 
 .about-code {
-  background: #21263c;
+  background: var(--zt-inset, #21263c);
   border-radius: 12px;
   overflow: hidden;
-  color: #cbd1e4;
+  color: var(--zt-text, #cbd1e4);
   min-width: 0;
 }
 .about-window .about-code {
@@ -311,7 +311,7 @@
   gap: 12px;
   padding: 16px 20px;
   font-size: 10px;
-  color: #afb6cf;
+  color: var(--zt-secondary, #afb6cf);
   border-bottom: 1px solid #ffffff12;
 }
 .about-demo-toolbar > span {
@@ -385,7 +385,7 @@
   display: grid;
   gap: 7px;
   grid-template-columns: repeat(5, 1fr);
-  background: #191e32;
+  background: var(--zt-panel, #191e32);
   border-radius: 0 0 12px 12px;
 }
 .about-test-strip > span {
@@ -478,7 +478,7 @@
   min-height: 327px;
   border: 1px solid var(--zt-line, #d9dde7);
   border-radius: 13px;
-  background: #21263c;
+  background: var(--zt-inset, #21263c);
   overflow: hidden;
   box-shadow: 0 20px 50px #26234d0d;
 }
@@ -497,7 +497,7 @@
 }
 .about-judge-preview,
 .about-score-preview {
-  color: #d2d8e8;
+  color: var(--zt-text, #d2d8e8);
 }
 .about-demo-label {
   border: 1px solid #ffffff25;
@@ -535,9 +535,9 @@
   width: 50px;
   height: 50px;
   border: 1px solid var(--zt-accent, #766896);
-  background: #2c2c49;
+  background: var(--zt-hover, #2c2c49);
   border-radius: 12px;
-  color: #c6b9ff;
+  color: var(--zt-accent, #c6b9ff);
   font-family: ui-monospace, monospace;
   font-size: 18px;
   animation: about-test-glow 4s ease infinite;
@@ -564,7 +564,7 @@
   height: 20px;
   display: grid;
   place-items: center;
-  background: #343b53;
+  background: var(--zt-line, #343b53);
   border-radius: 4px;
 }
 .about-meter {
@@ -572,7 +572,7 @@
   width: 95px;
   height: 3px;
   border-radius: 3px;
-  background: #3d475a;
+  background: var(--zt-line, #3d475a);
   overflow: hidden;
 }
 .about-meter i {
@@ -639,7 +639,7 @@
   border-radius: 5px;
   display: grid;
   place-items: center;
-  background: #34394f;
+  background: var(--zt-hover, #34394f);
   color: var(--zt-muted, #8890aa);
 }
 .about-score-cells .is-solved {
@@ -787,7 +787,7 @@
 .about-cta {
   position: relative;
   padding: 88px 0 130px;
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: #fff;
   overflow: hidden;
 }
@@ -796,7 +796,7 @@
   z-index: 1;
 }
 .about-cta .about-eyebrow {
-  color: #c4b1ed;
+  color: var(--zt-text, #c4b1ed);
   margin-bottom: 22px;
 }
 .about-cta h2 {

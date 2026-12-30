@@ -1,6 +1,6 @@
 .public-experience .public-hero {
   overflow: hidden;
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: #fff;
   isolation: isolate;
 }
@@ -54,7 +54,7 @@
 .public-experience .public-hero .experience-lead {
   font-size: 16px;
   line-height: 1.9;
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   margin: 26px 0 32px;
 }
 

@@ -213,6 +213,7 @@ test('support destinations belong to the main header in desktop and mobile navig
   const expected = [
     '/support',
     '/support/rules',
+    '/support/certification',
     '/support/help',
     '/support/contact',
   ];
@@ -231,7 +232,16 @@ test('support destinations belong to the main header in desktop and mobile navig
     mobile.querySelector('[aria-current="page"]').textContent,
     '대회 규칙',
   );
-  await click(mobile.querySelector('a[href="/support/help"]'));
+  await click(mobile.querySelector('a[href="/support/certification"]'));
+  assert.equal(currentPath, '/support/certification');
+  assert.equal(
+    desktop.querySelector('[aria-current="page"]').textContent,
+    'ZOJ 인증 대회',
+  );
+  await click(menuButton());
+  await click(
+    document.querySelector('.site-mobile-nav a[href="/support/help"]'),
+  );
   assert.equal(currentPath, '/support/help');
   assert.equal(document.querySelector('dialog'), null);
   client.clear();

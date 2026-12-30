@@ -538,3 +538,35 @@ test('only certified contests carry the mark beside the contest name', async () 
       .querySelector('a[href="/contests/past"]'),
   );
 });
+
+test('operators see the certification link beside an ended contest in both views', async () => {
+  const ended = publicQuery.data.find((item) => item.contest_id === 'past');
+  session = {
+    account: {},
+    participantContests: [],
+    operatorContests: [{ contest: { ...ended }, scopes: ['contest.*'] }],
+    operatorSession: {
+      accessToken: 'operator',
+      staff: { is_service_master: false },
+    },
+  };
+  ended.zoj_certified = true;
+  await render();
+  function checkCard() {
+    const card = host
+      .querySelector('.directory-card h3 a')
+      ?.closest('.directory-card');
+    assert.ok(card);
+    assert.match(card.textContent, /운영/);
+    assert.ok(card.querySelector('a[href="/operator/contests/past"]'));
+    assert.ok(
+      card.querySelector(
+        'h3 a[href="/support/certification"][aria-label="ZOJ 인증 대회"]',
+      ),
+    );
+  }
+  checkCard();
+  operatorQuery.data = [{ ...ended }];
+  await clickButton('내 대회');
+  checkCard();
+});

@@ -179,10 +179,17 @@ function ChecklistPage({ cid, token }: { cid: string; token: string }) {
                   </strong>
                 )}
               </header>
-              {data.retrospective ? (
+              {data.retrospective && data.stale ? (
+                <p className="cert-alert">
+                  대회 정보가 소급 인증 당시와 달라 인증 표시가 중단되었습니다.
+                </p>
+              ) : data.retrospective ? (
                 <p>종료 대회 소급 인증 · {date(data.certified_at)}</p>
               ) : (
                 <>
+                  {data.certified_at && (
+                    <p>출제진과 검수진은 승인 당시의 명단으로 표시됩니다.</p>
+                  )}
                   <div className="cert-dates">
                     <div>
                       <small>인증 신청 · 14일 전</small>

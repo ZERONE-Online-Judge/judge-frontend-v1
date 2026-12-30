@@ -218,6 +218,11 @@ test('certification guide links criteria and deadlines to an opt-in application'
   assert.match(article.textContent, /시작 7일 전까지/);
   assert.match(article.textContent, /외부 검수/);
   assert.match(article.textContent, /최종 승인 전까지/);
+  assert.match(
+    article.textContent,
+    /운영자를 추가하거나 교체해도 인증과 개최 승인은 유지/,
+  );
+  assert.match(article.textContent, /대회 총괄은 대회 운영 경험도 1회 이상/);
   assert.equal(article.querySelectorAll('tbody tr').length, 4);
   assert.ok(article.querySelector('a[href="/support/host?certification=1"]'));
 });

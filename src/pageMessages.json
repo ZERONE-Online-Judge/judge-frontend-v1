@@ -72,15 +72,35 @@
     "出題者とレビュアーを割り当て、完成度と理由、分類・タグ、類似問題との違いを記録します。本文だけで理解できるか確認し、誤字、入出力例、正解プログラム、チェッカー、境界値や反例を検証して修正結果を残してください。",
     "指定出题人和审核人，记录质量评价及理由、题型和标签、与类似题目的区别。检查题面是否完整，核对用词、样例、标程、检查器、边界值和反例，并记录修改结果。"
   ],
+  "승인 후 운영진이 바뀌면 인증이 취소되나요?": [
+    "Do staff changes affect certification after approval?",
+    "承認後に運営メンバーが変わると認定は取り消されますか？",
+    "批准后更换工作人员会取消认证吗？"
+  ],
+  "운영자를 추가하거나 교체해도 인증과 개최 승인은 유지됩니다. 심사 기록에는 승인 당시의 출제진과 검수진이 남습니다.": [
+    "Adding or replacing staff does not affect certification or permission to run the contest. The review record keeps the list of authors and reviewers at the time of approval.",
+    "運営メンバーを追加・交代しても、認定と開催承認は維持されます。審査記録には承認時の出題者とレビュー担当者が残ります。",
+    "新增或更换工作人员不会影响认证和办赛许可。审核记录会保留批准时的出题人和审核人名单。"
+  ],
+  "출제진과 검수진은 승인 당시의 명단으로 표시됩니다.": [
+    "This list shows the authors and reviewers at the time of approval.",
+    "承認時の出題者とレビュー担当者を表示しています。",
+    "此处显示批准时的出题人和审核人名单。"
+  ],
+  "대회 정보가 소급 인증 당시와 달라 인증 표시가 중단되었습니다.": [
+    "The badge is hidden because the contest has changed since it was certified retroactively.",
+    "遡及認定時から大会情報が変更されたため、認定マークを非表示にしています。",
+    "比赛信息与追溯认证时不一致，认证标志已隐藏。"
+  ],
   "승인 후 문제나 일정이 바뀌면 어떻게 되나요?": [
     "What if the problems or schedule change after approval?",
     "承認後に問題や日程が変わった場合は？",
     "批准后修改题目或时间会怎样？"
   ],
-  "문제, 테스트, 출제·검수 명단, 채점 설정이나 일정이 바뀌면 인증 표시가 내려갑니다. 변경된 자료를 기한 내에 다시 제출하고 재승인을 받아야 합니다.": [
-    "Changing problems, tests, authors, reviewers, judging settings or dates removes the badge. Resubmit by the deadline for renewed approval.",
-    "問題、テスト、出題・レビュー担当者、採点設定、日程を変更すると認定表示が消えます。期限内に再提出し、再承認を受けてください。",
-    "更改题目、测试、出题或审核人员、评测设置或赛程会移除认证标志。请在截止前重新提交并获得批准。"
+  "문제, 테스트, 채점 설정, 일정, 대회명 또는 주최·주관 기관이 바뀌면 인증 표시가 사라집니다. 변경된 자료를 기한 내에 다시 제출하고 재승인을 받아야 합니다.": [
+    "Changing the problems, tests, judging settings, schedule, contest name or organizing institutions removes the badge. Resubmit the updated materials by the deadline for approval.",
+    "問題、テスト、採点設定、日程、大会名、主催・主管団体を変更すると認定マークが消えます。期限内に変更資料を再提出し、再承認を受けてください。",
+    "更改题目、测试数据、评测设置、赛程、比赛名称或主办、承办单位会移除认证标志。请在截止前重新提交修改后的材料并获得批准。"
   ],
   "승인 전에 시작 시각이 지나면 어떻게 되나요?": [
     "What if approval is pending at start time?",

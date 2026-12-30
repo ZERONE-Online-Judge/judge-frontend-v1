@@ -1,4 +1,4 @@
-import CertificationBadge from '@/components/contest/CertificationBadge';
+import { ContestName } from '@/components/contest/CertificationBadge';
 import { useId, useMemo, type ReactNode } from 'react';
 import ContestIntroduction from '@/components/contest/ContestIntroduction';
 import { contestAccessPhase } from '@/domains/contestAdministration/logic';
@@ -45,11 +45,7 @@ export default function ContestOverviewBanner({
         <span />
       </div>
       <div className="contest-public-hero-top">
-        {contest.zoj_certified ? (
-          <CertificationBadge />
-        ) : (
-          <span className="contest-public-eyebrow">ZOJ / CONTEST</span>
-        )}
+        <span className="contest-public-eyebrow">ZOJ / CONTEST</span>
         <span className="contest-public-status" data-phase={phase}>
           <i aria-hidden="true" />
           {status}
@@ -60,7 +56,10 @@ export default function ContestOverviewBanner({
           {contest.organization_name || '주최 정보 준비 중'}
         </p>
         <p className="contest-public-hero-title" id={titleId}>
-          {contest.title}
+          <ContestName
+            title={contest.title}
+            certified={contest.zoj_certified}
+          />
         </p>
         {introduction.trim() ? (
           <div className="contest-public-intro">

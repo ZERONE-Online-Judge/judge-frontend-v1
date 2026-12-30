@@ -381,11 +381,14 @@
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
-.contest-directory .directory-card-info h3 {
+.contest-directory .directory-card-info h3,
+.contest-directory .contest-certified-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+}
+.contest-directory .directory-card-info h3 {
   margin: 0 0 6px;
   font-size: 24px;
   font-weight: 700;

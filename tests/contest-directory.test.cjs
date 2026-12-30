@@ -521,3 +521,15 @@ for (const [label, now, start, expected] of [
     }
   });
 }
+
+test('only certified contests carry the mark beside the contest name', async () => {
+  publicQuery.data.find((item) => item.contest_id === 'past').zoj_certified =
+    true;
+  await render();
+  const marks = host.querySelectorAll(
+    '[role="img"][aria-label="ZOJ 인증 대회"]',
+  );
+  assert.equal(marks.length, 1);
+  assert.equal(marks[0].closest('h3').textContent, 'past');
+  assert.ok(marks[0].querySelector('svg'));
+});

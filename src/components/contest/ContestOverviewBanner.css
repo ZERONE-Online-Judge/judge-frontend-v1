@@ -70,6 +70,9 @@
   text-wrap: balance;
   word-break: keep-all;
 }
+.contest-public-hero-title .contest-certification-mark {
+  color: #7965ff;
+}
 .contest-public-hero .contest-public-intro {
   --contest-introduction-link: #e0dcff;
   max-width: 70ch;

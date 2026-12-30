@@ -1,4 +1,4 @@
-import CertificationBadge from '@/components/contest/CertificationBadge';
+import { ContestName } from '@/components/contest/CertificationBadge';
 import { ExperienceArrow } from '@/components/common/PublicExperience';
 import ContestVisibilityTag from '@/components/ui/ContestVisibilityTag';
 import type { ContestCardVisibility } from '@/domains/contestAdministration/presentation';
@@ -98,7 +98,6 @@ export default function ContestDirectoryCardContent({
           {operatorActions ? (
             <span className="directory-personal">운영</span>
           ) : null}
-          {certified && <CertificationBadge />}
           <ContestVisibilityTag visibility={visibility} />
         </div>
         <div className="directory-card-trailing">
@@ -139,7 +138,9 @@ export default function ContestDirectoryCardContent({
           <span>{hasDate ? start.getFullYear() : '미정'}</span>
         </div>
         <div className="directory-card-info">
-          <h3 title={title}>{title}</h3>
+          <h3 title={title}>
+            <ContestName title={title} certified={certified} />
+          </h3>
           <span
             className="directory-organization"
             title={organization || 'ZOJ'}

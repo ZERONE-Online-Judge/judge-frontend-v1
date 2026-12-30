@@ -1,4 +1,4 @@
-import CertificationBadge from '@/components/contest/CertificationBadge';
+import { ContestName } from '@/components/contest/CertificationBadge';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ContestAccessDeniedModal from '@/components/contest/ContestAccessDeniedModal';
@@ -86,7 +86,6 @@ export default function ContestCard({
             운영
           </span>
         ) : null}
-        {certified && <CertificationBadge />}
         {isParticipantContest ? (
           <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-1.5">
             <span className="bg-zoj-blue size-2 rounded-full" />
@@ -108,7 +107,7 @@ export default function ContestCard({
       </div>
 
       <h3 className="min-h-16 text-xl leading-8 font-semibold break-keep text-slate-950">
-        {title}
+        <ContestName title={title} certified={certified} />
       </h3>
       <p className="mt-4 text-base font-medium break-keep text-slate-400">
         {organization}

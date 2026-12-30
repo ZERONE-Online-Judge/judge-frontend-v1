@@ -38,6 +38,7 @@ export type ScoreboardReleaseMode =
 export type ContestOverviewFormat = 'text' | 'markdown' | 'html';
 
 export type Contest = {
+  zoj_certified?: boolean;
   contest_id: string;
   title: string;
   organization_name: string;

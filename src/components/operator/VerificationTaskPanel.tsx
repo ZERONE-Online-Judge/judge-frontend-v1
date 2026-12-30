@@ -35,10 +35,12 @@ export default function VerificationTaskPanel({
   contestId,
   problemId,
   token,
+  initialGoal = '',
 }: {
   contestId: string;
   problemId: string;
   token: string;
+  initialGoal?: string;
 }) {
   const client = useQueryClient();
   const goalInput = useRef<HTMLTextAreaElement>(null);
@@ -50,7 +52,7 @@ export default function VerificationTaskPanel({
     problemId,
     identity,
   ];
-  const [goal, setGoal] = useState('');
+  const [goal, setGoal] = useState(initialGoal);
   const [source, setSource] = useState('');
   const [selectedId, setSelectedId] = useState('');
   const [continuing, setContinuing] = useState<VerificationTask | null>(null);

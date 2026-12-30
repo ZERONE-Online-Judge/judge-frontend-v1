@@ -1,3 +1,4 @@
+import CertificationBadge from '@/components/contest/CertificationBadge';
 import { ExperienceArrow } from '@/components/common/PublicExperience';
 import ContestVisibilityTag from '@/components/ui/ContestVisibilityTag';
 import type { ContestCardVisibility } from '@/domains/contestAdministration/presentation';
@@ -56,6 +57,7 @@ function resourceGroups(labels: string[], visibility: ContestCardVisibility) {
 
 export default function ContestDirectoryCardContent({
   title,
+  certified,
   organization,
   meta,
   participant,
@@ -65,6 +67,7 @@ export default function ContestDirectoryCardContent({
   publicLabels,
 }: {
   title: string;
+  certified?: boolean;
   organization: string;
   meta: ContestDirectoryMeta;
   participant: boolean;
@@ -95,6 +98,7 @@ export default function ContestDirectoryCardContent({
           {operatorActions ? (
             <span className="directory-personal">운영</span>
           ) : null}
+          {certified && <CertificationBadge />}
           <ContestVisibilityTag visibility={visibility} />
         </div>
         <div className="directory-card-trailing">

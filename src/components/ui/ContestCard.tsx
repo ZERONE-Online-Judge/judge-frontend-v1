@@ -1,3 +1,4 @@
+import CertificationBadge from '@/components/contest/CertificationBadge';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ContestAccessDeniedModal from '@/components/contest/ContestAccessDeniedModal';
@@ -8,6 +9,7 @@ import { SvgIcon } from '@/utils/Icons';
 
 export type ContestCardData = {
   contestId?: string;
+  certified?: boolean;
   title: string;
   organization: string;
   status: string;
@@ -23,6 +25,7 @@ type ContestCardProps = ContestCardData & {
 
 export default function ContestCard({
   contestId,
+  certified,
   title,
   organization,
   status,
@@ -83,6 +86,7 @@ export default function ContestCard({
             운영
           </span>
         ) : null}
+        {certified && <CertificationBadge />}
         {isParticipantContest ? (
           <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-1.5">
             <span className="bg-zoj-blue size-2 rounded-full" />

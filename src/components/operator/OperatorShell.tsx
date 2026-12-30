@@ -19,6 +19,8 @@ import {
   hasContestAccess,
   canViewOperatorScoreboard,
   isServiceMaster,
+  isContestMaster,
+  servicePermissionsFor,
   operatorHomePermissions,
   type ContestPermissionCode,
 } from '@/domains/identityAccess/permissions';
@@ -69,6 +71,10 @@ const toneClassNames = {
   slate: 'border-slate-200 bg-slate-50 text-slate-700',
 } as const;
 
+function CertificationIcon() {
+  return <InterfaceIcon name="check" />;
+}
+
 const operatorTabs = [
   {
     label: operatorNavText.home,
@@ -118,6 +124,12 @@ const operatorTabs = [
     path: 'problem-review',
     icon: ProblemIcon,
     permission: ['contest.problem.view', 'contest.problem.review'],
+  },
+  {
+    label: 'ZOJ 인증 체크리스트',
+    path: 'certification',
+    icon: CertificationIcon,
+    permission: 'contest.staff.view',
   },
   {
     label: operatorNavText.submissions,
@@ -402,18 +414,24 @@ export function OperatorTabs({ contestId }: OperatorTabsProps) {
       : '';
 
   const visibleTabs = operatorTabs.filter((tab) =>
-    tab.path === 'scoreboard'
-      ? canViewOperatorScoreboard(
-          generalSession,
-          contestId,
-          dashboardQuery.data?.contest?.status,
+    tab.path === 'certification'
+      ? isContestMaster(generalSession, contestId) ||
+        servicePermissionsFor(generalSession).some(
+          (grant) =>
+            grant === 'contest.update' || grant === 'contest.admin.view',
         )
-      : hasContestPermission(
-          generalSession,
-          contestId,
-          tab.permission,
-          dashboardQuery.data?.contest?.status,
-        ),
+      : tab.path === 'scoreboard'
+        ? canViewOperatorScoreboard(
+            generalSession,
+            contestId,
+            dashboardQuery.data?.contest?.status,
+          )
+        : hasContestPermission(
+            generalSession,
+            contestId,
+            tab.permission,
+            dashboardQuery.data?.contest?.status,
+          ),
   );
   const activeTab = visibleTabs.find((tab) =>
     tab.path

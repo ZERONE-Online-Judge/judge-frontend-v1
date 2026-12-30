@@ -167,6 +167,7 @@ test('contest rules show all participation policies in a single list', async () 
   assert.equal(rules.querySelectorAll('dt').length, 3);
   assert.equal(rules.querySelectorAll('dd p').length, 6);
   assert.ok(host.querySelector('a[href="/support/contact"]'));
+  assert.ok(host.querySelector('a[href="/support/certification"]'));
 });
 
 test('ranking rules live only in contest rules and preserve both scoring modes', async () => {
@@ -207,4 +208,16 @@ test('help filters by answer content and restores the full list without leaving 
   assert.equal(host.querySelectorAll('details').length, total);
   assert.equal(field.value, '');
   assert.equal(host.querySelector('#location').textContent, '/support/help');
+});
+
+test('certification guide links criteria and deadlines to an opt-in application', async () => {
+  await render('/support/certification');
+  const article = host.querySelector('.cert-guide');
+  assert.equal(article.querySelector('h1').textContent, 'ZOJ 인증 대회란?');
+  assert.match(article.textContent, /시작 14일 전까지/);
+  assert.match(article.textContent, /시작 7일 전까지/);
+  assert.match(article.textContent, /외부 검수/);
+  assert.match(article.textContent, /최종 승인 전까지/);
+  assert.equal(article.querySelectorAll('tbody tr').length, 4);
+  assert.ok(article.querySelector('a[href="/support/host?certification=1"]'));
 });

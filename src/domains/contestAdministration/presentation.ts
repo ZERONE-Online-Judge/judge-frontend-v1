@@ -113,6 +113,7 @@ function contestPublicResourceLabels(contest: Contest) {
 export function toContestCardData(contest: Contest) {
   return {
     contestId: contest.contest_id,
+    certified: contest.zoj_certified,
     title: contest.title,
     organization: contest.organization_name,
     status: contestStatusLabel(contest.status),

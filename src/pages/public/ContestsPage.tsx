@@ -103,7 +103,12 @@ export default function ContestsPage() {
     contestById.set(contest.contest_id, contest);
   }
   for (const contest of operatorContests) {
-    contestById.set(contest.contest_id, contest);
+    contestById.set(contest.contest_id, {
+      ...contest,
+      zoj_certified:
+        contest.zoj_certified ??
+        contestById.get(contest.contest_id)?.zoj_certified,
+    });
   }
   const contests = [...contestById.values()];
   const participantContestIds = new Set(

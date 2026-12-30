@@ -1,0 +1,104 @@
+.cert-guide {
+  color: var(--xp-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.cert-guide .cert-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--zoj-accent);
+  color: white;
+  padding: 10px 18px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.cert-guide .cert-apply:hover {
+  filter: brightness(0.92);
+}
+.cert-guide > section {
+  margin-bottom: 36px;
+}
+.cert-guide h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.cert-guide section p {
+  color: var(--xp-muted);
+}
+.cert-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--zoj-border);
+}
+.cert-timeline li {
+  display: grid;
+  grid-template-columns: minmax(140px, 16%) minmax(150px, 17%) 1fr;
+  align-items: baseline;
+  padding-block: 16px;
+  gap: 14px;
+  border-bottom: 1px solid var(--zoj-border);
+}
+.cert-timeline span {
+  color: var(--zoj-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cert-guide table {
+  width: 100%;
+  table-layout: fixed;
+  margin-block: 16px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.cert-guide th,
+.cert-guide td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--zoj-border);
+  text-align: start;
+}
+.cert-guide thead {
+  background: color-mix(in srgb, var(--zoj-accent) 6%, transparent);
+}
+.cert-guide th {
+  font-weight: 650;
+}
+.cert-guide details {
+  border-top: 1px solid var(--zoj-border);
+}
+.cert-guide summary {
+  padding-block: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cert-guide summary::marker {
+  color: var(--zoj-accent);
+}
+.cert-guide details p {
+  padding-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .cert-guide .contest-public-page-heading {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .cert-timeline li {
+    grid-template-columns: auto 1fr;
+    gap: 5px 14px;
+  }
+  .cert-timeline p {
+    grid-column: 1 / -1;
+  }
+  .cert-guide th,
+  .cert-guide td {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+}

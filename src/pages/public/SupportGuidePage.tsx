@@ -1,3 +1,4 @@
+import ContestCertificationGuide from './ContestCertificationGuide';
 import usePublicMotion from '@/shared/hooks/usePublicMotion';
 import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
@@ -90,6 +91,8 @@ export default function SupportGuidePage() {
     );
   }
 
+  if (pathTab === 'certification') return <ContestCertificationGuide />;
+
   if (activeTab === 'rules') {
     return <ContestRules section={activeSection} />;
   }
@@ -103,6 +106,7 @@ export default function SupportGuidePage() {
       >
         <Link to="/support">참가 방법</Link>
         <Link to="/support/rules">대회 규칙</Link>
+        <Link to="/support/certification">ZOJ 인증 대회란?</Link>
         <Link to="/judge-status">지원 언어</Link>
         <Link to="/support/host">개최 문의</Link>
       </ServiceHelp>
@@ -115,7 +119,7 @@ export default function SupportGuidePage() {
       className="public-experience judge-experience support-experience"
     >
       <header className="zs-guide-heading">
-        <h1>{hosting ? '대회 개최 문의' : supportHero[activeTab].title}</h1>
+        <h1>{hosting ? '대회 개최 신청서' : supportHero[activeTab].title}</h1>
         {hosting && (
           <ol className="zs-steps">
             <li>
@@ -147,9 +151,11 @@ export default function SupportGuidePage() {
               <div>
                 <p className="experience-eyebrow">{activeSection.eyebrow}</p>
                 <h2 id={`support-title-${activeTab}`}>
-                  {activeTab === 'contact'
-                    ? '문의 내용 남기기'
-                    : activeSection.title}
+                  {hosting
+                    ? '개최 정보'
+                    : activeTab === 'contact'
+                      ? '문의 내용 남기기'
+                      : activeSection.title}
                 </h2>
               </div>
               <p>

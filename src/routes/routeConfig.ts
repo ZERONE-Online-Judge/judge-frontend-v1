@@ -60,6 +60,9 @@ const OperatorParticipantsPage = lazy(
 const OperatorProblemsPage = lazy(
   () => import('@/pages/operator/OperatorProblemsPage'),
 );
+const OperatorCertificationPage = lazy(
+  () => import('@/pages/operator/OperatorCertificationPage'),
+);
 const OperatorProblemReviewPage = lazy(
   () => import('@/pages/operator/OperatorProblemReviewPage'),
 );
@@ -185,6 +188,11 @@ export const appRoutes: readonly AppRoute[] = [
     { name: '대회 참가 방법', path: '/support/guide', showInNavigation: false },
     { name: '대회 규칙', path: '/support/rules' },
     { name: '대회 도움말', path: '/support/help' },
+    {
+      name: 'ZOJ 인증 대회란?',
+      path: '/support/certification',
+      showInNavigation: false,
+    },
     { name: '대회 개최 문의', path: '/support/host', showInNavigation: false },
     { name: '대회 문의', path: '/support/contact' },
   ].map((route) => ({ ...route, Component: SupportGuidePage })),
@@ -273,6 +281,13 @@ export const appRoutes: readonly AppRoute[] = [
     name: routeText.operatorProblems,
     path: '/operator/contests/:contestId/problems',
     Component: OperatorProblemsPage,
+    showInNavigation: false,
+  },
+  {
+    access: 'operator',
+    name: 'ZOJ 인증 체크리스트',
+    path: '/operator/contests/:contestId/certification',
+    Component: OperatorCertificationPage,
     showInNavigation: false,
   },
   {

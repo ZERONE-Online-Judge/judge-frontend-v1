@@ -1,3 +1,4 @@
+import CertificationBadge from '@/components/contest/CertificationBadge';
 import { contestListItemText } from '@/data/uiText';
 import ContestDirectoryCardContent, {
   type ContestDirectoryMeta,
@@ -10,6 +11,7 @@ import type { ContestCardVisibility } from '@/domains/contestAdministration/pres
 
 export type ContestListItemData = {
   contestId: string;
+  certified?: boolean;
   title: string;
   organization: string;
   status: string;
@@ -27,6 +29,7 @@ type ContestListItemProps = ContestListItemData;
 
 export default function ContestListItem({
   contestId,
+  certified,
   title,
   organization,
   status,
@@ -61,6 +64,7 @@ export default function ContestListItem({
       title={title}
       organization={organization}
       meta={directoryMeta}
+      certified={certified}
       participant={Boolean(isParticipantContest)}
       operatorActions={operatorActions}
       visibility={visibility}
@@ -71,6 +75,7 @@ export default function ContestListItem({
     <div className="flex min-w-0 flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div className="grid min-w-0 gap-3 sm:gap-4">
         <div className="flex flex-wrap items-center gap-2">
+          {certified && <CertificationBadge />}
           {isParticipantContest ? (
             <span className="inline-flex h-7 items-center gap-2 rounded-full bg-sky-50 px-3 text-xs font-black text-sky-700">
               <span className="size-2 rounded-full bg-sky-500" />

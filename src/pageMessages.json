@@ -1,4 +1,384 @@
 {
+  "시작 14일 전까지": [
+    "At least 14 days before",
+    "開始14日前まで",
+    "最迟开赛前 14 天"
+  ],
+  "개최 신청": ["Apply to host", "開催申請", "申请办赛"],
+  "개최 신청서에서 ZOJ 인증 대회를 선택하세요. 신청서가 접수된 시각이 기준입니다.": [
+    "Select ZOJ Certified Contest on the hosting form. The time we receive your application counts.",
+    "開催申請書で「ZOJ 認定コンテスト」を選んでください。申請の受付時刻を基準とします。",
+    "在办赛申请表中选择 ZOJ 认证比赛。以收到申请的时间为准。"
+  ],
+  "시작 7일 전까지": [
+    "At least 7 days before",
+    "開始7日前まで",
+    "最迟开赛前 7 天"
+  ],
+  "심사 자료 제출": ["Submit for review", "審査資料の提出", "提交审核材料"],
+  "문제와 테스트를 완성하고 자격 증빙, 외부 검수 보고서, 대회 구성 점검까지 저장하세요.": [
+    "Finish the problems and tests. Save qualification records, external reviews and the contest checklist.",
+    "問題とテストを完成させ、資格の証明、外部レビュー報告書、大会構成の確認結果を保存してください。",
+    "完成题目和测试，保存资格证明、外部审核报告及比赛安排检查结果。"
+  ],
+  "대회 시작 전": ["Before the contest", "開始前", "开赛前"],
+  "ZOJ 운영진이 제출본을 검토합니다. 승인되면 대회 목록과 상세 화면에 인증 표시가 붙습니다.": [
+    "ZOJ staff review the submission. After approval, the badge appears in the contest list and on the contest page.",
+    "ZOJ 運営が提出資料を審査します。承認後、一覧と詳細ページに認定マークが付きます。",
+    "ZOJ 团队审核材料。通过后，比赛列表和详情页将显示认证标志。"
+  ],
+  "어떤 문제를 출제할 수 있나요?": [
+    "What problems are eligible?",
+    "どんな問題を出題できますか？",
+    "哪些题目符合要求？"
+  ],
+  "난이도와 관계없이 직접 창작한 문제를 출제하세요. 널리 알려진 문제의 재사용, 단순 출력이나 구현, 운에 의존하는 문제와 넌센스 문제는 제외됩니다.": [
+    "Original problems of any difficulty are welcome. Avoid reusing well-known problems, trivial output or implementation tasks, games of chance and joke questions.",
+    "難易度を問わず、オリジナルの問題を作成してください。有名問題の流用、単純な出力や実装、運任せの問題、なぞなぞは対象外です。",
+    "题目难度不限，但必须原创。不接受照搬经典题、简单输出或实现题、依赖运气的题目或脑筋急转弯。"
+  ],
+  "문제별 검수 보고서에 무엇을 적나요?": [
+    "What belongs in each problem review?",
+    "問題別の報告書には何を書きますか？",
+    "每道题的审核报告要写什么？"
+  ],
+  "출제자와 검수자를 배정하고 완성도와 평가 이유, 유형과 태그, 유사 문제와 차이점을 기록하세요. 본문만으로 풀 수 있는지, 오탈자와 예제 오류는 없는지, 정해와 채점기, 경계값과 반례가 올바른지 검증하고 수정 결과를 남기세요.": [
+    "List authors and reviewers, rate quality with reasons, add topics and tags, and explain differences from similar problems. Check that the statement is self-contained. Document corrections to wording, samples, solutions, checkers and tests, including edge cases and counterexamples.",
+    "出題者とレビュアーを割り当て、完成度と理由、分類・タグ、類似問題との違いを記録します。本文だけで理解できるか確認し、誤字、入出力例、正解プログラム、チェッカー、境界値や反例を検証して修正結果を残してください。",
+    "指定出题人和审核人，记录质量评价及理由、题型和标签、与类似题目的区别。检查题面是否完整，核对用词、样例、标程、检查器、边界值和反例，并记录修改结果。"
+  ],
+  "승인 후 문제나 일정이 바뀌면 어떻게 되나요?": [
+    "What if the problems or schedule change after approval?",
+    "承認後に問題や日程が変わった場合は？",
+    "批准后修改题目或时间会怎样？"
+  ],
+  "문제, 테스트, 출제·검수 명단, 채점 설정이나 일정이 바뀌면 인증 표시가 내려갑니다. 변경된 자료를 기한 내에 다시 제출하고 재승인을 받아야 합니다.": [
+    "Changing problems, tests, authors, reviewers, judging settings or dates removes the badge. Resubmit by the deadline for renewed approval.",
+    "問題、テスト、出題・レビュー担当者、採点設定、日程を変更すると認定表示が消えます。期限内に再提出し、再承認を受けてください。",
+    "更改题目、测试、出题或审核人员、评测设置或赛程会移除认证标志。请在截止前重新提交并获得批准。"
+  ],
+  "승인 전에 시작 시각이 지나면 어떻게 되나요?": [
+    "What if approval is pending at start time?",
+    "開始時刻までに承認されない場合は？",
+    "到开赛时间还未获批怎么办？"
+  ],
+  "대회 시작이 보류되고 일정 미정 상태로 돌아갑니다. 운영진과 일정을 다시 정하고 승인 절차를 마쳐 주세요.": [
+    "The start is put on hold and the schedule becomes undecided. Set a new time with the organizers and complete the approval process.",
+    "開始が保留され、日程未定に戻ります。運営と日程を再調整し、承認手続きを完了してください。",
+    "比赛将暂停启动，时间恢复为待定。请与主办方重新安排时间并完成审批。"
+  ],
+  "일반 대회로 바꿀 수 있나요?": [
+    "Can we switch to a regular contest?",
+    "通常のコンテストに変更できますか？",
+    "可以转为普通比赛吗？"
+  ],
+  "대회 총괄은 체크리스트에서 직접 전환할 수 있습니다. 마스터는 사유를 적어 전환을 요청할 수 있고 ZOJ 운영진도 직접 전환할 수 있습니다. 요청만으로는 인증 상태가 바뀌지 않습니다.": [
+    "The contest owner can switch directly in the checklist. A master can submit a request with a reason. ZOJ staff can also switch directly. A pending request leaves certification unchanged.",
+    "総責任者はチェックリストで直接変更できます。マスターは理由を添えて変更を申請できます。ZOJ 運営も直接変更できます。申請のみでは認定状態は変わりません。",
+    "比赛负责人可以在检查清单中直接转换。管理员可填写理由申请转换，ZOJ 团队也可直接转换。仅提交申请不会改变认证状态。"
+  ],
+  "ZOJ 인증 대회란?": [
+    "What is a ZOJ Certified Contest?",
+    "ZOJ 認定コンテストとは？",
+    "什么是 ZOJ 认证比赛？"
+  ],
+  "출제진의 자격과 문제 완성도, 외부 검수 결과를 ZOJ 운영진이 확인하고 승인한 대회입니다.": [
+    "ZOJ staff verify the team’s qualifications, problem quality and external reviews before approving the contest.",
+    "出題陣の資格、問題の完成度、外部レビューの結果を ZOJ 運営が確認し、承認したコンテストです。",
+    "ZOJ 团队核实出题人员资格、题目质量和外部审核结果后批准的比赛。"
+  ],
+  "인증 대회 신청하기": [
+    "Apply for certification",
+    "認定を申請",
+    "申请比赛认证"
+  ],
+  "신청부터 승인까지": [
+    "From application to approval",
+    "申請から承認まで",
+    "从申请到批准"
+  ],
+  "인증을 신청하면 최종 승인 전까지 대회를 시작할 수 없습니다.": [
+    "Once you apply, the contest cannot start until ZOJ gives final approval.",
+    "申請後は最終承認を受けるまで大会を開始できません。",
+    "申请认证后，须经最终批准方可开赛。"
+  ],
+  "마감은 대회 시작 시각에서 각각 14일과 7일을 뺀 시각입니다. 심사와 보완에 필요한 시간을 고려해 일찍 준비해 주세요.": [
+    "Deadlines fall exactly 14 and 7 days before the start time. Allow time for review and revisions.",
+    "締切は開始時刻のちょうど14日前と7日前です。審査と修正の時間を見込んで準備してください。",
+    "截止时间分别为比赛开始时刻前 14 天和 7 天，请预留审核和修改时间。"
+  ],
+  "출제·검수 자격": [
+    "Author and reviewer qualifications",
+    "出題・レビュー資格",
+    "出题和审核资格"
+  ],
+  "각자 해당 기준에서 한 가지 이상을 충족해야 합니다. 연동한 solved.ac 해결 수를 먼저 확인하고, 부족하면 최고 레이팅이나 대회 성적을 증빙할 수 있습니다.": [
+    "Each person must meet at least one criterion for their role. We check linked solved.ac counts first. If needed, provide evidence of peak ratings or contest results.",
+    "各自が該当する基準を1つ以上満たす必要があります。連携した solved.ac の正解数を先に確認し、不足する場合は最高レーティングや大会成績で証明できます。",
+    "每人至少满足所属角色的一项标准。优先核实已关联的 solved.ac 解题数，未达标时可提供最高评级或比赛成绩证明。"
+  ],
+  "인정 항목": ["Criterion", "評価項目", "条件"],
+  "총괄·출제자 A": [
+    "Owner / author A",
+    "総責任者・出題者 A",
+    "负责人及出题人 A"
+  ],
+  "검수자 B": ["Reviewer B", "レビュアー B", "审核人 B"],
+  "solved.ac 해결 수": [
+    "solved.ac problems solved",
+    "solved.ac 正解数",
+    "solved.ac 解题数"
+  ],
+  "1,000문제 이상": ["1,000 or more", "1,000問以上", "至少 1,000 题"],
+  "2,000문제 이상": ["2,000 or more", "2,000問以上", "至少 2,000 题"],
+  "1,600 이상": ["1,600 or higher", "1,600以上", "至少 1,600"],
+  "1,900 이상": ["1,900 or higher", "1,900以上", "至少 1,900"],
+  "1,200 이상": ["1,200 or higher", "1,200以上", "至少 1,200"],
+  "ICPC 리저널 본선": [
+    "ICPC regional finals",
+    "ICPC 地区大会本選",
+    "ICPC 区域赛决赛"
+  ],
+  "30위 이내": ["Top 30", "30位以内", "前 30 名"],
+  "20위 이내": ["Top 20", "20位以内", "前 20 名"],
+  "대회 총괄은 대회 운영 경험도 1회 이상 필요합니다. 공동 출제자도 모두 기준 A를 충족해야 합니다.": [
+    "The owner must also have organized at least one prior contest. Every co-author must meet criterion A.",
+    "総責任者は大会運営経験が1回以上必要です。共同出題者も全員が基準 A を満たす必要があります。",
+    "负责人还需具备至少一次办赛经验。所有共同出题人也须达到 A 标准。"
+  ],
+  "외부 검수는 필수입니다": [
+    "External review is required",
+    "外部レビューは必須です",
+    "必须进行外部审核"
+  ],
+  "문제별 검수자": [
+    "Reviewers per problem",
+    "各問題のレビュアー",
+    "每道题的审核人"
+  ],
+  "문제마다 서로 다른 검수자가 3명 이상 필요합니다. 같은 대회의 출제자는 검수자로 인정되지 않습니다. 검수자는 해설을 보기 전에 독립적으로 문제를 풀어야 합니다.": [
+    "Each problem needs at least three distinct reviewers. Authors cannot review in the same contest. Reviewers must solve problems independently before reading the editorial.",
+    "各問題に異なる3人以上のレビュアーが必要です。同じ大会の出題者は含められません。解説を読む前に独力で解いてください。",
+    "每题至少需要 3 名不同的审核人。本场比赛的出题人不能兼任审核人。审核人须在阅读题解前独立解题。"
+  ],
+  "대회 전체 외부 검수자": [
+    "External reviewers across the contest",
+    "大会全体の外部レビュアー",
+    "全场比赛的外部审核人"
+  ],
+  "주최 학교나 동아리 소속이 아닌 검수자를 최소 3명 확보하세요. 12문제를 넘으면 4문제마다 1명씩 올림해 계산합니다. 예를 들어 13~16문제는 4명이 필요하고, 여러 문제를 검수해도 한 명으로 셉니다.": [
+    "Recruit at least three reviewers from outside the host school or club. Above 12 problems, divide the count by four and round up. For 13–16 problems you need four people. Each person counts once.",
+    "主催校・サークルに属さないレビュアーが最低3人必要です。12問を超える場合は問題数を4で割って切り上げます。13～16問なら4人です。複数の問題を担当しても1人と数えます。",
+    "至少需要 3 名主办学校或社团以外的审核人。超过 12 题时，题数除以 4 后向上取整。例如 13 至 16 题需要 4 人。每人只计算一次。"
+  ],
+  "자주 묻는 질문": ["Frequently asked questions", "よくある質問", "常见问题"],
+  "대회 규칙": ["Contest rules", "コンテスト規則", "比赛规则"],
+  "대회 개최 신청서": [
+    "Contest hosting application",
+    "コンテスト開催申請書",
+    "办赛申请表"
+  ],
+  "개최 정보": ["Hosting details", "開催情報", "办赛信息"],
+  "개최 계획": ["Contest plan", "開催計画", "办赛计划"],
+  "대회명": ["Contest name", "大会名", "比赛名称"],
+  "개최 신청하기": ["Submit application", "開催を申請", "提交办赛申请"],
+  "ZOJ 인증 대회란? ↗": [
+    "What is a ZOJ Certified Contest? ↗",
+    "ZOJ 認定コンテストとは？ ↗",
+    "什么是 ZOJ 认证比赛？ ↗"
+  ],
+  "시작 14일 전까지 신청하고 7일 전까지 검수 자료를 제출해 주세요. 인증을 신청하면 ZOJ의 최종 승인 후에만 대회를 시작할 수 있습니다.": [
+    "Apply at least 14 days before the start and submit review materials at least 7 days before. You must receive final ZOJ approval to start.",
+    "開始14日前までに申請し、7日前までに審査資料を提出してください。申請後は ZOJ の最終承認を受けてから開始できます。",
+    "请最迟在开赛前 14 天申请，并在开赛前 7 天提交审核材料。申请后须获 ZOJ 最终批准方可开赛。"
+  ],
+  "ZOJ 인증 대회 신청을 접수했습니다. 입력한 이메일로 답변을 보내드릴게요.": [
+    "Application received. We will reply by email.",
+    "認定申請を受け付けました。メールで回答します。",
+    "已收到认证申请，我们会通过电子邮件回复。"
+  ],
+  "주최 기관, 일정, 인원, 운영 방식과 문의 사항": [
+    "Host, dates, participant count, contest format and questions",
+    "主催団体、日程、人数、運営方法、質問",
+    "主办单位、时间、人数、比赛方式及问题"
+  ],
+  "ZOJ 인증 대회 신청": [
+    "Apply for ZOJ certification",
+    "ZOJ 認定コンテストを申請",
+    "申请 ZOJ 比赛认证"
+  ],
+  "ZOJ 인증 체크리스트": [
+    "ZOJ certification checklist",
+    "ZOJ 認定チェックリスト",
+    "ZOJ 认证清单"
+  ],
+  "ZOJ 인증 대회": [
+    "ZOJ Certified Contest",
+    "ZOJ 認定コンテスト",
+    "ZOJ 认证比赛"
+  ],
+  "ZOJ 승인 대기": ["Awaiting ZOJ approval", "ZOJ 承認待ち", "等待 ZOJ 批准"],
+  "일반 대회 전환 신청": [
+    "Request conversion to a regular contest",
+    "通常コンテストへの変更申請",
+    "申请转为普通比赛"
+  ],
+  "ZOJ 운영진이 인증한 대회입니다.": [
+    "This contest was certified by the ZOJ team.",
+    "ZOJ 運営が認証したコンテストです。",
+    "该比赛已获 ZOJ 团队认证。"
+  ],
+  "종료 대회 소급 인증": [
+    "Retroactive certification",
+    "終了したコンテストの遡及認証",
+    "已结束比赛的追溯认证"
+  ],
+  "신청 및 출제": ["Application and problems", "申請と作問", "申请与出题"],
+  "자격 확인": ["Eligibility", "資格確認", "资格确认"],
+  "문제 검수 보고서": [
+    "Problem review reports",
+    "問題のレビュー報告書",
+    "题目审核报告"
+  ],
+  "대회 구성": ["Contest design", "コンテスト構成", "比赛设置"],
+  "ZOJ 최종 검토": ["Final ZOJ review", "ZOJ 最終審査", "ZOJ 最终审核"],
+  "인증 신청 · 14일 전": [
+    "Apply 14 days before the start",
+    "認定申請・開催14日前",
+    "申请认证 · 开赛前 14 天"
+  ],
+  "검수 자료 제출 · 7일 전": [
+    "Submit for review 7 days before the start",
+    "審査資料提出・開催7日前",
+    "提交审核材料 · 开赛前 7 天"
+  ],
+  "대회 시작 · 한국 시간": [
+    "Contest start · KST",
+    "開始日時・韓国時間",
+    "比赛开始 · 韩国时间"
+  ],
+  "시작 전까지 ZOJ 검토": [
+    "ZOJ reviews before the start",
+    "開始前に ZOJ が審査",
+    "开赛前由 ZOJ 审核"
+  ],
+  "신청 완료": ["Applied", "申請済み", "已申请"],
+  "신청 전": ["Not yet applied", "未申請", "未申请"],
+  "인증 신청": ["Certification application", "認定申請", "申请认证"],
+  "인증 단계": ["Certification steps", "認定の手順", "认证步骤"],
+  "문제 모아보기 ↗": ["View all problems ↗", "問題一覧 ↗", "查看全部题目 ↗"],
+  "제출 완료": ["Submitted", "提出済み", "已提交"],
+  "이전 대회 운영 증빙": [
+    "Evidence of previous contest experience",
+    "過去の運営実績の証明",
+    "往届比赛运营证明"
+  ],
+  "대체 자격 선택": [
+    "Select alternative qualification",
+    "代替資格を選択",
+    "选择其他资格"
+  ],
+  "최고 레이팅": ["Peak rating", "最高レーティング", "最高评分"],
+  "본선 순위": ["Regional rank", "本選順位", "区域赛名次"],
+  "확인 필요": ["Needs review", "要確認", "需确认"],
+  "검수 완료": ["Reviewed", "レビュー済み", "审核完成"],
+  "평가 선택": ["Select evaluation", "評価を選択", "选择评价"],
+  "우수": ["Excellent", "優秀", "优秀"],
+  "적합": ["Suitable", "適合", "合格"],
+  "보완 필요": ["Needs improvement", "要改善", "需要改进"],
+  "자동 완성도 평가": [
+    "Automated quality assessment",
+    "完成度の自動評価",
+    "自动完成度评估"
+  ],
+  "완성도 평가": ["Quality assessment", "完成度評価", "完成度评估"],
+  "문제 유형과 태그": [
+    "Problem type and tags",
+    "問題の種類とタグ",
+    "题目类型和标签"
+  ],
+  "유사 문제와 차이점": [
+    "Differences from similar problems",
+    "類似問題との違い",
+    "与相似题目的区别"
+  ],
+  "유사 문제와 공통점": [
+    "Similar problems and shared features",
+    "類似問題と共通点",
+    "相似题目及共同点"
+  ],
+  "지문·테스트 점검 근거": [
+    "Statement and test findings",
+    "問題文とテストの確認結果",
+    "题面和测试检查结果"
+  ],
+  "지문 오류 및 조치": [
+    "Statement issues and fixes",
+    "問題文の誤りと修正",
+    "题面错误及处理"
+  ],
+  "테스트 오류 및 조치": [
+    "Test issues and fixes",
+    "テストの誤りと修正",
+    "测试错误及处理"
+  ],
+  "평가 사유와 검수 기록": [
+    "Rationale and review notes",
+    "評価の理由とレビュー記録",
+    "评估理由与审核记录"
+  ],
+  "출제자 · 공동 출제자 포함": [
+    "Authors and co-authors",
+    "作問者・共同作問者",
+    "出题人及联合出题人"
+  ],
+  "정답 제출자 추가": [
+    "Add reviewers with accepted submissions",
+    "正解者を追加",
+    "添加已通过的审核人"
+  ],
+  "운영 메모": ["Organizer notes", "運営メモ", "运营备注"],
+  "AI 심층 검토 열기": [
+    "Open in-depth AI review",
+    "AI 詳細レビューを開く",
+    "打开 AI 深度审核"
+  ],
+  "AI 심층 검토 닫기": [
+    "Close in-depth AI review",
+    "AI 詳細レビューを閉じる",
+    "关闭 AI 深度审核"
+  ],
+  "일반 대회 전환 신청 검토": [
+    "Review conversion request",
+    "変更申請を審査",
+    "审核转换申请"
+  ],
+  "일반 대회 전환 및 처리 이력": [
+    "Conversion and decision history",
+    "通常コンテストへの変更と履歴",
+    "转为普通比赛及处理记录"
+  ],
+  "직접 일반 대회로 전환": [
+    "Switch to a regular contest",
+    "通常コンテストへ変更",
+    "直接转为普通比赛"
+  ],
+  "일반 대회로 강제 전환": [
+    "Reclassify as a regular contest",
+    "通常コンテストへ強制変更",
+    "强制转为普通比赛"
+  ],
+  "전환 승인": ["Approve conversion", "変更を承認", "批准转换"],
+  "전환 반려": ["Reject conversion", "変更を却下", "驳回转换"],
+  "전환 신청 취소": ["Withdraw request", "変更申請を取り消す", "取消转换申请"],
+  "ZOJ 최종 승인": ["Final ZOJ approval", "ZOJ 最終承認", "ZOJ 最终批准"],
+  "다음 단계 →": ["Next step →", "次のステップ →", "下一步 →"],
+  "변경사항 저장": ["Save changes", "変更を保存", "保存更改"],
+  "ZOJ 최종 승인 대기 중 · 승인 전에는 대회가 시작되지 않습니다. 시작 시각을 넘기면 일정을 다시 지정해 주세요.": [
+    "Awaiting ZOJ approval. The contest cannot start until approved. Reschedule it if the start time passes.",
+    "ZOJ の承認までコンテストは開始できません。開始時刻を過ぎた場合は日程を再設定してください。",
+    "等待 ZOJ 最终批准。批准前比赛无法开始。若错过开始时间，请重新安排。"
+  ],
   "진행 중인 대회 전체 보기": [
     "All live contests",
     "開催中のコンテスト一覧",

@@ -68,6 +68,7 @@ export default function ContestRules({ section }: { section: SupportSection }) {
             <strong>찾는 답이 없었나요?</strong>
             <p>대회에 관해 궁금한 점을 남겨 주세요.</p>
           </div>
+          <Link to="/support/certification">ZOJ 인증 대회란?</Link>
           <Link to="/support/contact">
             문의 남기기 <InterfaceIcon name="arrowRight" />
           </Link>

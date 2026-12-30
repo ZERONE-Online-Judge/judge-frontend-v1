@@ -52,6 +52,10 @@ const PUBLIC_PAGES: Record<string, [string, string]> = {
     '개인정보처리방침',
     'ZOJ의 개인정보 처리 기준을 안내합니다. 수집 항목, 이용 목적, 보관과 파기 기준 및 개인정보 관련 문의 방법을 확인하세요.',
   ],
+  '/support/certification': [
+    'ZOJ 인증 대회란?',
+    'ZOJ 인증 대회의 신청 기한, 출제·검수 자격, 필수 외부 검수와 최종 승인 절차를 확인하세요.',
+  ],
   '/support/host': [
     '대회 개최 문의',
     'ZOJ에서 프로그래밍 대회를 여는 절차를 확인하고 개최 일정과 운영 방식을 문의하세요.',
@@ -147,6 +151,7 @@ const OPERATOR_PAGES: Record<string, string> = {
   participants: '참가팀 관리',
   problems: '문제 관리',
   'problem-review': '문제 모아보기',
+  certification: 'ZOJ 인증 체크리스트',
   submissions: '제출 목록',
   scoreboard: '스코어보드',
   'scoreboard/presentation': '프레젠테이션 스코어보드',

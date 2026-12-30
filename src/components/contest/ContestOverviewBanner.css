@@ -70,7 +70,8 @@
   text-wrap: balance;
   word-break: keep-all;
 }
-.contest-public-hero-title .contest-certification-mark {
+.contest-public-hero .contest-public-hero-title .contest-certification-mark {
+  font-size: inherit;
   color: #7965ff;
 }
 .contest-public-hero .contest-public-intro {

@@ -645,3 +645,33 @@
   --background-color-emerald-100: var(--zt-good-soft, var(--color-emerald-100));
   --border-color-emerald-200: var(--zt-good-edge, var(--color-emerald-200));
 }
+
+/* ZOJ field focus. Compound controls draw one ring around the entire group. */
+@media not (forced-colors: active) {
+  :root body :is(
+    input:where(:not([type]), [type="text"], [type="email"], [type="password"], [type="search"], [type="number"], [type="tel"], [type="url"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), textarea, select, button.zoj-select
+  ):focus:not(
+    [aria-invalid="true"],
+    .cm-content,
+    .monaco-editor textarea,
+    .ace_text-input,
+    .zoj-password-input input,
+    .zh-help-search input,
+    .directory-search input,
+    .notices-search input,
+    .cafe-answer-field input
+  ),
+  :root body .zoj-select[data-open="true"]:not([aria-invalid="true"]),
+  :root body :is(.zoj-password-input, .zh-help-search, .directory-search, .notices-search, .cafe-answer-field):focus-within:not(:has([aria-invalid="true"])) {
+    outline: none;
+    border-color: var(--zt-accent-edge, #7266db);
+    box-shadow:
+      inset 0 0 0 0.3px var(--zt-accent-edge, #7266db),
+      0 0 0 2px color-mix(in srgb, var(--zt-accent, #6d5dde) 7%, transparent),
+      0 1px 5px color-mix(in srgb, var(--zt-accent, #6d5dde) 6%, transparent);
+  }
+  :root body :is(.zoj-password-input, .zh-help-search, .directory-search, .notices-search, .cafe-answer-field) input:focus:not([aria-invalid="true"]) {
+    outline: none;
+    box-shadow: none;
+  }
+}

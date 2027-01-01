@@ -3,9 +3,6 @@ import ContestIndex from '@/routes/ContestIndex';
 import { routeText } from '@/data/uiText';
 import { legacyPortalRoutes } from '@/shared/lib/portalLinks';
 
-const AdminRedirectPage = lazy(
-  () => import('@/pages/public/AdminRedirectPage'),
-);
 const ContestBoardPage = lazy(() => import('@/pages/contest/ContestBoardPage'));
 const ContestOverviewPage = lazy(
   () => import('@/pages/contest/ContestOverviewPage'),
@@ -208,12 +205,6 @@ export const appRoutes: readonly AppRoute[] = [
     name: routeText.login,
     path: '/sso/return',
     Component: ContestSsoReturnPage,
-    showInNavigation: false,
-  },
-  {
-    name: routeText.admin,
-    path: '/admin/*',
-    Component: AdminRedirectPage,
     showInNavigation: false,
   },
   {

@@ -62,7 +62,6 @@ function source(relative) {
 const PageSeo = source('shared/seo/PageSeo.tsx').default;
 const { resolveSeoPath } = source('shared/seo/metadata.ts');
 const { legacyPortalUrl } = source('shared/lib/portalLinks.ts');
-const { legacyAdminUrl } = source('shared/lib/adminLinks.ts');
 let root, client, navigate;
 function Observer() {
   navigate = useNavigate();
@@ -349,31 +348,14 @@ test('portal aliases preserve selector, query and fragment without redirecting C
   }
 });
 
-test('retired service admin routes preserve their destination, filters and anchors', () => {
-  for (const [path, query, hash, destination] of [
-    ['/admin/', '', '', '/'],
-    ['/admin/judge', '', '', '/judge'],
-    [
-      '/admin/judge/',
-      '?view=submissions&page=2',
-      '#latest',
-      '/admin/judge/submissions?page=2#latest',
-    ],
-    ['/admin/judge', '?view=editor-jobs', '', '/editor/jobs'],
-    [
-      '/admin/audit-logs',
-      '?view=access&page=3',
-      '',
-      '/admin/access-logs?page=3',
-    ],
-    ['/admin/audit-logs', '?view=email', '', '/admin/mail-logs'],
-    ['/admin/notices/new', '', '', '/admin/notices/new'],
-    ['/admin/users', '?page=2', '#detail', '/admin/users?page=2#detail'],
-  ]) {
-    assert.equal(
-      legacyAdminUrl(path, query, hash),
-      'https://admin.zoj.kr' + destination,
-    );
+test('retired admin URLs fall through to the local 404', () => {
+  const { matchRoutes } = require('react-router-dom');
+  const { appRoutes } = source('routes/routeConfig.ts');
+  const fallback = appRoutes.find((route) => route.path === '*');
+  assert.ok(fallback);
+  for (const url of ['/admin', '/admin/', '/admin/users?page=2#detail']) {
+    assert.equal(legacyPortalUrl(url), null);
+    assert.equal(matchRoutes(appRoutes, url).at(-1).route, fallback);
   }
 });
 

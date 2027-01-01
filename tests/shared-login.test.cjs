@@ -29,7 +29,10 @@ const mocks = {
     },
   },
   '@/shared/api/errors': { isSessionAuthError: (e) => e.status === 401 },
-  './sessionStorage': { mapGeneralSession: (v) => v },
+  './sessionStorage': {
+    mapGeneralSession: (v) => v,
+    SESSION_EXPIRED_EVENT: 'zoj:session-expired',
+  },
   './sessionStore': { useSessionStore: hook },
 };
 const file = path.resolve(
@@ -92,12 +95,17 @@ test('Restore the common login and clear another account cache', async () => {
 test('A revoked common session clears local credentials, an outage preserves them', async () => {
   for (const status of [401, 503]) {
     reset(session('user@example.com', 'old'));
+    let notices = 0;
+    const expired = () => notices++;
+    window.addEventListener('zoj:session-expired', expired);
     handler = async () => {
       throw { status };
     };
     const close = await mount();
     assert.equal(state.generalSession === null, status === 401);
     assert.equal(clears, status === 401 ? 1 : 0);
+    assert.equal(notices, status === 401 ? 1 : 0);
+    window.removeEventListener('zoj:session-expired', expired);
     await close();
   }
 });

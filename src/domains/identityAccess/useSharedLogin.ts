@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { apiRequest, isPasskeyCeremonyActive } from '@/shared/api/client';
 import { isSessionAuthError } from '@/shared/api/errors';
-import { mapGeneralSession } from './sessionStorage';
+import { mapGeneralSession, SESSION_EXPIRED_EVENT } from './sessionStorage';
 import { useSessionStore } from './sessionStore';
 import type { GeneralSessionApi } from './types';
 
@@ -79,6 +79,11 @@ export function useSharedLogin(enabled = true) {
             return;
           client.clear();
           useSessionStore.getState().clearSessions();
+          window.dispatchEvent(
+            new window.CustomEvent(SESSION_EXPIRED_EVENT, {
+              detail: { requestPath: '/auth/general/sso' },
+            }),
+          );
         }
       } finally {
         pending = false;

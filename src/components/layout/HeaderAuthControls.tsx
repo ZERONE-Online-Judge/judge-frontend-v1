@@ -142,6 +142,7 @@ function SharedAccountControl({
     queryClient.clear();
     current.clearSessions();
     navigate('/', { replace: true });
+    window.dispatchEvent(new window.Event('zoj:logout-complete'));
   }
 
   function onLogout(event: SharedLogoutEvent) {
@@ -187,12 +188,14 @@ function LegacyAccountControl({
     if (isLoggingOut) return;
 
     setIsLoggingOut(true);
+    let revoked = false;
     try {
       if (generalSession.accessToken) {
         await logoutGeneral(
           generalSession.accessToken,
           generalSession.refreshToken,
         );
+        revoked = true;
       }
     } catch {
       // The legacy logout still clears the local session if the server is down.
@@ -203,6 +206,7 @@ function LegacyAccountControl({
     queryClient.clear();
     navigate('/', { replace: true });
     clearSessions();
+    if (revoked) window.dispatchEvent(new window.Event('zoj:logout-complete'));
   }
 
   return (

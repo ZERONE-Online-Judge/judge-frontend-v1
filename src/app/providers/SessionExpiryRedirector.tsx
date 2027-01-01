@@ -10,7 +10,6 @@ import {
   readLoginRedirectTarget,
   safeLoginRedirectTarget,
 } from '@/shared/lib/loginRedirect';
-import SessionExpiredNotice from '@/components/auth/SessionExpiredNotice';
 
 function loginRedirectPath(currentPath: string) {
   let target = safeLoginRedirectTarget(currentPath);
@@ -65,17 +64,24 @@ export default function SessionExpiryRedirector() {
     };
   }, [location.hash, location.pathname, location.search, presentationOnly]);
 
-  if (presentationOnly || expiredPath === null) return null;
+  useEffect(() => {
+    if (presentationOnly || expiredPath === null) return;
+    function leave(to: string) {
+      navigate(to, { replace: true });
+      setExpiredPath(null);
+    }
+    window.dispatchEvent(
+      new window.CustomEvent('zoj:session-lost', {
+        detail: {
+          onHome: () => leave('/'),
+          onLogin: () => leave(loginRedirectPath(expiredPath)),
+        },
+      }),
+    );
+    return () => {
+      window.dispatchEvent(new window.Event('zoj:session-restored'));
+    };
+  }, [expiredPath, navigate, presentationOnly]);
 
-  function leave(to: string) {
-    navigate(to, { replace: true });
-    setExpiredPath(null);
-  }
-
-  return (
-    <SessionExpiredNotice
-      onHome={() => leave('/')}
-      onLogin={() => leave(loginRedirectPath(expiredPath))}
-    />
-  );
+  return null;
 }

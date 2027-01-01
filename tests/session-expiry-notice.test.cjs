@@ -18,6 +18,7 @@ dom.window.HTMLDialogElement.prototype.showModal = function () {
 dom.window.HTMLDialogElement.prototype.close = function () {
   this.open = false;
 };
+require('../public/assets/zoj-shared/v15/zoj-session-notice.js');
 const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');
@@ -177,3 +178,30 @@ for (const target of ['//external.example', '/login?moveTo=/editor/return']) {
     },
   );
 }
+
+test('a confirmed logout takes precedence over the revocation event and only shows one notice', async () => {
+  await render();
+  await expire();
+  let login = 0;
+  window.dispatchEvent(
+    new window.CustomEvent('zoj:logout-complete', {
+      detail: { onLogin: () => login++ },
+    }),
+  );
+  window.dispatchEvent(new window.Event('zoj:session-lost'));
+  assert.equal(document.querySelectorAll('dialog').length, 1);
+  assert.match(document.querySelector('dialog').textContent, /이 브라우저/);
+  assert.doesNotMatch(document.querySelector('dialog').textContent, /운영자/);
+  button('다시 로그인').click();
+  assert.equal(login, 1);
+  assert.equal(document.querySelector('dialog'), null);
+});
+
+test('suspension and a restored session dismiss the shared logout notice', () => {
+  for (const type of ['zoj:account-suspended', 'zoj:session-restored']) {
+    window.dispatchEvent(new window.Event('zoj:logout-complete'));
+    assert.equal(document.querySelector('dialog')?.open, true);
+    window.dispatchEvent(new window.Event(type));
+    assert.equal(document.querySelector('dialog'), null);
+  }
+});

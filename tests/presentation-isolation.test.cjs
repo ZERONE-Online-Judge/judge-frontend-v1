@@ -19,6 +19,7 @@ dom.window.HTMLDialogElement.prototype.showModal = function () {
 dom.window.HTMLDialogElement.prototype.close = function () {
   this.open = false;
 };
+require('../public/assets/zoj-shared/v15/zoj-session-notice.js');
 const React = require('react');
 const { act } = React;
 const { createRoot } = require('react-dom/client');

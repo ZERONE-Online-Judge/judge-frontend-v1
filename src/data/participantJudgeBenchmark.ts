@@ -7,7 +7,7 @@ export const participantJudgeBenchmark = {
   clockPolicy: {
     target_mhz: 2000,
     source:
-      'pve01 acpi-cpufreq min=max and per-policy boost=0 for dedicated judge threads',
+      'acpi-cpufreq min=max and per-policy boost=0 for dedicated judge threads',
     host_policy_independently_verified: true,
   },
   environment: {

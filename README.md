@@ -207,7 +207,7 @@ enabled for the judged TypeScript 4.2 environment.
 
 Local development can set `ZOJ_LSP_DEV_PROXY=http://127.0.0.1:8766` to forward
 only `/lsp/ws` directly to the gateway, with WebSocket support. Add the actual
-local/VPN application origin to the development issuer/gateway allowlists and
+local application origin to the development issuer/gateway allowlists and
 run the development server with `--host 0.0.0.0`. This does not relay analysis
 through application API workers. The common client is vendored from
 `core-services-v1/packages/code-editor`; both clients must use the same tarball.

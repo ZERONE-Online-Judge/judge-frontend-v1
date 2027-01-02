@@ -8,7 +8,7 @@ const { URL, URLSearchParams } = require('node:url');
 const ts = require('typescript');
 const { JSDOM } = require('jsdom');
 const dom = new JSDOM('<body></body>', {
-  url: 'http://100.64.0.19:5265/operator',
+  url: 'http://192.0.2.10:5265/operator',
 });
 global.window = dom.window;
 global.document = dom.window.document;

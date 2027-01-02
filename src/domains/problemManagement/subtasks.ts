@@ -92,7 +92,7 @@ export function validateSubtaskDrafts(
   return { groups, error: null };
 }
 
-/** Group identifiers are stable metadata, not credentials. Works on VPN HTTP previews too. */
+/** Group identifiers are stable metadata, not credentials. */
 export function nextSubtaskId(existing: string[]): string {
   const used = new Set(existing);
   let index = 1;

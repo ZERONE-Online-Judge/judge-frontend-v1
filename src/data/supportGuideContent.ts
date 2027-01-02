@@ -1,4 +1,4 @@
-export type SupportTabId = 'guide' | 'rules' | 'help' | 'contact';
+export type SupportTabId = 'rules' | 'help' | 'contact';
 export type SupportSection = {
   id: SupportTabId;
   label: string;
@@ -9,37 +9,6 @@ export type SupportSection = {
 };
 
 export const supportSections: SupportSection[] = [
-  {
-    id: 'guide',
-    label: '참가 방법',
-    eyebrow: '이용안내',
-    title: '대회 참가 방법',
-    description: '로그인, 대회 참가, 코드 제출과 결과 확인 순서입니다.',
-    groups: [
-      {
-        title: '내 대회에 들어가기',
-        items: [
-          '대회에 등록한 이메일로 로그인하면 내 대회에서 참가할 대회를 확인할 수 있습니다.',
-          '대회 시작 전과 종료 후에는 개요, 진행 중에는 내정보가 먼저 열립니다.',
-          '개요에서는 일정과 참가 부문을 확인할 수 있습니다. 내정보에서는 팀 정보, 문제 현황과 공지사항을 볼 수 있습니다.',
-        ],
-      },
-      {
-        title: '문제를 읽고 코드 제출하기',
-        items: [
-          '문제집에서 문제를 열면 본문과 예제, 시간·메모리 제한을 확인할 수 있어요.',
-          '제출 언어를 선택하고 코드를 입력하세요. 문제와 편집기를 함께 보거나 각각 따로 볼 수 있습니다.',
-        ],
-      },
-      {
-        title: '결과 확인하고 다음 문제로',
-        items: [
-          '채점현황에서 제출한 코드의 판정과 실행 시간, 메모리를 확인하세요.',
-          '문제에 관한 질문은 대회 게시판에 남겨 주세요. 운영진의 답변도 같은 곳에서 확인할 수 있어요.',
-        ],
-      },
-    ],
-  },
   {
     id: 'rules',
     label: '대회 규칙',
@@ -144,23 +113,5 @@ export const supportSections: SupportSection[] = [
     description:
       '대회 개설, 참가, 코드 제출과 채점에 관한 문의를 남겨 주세요. 답변은 입력한 이메일로 보내드립니다.',
     groups: [],
-  },
-];
-
-export const operatorGuideSteps = [
-  {
-    title: '대회 개설 요청',
-    description:
-      '서비스 문의나 이메일로 대회 개설을 요청해 주세요. 대회가 생성되면 운영 화면에서 일정과 공개 범위를 설정하고, 참가자와 운영진을 등록할 수 있어요.',
-  },
-  {
-    title: '문제와 테스트 확인',
-    description:
-      '문제 본문·채점 파일·테스트케이스를 준비하고, 검증 코드와 문제 모아보기로 검수합니다.',
-  },
-  {
-    title: '대회 운영과 결과 공개',
-    description:
-      '공지와 질문에 응답하고 제출을 확인하세요. 스코어보드 상태와 순위 공개는 운영 화면에서 관리합니다.',
   },
 ];

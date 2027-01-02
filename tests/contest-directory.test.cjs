@@ -283,6 +283,11 @@ test('footer preserves team contacts, links to supported help tab, and honors re
     const tabs = links(header, product === 'home' ? '.zs-global a' : '.zs-tabs a');
     assert.ok(tabs.length > 0);
     assert.deepEqual(links(footer, 'zoj-explore-links a'), tabs);
+    if (product === 'contest') {
+      assert.ok(
+        tabs.every(([, href]) => !/\/support(?:\/guide)?\/?$/.test(href)),
+      );
+    }
     assert.ok(tabs.every(([, href]) => !/zoj\.kr\/(about|services)\//.test(href)));
     header.remove();
   }

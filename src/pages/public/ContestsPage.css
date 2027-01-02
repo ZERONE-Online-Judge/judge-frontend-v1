@@ -673,26 +673,6 @@
 .contest-directory .directory-loading b:last-child {
   width: 45%;
 }
-.contest-directory .directory-guide {
-  padding-block: 54px;
-}
-.contest-directory .directory-guide-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.contest-directory .directory-guide h2 {
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  margin: 0 0 14px;
-}
-.contest-directory .directory-guide p:last-child {
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--zt-muted, #7b8190);
-}
 .contest-directory button:focus-visible,
 .contest-directory a:focus-visible {
   outline: 2px solid var(--zt-accent-edge, #967ce8);
@@ -900,11 +880,6 @@
   }
   .contest-directory .directory-organization {
     font-size: 13px;
-  }
-  .contest-directory .directory-guide-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 24px;
   }
   .contest-directory .directory-message {
     align-items: flex-start;

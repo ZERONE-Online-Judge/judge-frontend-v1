@@ -211,13 +211,13 @@ test('support destinations belong to the main header in desktop and mobile navig
     ),
   );
   const expected = [
-    '/support',
     '/support/rules',
     '/support/certification',
     '/support/help',
     '/support/contact',
   ];
   const desktop = document.querySelector('.site-desktop-nav');
+  assert.equal(desktop.querySelector('a[href="/support"]'), null);
   for (const href of expected)
     assert.ok(desktop.querySelector(`a[href="${href}"]`));
   assert.equal(
@@ -226,6 +226,7 @@ test('support destinations belong to the main header in desktop and mobile navig
   );
   await click(menuButton());
   const mobile = document.querySelector('.site-mobile-nav');
+  assert.equal(mobile.querySelector('a[href="/support"]'), null);
   for (const href of expected)
     assert.ok(mobile.querySelector(`a[href="${href}"]`));
   assert.equal(

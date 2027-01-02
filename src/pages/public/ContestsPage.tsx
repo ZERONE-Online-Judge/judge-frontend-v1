@@ -4,10 +4,7 @@ import ContestPublicPageHeading from '@/components/contest/ContestPublicPageHead
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import {
-  ExperienceArrow,
-  ExperienceReveal,
-} from '@/components/common/PublicExperience';
+import { ExperienceArrow } from '@/components/common/PublicExperience';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
 import './PublicExperience.css';
 import './ContestsPage.css';
@@ -419,23 +416,6 @@ export default function ContestsPage() {
             ) : null}
           </>
         )}
-      </section>
-      <section className="experience-soft-section">
-        <div className="experience-container directory-guide">
-          <ExperienceReveal className="directory-guide-inner">
-            <div>
-              <p className="experience-eyebrow">참가 안내</p>
-              <h2>대회 참가 방법</h2>
-              <p>
-                로그인, 코드 제출, 결과 확인 방법은 이용안내에서 확인할 수
-                있습니다.
-              </p>
-            </div>
-            <Link className="experience-button is-dark" to="/support">
-              참가 방법 알아보기 <ExperienceArrow />
-            </Link>
-          </ExperienceReveal>
-        </div>
       </section>
     </div>
   );

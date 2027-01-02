@@ -28,10 +28,6 @@ const PUBLIC_PAGES: Record<string, [string, string]> = {
     '채점 안내',
     'ZOJ 채점 서버의 연결 상태를 확인하세요. 서버 연결 정보가 주기적으로 갱신되며, 코드 제출부터 결과 확인까지의 채점 과정도 안내합니다.',
   ],
-  '/support': [
-    '대회 참가 안내',
-    'ZOJ 대회 참가 방법, 참가 규칙, 문제 접근과 코드 제출에 관한 도움말을 확인하세요.',
-  ],
   '/support/rules': [
     '대회 규칙',
     'ZOJ 대회 참가 유형과 접근 범위, 채점 결과와 스코어보드, 프리즈 및 종료 후 자료 공개에 관한 서비스 기준을 확인하세요.',
@@ -83,7 +79,6 @@ export function resolveSeoPath(pathname: string, search = ''): string {
       return `/support/${tab}`;
     }
   }
-  if (path === '/support/guide') return '/support';
   return path;
 }
 

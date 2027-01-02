@@ -24,7 +24,7 @@ import { contestLoginPath } from '@/shared/lib/loginRedirect';
 
 const navItems: HeaderNavItem[] = navigationRoutes.map(
   ({ name, path, navigationBadge }) => ({
-    end: path === '/contests' || path === '/support',
+    end: path === '/contests',
     key: path,
     label: name,
     badge: navigationBadge,

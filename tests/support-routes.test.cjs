@@ -118,13 +118,23 @@ async function render(url) {
   );
 }
 
+for (const url of [
+  '/support',
+  '/support/guide/',
+  '/support?tab=guide',
+  '/support?tab=invalid',
+]) {
+  test(`${url} no longer opens the participation guide`, async () => {
+    await render(url);
+    assert.ok(host.querySelector('iframe[src="/_zoj/errors/404"]'));
+    assert.equal(host.querySelector('zoj-contact-form'), null);
+  });
+}
+
 for (const [url, tab] of [
-  ['/support', 'guide'],
-  ['/support/guide/', 'guide'],
   ['/support/rules', 'rules'],
   ['/support/help', 'help'],
   ['/support?tab=help', 'help'],
-  ['/support?tab=invalid', 'guide'],
   ['/support/rules?tab=privacy', 'rules'],
 ]) {
   test(`${url} opens the expected support content`, async () => {
@@ -188,6 +198,7 @@ test('ranking rules live only in contest rules and preserve both scoring modes',
 
 test('help filters by answer content and restores the full list without leaving the page', async () => {
   await render('/support/help');
+  assert.equal(host.querySelector('a[href="/support"]'), null);
   const field = host.querySelector('input[type="search"]');
   const total = host.querySelectorAll('details').length;
   const search = async (text) =>

@@ -195,10 +195,6 @@
   padding: 14px 16px;
   font-size: 13px;
 }
-.zoj-product .directory-guide-inner {
-  border-top: 1px solid var(--product-hairline);
-  padding-top: 32px;
-}
 .zoj-product .experience-soft-section {
   background: var(--zt-inset, #f4f5f8);
 }

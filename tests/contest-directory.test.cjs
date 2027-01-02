@@ -274,12 +274,21 @@ test('footer preserves team contacts, links to supported help tab, and honors re
   assert.equal(footerElement.getAttribute('product'), 'contest');
   const footer = footerElement.shadowRoot;
   const links = (root, selector) =>
-    Array.from(root.querySelectorAll(selector), (a) => [a.textContent, a.href]);
+    Array.from(root.querySelectorAll(selector), (a) => {
+      const label = a.cloneNode(true);
+      label.querySelector('.weekly-new')?.remove();
+      return [label.textContent, a.href];
+    });
   for (const product of ['home', 'editor', 'problems', 'contest']) {
     const header = document.createElement('zoj-site-nav');
     header.setAttribute('product', product);
     document.body.append(header);
     footerElement.setAttribute('product', product);
+    assert.deepEqual(
+      links(header, '.zs-global a').map(([, href]) => href),
+      ['https://zoj.kr/', 'https://problems.zoj.kr/', 'https://contest.zoj.kr/', 'https://editor.zoj.kr/'],
+    );
+    assert.equal(footer.querySelector('.weekly-new'), null);
     const tabs = links(header, product === 'home' ? '.zs-global a' : '.zs-tabs a');
     assert.ok(tabs.length > 0);
     assert.deepEqual(links(footer, 'zoj-explore-links a'), tabs);

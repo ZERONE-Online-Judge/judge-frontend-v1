@@ -81,7 +81,7 @@ export default function HeaderShell({
     const script = document.createElement('script');
     script.id = moduleId;
     script.type = 'module';
-    script.src = '/assets/zoj-shared/v5/zoj-service-links.js';
+    script.src = '/assets/zoj-shared/v5/zoj-service-links.js?v=73f730ea64bb';
     document.head.append(script);
   }, []);
 

@@ -7,6 +7,8 @@ import {
   ResizableProblemWorkspace,
   RuntimeErrorButton,
   resolveDraftLanguage,
+  StatementNotes,
+  type Notebook,
   StatementFontSizeProvider,
   WorkspaceFontSizeControl,
 } from '@zoj/problem-workspace-ui';
@@ -715,6 +717,16 @@ function ContestProblemDetailContent({
     problem ? Object.keys(statementVersions(problem)) : ['ko'],
     problem?.default_statement_language || 'ko',
   );
+  const notesRoot = useRef<HTMLDivElement>(null);
+  const notesToken =
+    generalSession?.accessToken ?? activeParticipantSession?.accessToken;
+  const notesPath =
+    '/contests/' +
+    encodeURIComponent(contestId) +
+    '/problems/' +
+    encodeURIComponent(problem?.problem_id ?? '') +
+    '/notes/' +
+    encodeURIComponent(sampleLanguage);
   const samplePath = `/contests/${contestId}/problems/${problem?.problem_id}/sample-runs`;
   async function sampleToken() {
     return canMockJudge
@@ -1039,6 +1051,24 @@ function ContestProblemDetailContent({
             onToggle={() => setProblemListOpen((value) => !value)}
           />
           <div className="zoj-workspace-font-toolbar zoj-problem-view-controls">
+            {problem &&
+              notesToken &&
+              !isPreview &&
+              (effectiveView === 'combined' || effectiveView === 'problem') && (
+                <StatementNotes
+                  key={notesPath + tokenQueryIdentity(notesToken)}
+                  target={notesRoot}
+                  load={(signal) =>
+                    apiRequest<Notebook>(notesPath, notesToken, { signal })
+                  }
+                  save={(body) =>
+                    apiRequest<{ revision: number }>(notesPath, notesToken, {
+                      method: 'PUT',
+                      body: JSON.stringify(body),
+                    })
+                  }
+                />
+              )}
             <WorkspaceFontSizeControl
               target="statement"
               SelectComponent={Select}
@@ -1124,11 +1154,13 @@ function ContestProblemDetailContent({
                 className={`zoj-problem-workspace ${effectiveView === 'combined' ? 'is-combined' : effectiveView === 'submit' ? 'is-submit-only' : ''}`}
                 mode={effectiveView}
                 statement={
-                  <ProblemStatementPanel
-                    assets={problemAssets}
-                    baseLimitsOnly
-                    problem={problem}
-                  />
+                  <div ref={notesRoot} style={{ display: 'contents' }}>
+                    <ProblemStatementPanel
+                      assets={problemAssets}
+                      baseLimitsOnly
+                      problem={problem}
+                    />
+                  </div>
                 }
                 editor={
                   canShowSubmit ? (

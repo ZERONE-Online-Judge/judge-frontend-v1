@@ -40,7 +40,7 @@
     "@zoj/frontend-update-ui": "file:vendor/zoj-frontend-update-ui-1.0.0.tgz",
     "@zoj/judge-guide-ui": "file:vendor/zoj-judge-guide-ui-1.1.9.tgz",
     "@zoj/notice-content": "file:vendor/zoj-notice-content-1.1.0.tgz",
-    "@zoj/problem-workspace-ui": "file:vendor/zoj-problem-workspace-ui-1.8.0.tgz",
+    "@zoj/problem-workspace-ui": "file:vendor/zoj-problem-workspace-ui-1.8.1.tgz",
     "hast-util-from-html": "2.0.3",
     "katex": "^0.19.0",
     "monaco-editor": "0.55.1",

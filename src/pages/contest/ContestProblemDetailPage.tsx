@@ -1051,28 +1051,30 @@ function ContestProblemDetailContent({
             onToggle={() => setProblemListOpen((value) => !value)}
           />
           <div className="zoj-workspace-font-toolbar zoj-problem-view-controls">
-            {problem &&
-              notesToken &&
-              !isPreview &&
-              (effectiveView === 'combined' || effectiveView === 'problem') && (
-                <StatementNotes
-                  key={notesPath + tokenQueryIdentity(notesToken)}
-                  target={notesRoot}
-                  load={(signal) =>
-                    apiRequest<Notebook>(notesPath, notesToken, { signal })
-                  }
-                  save={(body) =>
-                    apiRequest<{ revision: number }>(notesPath, notesToken, {
-                      method: 'PUT',
-                      body: JSON.stringify(body),
-                    })
-                  }
-                />
-              )}
-            <WorkspaceFontSizeControl
-              target="statement"
-              SelectComponent={Select}
-            />
+            <div className="zoj-statement-tools">
+              {problem &&
+                notesToken &&
+                !isPreview &&
+                (effectiveView === 'combined' || effectiveView === 'problem') && (
+                  <StatementNotes
+                    key={notesPath + tokenQueryIdentity(notesToken)}
+                    target={notesRoot}
+                    load={(signal) =>
+                      apiRequest<Notebook>(notesPath, notesToken, { signal })
+                    }
+                    save={(body) =>
+                      apiRequest<{ revision: number }>(notesPath, notesToken, {
+                        method: 'PUT',
+                        body: JSON.stringify(body),
+                      })
+                    }
+                  />
+                )}
+              <WorkspaceFontSizeControl
+                target="statement"
+                SelectComponent={Select}
+              />
+            </div>
             <ProblemNavigationPills
               active={effectiveView}
               allowEditorial={canViewEditorial}
